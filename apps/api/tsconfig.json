@@ -1,0 +1,4 @@
+{
+  "extends": "@iaeste/tsconfig/internal-package.json",
+  "include": ["."]
+}
