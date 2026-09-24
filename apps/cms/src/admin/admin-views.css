@@ -1,0 +1,381 @@
+/*
+ * Layout for the leads and broadcasts views. Colours, type and controls come
+ * from Payload's theme variables and components; this file only arranges
+ * them.
+ */
+
+.iaeste-view {
+  padding-bottom: calc(var(--base) * 3);
+}
+
+.iaeste-view__intro,
+.iaeste-panel__intro,
+.iaeste-view__meta {
+  max-width: 70ch;
+  color: var(--theme-elevation-500);
+  margin: 0 0 var(--base);
+}
+
+.iaeste-view__meta {
+  max-width: none;
+  margin-bottom: calc(var(--base) * 0.5);
+}
+
+.iaeste-view__count {
+  margin: var(--base) 0 calc(var(--base) * 0.5);
+  color: var(--theme-elevation-500);
+}
+
+.iaeste-view__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--base) * 0.75);
+  margin: calc(var(--base) * 1.5) 0 var(--base);
+}
+
+.iaeste-view__header > .pill {
+  margin-right: auto;
+}
+
+.iaeste-view__title {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.iaeste-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--base) * 0.5);
+  align-items: center;
+}
+
+.iaeste-actions .btn {
+  margin: 0;
+}
+
+.iaeste-notice {
+  margin-bottom: var(--base);
+}
+
+.iaeste-notice__title {
+  display: block;
+  margin-bottom: 0.25em;
+}
+
+.iaeste-empty {
+  padding: calc(var(--base) * 1.5) var(--base);
+  border: 1px dashed var(--theme-elevation-150);
+  border-radius: var(--style-radius-m);
+  color: var(--theme-elevation-500);
+  text-align: center;
+}
+
+/* Filters */
+
+.iaeste-filters {
+  padding: var(--base);
+  margin-bottom: var(--base);
+  background: var(--theme-elevation-50);
+  border-radius: var(--style-radius-m);
+}
+
+.iaeste-filters__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: calc(var(--base) * 0.25) var(--base);
+}
+
+.iaeste-filters__grid .field-type {
+  margin-bottom: calc(var(--base) * 0.5);
+}
+
+.iaeste-filters__date .date-time-picker {
+  width: 100%;
+}
+
+.iaeste-filters__toggle {
+  display: none;
+}
+
+.iaeste-filters__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--base) * 0.5);
+  margin-top: calc(var(--base) * 0.5);
+}
+
+.iaeste-filters__actions .btn {
+  margin: 0;
+}
+
+.iaeste-filters[aria-busy="true"] {
+  opacity: 0.7;
+}
+
+/* Tables */
+
+/* Rows stay on one line; a narrow screen scrolls the table sideways, as
+   Payload's own list views do. */
+.iaeste-table th,
+.iaeste-table td {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.iaeste-table--compact th,
+.iaeste-table--compact td {
+  padding-block: calc(var(--base) * 0.4);
+}
+
+.iaeste-table .iaeste-table__nowrap {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.iaeste-table .iaeste-table__number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.iaeste-table .iaeste-table__detail {
+  white-space: normal;
+  min-width: 16rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.85em;
+  color: var(--theme-elevation-600);
+}
+
+.iaeste-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--base);
+  margin-bottom: var(--base);
+}
+
+.iaeste-pager .paginator {
+  margin: 0;
+}
+
+.iaeste-pager__info {
+  color: var(--theme-elevation-500);
+}
+
+/* Panels */
+
+.iaeste-panel {
+  margin-top: calc(var(--base) * 1.5);
+  padding: var(--base);
+  border: 1px solid var(--theme-elevation-100);
+  border-radius: var(--style-radius-m);
+}
+
+.iaeste-panel--danger {
+  border-color: var(--theme-error-200);
+}
+
+.iaeste-panel__title {
+  margin: 0 0 calc(var(--base) * 0.5);
+  font-size: 1.25rem;
+}
+
+.iaeste-panel > .table {
+  margin-bottom: 0;
+}
+
+.iaeste-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0 calc(var(--base) * 1.5);
+}
+
+.iaeste-details {
+  margin: 0;
+}
+
+.iaeste-details__row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) 1fr;
+  gap: calc(var(--base) * 0.5);
+  padding: calc(var(--base) * 0.4) 0;
+  border-bottom: 1px solid var(--theme-elevation-100);
+}
+
+.iaeste-details__row:last-child {
+  border-bottom: 0;
+}
+
+.iaeste-details dt {
+  color: var(--theme-elevation-500);
+}
+
+.iaeste-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Broadcast report */
+
+.iaeste-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: calc(var(--base) * 0.5);
+  margin: 0 0 var(--base);
+}
+
+.iaeste-stats__item {
+  padding: calc(var(--base) * 0.75);
+  background: var(--theme-elevation-50);
+  border-radius: var(--style-radius-m);
+}
+
+.iaeste-stats dt {
+  color: var(--theme-elevation-500);
+}
+
+.iaeste-stats dd {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.iaeste-body-source {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.9em;
+}
+
+/* Broadcast editor */
+
+.iaeste-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 calc(var(--base) * 1.5);
+  align-items: start;
+}
+
+.iaeste-editor__preview {
+  position: sticky;
+  top: calc(var(--app-header-height, 56px) + var(--base));
+}
+
+.iaeste-editor .iaeste-filters__grid {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.iaeste-field-error {
+  margin: 0.25em 0 0;
+  color: var(--theme-error-500);
+}
+
+.iaeste-audience {
+  margin: 0 0 calc(var(--base) * 0.25);
+  font-size: 1.1rem;
+}
+
+.iaeste-audience__error {
+  color: var(--theme-error-500);
+}
+
+.iaeste-preview__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--base) * 0.5);
+}
+
+.iaeste-preview__subject {
+  margin: 0 0 calc(var(--base) * 0.5);
+  overflow-wrap: anywhere;
+}
+
+.iaeste-preview__subject span {
+  color: var(--theme-elevation-500);
+}
+
+.iaeste-preview__frame {
+  display: block;
+  width: 100%;
+  height: 640px;
+  border: 1px solid var(--theme-elevation-100);
+  border-radius: var(--style-radius-s);
+  background: #fff;
+}
+
+.iaeste-preview__frame[aria-busy="true"] {
+  opacity: 0.6;
+}
+
+.iaeste-segmented {
+  display: inline-flex;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: var(--style-radius-s);
+  overflow: hidden;
+}
+
+.iaeste-segmented__option {
+  padding: 0.3em 0.9em;
+  border: 0;
+  background: transparent;
+  color: var(--theme-elevation-800);
+  font: inherit;
+  cursor: pointer;
+}
+
+.iaeste-segmented__option[aria-pressed="true"] {
+  background: var(--theme-elevation-800);
+  color: var(--theme-elevation-0);
+}
+
+@media (max-width: 1024px) {
+  .iaeste-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .iaeste-editor__preview {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .iaeste-details__row {
+    grid-template-columns: 1fr;
+    gap: 0.1em;
+  }
+
+  .iaeste-preview__frame {
+    height: 520px;
+  }
+
+  .iaeste-filters__grid,
+  .iaeste-editor .iaeste-filters__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The leads filters fold away on phones so the table stays in view. */
+  .iaeste-filters__toggle {
+    display: flex;
+  }
+
+  .iaeste-filters--collapsible:not([data-open="true"]) .iaeste-filters__body {
+    display: none;
+  }
+
+  .iaeste-filters--collapsible[data-open="true"] .iaeste-filters__toggle {
+    margin-bottom: var(--base);
+  }
+}
+
+.btn--style-secondary.iaeste-button-danger:not(.btn--disabled) {
+  --color: var(--theme-error-500);
+  --btn-border: 1px solid var(--theme-error-500);
+  --hover-color: var(--theme-error-600);
+  --hover-btn-border: 1px solid var(--theme-error-600);
+}

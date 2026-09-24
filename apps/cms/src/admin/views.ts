@@ -5,19 +5,41 @@ import type { AdminViewConfig, CustomComponent } from "payload";
  * the broadcast composer, both backed by `apps/api` through its `/v1/admin`
  * endpoints (the CMS server holds `API_ADMIN_TOKEN`; the browser never does).
  *
- * To add one, register it here and it is wired into the config:
+ * Views render inside `components/AdminPage`, which sends visitors without a
+ * session to the login page and checks the role before anything calls the
+ * API. Server actions and the CSV route check the session themselves.
  *
- *   customViews.leads = {
- *     path: "/leads",
- *     Component: "/admin/leads/LeadsView#LeadsView",
- *     meta: { title: "Contactos" },
- *   };
- *   navLinks.push("/admin/nav/AdminNavLinks#AdminNavLinks");
- *
- * The view component must check the user's role on the server before calling
- * the API. Paths are relative to `src/`, then run `pnpm generate:importmap`.
+ * Component paths are relative to `src/`. After changing them, run
+ * `pnpm generate:importmap`.
  */
-export const customViews: Record<string, AdminViewConfig> = {};
+export const customViews: Record<string, AdminViewConfig> = {
+  leads: {
+    path: "/leads",
+    exact: true,
+    Component: "/admin/leads/LeadsView#LeadsView",
+    meta: { title: "Contactos" },
+  },
+  lead: {
+    path: "/leads/:id",
+    exact: true,
+    Component: "/admin/leads/LeadDetailView#LeadDetailView",
+    meta: { title: "Contacto" },
+  },
+  broadcasts: {
+    path: "/broadcasts",
+    exact: true,
+    Component: "/admin/broadcasts/BroadcastsView#BroadcastsView",
+    meta: { title: "Envíos" },
+  },
+  broadcast: {
+    path: "/broadcasts/:id",
+    exact: true,
+    Component: "/admin/broadcasts/BroadcastView#BroadcastView",
+    meta: { title: "Envío" },
+  },
+};
 
 /** Components rendered after the collection links in the side navigation. */
-export const navLinks: CustomComponent[] = [];
+export const navLinks: CustomComponent[] = [
+  "/admin/components/AdminNavLinks#AdminNavLinks",
+];

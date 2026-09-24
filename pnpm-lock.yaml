@@ -222,9 +222,15 @@ importers:
 
   apps/cms:
     dependencies:
+      '@iaeste/api-client':
+        specifier: workspace:*
+        version: link:../../packages/api-client
       '@iaeste/env':
         specifier: workspace:*
         version: link:../../packages/env
+      '@iaeste/validators':
+        specifier: workspace:*
+        version: link:../../packages/validators
       '@payloadcms/db-postgres':
         specifier: 'catalog:'
         version: 3.90.2(payload@3.90.2(graphql@16.14.2)(supports-color@7.2.0)(typescript@5.9.3))(postgres@3.4.9)(supports-color@7.2.0)

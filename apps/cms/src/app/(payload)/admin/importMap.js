@@ -17,6 +17,11 @@ import { FixedToolbarFeatureClient as FixedToolbarFeatureClient_e70f5e05f09f93e0
 import { InlineToolbarFeatureClient as InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { Icon as Icon_a02a4abfb5c9da17149cbadc8057c129 } from '../../../components/Icon'
 import { Logo as Logo_919492c8e60179286a0f183c0a5b652e } from '../../../components/Logo'
+import { AdminNavLinks as AdminNavLinks_6ae97b8946294f1171a02eff43e28c97 } from '../../../admin/components/AdminNavLinks'
+import { LeadsView as LeadsView_0196d8e84a19dab9832a038dec8a1914 } from '../../../admin/leads/LeadsView'
+import { LeadDetailView as LeadDetailView_dc71485b4cb509174e5962e946343143 } from '../../../admin/leads/LeadDetailView'
+import { BroadcastsView as BroadcastsView_ecf7b518d27d7ae00bacf080ef704013 } from '../../../admin/broadcasts/BroadcastsView'
+import { BroadcastView as BroadcastView_646db1aa25170bca7b29f40fd1cbda75 } from '../../../admin/broadcasts/BroadcastView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -40,5 +45,10 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#InlineToolbarFeatureClient": InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "/components/Icon#Icon": Icon_a02a4abfb5c9da17149cbadc8057c129,
   "/components/Logo#Logo": Logo_919492c8e60179286a0f183c0a5b652e,
+  "/admin/components/AdminNavLinks#AdminNavLinks": AdminNavLinks_6ae97b8946294f1171a02eff43e28c97,
+  "/admin/leads/LeadsView#LeadsView": LeadsView_0196d8e84a19dab9832a038dec8a1914,
+  "/admin/leads/LeadDetailView#LeadDetailView": LeadDetailView_dc71485b4cb509174e5962e946343143,
+  "/admin/broadcasts/BroadcastsView#BroadcastsView": BroadcastsView_ecf7b518d27d7ae00bacf080ef704013,
+  "/admin/broadcasts/BroadcastView#BroadcastView": BroadcastView_646db1aa25170bca7b29f40fd1cbda75,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

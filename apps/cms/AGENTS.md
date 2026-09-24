@@ -50,7 +50,7 @@ pnpm --filter @iaeste/cms test         # unit tests for the pure helpers
 | `src/hooks/revalidate.ts`    | Calls the site's `/api/revalidate` after changes.                                                               |
 | `src/app/api/draft/route.ts` | Draft reads for the site's Draft Mode, behind `CMS_PREVIEW_SECRET`.                                             |
 | `src/components/`            | Admin components: logo, icon, per-language completeness panel.                                                  |
-| `src/admin/views.ts`         | Extension point for custom admin views and nav links (leads, broadcasts). Empty for now.                        |
+| `src/admin/`                 | Contactos and Envíos views on the API's `/v1/admin` endpoints. See "Leads and broadcasts" below.                |
 | `src/seed/`                  | Development seed.                                                                                               |
 
 ## Content model
@@ -164,6 +164,15 @@ The live preview panel loads the same link in an iframe (mobile, tablet and desk
 ## Scheduled publishing
 
 Posts, experiences and events can be scheduled from the publish button. Payload queues a job; `jobs.autoRun` runs due jobs every minute in the server process, so the CMS must run as a long-lived server (it does, in its container).
+
+## Leads and broadcasts
+
+Two custom views under «Comunicación» in the side navigation, registered in `src/admin/views.ts`:
+
+- **Contactos** (`/admin/leads`, `/admin/leads/:id`): the lead table with filters in the URL, a detail page, the CSV export (`GET /api/admin/leads/export` with the same query string) and «Ciudades sin comité», which sends the active committees' cities and slugs to `/v1/admin/leads/uncovered-cities`.
+- **Envíos** (`/admin/broadcasts`, `/admin/broadcasts/new`, `/admin/broadcasts/:id`): drafts with a live audience count and preview, a test copy to the signed-in user, sending with a confirmed recipient count, and the per-recipient log.
+
+The API trusts `API_ADMIN_TOKEN` completely, so the CMS is the authorisation boundary. The token is only read on the server (`src/admin/api/server.ts`); the browser talks to server actions and the export route, never to the API. Every entry point checks the Payload session: views through `AdminPage`, actions and the export route through `requireUser`/`authorize`. Editors and administrators can use both views; erasing a lead is for administrators. Calls return `Result` values with Spanish messages (`src/admin/api/result.ts`), and an API that is down renders a notice instead of an error page.
 
 ## Admin
 

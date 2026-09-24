@@ -9,7 +9,11 @@ const nextConfig: NextConfig = {
   // standalone runtime can't run `payload migrate`. The production image
   // ships the full pruned node_modules instead (see apps/cms/Dockerfile).
   outputFileTracingRoot: path.join(import.meta.dirname, "../.."),
-  transpilePackages: ["@iaeste/env"],
+  transpilePackages: [
+    "@iaeste/api-client",
+    "@iaeste/env",
+    "@iaeste/validators",
+  ],
   poweredByHeader: false,
   images: {
     localPatterns: [{ pathname: "/api/media/file/**" }],
