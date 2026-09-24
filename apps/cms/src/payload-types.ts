@@ -67,18 +67,34 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
+    posts: Post;
+    experiences: Experience;
+    events: Event;
+    faq: Faq;
+    team: Team;
+    tags: Tag;
     media: Media;
+    committees: Committee;
+    users: User;
     'payload-kv': PayloadKv;
+    'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
+    experiences: ExperiencesSelect<false> | ExperiencesSelect<true>;
+    events: EventsSelect<false> | EventsSelect<true>;
+    faq: FaqSelect<false> | FaqSelect<true>;
+    team: TeamSelect<false> | TeamSelect<true>;
+    tags: TagsSelect<false> | TagsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    committees: CommitteesSelect<false> | CommitteesSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
+    'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
@@ -87,15 +103,41 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('es' | 'en') | ('es' | 'en')[];
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    home: Home;
+    about: About;
+    students: Student;
+    companies: Company;
+    universities: University;
+    join: Join;
+    contact: Contact;
+    legal: Legal;
+    'site-settings': SiteSetting;
+  };
+  globalsSelect: {
+    home: HomeSelect<false> | HomeSelect<true>;
+    about: AboutSelect<false> | AboutSelect<true>;
+    students: StudentsSelect<false> | StudentsSelect<true>;
+    companies: CompaniesSelect<false> | CompaniesSelect<true>;
+    universities: UniversitiesSelect<false> | UniversitiesSelect<true>;
+    join: JoinSelect<false> | JoinSelect<true>;
+    contact: ContactSelect<false> | ContactSelect<true>;
+    legal: LegalSelect<false> | LegalSelect<true>;
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+  };
   locale: 'es' | 'en';
   widgets: {
     collections: CollectionsWidget;
   };
   user: User;
   jobs: {
-    tasks: unknown;
+    tasks: {
+      schedulePublish: TaskSchedulePublish;
+      inline: {
+        input: unknown;
+        output: unknown;
+      };
+    };
     workflows: unknown;
   };
 }
@@ -118,6 +160,683 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Noticias y artículos del blog.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  /**
+   * Parte final de la dirección de la página. Se genera a partir del título en cada idioma; cámbiala solo si es necesario, porque romperá los enlaces existentes.
+   */
+  slug?: string | null;
+  /**
+   * Se rellena al publicar por primera vez si está vacía.
+   */
+  publishedAt?: string | null;
+  /**
+   * Una o dos frases. Se muestra en el listado del blog y al compartir.
+   */
+  excerpt: string;
+  cover: number | Media;
+  body: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  tags?: (number | Tag)[] | null;
+  author?: string | null;
+  /**
+   * Opcional. Cómo aparece esta página en Google y al compartirla. Si lo dejas vacío se usan el título, el resumen y la imagen de la página.
+   */
+  seo?: {
+    /**
+     * Hasta 60 caracteres se muestran completos.
+     */
+    title?: string | null;
+    /**
+     * Entre 120 y 160 caracteres es lo ideal.
+     */
+    description?: string | null;
+    /**
+     * Sustituye la imagen generada automáticamente al compartir en WhatsApp, LinkedIn, etc.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Fotos para toda la web. Usa fotos propias o con permiso de uso, y describe cada una.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * Describe lo que se ve, para quien no puede ver la imagen. Ejemplo: «Cinco estudiantes en un laboratorio de Múnich».
+   */
+  alt: string;
+  caption?: string | null;
+  /**
+   * Quién hizo la foto o con qué permiso se usa.
+   */
+  credit?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    wide?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    hero?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * Temas para agrupar las noticias del blog.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags".
+ */
+export interface Tag {
+  id: number;
+  name: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  /**
+   * Parte final de la dirección de la página. Se genera a partir del título en cada idioma; cámbiala solo si es necesario, porque romperá los enlaces existentes.
+   */
+  slug?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+}
+/**
+ * Prácticas contadas en primera persona por quien las ha hecho. Solo historias reales y con permiso.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "experiences".
+ */
+export interface Experience {
+  id: number;
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  /**
+   * Parte final de la dirección de la página. Se genera a partir del título en cada idioma; cámbiala solo si es necesario, porque romperá los enlaces existentes.
+   */
+  slug?: string | null;
+  /**
+   * Se rellena al publicar por primera vez si está vacía.
+   */
+  publishedAt?: string | null;
+  featured?: boolean | null;
+  /**
+   * Obligatorio para publicar: la persona ha aceptado que se publiquen su nombre, su foto y su texto.
+   */
+  consent?: boolean | null;
+  /**
+   * Nombre y, si quiere, inicial del apellido.
+   */
+  studentName: string;
+  degree: string;
+  homeUniversity?: string | null;
+  committee?: (number | null) | Committee;
+  country:
+    | 'AD'
+    | 'AE'
+    | 'AF'
+    | 'AG'
+    | 'AI'
+    | 'AL'
+    | 'AM'
+    | 'AO'
+    | 'AQ'
+    | 'AR'
+    | 'AS'
+    | 'AT'
+    | 'AU'
+    | 'AW'
+    | 'AX'
+    | 'AZ'
+    | 'BA'
+    | 'BB'
+    | 'BD'
+    | 'BE'
+    | 'BF'
+    | 'BG'
+    | 'BH'
+    | 'BI'
+    | 'BJ'
+    | 'BL'
+    | 'BM'
+    | 'BN'
+    | 'BO'
+    | 'BQ'
+    | 'BR'
+    | 'BS'
+    | 'BT'
+    | 'BV'
+    | 'BW'
+    | 'BY'
+    | 'BZ'
+    | 'CA'
+    | 'CC'
+    | 'CD'
+    | 'CF'
+    | 'CG'
+    | 'CH'
+    | 'CI'
+    | 'CK'
+    | 'CL'
+    | 'CM'
+    | 'CN'
+    | 'CO'
+    | 'CR'
+    | 'CU'
+    | 'CV'
+    | 'CW'
+    | 'CX'
+    | 'CY'
+    | 'CZ'
+    | 'DE'
+    | 'DJ'
+    | 'DK'
+    | 'DM'
+    | 'DO'
+    | 'DZ'
+    | 'EC'
+    | 'EE'
+    | 'EG'
+    | 'EH'
+    | 'ER'
+    | 'ES'
+    | 'ET'
+    | 'FI'
+    | 'FJ'
+    | 'FK'
+    | 'FM'
+    | 'FO'
+    | 'FR'
+    | 'GA'
+    | 'GB'
+    | 'GD'
+    | 'GE'
+    | 'GF'
+    | 'GG'
+    | 'GH'
+    | 'GI'
+    | 'GL'
+    | 'GM'
+    | 'GN'
+    | 'GP'
+    | 'GQ'
+    | 'GR'
+    | 'GS'
+    | 'GT'
+    | 'GU'
+    | 'GW'
+    | 'GY'
+    | 'HK'
+    | 'HM'
+    | 'HN'
+    | 'HR'
+    | 'HT'
+    | 'HU'
+    | 'ID'
+    | 'IE'
+    | 'IL'
+    | 'IM'
+    | 'IN'
+    | 'IO'
+    | 'IQ'
+    | 'IR'
+    | 'IS'
+    | 'IT'
+    | 'JE'
+    | 'JM'
+    | 'JO'
+    | 'JP'
+    | 'KE'
+    | 'KG'
+    | 'KH'
+    | 'KI'
+    | 'KM'
+    | 'KN'
+    | 'KP'
+    | 'KR'
+    | 'KW'
+    | 'KY'
+    | 'KZ'
+    | 'LA'
+    | 'LB'
+    | 'LC'
+    | 'LI'
+    | 'LK'
+    | 'LR'
+    | 'LS'
+    | 'LT'
+    | 'LU'
+    | 'LV'
+    | 'LY'
+    | 'MA'
+    | 'MC'
+    | 'MD'
+    | 'ME'
+    | 'MF'
+    | 'MG'
+    | 'MH'
+    | 'MK'
+    | 'ML'
+    | 'MM'
+    | 'MN'
+    | 'MO'
+    | 'MP'
+    | 'MQ'
+    | 'MR'
+    | 'MS'
+    | 'MT'
+    | 'MU'
+    | 'MV'
+    | 'MW'
+    | 'MX'
+    | 'MY'
+    | 'MZ'
+    | 'NA'
+    | 'NC'
+    | 'NE'
+    | 'NF'
+    | 'NG'
+    | 'NI'
+    | 'NL'
+    | 'NO'
+    | 'NP'
+    | 'NR'
+    | 'NU'
+    | 'NZ'
+    | 'OM'
+    | 'PA'
+    | 'PE'
+    | 'PF'
+    | 'PG'
+    | 'PH'
+    | 'PK'
+    | 'PL'
+    | 'PM'
+    | 'PN'
+    | 'PR'
+    | 'PS'
+    | 'PT'
+    | 'PW'
+    | 'PY'
+    | 'QA'
+    | 'RE'
+    | 'RO'
+    | 'RS'
+    | 'RU'
+    | 'RW'
+    | 'SA'
+    | 'SB'
+    | 'SC'
+    | 'SD'
+    | 'SE'
+    | 'SG'
+    | 'SH'
+    | 'SI'
+    | 'SJ'
+    | 'SK'
+    | 'SL'
+    | 'SM'
+    | 'SN'
+    | 'SO'
+    | 'SR'
+    | 'SS'
+    | 'ST'
+    | 'SV'
+    | 'SX'
+    | 'SY'
+    | 'SZ'
+    | 'TC'
+    | 'TD'
+    | 'TF'
+    | 'TG'
+    | 'TH'
+    | 'TJ'
+    | 'TK'
+    | 'TL'
+    | 'TM'
+    | 'TN'
+    | 'TO'
+    | 'TR'
+    | 'TT'
+    | 'TV'
+    | 'TW'
+    | 'TZ'
+    | 'UA'
+    | 'UG'
+    | 'UM'
+    | 'US'
+    | 'UY'
+    | 'UZ'
+    | 'VA'
+    | 'VC'
+    | 'VE'
+    | 'VG'
+    | 'VI'
+    | 'VN'
+    | 'VU'
+    | 'WF'
+    | 'WS'
+    | 'XK'
+    | 'YE'
+    | 'YT'
+    | 'ZA'
+    | 'ZM'
+    | 'ZW';
+  city?: string | null;
+  hostCompany?: string | null;
+  startDate?: string | null;
+  endDate?: string | null;
+  /**
+   * Una frase suya, textual. Se muestra en el carrusel y en las tarjetas.
+   */
+  quote: string;
+  photo: number | Media;
+  gallery?: (number | Media)[] | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Opcional. Cómo aparece esta página en Google y al compartirla. Si lo dejas vacío se usan el título, el resumen y la imagen de la página.
+   */
+  seo?: {
+    /**
+     * Hasta 60 caracteres se muestran completos.
+     */
+    title?: string | null;
+    /**
+     * Entre 120 y 160 caracteres es lo ideal.
+     */
+    description?: string | null;
+    /**
+     * Sustituye la imagen generada automáticamente al compartir en WhatsApp, LinkedIn, etc.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Cada comité aparece en el mapa y en las opciones del formulario de interés mientras esté activo.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "committees".
+ */
+export interface Committee {
+  id: number;
+  name: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  /**
+   * Se genera a partir de la ciudad.
+   */
+  slug: string;
+  /**
+   * Desmárcalo para ocultarlo del mapa sin borrarlo.
+   */
+  active?: boolean | null;
+  foundedYear?: number | null;
+  city: string;
+  region:
+    | 'andalucia'
+    | 'aragon'
+    | 'asturias'
+    | 'baleares'
+    | 'canarias'
+    | 'cantabria'
+    | 'castilla-la-mancha'
+    | 'castilla-y-leon'
+    | 'cataluna'
+    | 'comunidad-valenciana'
+    | 'extremadura'
+    | 'galicia'
+    | 'madrid'
+    | 'murcia'
+    | 'navarra'
+    | 'pais-vasco'
+    | 'la-rioja'
+    | 'ceuta'
+    | 'melilla';
+  /**
+   * Coordenadas del campus principal. En Google Maps, haz clic derecho sobre el punto y pulsa las coordenadas para copiarlas: la primera es la latitud.
+   */
+  location: {
+    latitude: number;
+    longitude: number;
+  };
+  universities?:
+    | {
+        name: string;
+        shortName?: string | null;
+        website?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Opcional. Dos o tres frases sobre el comité.
+   */
+  description?: string | null;
+  email?: string | null;
+  website?: string | null;
+  socials?:
+    | {
+        platform: 'instagram' | 'linkedin' | 'tiktok' | 'facebook' | 'x' | 'youtube';
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+}
+/**
+ * Charlas, jornadas y encuentros. Los próximos aparecen en la página de inicio.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events".
+ */
+export interface Event {
+  id: number;
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  /**
+   * Parte final de la dirección de la página. Se genera a partir del título en cada idioma; cámbiala solo si es necesario, porque romperá los enlaces existentes.
+   */
+  slug?: string | null;
+  startsAt: string;
+  endsAt?: string | null;
+  excerpt: string;
+  location?: {
+    online?: boolean | null;
+    name?: string | null;
+    city?: string | null;
+    address?: string | null;
+  };
+  registrationUrl?: string | null;
+  /**
+   * Déjalo vacío si lo organiza la oficina nacional.
+   */
+  committee?: (number | null) | Committee;
+  cover?: (number | null) | Media;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Opcional. Cómo aparece esta página en Google y al compartirla. Si lo dejas vacío se usan el título, el resumen y la imagen de la página.
+   */
+  seo?: {
+    /**
+     * Hasta 60 caracteres se muestran completos.
+     */
+    title?: string | null;
+    /**
+     * Entre 120 y 160 caracteres es lo ideal.
+     */
+    description?: string | null;
+    /**
+     * Sustituye la imagen generada automáticamente al compartir en WhatsApp, LinkedIn, etc.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Arrastra las filas para cambiar el orden en que aparecen en la web.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faq".
+ */
+export interface Faq {
+  id: number;
+  _order?: string | null;
+  question: string;
+  /**
+   * La página en la que aparece la pregunta.
+   */
+  category: 'students' | 'companies' | 'universities' | 'general';
+  answer: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+}
+/**
+ * Equipo nacional, en la página Quiénes somos. Arrastra las filas para ordenarlo.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "team".
+ */
+export interface Team {
+  id: number;
+  _order?: string | null;
+  name: string;
+  role: string;
+  photo?: (number | null) | Media;
+  linkedin?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+}
+/**
+ * Cuentas con acceso a este panel.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -150,25 +869,6 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -186,18 +886,138 @@ export interface PayloadKv {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs".
+ */
+export interface PayloadJob {
+  id: number;
+  /**
+   * Input data provided to the job
+   */
+  input?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  taskStatus?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  completedAt?: string | null;
+  totalTried?: number | null;
+  /**
+   * If hasError is true this job will not be retried
+   */
+  hasError?: boolean | null;
+  /**
+   * If hasError is true, this is the error that caused it
+   */
+  error?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Task execution log
+   */
+  log?:
+    | {
+        executedAt: string;
+        completedAt: string;
+        taskSlug: 'inline' | 'schedulePublish';
+        taskID: string;
+        input?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        output?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        state: 'failed' | 'succeeded';
+        error?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  taskSlug?: ('inline' | 'schedulePublish') | null;
+  queue?: string | null;
+  waitUntil?: string | null;
+  processing?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
+        relationTo: 'posts';
+        value: number | Post;
+      } | null)
+    | ({
+        relationTo: 'experiences';
+        value: number | Experience;
+      } | null)
+    | ({
+        relationTo: 'events';
+        value: number | Event;
+      } | null)
+    | ({
+        relationTo: 'faq';
+        value: number | Faq;
+      } | null)
+    | ({
+        relationTo: 'team';
+        value: number | Team;
+      } | null)
+    | ({
+        relationTo: 'tags';
+        value: number | Tag;
       } | null)
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'committees';
+        value: number | Committee;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -243,6 +1063,247 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts_select".
+ */
+export interface PostsSelect<T extends boolean = true> {
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  publishedAt?: T;
+  excerpt?: T;
+  cover?: T;
+  body?: T;
+  tags?: T;
+  author?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "experiences_select".
+ */
+export interface ExperiencesSelect<T extends boolean = true> {
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  publishedAt?: T;
+  featured?: T;
+  consent?: T;
+  studentName?: T;
+  degree?: T;
+  homeUniversity?: T;
+  committee?: T;
+  country?: T;
+  city?: T;
+  hostCompany?: T;
+  startDate?: T;
+  endDate?: T;
+  quote?: T;
+  photo?: T;
+  gallery?: T;
+  body?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events_select".
+ */
+export interface EventsSelect<T extends boolean = true> {
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  startsAt?: T;
+  endsAt?: T;
+  excerpt?: T;
+  location?:
+    | T
+    | {
+        online?: T;
+        name?: T;
+        city?: T;
+        address?: T;
+      };
+  registrationUrl?: T;
+  committee?: T;
+  cover?: T;
+  body?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faq_select".
+ */
+export interface FaqSelect<T extends boolean = true> {
+  _order?: T;
+  question?: T;
+  category?: T;
+  answer?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "team_select".
+ */
+export interface TeamSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
+  role?: T;
+  photo?: T;
+  linkedin?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags_select".
+ */
+export interface TagsSelect<T extends boolean = true> {
+  name?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  caption?: T;
+  credit?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumbnail?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        card?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        wide?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        hero?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "committees_select".
+ */
+export interface CommitteesSelect<T extends boolean = true> {
+  name?: T;
+  generateSlug?: T;
+  slug?: T;
+  active?: T;
+  foundedYear?: T;
+  city?: T;
+  region?: T;
+  location?:
+    | T
+    | {
+        latitude?: T;
+        longitude?: T;
+      };
+  universities?:
+    | T
+    | {
+        name?: T;
+        shortName?: T;
+        website?: T;
+        id?: T;
+      };
+  description?: T;
+  email?: T;
+  website?: T;
+  socials?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
@@ -268,29 +1329,42 @@ export interface UsersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
   key?: T;
   data?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs_select".
+ */
+export interface PayloadJobsSelect<T extends boolean = true> {
+  input?: T;
+  taskStatus?: T;
+  completedAt?: T;
+  totalTried?: T;
+  hasError?: T;
+  error?: T;
+  log?:
+    | T
+    | {
+        executedAt?: T;
+        completedAt?: T;
+        taskSlug?: T;
+        taskID?: T;
+        input?: T;
+        output?: T;
+        state?: T;
+        error?: T;
+        id?: T;
+      };
+  taskSlug?: T;
+  queue?: T;
+  waitUntil?: T;
+  processing?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -325,6 +1399,1874 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * La portada de la web.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home".
+ */
+export interface Home {
+  id: number;
+  hero: {
+    /**
+     * Texto corto sobre el título. Opcional.
+     */
+    eyebrow?: string | null;
+    heading: string;
+    subheading?: string | null;
+    /**
+     * Foto real del grupo o de prácticas, en horizontal y de al menos 2000 px de ancho.
+     */
+    image?: (number | null) | Media;
+    primaryCta?: {
+      label?: string | null;
+      type?: ('internal' | 'external') | null;
+      page?:
+        | (
+            | 'home'
+            | 'about'
+            | 'students'
+            | 'companies'
+            | 'universities'
+            | 'join'
+            | 'contact'
+            | 'experiences'
+            | 'posts'
+            | 'events'
+            | 'committees'
+            | 'faq'
+            | 'interest-form'
+          )
+        | null;
+      url?: string | null;
+    };
+    secondaryCta?: {
+      label?: string | null;
+      type?: ('internal' | 'external') | null;
+      page?:
+        | (
+            | 'home'
+            | 'about'
+            | 'students'
+            | 'companies'
+            | 'universities'
+            | 'join'
+            | 'contact'
+            | 'experiences'
+            | 'posts'
+            | 'events'
+            | 'committees'
+            | 'faq'
+            | 'interest-form'
+          )
+        | null;
+      url?: string | null;
+    };
+  };
+  /**
+   * Tres tarjetas que llevan a las páginas de estudiantes, empresas y universidades.
+   */
+  audiences: {
+    heading?: string | null;
+    intro?: string | null;
+    students: {
+      title: string;
+      body?: string | null;
+      /**
+       * Enlaza a su página.
+       */
+      linkLabel?: string | null;
+      image?: (number | null) | Media;
+    };
+    companies: {
+      title: string;
+      body?: string | null;
+      /**
+       * Enlaza a su página.
+       */
+      linkLabel?: string | null;
+      image?: (number | null) | Media;
+    };
+    universities: {
+      title: string;
+      body?: string | null;
+      /**
+       * Enlaza a su página.
+       */
+      linkLabel?: string | null;
+      image?: (number | null) | Media;
+    };
+  };
+  about?: {
+    heading?: string | null;
+    intro?: string | null;
+    linkLabel?: string | null;
+  };
+  /**
+   * Cada cifra necesita una fuente y una fecha. Si no puedes citarla, no la publiques.
+   */
+  stats?:
+    | {
+        value: string;
+        label: string;
+        source: string;
+        sourceUrl?: string | null;
+        asOf: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Carrusel con las experiencias marcadas como destacadas.
+   */
+  experiences?: {
+    heading?: string | null;
+    intro?: string | null;
+  };
+  /**
+   * Solo se muestra si hay eventos publicados con fecha futura.
+   */
+  events?: {
+    heading?: string | null;
+    intro?: string | null;
+  };
+  /**
+   * Mapa de los comités locales activos.
+   */
+  network?: {
+    heading?: string | null;
+    intro?: string | null;
+  };
+  cta?: {
+    heading?: string | null;
+    body?: string | null;
+    button?: {
+      label?: string | null;
+      type?: ('internal' | 'external') | null;
+      page?:
+        | (
+            | 'home'
+            | 'about'
+            | 'students'
+            | 'companies'
+            | 'universities'
+            | 'join'
+            | 'contact'
+            | 'experiences'
+            | 'posts'
+            | 'events'
+            | 'committees'
+            | 'faq'
+            | 'interest-form'
+          )
+        | null;
+      url?: string | null;
+    };
+    image?: (number | null) | Media;
+  };
+  /**
+   * Opcional. Cómo aparece esta página en Google y al compartirla. Si lo dejas vacío se usan el título, el resumen y la imagen de la página.
+   */
+  seo?: {
+    /**
+     * Hasta 60 caracteres se muestran completos.
+     */
+    title?: string | null;
+    /**
+     * Entre 120 y 160 caracteres es lo ideal.
+     */
+    description?: string | null;
+    /**
+     * Sustituye la imagen generada automáticamente al compartir en WhatsApp, LinkedIn, etc.
+     */
+    image?: (number | null) | Media;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Qué es IAESTE, su historia, misión y valores, y el equipo.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about".
+ */
+export interface About {
+  id: number;
+  hero: {
+    /**
+     * Texto corto sobre el título. Opcional.
+     */
+    eyebrow?: string | null;
+    heading: string;
+    subheading?: string | null;
+    /**
+     * Foto real del grupo o de prácticas, en horizontal y de al menos 2000 px de ancho.
+     */
+    image?: (number | null) | Media;
+  };
+  whoWeAre?: {
+    heading?: string | null;
+    body?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    image?: (number | null) | Media;
+  };
+  /**
+   * Fechas clave, de la más antigua a la más reciente.
+   */
+  milestones?:
+    | {
+        year: number;
+        title: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Cada cifra necesita una fuente y una fecha. Si no puedes citarla, no la publiques.
+   */
+  stats?:
+    | {
+        value: string;
+        label: string;
+        source: string;
+        sourceUrl?: string | null;
+        asOf: string;
+        id?: string | null;
+      }[]
+    | null;
+  mission?: {
+    heading?: string | null;
+    body?: string | null;
+  };
+  vision?: {
+    heading?: string | null;
+    body?: string | null;
+  };
+  values?: {
+    heading?: string | null;
+    intro?: string | null;
+    items?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Las personas se gestionan en Contenido › Equipo.
+   */
+  team?: {
+    heading?: string | null;
+    intro?: string | null;
+  };
+  /**
+   * Opcional. Cómo aparece esta página en Google y al compartirla. Si lo dejas vacío se usan el título, el resumen y la imagen de la página.
+   */
+  seo?: {
+    /**
+     * Hasta 60 caracteres se muestran completos.
+     */
+    title?: string | null;
+    /**
+     * Entre 120 y 160 caracteres es lo ideal.
+     */
+    description?: string | null;
+    /**
+     * Sustituye la imagen generada automáticamente al compartir en WhatsApp, LinkedIn, etc.
+     */
+    image?: (number | null) | Media;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Prácticas remuneradas en el extranjero para estudiantes.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "students".
+ */
+export interface Student {
+  id: number;
+  hero: {
+    /**
+     * Texto corto sobre el título. Opcional.
+     */
+    eyebrow?: string | null;
+    heading: string;
+    subheading?: string | null;
+    /**
+     * Foto real del grupo o de prácticas, en horizontal y de al menos 2000 px de ancho.
+     */
+    image?: (number | null) | Media;
+    primaryCta?: {
+      label?: string | null;
+      type?: ('internal' | 'external') | null;
+      page?:
+        | (
+            | 'home'
+            | 'about'
+            | 'students'
+            | 'companies'
+            | 'universities'
+            | 'join'
+            | 'contact'
+            | 'experiences'
+            | 'posts'
+            | 'events'
+            | 'committees'
+            | 'faq'
+            | 'interest-form'
+          )
+        | null;
+      url?: string | null;
+    };
+    secondaryCta?: {
+      label?: string | null;
+      type?: ('internal' | 'external') | null;
+      page?:
+        | (
+            | 'home'
+            | 'about'
+            | 'students'
+            | 'companies'
+            | 'universities'
+            | 'join'
+            | 'contact'
+            | 'experiences'
+            | 'posts'
+            | 'events'
+            | 'committees'
+            | 'faq'
+            | 'interest-form'
+          )
+        | null;
+      url?: string | null;
+    };
+  };
+  benefits?: {
+    heading?: string | null;
+    intro?: string | null;
+    items?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  process?: {
+    heading?: string | null;
+    intro?: string | null;
+    steps?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  details?: {
+    heading?: string | null;
+    body?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+  };
+  /**
+   * Cada cifra necesita una fuente y una fecha. Si no puedes citarla, no la publiques.
+   */
+  stats?:
+    | {
+        value: string;
+        label: string;
+        source: string;
+        sourceUrl?: string | null;
+        asOf: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Las preguntas se gestionan en Contenido › Preguntas frecuentes.
+   */
+  faq?: {
+    heading?: string | null;
+    intro?: string | null;
+  };
+  cta?: {
+    heading?: string | null;
+    body?: string | null;
+    button?: {
+      label?: string | null;
+      type?: ('internal' | 'external') | null;
+      page?:
+        | (
+            | 'home'
+            | 'about'
+            | 'students'
+            | 'companies'
+            | 'universities'
+            | 'join'
+            | 'contact'
+            | 'experiences'
+            | 'posts'
+            | 'events'
+            | 'committees'
+            | 'faq'
+            | 'interest-form'
+          )
+        | null;
+      url?: string | null;
+    };
+    image?: (number | null) | Media;
+  };
+  /**
+   * Opcional. Cómo aparece esta página en Google y al compartirla. Si lo dejas vacío se usan el título, el resumen y la imagen de la página.
+   */
+  seo?: {
+    /**
+     * Hasta 60 caracteres se muestran completos.
+     */
+    title?: string | null;
+    /**
+     * Entre 120 y 160 caracteres es lo ideal.
+     */
+    description?: string | null;
+    /**
+     * Sustituye la imagen generada automáticamente al compartir en WhatsApp, LinkedIn, etc.
+     */
+    image?: (number | null) | Media;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Acoger a estudiantes internacionales en prácticas.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "companies".
+ */
+export interface Company {
+  id: number;
+  hero: {
+    /**
+     * Texto corto sobre el título. Opcional.
+     */
+    eyebrow?: string | null;
+    heading: string;
+    subheading?: string | null;
+    /**
+     * Foto real del grupo o de prácticas, en horizontal y de al menos 2000 px de ancho.
+     */
+    image?: (number | null) | Media;
+    primaryCta?: {
+      label?: string | null;
+      type?: ('internal' | 'external') | null;
+      page?:
+        | (
+            | 'home'
+            | 'about'
+            | 'students'
+            | 'companies'
+            | 'universities'
+            | 'join'
+            | 'contact'
+            | 'experiences'
+            | 'posts'
+            | 'events'
+            | 'committees'
+            | 'faq'
+            | 'interest-form'
+          )
+        | null;
+      url?: string | null;
+    };
+    secondaryCta?: {
+      label?: string | null;
+      type?: ('internal' | 'external') | null;
+      page?:
+        | (
+            | 'home'
+            | 'about'
+            | 'students'
+            | 'companies'
+            | 'universities'
+            | 'join'
+            | 'contact'
+            | 'experiences'
+            | 'posts'
+            | 'events'
+            | 'committees'
+            | 'faq'
+            | 'interest-form'
+          )
+        | null;
+      url?: string | null;
+    };
+  };
+  benefits?: {
+    heading?: string | null;
+    intro?: string | null;
+    items?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  process?: {
+    heading?: string | null;
+    intro?: string | null;
+    steps?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  details?: {
+    heading?: string | null;
+    body?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+  };
+  /**
+   * Cómo colaborar con IAESTE Spain como patrocinador.
+   */
+  sponsorship?: {
+    heading?: string | null;
+    intro?: string | null;
+    /**
+     * Solo entidades que han aceptado aparecer.
+     */
+    logos?: (number | Media)[] | null;
+  };
+  /**
+   * Cada cifra necesita una fuente y una fecha. Si no puedes citarla, no la publiques.
+   */
+  stats?:
+    | {
+        value: string;
+        label: string;
+        source: string;
+        sourceUrl?: string | null;
+        asOf: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Las preguntas se gestionan en Contenido › Preguntas frecuentes.
+   */
+  faq?: {
+    heading?: string | null;
+    intro?: string | null;
+  };
+  cta?: {
+    heading?: string | null;
+    body?: string | null;
+    button?: {
+      label?: string | null;
+      type?: ('internal' | 'external') | null;
+      page?:
+        | (
+            | 'home'
+            | 'about'
+            | 'students'
+            | 'companies'
+            | 'universities'
+            | 'join'
+            | 'contact'
+            | 'experiences'
+            | 'posts'
+            | 'events'
+            | 'committees'
+            | 'faq'
+            | 'interest-form'
+          )
+        | null;
+      url?: string | null;
+    };
+    image?: (number | null) | Media;
+  };
+  /**
+   * Opcional. Cómo aparece esta página en Google y al compartirla. Si lo dejas vacío se usan el título, el resumen y la imagen de la página.
+   */
+  seo?: {
+    /**
+     * Hasta 60 caracteres se muestran completos.
+     */
+    title?: string | null;
+    /**
+     * Entre 120 y 160 caracteres es lo ideal.
+     */
+    description?: string | null;
+    /**
+     * Sustituye la imagen generada automáticamente al compartir en WhatsApp, LinkedIn, etc.
+     */
+    image?: (number | null) | Media;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Convertirse en centro miembro y abrir prácticas a su alumnado.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "universities".
+ */
+export interface University {
+  id: number;
+  hero: {
+    /**
+     * Texto corto sobre el título. Opcional.
+     */
+    eyebrow?: string | null;
+    heading: string;
+    subheading?: string | null;
+    /**
+     * Foto real del grupo o de prácticas, en horizontal y de al menos 2000 px de ancho.
+     */
+    image?: (number | null) | Media;
+    primaryCta?: {
+      label?: string | null;
+      type?: ('internal' | 'external') | null;
+      page?:
+        | (
+            | 'home'
+            | 'about'
+            | 'students'
+            | 'companies'
+            | 'universities'
+            | 'join'
+            | 'contact'
+            | 'experiences'
+            | 'posts'
+            | 'events'
+            | 'committees'
+            | 'faq'
+            | 'interest-form'
+          )
+        | null;
+      url?: string | null;
+    };
+    secondaryCta?: {
+      label?: string | null;
+      type?: ('internal' | 'external') | null;
+      page?:
+        | (
+            | 'home'
+            | 'about'
+            | 'students'
+            | 'companies'
+            | 'universities'
+            | 'join'
+            | 'contact'
+            | 'experiences'
+            | 'posts'
+            | 'events'
+            | 'committees'
+            | 'faq'
+            | 'interest-form'
+          )
+        | null;
+      url?: string | null;
+    };
+  };
+  benefits?: {
+    heading?: string | null;
+    intro?: string | null;
+    items?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  process?: {
+    heading?: string | null;
+    intro?: string | null;
+    steps?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  details?: {
+    heading?: string | null;
+    body?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+  };
+  /**
+   * Cada cifra necesita una fuente y una fecha. Si no puedes citarla, no la publiques.
+   */
+  stats?:
+    | {
+        value: string;
+        label: string;
+        source: string;
+        sourceUrl?: string | null;
+        asOf: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Las preguntas se gestionan en Contenido › Preguntas frecuentes.
+   */
+  faq?: {
+    heading?: string | null;
+    intro?: string | null;
+  };
+  cta?: {
+    heading?: string | null;
+    body?: string | null;
+    button?: {
+      label?: string | null;
+      type?: ('internal' | 'external') | null;
+      page?:
+        | (
+            | 'home'
+            | 'about'
+            | 'students'
+            | 'companies'
+            | 'universities'
+            | 'join'
+            | 'contact'
+            | 'experiences'
+            | 'posts'
+            | 'events'
+            | 'committees'
+            | 'faq'
+            | 'interest-form'
+          )
+        | null;
+      url?: string | null;
+    };
+    image?: (number | null) | Media;
+  };
+  /**
+   * Opcional. Cómo aparece esta página en Google y al compartirla. Si lo dejas vacío se usan el título, el resumen y la imagen de la página.
+   */
+  seo?: {
+    /**
+     * Hasta 60 caracteres se muestran completos.
+     */
+    title?: string | null;
+    /**
+     * Entre 120 y 160 caracteres es lo ideal.
+     */
+    description?: string | null;
+    /**
+     * Sustituye la imagen generada automáticamente al compartir en WhatsApp, LinkedIn, etc.
+     */
+    image?: (number | null) | Media;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Hacerse voluntario en un comité local o fundar uno en una ciudad nueva.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "join".
+ */
+export interface Join {
+  id: number;
+  hero: {
+    /**
+     * Texto corto sobre el título. Opcional.
+     */
+    eyebrow?: string | null;
+    heading: string;
+    subheading?: string | null;
+    /**
+     * Foto real del grupo o de prácticas, en horizontal y de al menos 2000 px de ancho.
+     */
+    image?: (number | null) | Media;
+    primaryCta?: {
+      label?: string | null;
+      type?: ('internal' | 'external') | null;
+      page?:
+        | (
+            | 'home'
+            | 'about'
+            | 'students'
+            | 'companies'
+            | 'universities'
+            | 'join'
+            | 'contact'
+            | 'experiences'
+            | 'posts'
+            | 'events'
+            | 'committees'
+            | 'faq'
+            | 'interest-form'
+          )
+        | null;
+      url?: string | null;
+    };
+    secondaryCta?: {
+      label?: string | null;
+      type?: ('internal' | 'external') | null;
+      page?:
+        | (
+            | 'home'
+            | 'about'
+            | 'students'
+            | 'companies'
+            | 'universities'
+            | 'join'
+            | 'contact'
+            | 'experiences'
+            | 'posts'
+            | 'events'
+            | 'committees'
+            | 'faq'
+            | 'interest-form'
+          )
+        | null;
+      url?: string | null;
+    };
+  };
+  /**
+   * Qué hace un voluntario en su comité local.
+   */
+  volunteer?: {
+    heading?: string | null;
+    intro?: string | null;
+    items?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Para ciudades o universidades sin comité local.
+   */
+  startCommittee?: {
+    heading?: string | null;
+    intro?: string | null;
+    steps?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Mapa y buscador de comités. Los comités se gestionan en Red de comités.
+   */
+  network?: {
+    heading?: string | null;
+    intro?: string | null;
+  };
+  cta?: {
+    heading?: string | null;
+    body?: string | null;
+    button?: {
+      label?: string | null;
+      type?: ('internal' | 'external') | null;
+      page?:
+        | (
+            | 'home'
+            | 'about'
+            | 'students'
+            | 'companies'
+            | 'universities'
+            | 'join'
+            | 'contact'
+            | 'experiences'
+            | 'posts'
+            | 'events'
+            | 'committees'
+            | 'faq'
+            | 'interest-form'
+          )
+        | null;
+      url?: string | null;
+    };
+    image?: (number | null) | Media;
+  };
+  /**
+   * Opcional. Cómo aparece esta página en Google y al compartirla. Si lo dejas vacío se usan el título, el resumen y la imagen de la página.
+   */
+  seo?: {
+    /**
+     * Hasta 60 caracteres se muestran completos.
+     */
+    title?: string | null;
+    /**
+     * Entre 120 y 160 caracteres es lo ideal.
+     */
+    description?: string | null;
+    /**
+     * Sustituye la imagen generada automáticamente al compartir en WhatsApp, LinkedIn, etc.
+     */
+    image?: (number | null) | Media;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Formas de contacto. Los correos generales se editan en Ajustes del sitio.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact".
+ */
+export interface Contact {
+  id: number;
+  hero: {
+    /**
+     * Texto corto sobre el título. Opcional.
+     */
+    eyebrow?: string | null;
+    heading: string;
+    subheading?: string | null;
+  };
+  /**
+   * Un correo por tipo de consulta, por ejemplo estudiantes, empresas o prensa.
+   */
+  channels?:
+    | {
+        label: string;
+        email: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Texto sobre el formulario de contacto.
+   */
+  form?: {
+    heading?: string | null;
+    intro?: string | null;
+  };
+  office?: {
+    name?: string | null;
+    /**
+     * Una línea por renglón.
+     */
+    address?: string | null;
+    latitude?: number | null;
+    longitude?: number | null;
+  };
+  /**
+   * Opcional. Cómo aparece esta página en Google y al compartirla. Si lo dejas vacío se usan el título, el resumen y la imagen de la página.
+   */
+  seo?: {
+    /**
+     * Hasta 60 caracteres se muestran completos.
+     */
+    title?: string | null;
+    /**
+     * Entre 120 y 160 caracteres es lo ideal.
+     */
+    description?: string | null;
+    /**
+     * Sustituye la imagen generada automáticamente al compartir en WhatsApp, LinkedIn, etc.
+     */
+    image?: (number | null) | Media;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Política de privacidad y aviso legal.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal".
+ */
+export interface Legal {
+  id: number;
+  privacy?: {
+    title?: string | null;
+    updatedOn?: string | null;
+    body?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+  };
+  legalNotice?: {
+    title?: string | null;
+    updatedOn?: string | null;
+    body?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+  };
+  /**
+   * Opcional. Cómo aparece esta página en Google y al compartirla. Si lo dejas vacío se usan el título, el resumen y la imagen de la página.
+   */
+  seo?: {
+    /**
+     * Hasta 60 caracteres se muestran completos.
+     */
+    title?: string | null;
+    /**
+     * Entre 120 y 160 caracteres es lo ideal.
+     */
+    description?: string | null;
+    /**
+     * Sustituye la imagen generada automáticamente al compartir en WhatsApp, LinkedIn, etc.
+     */
+    image?: (number | null) | Media;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Correos, redes sociales, pie de página y textos por defecto para buscadores. Los cambios se publican al guardar.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  emails: {
+    general: string;
+    companies?: string | null;
+    students?: string | null;
+    universities?: string | null;
+  };
+  socials?:
+    | {
+        platform: 'instagram' | 'linkedin' | 'tiktok' | 'facebook' | 'x' | 'youtube';
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Plataforma externa donde los estudiantes presentan su solicitud de prácticas.
+   */
+  applicationUrl?: string | null;
+  footer?: {
+    /**
+     * Una o dos frases sobre IAESTE Spain.
+     */
+    about?: string | null;
+    /**
+     * Aparece junto al año en el aviso de copyright.
+     */
+    legalName?: string | null;
+  };
+  /**
+   * Se usa en las páginas que no tienen sus propios textos para buscadores.
+   */
+  seo?: {
+    description?: string | null;
+    image?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home_select".
+ */
+export interface HomeSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        subheading?: T;
+        image?: T;
+        primaryCta?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              page?: T;
+              url?: T;
+            };
+        secondaryCta?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              page?: T;
+              url?: T;
+            };
+      };
+  audiences?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        students?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+              linkLabel?: T;
+              image?: T;
+            };
+        companies?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+              linkLabel?: T;
+              image?: T;
+            };
+        universities?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+              linkLabel?: T;
+              image?: T;
+            };
+      };
+  about?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        linkLabel?: T;
+      };
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        source?: T;
+        sourceUrl?: T;
+        asOf?: T;
+        id?: T;
+      };
+  experiences?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+      };
+  events?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+      };
+  network?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+      };
+  cta?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        button?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              page?: T;
+              url?: T;
+            };
+        image?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about_select".
+ */
+export interface AboutSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        subheading?: T;
+        image?: T;
+      };
+  whoWeAre?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        image?: T;
+      };
+  milestones?:
+    | T
+    | {
+        year?: T;
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        source?: T;
+        sourceUrl?: T;
+        asOf?: T;
+        id?: T;
+      };
+  mission?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+      };
+  vision?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+      };
+  values?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  team?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "students_select".
+ */
+export interface StudentsSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        subheading?: T;
+        image?: T;
+        primaryCta?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              page?: T;
+              url?: T;
+            };
+        secondaryCta?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              page?: T;
+              url?: T;
+            };
+      };
+  benefits?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  process?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        steps?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  details?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+      };
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        source?: T;
+        sourceUrl?: T;
+        asOf?: T;
+        id?: T;
+      };
+  faq?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+      };
+  cta?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        button?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              page?: T;
+              url?: T;
+            };
+        image?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "companies_select".
+ */
+export interface CompaniesSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        subheading?: T;
+        image?: T;
+        primaryCta?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              page?: T;
+              url?: T;
+            };
+        secondaryCta?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              page?: T;
+              url?: T;
+            };
+      };
+  benefits?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  process?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        steps?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  details?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+      };
+  sponsorship?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        logos?: T;
+      };
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        source?: T;
+        sourceUrl?: T;
+        asOf?: T;
+        id?: T;
+      };
+  faq?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+      };
+  cta?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        button?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              page?: T;
+              url?: T;
+            };
+        image?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "universities_select".
+ */
+export interface UniversitiesSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        subheading?: T;
+        image?: T;
+        primaryCta?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              page?: T;
+              url?: T;
+            };
+        secondaryCta?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              page?: T;
+              url?: T;
+            };
+      };
+  benefits?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  process?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        steps?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  details?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+      };
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        source?: T;
+        sourceUrl?: T;
+        asOf?: T;
+        id?: T;
+      };
+  faq?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+      };
+  cta?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        button?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              page?: T;
+              url?: T;
+            };
+        image?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "join_select".
+ */
+export interface JoinSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        subheading?: T;
+        image?: T;
+        primaryCta?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              page?: T;
+              url?: T;
+            };
+        secondaryCta?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              page?: T;
+              url?: T;
+            };
+      };
+  volunteer?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  startCommittee?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        steps?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  network?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+      };
+  cta?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        button?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              page?: T;
+              url?: T;
+            };
+        image?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact_select".
+ */
+export interface ContactSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        subheading?: T;
+      };
+  channels?:
+    | T
+    | {
+        label?: T;
+        email?: T;
+        description?: T;
+        id?: T;
+      };
+  form?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+      };
+  office?:
+    | T
+    | {
+        name?: T;
+        address?: T;
+        latitude?: T;
+        longitude?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal_select".
+ */
+export interface LegalSelect<T extends boolean = true> {
+  privacy?:
+    | T
+    | {
+        title?: T;
+        updatedOn?: T;
+        body?: T;
+      };
+  legalNotice?:
+    | T
+    | {
+        title?: T;
+        updatedOn?: T;
+        body?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  emails?:
+    | T
+    | {
+        general?: T;
+        companies?: T;
+        students?: T;
+        universities?: T;
+      };
+  socials?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
+        id?: T;
+      };
+  applicationUrl?: T;
+  footer?:
+    | T
+    | {
+        about?: T;
+        legalName?: T;
+      };
+  seo?:
+    | T
+    | {
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "collections_widget".
  */
@@ -333,6 +3275,35 @@ export interface CollectionsWidget {
     [k: string]: unknown;
   };
   width: 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskSchedulePublish".
+ */
+export interface TaskSchedulePublish {
+  input: {
+    type?: ('publish' | 'unpublish') | null;
+    locale?: string | null;
+    doc?:
+      | ({
+          relationTo: 'posts';
+          value: number | Post;
+        } | null)
+      | ({
+          relationTo: 'experiences';
+          value: number | Experience;
+        } | null)
+      | ({
+          relationTo: 'events';
+          value: number | Event;
+        } | null);
+    global?: string | null;
+    user?: {
+      relationTo: 'users';
+      value: number | User;
+    } | null;
+  };
+  output?: unknown;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

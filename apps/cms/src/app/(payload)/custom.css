@@ -1,0 +1,95 @@
+/*
+ * Light branding for the admin panel: the IAESTE navy as the accent colour
+ * and a placeholder wordmark. The panel is otherwise stock Payload.
+ */
+
+:root {
+  --iaeste-navy: oklch(0.35 0.12 260);
+  --iaeste-navy-hover: oklch(0.42 0.13 260);
+}
+
+.btn--style-primary:not(.btn--disabled) {
+  --bg-color: var(--iaeste-navy);
+  --hover-bg: var(--iaeste-navy-hover);
+  --color: #fff;
+  --hover-color: #fff;
+}
+
+[data-theme="dark"] .btn--style-primary:not(.btn--disabled) {
+  --bg-color: oklch(0.72 0.1 260);
+  --hover-bg: oklch(0.8 0.08 260);
+  --color: #0b1020;
+  --hover-color: #0b1020;
+}
+
+.iaeste-logo {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--iaeste-navy);
+}
+
+[data-theme="dark"] .iaeste-logo {
+  color: #fff;
+}
+
+.iaeste-logo__mark {
+  font-size: 2.25rem;
+}
+
+.iaeste-logo__name {
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.iaeste-icon {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.375rem;
+  background: var(--iaeste-navy);
+  color: #fff;
+  font-weight: 800;
+}
+
+.locale-completeness {
+  margin-bottom: var(--base);
+  padding: calc(var(--base) * 0.75);
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: var(--style-radius-m);
+}
+
+.locale-completeness__title {
+  margin: 0 0 calc(var(--base) * 0.5);
+  font-weight: 600;
+}
+
+.locale-completeness__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.locale-completeness__row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.locale-completeness__count {
+  font-variant-numeric: tabular-nums;
+  color: var(--theme-warning-600);
+}
+
+.locale-completeness__count--done {
+  color: var(--theme-success-600);
+}
+
+.locale-completeness__missing,
+.locale-completeness__hint {
+  margin: calc(var(--base) * 0.25) 0 calc(var(--base) * 0.5);
+  font-size: 0.8125rem;
+  color: var(--theme-elevation-500);
+}

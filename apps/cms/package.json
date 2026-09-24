@@ -13,8 +13,11 @@
     "lint": "eslint --flag unstable_native_nodejs_ts_config",
     "migrate": "pnpm with-env payload migrate",
     "migrate:create": "pnpm with-env payload migrate:create",
+    "migrate:status": "pnpm with-env payload migrate:status",
     "payload": "pnpm with-env payload",
+    "seed": "pnpm with-env payload run src/seed/index.ts",
     "start": "pnpm with-env next start --port 3001",
+    "test": "tsx --test \"src/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "typegen": "next typegen",
     "with-env": "dotenv -e ../../.env --"
@@ -43,6 +46,7 @@
     "dotenv-cli": "catalog:",
     "eslint": "catalog:",
     "prettier": "catalog:",
+    "tsx": "catalog:",
     "typescript": "catalog:"
   },
   "prettier": "@iaeste/prettier-config"

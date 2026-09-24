@@ -1,6 +1,10 @@
 {
   "extends": "@iaeste/tsconfig/nextjs.json",
   "compilerOptions": {
+    // Payload's generated migrations import types without `import type`.
+    // Its CLI loader follows this setting, so with it on, `payload migrate`
+    // fails at runtime. ESLint's `consistent-type-imports` still applies.
+    "verbatimModuleSyntax": false,
     "paths": {
       "@/*": ["./src/*"],
       "@payload-config": ["./src/payload.config.ts"]

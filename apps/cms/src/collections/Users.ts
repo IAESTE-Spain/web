@@ -17,7 +17,8 @@ export const Users: CollectionConfig = {
   admin: {
     useAsTitle: "name",
     defaultColumns: ["name", "email", "role"],
-    group: "Administración",
+    group: "Ajustes",
+    description: "Cuentas con acceso a este panel.",
   },
   access: {
     admin: ({ req }) => Boolean(req.user),

@@ -1,4 +1,4 @@
-import type { Access, FieldAccess } from "payload";
+import type { Access, FieldAccess, Where } from "payload";
 
 /**
  * Two roles, enforced on the server for every REST, GraphQL and Local API
@@ -40,3 +40,42 @@ export const administratorsOrSelf: Access = ({ req }) => {
 
 export const administratorsOnlyField: FieldAccess = ({ req }) =>
   isAdministrator(req.user);
+
+/**
+ * Collections with drafts: the public reads published, untrashed documents;
+ * editors read everything, drafts included.
+ */
+export const publishedOrEditors: Access = ({ req }) => {
+  if (isEditor(req.user)) return true;
+  const visible: Where = {
+    and: [
+      { _status: { equals: "published" } },
+      { deletedAt: { exists: false } },
+    ],
+  };
+  return visible;
+};
+
+/** Collections without drafts: the public reads anything not in the trash. */
+export const untrashedOrEditors: Access = ({ req }) => {
+  if (isEditor(req.user)) return true;
+  return { deletedAt: { exists: false } };
+};
+
+/** Globals with drafts: the public reads the published version only. */
+export const publishedGlobalOrEditors: Access = ({ req }) => {
+  if (isEditor(req.user)) return true;
+  return { _status: { equals: "published" } };
+};
+
+/**
+ * Editors may move documents to the trash, which Payload checks against
+ * `delete` access with the trash timestamp in `data`. Emptying the trash, or
+ * deleting outright, is for administrators.
+ */
+export const trashOrAdministrators: Access = ({ req, data }) => {
+  if (isAdministrator(req.user)) return true;
+  if (!isEditor(req.user)) return false;
+  const trashing = (data as { deletedAt?: unknown } | undefined)?.deletedAt;
+  return Boolean(trashing);
+};
