@@ -36,6 +36,10 @@ export const env = createEnv({
     API_ADMIN_TOKEN: secret,
     /** Resend API key. Without it, Payload logs emails instead of sending. */
     RESEND_API_KEY: z.string().min(1).optional(),
+    /** First administrator created by `pnpm seed` in development. */
+    CMS_SEED_ADMIN_EMAIL: z.email().optional(),
+    /** Password for the seeded administrator. Development only. */
+    CMS_SEED_ADMIN_PASSWORD: z.string().min(12).optional(),
   },
   experimental__runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,
