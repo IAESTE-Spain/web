@@ -5,7 +5,11 @@ import { withPayload } from "@payloadcms/next/withPayload";
 const nextConfig: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: path.join(import.meta.dirname, "../.."),
-  transpilePackages: ["@iaeste/env"],
+  transpilePackages: [
+    "@iaeste/api-client",
+    "@iaeste/env",
+    "@iaeste/validators",
+  ],
   poweredByHeader: false,
   images: {
     localPatterns: [{ pathname: "/api/media/file/**" }],
