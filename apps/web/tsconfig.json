@@ -1,0 +1,9 @@
+{
+  "extends": "@iaeste/tsconfig/nextjs.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": [".", ".next/types/**/*.ts"]
+}

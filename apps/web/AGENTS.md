@@ -1,0 +1,20 @@
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+# apps/web
+
+The public site. Read the root `AGENTS.md` first.
+
+- Every route lives under `src/app/[locale]`. URLs always carry the locale (`/es/...`, `/en/...`); `src/proxy.ts` redirects `/`.
+- Use `Link`, `redirect` and friends from `@/i18n/navigation`, not from `next/link` or `next/navigation`, so the locale is kept.
+- Copy lives in `messages/es.json` and `messages/en.json`. Add a key to both files. `es.json` is the source of the message types.
+- The locale list comes from `@iaeste/validators/locale`. Do not hard-code `"es"` or `"en"` elsewhere.
+- Server components by default. Add `"use client"` only for interactive pieces such as forms, maps and carousels.
+- Styles come from Tailwind v4 and the tokens in `@iaeste/ui/theme.css`. Use the semantic colours (`bg-primary`, `text-muted-foreground`) rather than raw palette values.
