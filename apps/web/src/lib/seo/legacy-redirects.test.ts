@@ -1,0 +1,44 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import { matchPath } from "../routes";
+import { legacyRedirects } from "./legacy-redirects";
+
+describe("legacyRedirects", () => {
+  const redirects = legacyRedirects();
+
+  it("points every old URL at an existing page", () => {
+    for (const { destination } of redirects) {
+      assert.ok(matchPath(destination), `${destination} is not a route`);
+    }
+  });
+
+  it("covers bare and index.html forms in both languages", () => {
+    const sources = new Set(redirects.map((redirect) => redirect.source));
+    for (const source of [
+      "/index.html",
+      "/en/index.html",
+      "/estudiantes",
+      "/estudiantes/index.html",
+      "/en/estudiantes",
+      "/en/estudiantes/index.html",
+      "/politica-de-proteccion-de-datos",
+    ]) {
+      assert.ok(sources.has(source), `missing ${source}`);
+    }
+  });
+
+  it("never redirects a URL to itself", () => {
+    for (const { source, destination } of redirects) {
+      assert.notEqual(source, destination);
+    }
+    assert.ok(!redirects.some((redirect) => redirect.source === "/en/faq"));
+  });
+
+  it("uses 301", () => {
+    assert.deepEqual(
+      new Set(redirects.map((redirect) => redirect.statusCode as number)),
+      new Set([301]),
+    );
+  });
+});
