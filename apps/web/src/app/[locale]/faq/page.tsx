@@ -13,7 +13,12 @@ interface PageProps {
   params: Promise<{ locale: Locale }>;
 }
 
-const CATEGORIES = ["students", "companies", "universities"] as const;
+const CATEGORIES = [
+  "students",
+  "companies",
+  "universities",
+  "general",
+] as const;
 
 export async function generateMetadata({
   params,

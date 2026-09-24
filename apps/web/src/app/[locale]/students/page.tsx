@@ -29,20 +29,34 @@ export default async function StudentsPage({ params }: PageProps) {
     getTranslations({ locale }),
   ]);
 
+  // The closing band is the `#info` slot that "interest form" links open.
+  const closing = page.closing ?? home.cta;
   return (
-    <StaticPageView page={page}>
+    <StaticPageView
+      page={page}
+      locale={locale}
+      closing={
+        <CtaBand
+          id="info"
+          title={closing?.title ?? t("Contact.committeeFirst")}
+          lead={closing?.lead ?? t("Contact.committeeFirstBody")}
+          image={closing?.image}
+          primary={
+            closing?.primary ?? {
+              label: t("Contact.findCommittee"),
+              href: "/committees",
+            }
+          }
+          secondary={closing?.secondary}
+        />
+      }
+    >
       <FaqSection
-        title={t("Common.faqFor", {
-          audience: t("Faq.students").toLowerCase(),
-        })}
+        title={
+          page.faq?.title ??
+          t("Common.faqFor", { audience: t("Faq.students").toLowerCase() })
+        }
         items={faqs}
-      />
-      <CtaBand
-        id="info"
-        title={home.cta.title}
-        lead={home.cta.lead}
-        primary={{ label: t("Contact.findCommittee"), href: "/committees" }}
-        secondary={home.cta.secondary}
       />
     </StaticPageView>
   );

@@ -2,7 +2,11 @@ import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { describe, it } from "node:test";
 
-import { previewPath, verifyPreviewParams } from "./preview";
+import {
+  parsePreviewCookie,
+  previewPath,
+  verifyPreviewParams,
+} from "./preview";
 
 const SECRET = "test-preview-secret-0000000000000000";
 const NOW = 1_790_000_000_000;
@@ -98,6 +102,34 @@ describe("previewPath", () => {
     assert.equal(
       previewPath({ ...base, global: "unknown", locale: "es" }),
       null,
+    );
+  });
+});
+
+describe("parsePreviewCookie", () => {
+  it("reads the document the preview route recorded", () => {
+    assert.deepEqual(
+      parsePreviewCookie(
+        JSON.stringify({ collection: "posts", id: "12", locale: "es" }),
+      ),
+      { collection: "posts", id: "12", locale: "es" },
+    );
+    assert.deepEqual(parsePreviewCookie(JSON.stringify({ global: "home" })), {
+      global: "home",
+    });
+  });
+
+  it("rejects missing, malformed and empty cookies", () => {
+    assert.equal(parsePreviewCookie(undefined), null);
+    assert.equal(parsePreviewCookie("{not json"), null);
+    assert.equal(parsePreviewCookie(JSON.stringify({ id: "1" })), null);
+    assert.equal(parsePreviewCookie("null"), null);
+  });
+
+  it("drops an unknown locale", () => {
+    assert.deepEqual(
+      parsePreviewCookie(JSON.stringify({ global: "home", locale: "fr" })),
+      { global: "home" },
     );
   });
 });

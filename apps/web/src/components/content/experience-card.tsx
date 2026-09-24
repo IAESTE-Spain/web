@@ -59,7 +59,7 @@ export function ExperienceCard({
           tone === "night" ? "text-white/70" : "text-ink-soft",
         )}
       >
-        {experience.role}
+        {experience.role ?? experience.degree}
       </p>
     </article>
   );

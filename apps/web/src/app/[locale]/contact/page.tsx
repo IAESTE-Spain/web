@@ -28,6 +28,11 @@ export default async function ContactPage({ params }: PageProps) {
     content.getSiteSettings(locale),
     getTranslations({ locale }),
   ]);
+  const channels =
+    page.channels ??
+    (settings.emails.general
+      ? [{ label: t("Common.email"), email: settings.emails.general }]
+      : []);
 
   return (
     <>
@@ -67,36 +72,49 @@ export default async function ContactPage({ params }: PageProps) {
             {t("Contact.office")}
           </h2>
           <dl className="mt-6 grid gap-6 sm:grid-cols-2">
-            <div>
-              <dt className="text-ink-soft flex items-center gap-2 text-sm font-bold">
-                <MailIcon aria-hidden className="size-4" />
-                {t("Common.email")}
-              </dt>
-              <dd className="mt-1">
-                <a
-                  href={`mailto:${settings.email}`}
-                  className="text-blue-strong decoration-blue-strong/30 hover:decoration-blue-strong text-lg font-bold underline underline-offset-4"
-                >
-                  {settings.email}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-ink-soft flex items-center gap-2 text-sm font-bold">
-                <MapPinIcon aria-hidden className="size-4" />
-                {t("Common.address")}
-              </dt>
-              <dd className="mt-1 not-italic">
-                <address className="not-italic">
-                  {settings.address.lines.map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
-                  {settings.address.postalCode} {settings.address.city}
-                </address>
-              </dd>
-            </div>
+            {channels.map((channel) => (
+              <div key={`${channel.label}-${channel.email}`}>
+                <dt className="text-ink-soft flex items-center gap-2 text-sm font-bold">
+                  <MailIcon aria-hidden className="size-4" />
+                  {channel.label}
+                </dt>
+                <dd className="mt-1">
+                  <a
+                    href={`mailto:${channel.email}`}
+                    className="text-blue-strong decoration-blue-strong/30 hover:decoration-blue-strong text-lg font-bold break-words underline underline-offset-4"
+                  >
+                    {channel.email}
+                  </a>
+                  {channel.description ? (
+                    <p className="text-ink-soft mt-1 text-sm">
+                      {channel.description}
+                    </p>
+                  ) : null}
+                </dd>
+              </div>
+            ))}
+            {settings.office?.lines.length ? (
+              <div>
+                <dt className="text-ink-soft flex items-center gap-2 text-sm font-bold">
+                  <MapPinIcon aria-hidden className="size-4" />
+                  {t("Common.address")}
+                </dt>
+                <dd className="mt-1 not-italic">
+                  <address className="not-italic">
+                    {settings.office.name ? (
+                      <span className="block font-semibold">
+                        {settings.office.name}
+                      </span>
+                    ) : null}
+                    {settings.office.lines.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </address>
+                </dd>
+              </div>
+            ) : null}
           </dl>
         </section>
 

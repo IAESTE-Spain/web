@@ -73,7 +73,8 @@
     "website": "Web",
     "address": "Dirección",
     "sampleContent": "Contenido de ejemplo",
-    "hostOrganisation": "Organización de acogida"
+    "hostOrganisation": "Organización de acogida",
+    "team": "Equipo"
   },
   "Home": {
     "sourcesNote": "Fuentes:",
@@ -84,7 +85,8 @@
     "legendCommittee": "Comité local",
     "legendCity": "Otras ciudades universitarias",
     "networkMapLabel": "Mapa de España con los comités locales de IAESTE y otras ciudades universitarias",
-    "experiencesRail": "Experiencias, desplázate en horizontal"
+    "experiencesRail": "Experiencias, desplázate en horizontal",
+    "networkCta": "Únete o funda un comité"
   },
   "Committees": {
     "listTitle": "Comités activos",
@@ -100,13 +102,15 @@
     "findCommittee": "Encuentra tu comité",
     "office": "Oficina nacional",
     "companies": "Empresas y patrocinio",
-    "write": "Escríbenos"
+    "write": "Escríbenos",
+    "channels": "A quién escribir"
   },
   "Faq": {
     "students": "Estudiantes",
     "companies": "Empresas",
     "universities": "Universidades",
-    "jumpTo": "Ir a"
+    "jumpTo": "Ir a",
+    "general": "General"
   },
   "NotFound": {
     "title": "Esta página no existe",
@@ -138,5 +142,16 @@
     "retry": "Volver a empezar",
     "contact": "Escríbenos",
     "metaTitle": "Estado de tu suscripción"
+  },
+  "Preview": {
+    "label": "Vista previa de borrador",
+    "body": "Ves los cambios sin publicar. El resto de visitantes ve la versión publicada.",
+    "exit": "Salir de la vista previa"
+  },
+  "Error": {
+    "title": "No hemos podido cargar esta página",
+    "body": "El contenido no está disponible ahora mismo. Vuelve a intentarlo en unos minutos.",
+    "retry": "Reintentar",
+    "home": "Ir al inicio"
   }
 }

@@ -13,11 +13,15 @@ export async function Network({
   committees,
   locale,
 }: {
-  network: HomePage["network"];
+  network: NonNullable<HomePage["network"]>;
   committees: Committee[];
   locale: Locale;
 }) {
   const t = await getTranslations({ locale, namespace: "Home" });
+  const cta = network.cta ?? {
+    label: t("networkCta"),
+    href: "/get-involved",
+  };
 
   return (
     <section aria-labelledby="network-title" className="overflow-hidden">
@@ -29,12 +33,14 @@ export async function Network({
           >
             {network.title}
           </h2>
-          <p className="text-lead text-ink-soft mt-5 max-w-md">
-            {network.lead}
-          </p>
+          {network.lead ? (
+            <p className="text-lead text-ink-soft mt-5 max-w-md">
+              {network.lead}
+            </p>
+          ) : null}
           <Button asChild size="lg" className="mt-9">
-            <SmartLink href={network.cta.href}>
-              {network.cta.label}
+            <SmartLink href={cta.href}>
+              {cta.label}
               <ArrowRightIcon className="transition-transform duration-300 ease-(--ease-out-expo) group-hover/button:translate-x-1" />
             </SmartLink>
           </Button>

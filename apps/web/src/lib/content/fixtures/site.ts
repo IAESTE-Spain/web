@@ -19,16 +19,19 @@ export function settingsFor(locale: Locale): SiteSettings {
       locale === "es"
         ? "Prácticas técnicas remuneradas en el extranjero para estudiantes universitarios, gestionadas por una red de comités locales en toda España."
         : "Paid technical internships abroad for university students, run by a network of local committees across Spain.",
-    email: "office@iaeste.es",
-    companiesEmail: "office@iaeste.es",
-    address: {
+    emails: { general: "office@iaeste.es", companies: "office@iaeste.es" },
+    applicationUrl: "https://iaeste.smartsimple.ie/",
+    footer: { legalName: "IAESTE España" },
+    office: {
+      name:
+        locale === "es"
+          ? "Secretariado Nacional de IAESTE España"
+          : "IAESTE Spain National Office",
       lines: [
         "Universitat Politècnica de València, Edificio 8K",
         "Camino de Vera s/n",
+        "46022 Valencia",
       ],
-      postalCode: "46022",
-      city: "Valencia",
-      country: locale === "es" ? "España" : "Spain",
     },
     socials: [
       {
@@ -119,41 +122,43 @@ const home: Localized<Omit<HomePage, "facts">> = {
       primary: { label: "Quiero irme de prácticas", href: "/students" },
       secondary: { label: "Encuentra tu comité", href: "/committees" },
     },
-    audiences: [
-      {
-        key: "students",
-        title: "Estudiantes",
-        summary:
-          "Prácticas pagadas de 6 semanas a un año en empresas, laboratorios y universidades de otros países.",
-        href: "/students",
-        cta: "Cómo irte",
-      },
-      {
-        key: "get-involved",
-        title: "Únete",
-        summary:
-          "Entra en el comité de tu universidad, o funda uno donde todavía no lo hay.",
-        href: "/get-involved",
-        cta: "Formar parte",
-      },
-      {
-        key: "companies",
-        title: "Empresas",
-        summary:
-          "Acoge a estudiantes técnicos de otros países con el perfil que necesitas, sin coste de gestión.",
-        href: "/companies",
-        cta: "Ofrecer una práctica",
-      },
-      {
-        key: "universities",
-        title: "Universidades",
-        summary:
-          "Haz de tu centro un miembro de IAESTE y abre plazas en el extranjero a tus estudiantes.",
-        href: "/universities",
-        cta: "Ser centro miembro",
-      },
-    ],
-    exchange: {
+    audiences: {
+      items: [
+        {
+          key: "students",
+          title: "Estudiantes",
+          summary:
+            "Prácticas pagadas de 6 semanas a un año en empresas, laboratorios y universidades de otros países.",
+          href: "/students",
+          cta: "Cómo irte",
+        },
+        {
+          key: "get-involved",
+          title: "Únete",
+          summary:
+            "Entra en el comité de tu universidad, o funda uno donde todavía no lo hay.",
+          href: "/get-involved",
+          cta: "Formar parte",
+        },
+        {
+          key: "companies",
+          title: "Empresas",
+          summary:
+            "Acoge a estudiantes técnicos de otros países con el perfil que necesitas, sin coste de gestión.",
+          href: "/companies",
+          cta: "Ofrecer una práctica",
+        },
+        {
+          key: "universities",
+          title: "Universidades",
+          summary:
+            "Haz de tu centro un miembro de IAESTE y abre plazas en el extranjero a tus estudiantes.",
+          href: "/universities",
+          cta: "Ser centro miembro",
+        },
+      ],
+    },
+    about: {
       title: "Una plaza aquí es una plaza fuera",
       lead: "IAESTE no es una bolsa de empleo. Funciona por intercambio, y lo mueven los propios estudiantes.",
       steps: [
@@ -195,41 +200,43 @@ const home: Localized<Omit<HomePage, "facts">> = {
       primary: { label: "I want to go abroad", href: "/students" },
       secondary: { label: "Find your committee", href: "/committees" },
     },
-    audiences: [
-      {
-        key: "students",
-        title: "Students",
-        summary:
-          "Paid internships of 6 weeks to a year at companies, labs and universities in other countries.",
-        href: "/students",
-        cta: "How to go",
-      },
-      {
-        key: "get-involved",
-        title: "Get involved",
-        summary:
-          "Join the committee at your university, or start one where there is none yet.",
-        href: "/get-involved",
-        cta: "Join in",
-      },
-      {
-        key: "companies",
-        title: "Companies",
-        summary:
-          "Host technical students from abroad with the profile you need, with no management fee.",
-        href: "/companies",
-        cta: "Offer an internship",
-      },
-      {
-        key: "universities",
-        title: "Universities",
-        summary:
-          "Make your school an IAESTE member and open places abroad to your students.",
-        href: "/universities",
-        cta: "Become a member",
-      },
-    ],
-    exchange: {
+    audiences: {
+      items: [
+        {
+          key: "students",
+          title: "Students",
+          summary:
+            "Paid internships of 6 weeks to a year at companies, labs and universities in other countries.",
+          href: "/students",
+          cta: "How to go",
+        },
+        {
+          key: "get-involved",
+          title: "Get involved",
+          summary:
+            "Join the committee at your university, or start one where there is none yet.",
+          href: "/get-involved",
+          cta: "Join in",
+        },
+        {
+          key: "companies",
+          title: "Companies",
+          summary:
+            "Host technical students from abroad with the profile you need, with no management fee.",
+          href: "/companies",
+          cta: "Offer an internship",
+        },
+        {
+          key: "universities",
+          title: "Universities",
+          summary:
+            "Make your school an IAESTE member and open places abroad to your students.",
+          href: "/universities",
+          cta: "Become a member",
+        },
+      ],
+    },
+    about: {
       title: "A place here is a place abroad",
       lead: "IAESTE is not a job board. It works as an exchange, and students run it.",
       steps: [

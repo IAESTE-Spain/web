@@ -4,7 +4,7 @@ import type { Locale } from "@iaeste/validators/locale";
 
 import type { SocialLink } from "@/lib/content";
 import { Link } from "@/i18n/navigation";
-import { content } from "@/lib/content";
+import { loadSiteSettings } from "@/lib/content";
 import { Lockup } from "../brand/logo";
 import { footerNav } from "./nav";
 
@@ -20,7 +20,7 @@ const NETWORK_NAMES: Record<SocialLink["network"], string> = {
 export async function Footer({ locale }: { locale: Locale }) {
   const [t, settings] = await Promise.all([
     getTranslations({ locale }),
-    content.getSiteSettings(locale),
+    loadSiteSettings(locale),
   ]);
 
   return (
@@ -28,25 +28,26 @@ export async function Footer({ locale }: { locale: Locale }) {
       <div className="max-w-page px-gutter mx-auto grid gap-14 pt-20 pb-10 lg:grid-cols-[1.1fr_2fr] lg:gap-20">
         <div className="flex flex-col gap-8">
           <Lockup className="w-28" />
-          <p className="max-w-sm text-white/75">{t("Footer.tagline")}</p>
+          <p className="max-w-sm text-white/75">
+            {settings.footer.about ?? t("Footer.tagline")}
+          </p>
           <address className="text-sm leading-relaxed text-white/70 not-italic">
             <span className="block font-bold text-white">
-              {t("Contact.office")}
+              {settings.office?.name ?? t("Contact.office")}
             </span>
-            {settings.address.lines.map((line) => (
+            {settings.office?.lines.map((line) => (
               <span key={line} className="block">
                 {line}
               </span>
             ))}
-            <span className="block">
-              {settings.address.postalCode} {settings.address.city}
-            </span>
-            <a
-              href={`mailto:${settings.email}`}
-              className="text-sky decoration-sky/40 hover:decoration-sky mt-2 inline-block font-semibold underline underline-offset-4"
-            >
-              {settings.email}
-            </a>
+            {settings.emails.general ? (
+              <a
+                href={`mailto:${settings.emails.general}`}
+                className="text-sky decoration-sky/40 hover:decoration-sky mt-2 inline-block font-semibold underline underline-offset-4"
+              >
+                {settings.emails.general}
+              </a>
+            ) : null}
           </address>
         </div>
 
@@ -93,7 +94,11 @@ export async function Footer({ locale }: { locale: Locale }) {
       </div>
 
       <div className="max-w-page px-gutter mx-auto flex flex-col gap-3 border-t border-white/10 py-6 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
-        <p>{t("Footer.rights", { year: new Date().getFullYear() })}</p>
+        <p>
+          {settings.footer.legalName
+            ? `© ${String(new Date().getFullYear())} ${settings.footer.legalName}`
+            : t("Footer.rights", { year: new Date().getFullYear() })}
+        </p>
         <p>
           <a
             href="https://iaeste.org"

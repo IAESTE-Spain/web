@@ -32,7 +32,11 @@ export async function GET(
       title={page.title}
       eyebrow={page.eyebrow}
       emblem={emblem}
-      photo={page.image ? absoluteUrl(page.image.url) : undefined}
+      photo={
+        page.image
+          ? absoluteUrl((page.image.sizes?.wide ?? page.image).url)
+          : undefined
+      }
       host={new URL(siteOrigin()).host}
     />,
     { ...OG_IMAGE_SIZE, fonts },

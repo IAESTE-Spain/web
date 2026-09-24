@@ -5,6 +5,7 @@ import type { Locale } from "@iaeste/validators/locale";
 
 import { FactList } from "@/components/content/fact-list";
 import { StaticPageView } from "@/components/sections/static-page";
+import { TeamSection } from "@/components/sections/team-section";
 import { content } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/seo/metadata";
 
@@ -21,15 +22,23 @@ export async function generateMetadata({
 
 export default async function AboutPage({ params }: PageProps) {
   const { locale } = await params;
-  const [page, home, t] = await Promise.all([
+  const [page, home, team, t] = await Promise.all([
     content.getStaticPage("about", locale),
     content.getHomePage(locale),
+    content.listTeam(locale),
     getTranslations({ locale, namespace: "Common" }),
   ]);
 
   return (
-    <StaticPageView page={page}>
-      <FactList facts={home.facts} locale={locale} title={t("sources")} />
+    <StaticPageView page={page} locale={locale}>
+      {page.facts?.length || home.facts.length === 0 ? null : (
+        <FactList facts={home.facts} locale={locale} title={t("sources")} />
+      )}
+      <TeamSection
+        title={page.team?.title ?? t("team")}
+        lead={page.team?.lead}
+        members={team}
+      />
     </StaticPageView>
   );
 }

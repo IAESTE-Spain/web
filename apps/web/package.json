@@ -10,7 +10,7 @@
     "format": "prettier --check . --ignore-path ../../.gitignore --ignore-path ../../.prettierignore",
     "lint": "eslint --flag unstable_native_nodejs_ts_config",
     "start": "pnpm with-env next start --port 3000",
-    "test": "tsx --test \"src/**/*.test.ts\"",
+    "test": "SKIP_ENV_VALIDATION=1 CONTENT_SOURCE=fixtures tsx --test \"src/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "typegen": "next typegen",
     "with-env": "dotenv -e ../../.env --"
@@ -20,11 +20,13 @@
     "@iaeste/env": "workspace:*",
     "@iaeste/ui": "workspace:*",
     "@iaeste/validators": "workspace:*",
+    "@payloadcms/live-preview-react": "catalog:",
     "lucide-react": "catalog:",
     "next": "catalog:",
     "next-intl": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "server-only": "catalog:",
     "sharp": "catalog:",
     "zod": "catalog:"
   },
