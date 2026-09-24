@@ -61,9 +61,9 @@ export default async function StudentsPage({ params }: PageProps) {
         items={faqs}
       />
       <LeadSection
-        title={home.cta.title}
-        lead={home.cta.lead}
-        image={home.cta.image}
+        title={home.cta?.title ?? t("Finder.formTitle")}
+        lead={home.cta?.lead ?? t("Finder.formLead")}
+        image={home.cta?.image}
         committees={committees}
         locale={locale}
       />
