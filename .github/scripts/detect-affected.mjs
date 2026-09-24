@@ -88,10 +88,15 @@ function changedFiles(base) {
     .filter(Boolean);
 }
 
+// Matches the `turbo` version pinned in every Dockerfile's pruner stage and
+// in pnpm-workspace.yaml's catalog, so the affected computation never
+// drifts from what actually prunes and builds the images.
+const TURBO_VERSION = "2.11.3";
+
 function affectedByTurbo(base) {
   const out = execFileSync(
     "npx",
-    ["--yes", "turbo", "ls", "--affected", "--output=json"],
+    ["--yes", `turbo@${TURBO_VERSION}`, "ls", "--affected", "--output=json"],
     {
       encoding: "utf8",
       maxBuffer: 64 * 1024 * 1024,
