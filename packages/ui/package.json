@@ -31,6 +31,7 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "eslint": "catalog:",
+    "next": "catalog:",
     "prettier": "catalog:",
     "react": "catalog:",
     "tailwindcss": "catalog:",
@@ -38,7 +39,8 @@
   },
   "peerDependencies": {
     "react": "^19.2.0",
-    "tailwindcss": "^4.3.0"
+    "tailwindcss": "^4.3.0",
+    "next": "^16.0.0"
   },
   "prettier": "@iaeste/prettier-config"
 }

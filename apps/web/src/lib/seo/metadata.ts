@@ -1,0 +1,102 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+import type { Locale } from "@iaeste/validators/locale";
+import { defaultLocale } from "@iaeste/validators/locale";
+
+import type { AppPathname } from "@/i18n/routing";
+import type { ResolvedPage } from "@/lib/pages";
+import type { RouteParams } from "@/lib/routes";
+import { resolvePage } from "@/lib/pages";
+import { SITE_NAME } from "@/lib/site";
+
+export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
+
+const OG_LOCALE: Record<Locale, string> = { es: "es_ES", en: "en_GB" };
+
+/** A short, stable hash so a changed page gets a new image URL. */
+function hash(input: string): string {
+  let value = 5381;
+  for (let index = 0; index < input.length; index++) {
+    value = (value * 33) ^ input.charCodeAt(index);
+  }
+  return (value >>> 0).toString(36);
+}
+
+/** Root-relative URL of a page's Open Graph image. */
+export function ogImagePath(page: ResolvedPage): string {
+  const version = hash(
+    [page.title, page.eyebrow, page.image?.url ?? "", page.updatedAt].join("|"),
+  );
+  return `/og${page.path}?v=${version}`;
+}
+
+/** Root-relative URL of a page's markdown version. */
+export function markdownPath(page: ResolvedPage): string {
+  return `${page.path}.md`;
+}
+
+/** Full metadata for a resolved page: canonical, hreflang, OG and Twitter. */
+export function metadataFor(page: ResolvedPage): Metadata {
+  const { locale } = page.match;
+  const languages: Record<string, string> = { ...page.alternates };
+  const fallback = page.alternates[defaultLocale];
+  if (fallback) languages["x-default"] = fallback;
+
+  const image = {
+    url: ogImagePath(page),
+    ...OG_IMAGE_SIZE,
+    type: "image/jpeg",
+    alt: page.title,
+  };
+  const isArticle = page.kind === "post" || page.kind === "experience";
+
+  return {
+    title:
+      page.kind === "home"
+        ? { absolute: `${SITE_NAME} · ${page.title}` }
+        : page.title,
+    description: page.description,
+    alternates: {
+      canonical: page.path,
+      languages,
+      types: { "text/markdown": markdownPath(page) },
+    },
+    openGraph: {
+      type: isArticle ? "article" : "website",
+      url: page.path,
+      siteName: SITE_NAME,
+      locale: OG_LOCALE[locale],
+      alternateLocale: Object.keys(page.alternates)
+        .filter((other) => other !== locale)
+        .map((other) => OG_LOCALE[other as Locale]),
+      title: page.title,
+      description: page.description,
+      images: [image],
+      ...(isArticle && page.publishedAt
+        ? { publishedTime: page.publishedAt, modifiedTime: page.updatedAt }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      site: "@iaeste_spain",
+      title: page.title,
+      description: page.description,
+      images: [image],
+    },
+  };
+}
+
+/**
+ * `generateMetadata` for a route. Calls `notFound()` when the content does
+ * not exist, so metadata and page agree.
+ */
+export async function generatePageMetadata(
+  locale: Locale,
+  route: AppPathname,
+  params: RouteParams = {},
+): Promise<Metadata> {
+  const page = await resolvePage({ locale, route, params });
+  if (!page) notFound();
+  return metadataFor(page);
+}

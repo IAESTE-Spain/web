@@ -18,3 +18,6 @@ The public site. Read the root `AGENTS.md` first.
 - The locale list comes from `@iaeste/validators/locale`. Do not hard-code `"es"` or `"en"` elsewhere.
 - Server components by default. Add `"use client"` only for interactive pieces such as forms, maps and carousels.
 - Styles come from Tailwind v4 and the tokens in `@iaeste/ui/theme.css`. Use the semantic colours (`bg-primary`, `text-muted-foreground`) rather than raw palette values.
+- Sentence case everywhere. Never use `uppercase` or `text-transform: uppercase`; `src/lib/sentence-case.test.ts` fails CI if you do.
+- Page copy and collections come from `@/lib/content` (`content.*`). Never import fixtures directly; the fixture source is swapped for the CMS there.
+- Route names are the internal English paths in `src/i18n/routing.ts`. Use `localizedPath`/`matchPath` from `@/lib/routes` outside React, and `generatePageMetadata` from `@/lib/seo/metadata` in every page.

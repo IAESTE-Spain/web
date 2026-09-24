@@ -1,11 +1,27 @@
 /*
  * Design tokens for every app that renders @iaeste/ui.
  *
- * The values below are neutral placeholders until the brand palette lands.
- * Components only ever reference the semantic names (`bg-primary`,
- * `text-muted-foreground`, ...), so the palette can change here without
- * touching a component. The site has a single colour scheme; there is no
- * dark variant.
+ * One colour scheme: a quiet off-white ground with IAESTE navy for headings,
+ * and full-bleed dark "night" bands (hero, experiences, calls to action) that
+ * carry the white emblem. Components reference the semantic names
+ * (`bg-primary`, `text-muted-foreground`, ...); the brand scale is for layout
+ * pieces that need a specific surface (`bg-night`, `text-sky`).
+ *
+ * Palette sources:
+ * - Navy #0B3D59: the fill of the official IAESTE logo master
+ *   (rgb(4.3%, 23.9%, 34.9%)).
+ * - Blue #1A84D7 (hover #1776C0), secondary blue #1B75BB, light blue
+ *   #6AB3ED and the neutrals #F9F9F9, #E1E1E1, #7A7A7A, #1A1A1A: iaeste.org's
+ *   production stylesheet.
+ * Everything else is derived from those in OKLCH.
+ *
+ * Contrast: white on #1A84D7 is 3.9:1, below AA for body-size text. Use
+ * `blue` for fills behind large text, rules, focus rings and graphics, and
+ * `blue-strong` (#1776C0, 4.8:1 on white) for links and filled buttons.
+ *
+ * Fonts are loaded by `@iaeste/ui/lib/fonts` (next/font), which sets
+ * `--font-geist` and `--font-geist-mono` on <html>. Text is always set in
+ * sentence case, never transformed to capitals.
  */
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -15,38 +31,117 @@
 
 /*
  * One colour scheme only. Tie `dark:` to a class nothing sets, so utilities
- * copied from shadcn/ui never react to the visitor's OS setting.
+ * copied from shadcn/ui never react to the visitor's OS setting. Night bands
+ * are explicit surfaces (`.on-night`), not a theme.
  */
 @custom-variant dark (&:is(.dark *));
 
-:root {
-  --radius: 0.625rem;
+/* Content sitting on a night band: `on-night:bg-white`. */
+@custom-variant on-night (&:where(.on-night, .on-night *));
 
-  --background: oklch(0.99 0.004 85);
-  --foreground: oklch(0.2 0.02 260);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.02 260);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.02 260);
-  --primary: oklch(0.35 0.12 260);
-  --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.95 0.01 85);
-  --secondary-foreground: oklch(0.25 0.02 260);
-  --muted: oklch(0.95 0.01 85);
-  --muted-foreground: oklch(0.5 0.02 260);
-  --accent: oklch(0.93 0.02 240);
-  --accent-foreground: oklch(0.25 0.02 260);
-  --destructive: oklch(0.58 0.22 27);
-  --border: oklch(0.9 0.01 85);
-  --input: oklch(0.9 0.01 85);
-  --ring: oklch(0.55 0.12 260);
+:root {
+  /* Official IAESTE colours. */
+  --navy: #0b3d59;
+  --blue: #1a84d7;
+  --blue-strong: #1776c0;
+  --blue-secondary: #1b75bb;
+  --sky: #6ab3ed;
+  --neutral-50: #f9f9f9;
+  --neutral-200: #e1e1e1;
+  --neutral-500: #7a7a7a;
+  --neutral-900: #1a1a1a;
+
+  /* Derived. */
+  --blue-deep: oklch(0.48 0.13 248.5); /* hover for blue-strong */
+  --night: oklch(0.2 0.05 238); /* darker navy for bands */
+  --night-raised: var(--navy);
+  --paper: oklch(0.985 0.004 85); /* #F9F9F9 with a trace of warmth */
+  --paper-deep: oklch(0.955 0.007 85);
+  --ink: var(--neutral-900);
+  --ink-soft: oklch(0.46 0.012 240); /* #7A7A7A darkened to pass AA */
+  --line: var(--neutral-200);
+  --sky-tint: oklch(0.94 0.03 245);
+
+  --radius: 0.875rem;
+
+  /* Semantic roles (shadcn/ui names). */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--blue-strong);
+  --primary-foreground: #ffffff;
+  --secondary: var(--paper-deep);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-deep);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--sky-tint);
+  --accent-foreground: var(--navy);
+  --destructive: oklch(0.55 0.2 27);
+  --border: var(--line);
+  --input: oklch(0.72 0.01 240);
+  --ring: var(--blue);
 }
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  /* Type */
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1.1rem;
+  --text-lead: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-display-xs: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --text-display-xs--line-height: 1.15;
+  --text-display-sm: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);
+  --text-display-sm--line-height: 1.08;
+  --text-display-md: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+  --text-display-md--line-height: 1.02;
+  --text-display-lg: clamp(2.75rem, 1.7rem + 4.8vw, 5rem);
+  --text-display-lg--line-height: 0.98;
+
+  /* Layout */
+  --spacing-gutter: clamp(1rem, 0.4rem + 2.6vw, 2.5rem);
+  --spacing-section: clamp(4.5rem, 3rem + 7vw, 9rem);
+  --container-page: 80rem;
+  --container-prose: 42rem;
+
+  /* Radii */
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  /* Elevation: an offset plus a soft blur, tinted with the ink. */
+  --shadow-soft:
+    0 1px 2px oklch(0.2 0.05 238 / 0.06),
+    0 10px 28px -12px oklch(0.2 0.05 238 / 0.2);
+  --shadow-lift:
+    0 2px 4px oklch(0.2 0.05 238 / 0.08),
+    0 24px 48px -20px oklch(0.2 0.05 238 / 0.32);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* Colours */
+  --color-navy: var(--navy);
+  --color-blue: var(--blue);
+  --color-blue-strong: var(--blue-strong);
+  --color-blue-secondary: var(--blue-secondary);
+  --color-blue-deep: var(--blue-deep);
+  --color-sky: var(--sky);
+  --color-sky-tint: var(--sky-tint);
+  --color-night: var(--night);
+  --color-night-raised: var(--night-raised);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -73,7 +168,61 @@
     @apply border-border outline-ring/50;
   }
 
-  body {
-    @apply bg-background text-foreground antialiased;
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+    accent-color: var(--navy);
+    caret-color: var(--blue);
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--sky);
+    color: var(--navy);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  :where(.on-night) :focus-visible,
+  .on-night:focus-visible {
+    outline-color: var(--sky);
+  }
+
+  .on-night {
+    color: oklch(0.97 0.006 85);
+  }
+}
+
+/* The display voice: Geist, heavy, tightly tracked, sentence case. */
+@utility type-display {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  font-feature-settings: "ss01";
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
 }

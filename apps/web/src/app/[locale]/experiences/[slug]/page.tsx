@@ -1,0 +1,190 @@
+import type { Metadata } from "next";
+import { ArrowLeftIcon } from "lucide-react";
+import { getTranslations } from "next-intl/server";
+
+import type { Locale } from "@iaeste/validators/locale";
+import { locales } from "@iaeste/validators/locale";
+
+import { ExperienceCard } from "@/components/content/experience-card";
+import { RichText } from "@/components/content/rich-text";
+import { initials, Photo } from "@/components/media/photo";
+import { NightBand } from "@/components/sections/night-band";
+import { Link } from "@/i18n/navigation";
+import { content } from "@/lib/content";
+import { loadDetail } from "@/lib/detail";
+import { localizedPath } from "@/lib/routes";
+import { articleJsonLd, JsonLd } from "@/lib/seo/json-ld";
+import { generatePageMetadata } from "@/lib/seo/metadata";
+
+interface PageProps {
+  params: Promise<{ locale: Locale; slug: string }>;
+}
+
+export async function generateStaticParams() {
+  const lists = await Promise.all(
+    locales.map(async (locale) =>
+      (await content.listExperiences(locale)).map((doc) => ({
+        locale,
+        slug: doc.slug,
+      })),
+    ),
+  );
+  return lists.flat();
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const doc = await loadDetail(
+    "experiences",
+    locale,
+    slug,
+    content.getExperience,
+  );
+  return generatePageMetadata(locale, "/experiences/[slug]", {
+    slug: doc.slug,
+  });
+}
+
+export default async function ExperiencePage({ params }: PageProps) {
+  const { locale, slug } = await params;
+  const doc = await loadDetail(
+    "experiences",
+    locale,
+    slug,
+    content.getExperience,
+  );
+  const [section, others, committees, t] = await Promise.all([
+    content.getStaticPage("experiences", locale),
+    content.listExperiences(locale),
+    content.listCommittees(locale),
+    getTranslations({ locale, namespace: "Common" }),
+  ]);
+  const more = others.filter((other) => other.id !== doc.id).slice(0, 3);
+  const facts = [
+    { label: t("role"), value: doc.role },
+    { label: t("university"), value: doc.homeUniversity },
+    { label: t("degree"), value: doc.degree },
+    {
+      label: t("place"),
+      value: [doc.city, doc.country].filter(Boolean).join(", ") || undefined,
+    },
+    { label: t("hostOrganisation"), value: doc.hostOrganisation },
+    {
+      label: t("committee"),
+      value: committees.find(
+        (committee) => committee.slug === doc.committeeSlug,
+      )?.name,
+    },
+  ].filter((fact): fact is { label: string; value: string } =>
+    Boolean(fact.value),
+  );
+
+  return (
+    <article>
+      <NightBand as="header" scrim="bottom">
+        <div className="max-w-page px-gutter mx-auto grid items-end gap-10 pt-[calc(var(--header-height)+3rem)] pb-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-14">
+          <div>
+            <Link
+              href="/experiences"
+              className="rise inline-flex items-center gap-2 text-sm font-bold text-white/75 hover:text-white"
+            >
+              <ArrowLeftIcon aria-hidden className="size-4" />
+              {t("backTo", { section: section.title })}
+            </Link>
+            <h1 className="rise type-display text-display-lg mt-6 text-white">
+              {doc.title}
+            </h1>
+            <p className="rise text-lead mt-6 text-white/85">
+              <span className="font-bold text-white">{doc.person}</span>
+              <span className="block text-white/70">{doc.role}</span>
+            </p>
+          </div>
+          <div className="relative aspect-[4/5] w-full max-w-sm overflow-hidden rounded-lg md:justify-self-end">
+            <Photo
+              image={doc.photo}
+              priority
+              sizes="(min-width: 768px) 24rem, 100vw"
+              monogram={initials(doc.person)}
+              placeholderLabel={doc.photo ? undefined : t("photoPlaceholder")}
+              tone="night"
+              className="absolute inset-0 ring-1 ring-white/10"
+            />
+          </div>
+        </div>
+      </NightBand>
+
+      <div className="max-w-page px-gutter py-section mx-auto grid gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-16">
+        {facts.length > 0 ? (
+          <dl className="border-navy flex flex-col gap-5 border-t-2 pt-6 md:sticky md:top-[calc(var(--header-height)+2rem)] md:self-start">
+            {facts.map((fact) => (
+              <div key={fact.label}>
+                <dt className="text-ink-soft text-sm font-medium">
+                  {fact.label}
+                </dt>
+                <dd className="text-ink mt-1 font-semibold">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <div />
+        )}
+        <div>
+          <blockquote className="type-display text-display-sm text-navy">
+            <p>“{doc.quote}”</p>
+          </blockquote>
+          <RichText value={doc.body} className="mt-10" />
+          {doc.source ? (
+            <p className="text-ink-soft mt-10 text-sm">
+              {t.rich("originallyPublished", {
+                source: doc.source.name,
+                link: (chunks) => (
+                  <a
+                    href={doc.source?.url}
+                    className="decoration-ink/30 hover:text-ink underline underline-offset-2"
+                  >
+                    {chunks}
+                  </a>
+                ),
+              })}
+            </p>
+          ) : null}
+        </div>
+      </div>
+
+      {more.length > 0 ? (
+        <section aria-labelledby="more-title" className="bg-paper-deep">
+          <div className="max-w-page px-gutter py-section mx-auto">
+            <h2
+              id="more-title"
+              className="type-display text-display-sm text-navy"
+            >
+              {t("moreExperiences")}
+            </h2>
+            <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {more.map((other) => (
+                <li key={other.id}>
+                  <ExperienceCard
+                    experience={other}
+                    tone="paper"
+                    sizes="(min-width: 1024px) 26rem, (min-width: 640px) 50vw, 100vw"
+                    placeholderLabel={t("photoPlaceholder")}
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      <JsonLd
+        data={articleJsonLd(
+          doc,
+          localizedPath(locale, "/experiences/[slug]", { slug: doc.slug }),
+          locale,
+        )}
+      />
+    </article>
+  );
+}

@@ -1,11 +1,142 @@
 {
   "Metadata": {
     "title": "IAESTE España",
-    "description": "Prácticas remuneradas en el extranjero para estudiantes de carreras técnicas."
+    "description": "Prácticas técnicas remuneradas en el extranjero para estudiantes universitarios, gestionadas por una red de comités locales en toda España."
   },
-  "HomePage": {
-    "title": "IAESTE España",
-    "lead": "Prácticas remuneradas en el extranjero para estudiantes de ciencias, ingeniería y artes aplicadas.",
-    "notice": "Estamos construyendo la nueva web."
+  "Layout": {
+    "country": "España",
+    "skipToContent": "Saltar al contenido",
+    "homeLabel": "IAESTE España, inicio",
+    "mainNav": "Navegación principal",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "menu": "Menú",
+    "headerCta": "Quiero irme",
+    "languageLabel": "Idioma",
+    "switchTo": "Ver en {language}"
+  },
+  "Nav": {
+    "students": "Estudiantes",
+    "companies": "Empresas",
+    "universities": "Universidades",
+    "experiences": "Experiencias",
+    "committees": "Comités",
+    "getInvolved": "Únete",
+    "about": "Sobre nosotros",
+    "blog": "Blog",
+    "events": "Eventos",
+    "faq": "Preguntas frecuentes",
+    "contact": "Contacto",
+    "privacy": "Privacidad"
+  },
+  "Footer": {
+    "tagline": "Prácticas técnicas remuneradas en el extranjero, gestionadas por estudiantes voluntarios en universidades de toda España.",
+    "programme": "El programa",
+    "network": "La red",
+    "organisation": "IAESTE España",
+    "follow": "Síguenos",
+    "partOf": "Miembro de IAESTE, la red internacional de prácticas técnicas desde 1948.",
+    "rights": "© {year} IAESTE España"
+  },
+  "Common": {
+    "readMore": "Leer más",
+    "allExperiences": "Todas las experiencias",
+    "allPosts": "Todo el blog",
+    "allEvents": "Todos los eventos",
+    "upcoming": "Próximos",
+    "past": "Anteriores",
+    "nextEvent": "Próximo evento",
+    "noEvents": "No hay eventos programados ahora mismo. Síguenos en redes para enterarte de los próximos.",
+    "noPosts": "Todavía no hay artículos publicados.",
+    "noExperiences": "Todavía no hay experiencias publicadas.",
+    "sources": "Fuentes",
+    "source": "Fuente",
+    "checked": "consultado en {date}",
+    "worldwide": "IAESTE en el mundo",
+    "spain": "IAESTE España",
+    "photoPlaceholder": "Foto pendiente",
+    "originallyPublished": "Publicado originalmente en <link>{source}</link>.",
+    "register": "Inscribirse",
+    "online": "En línea",
+    "date": "Fecha",
+    "time": "Hora",
+    "place": "Lugar",
+    "committee": "Comité",
+    "university": "Universidad",
+    "degree": "Estudios",
+    "role": "Papel en IAESTE",
+    "published": "Publicado el {date}",
+    "backTo": "Volver a {section}",
+    "moreExperiences": "Más experiencias",
+    "faqFor": "Preguntas de {audience}",
+    "email": "Correo",
+    "website": "Web",
+    "address": "Dirección",
+    "sampleContent": "Contenido de ejemplo",
+    "hostOrganisation": "Organización de acogida"
+  },
+  "Home": {
+    "sourcesNote": "Fuentes:",
+    "exchangeHere": "Tu ciudad",
+    "exchangeAbroad": "Otro país",
+    "exchangeIncoming": "Llega alguien de fuera",
+    "exchangeOutgoing": "Te vas tú",
+    "legendCommittee": "Comité local",
+    "legendCity": "Otras ciudades universitarias",
+    "networkMapLabel": "Mapa de España con los comités locales de IAESTE y otras ciudades universitarias",
+    "experiencesRail": "Experiencias, desplázate en horizontal"
+  },
+  "Committees": {
+    "listTitle": "Comités activos",
+    "mapTitle": "El mapa de la red",
+    "mapSoon": "Pronto podrás buscar tu ciudad y tu universidad en un mapa interactivo.",
+    "noCommittee": "¿No está tu universidad?",
+    "noCommitteeBody": "Puedes fundar un comité en tu campus. Te ayudamos a empezar.",
+    "contact": "Contactar"
+  },
+  "Contact": {
+    "committeeFirst": "¿Eres estudiante?",
+    "committeeFirstBody": "Tu comité local es quien reparte las plazas y resuelve tus dudas.",
+    "findCommittee": "Encuentra tu comité",
+    "office": "Oficina nacional",
+    "companies": "Empresas y patrocinio",
+    "write": "Escríbenos"
+  },
+  "Faq": {
+    "students": "Estudiantes",
+    "companies": "Empresas",
+    "universities": "Universidades",
+    "jumpTo": "Ir a"
+  },
+  "NotFound": {
+    "title": "Esta página no existe",
+    "body": "Puede que el enlace esté mal o que la página se haya movido.",
+    "home": "Ir al inicio"
+  },
+  "Outcome": {
+    "confirmed": {
+      "title": "Suscripción confirmada",
+      "body": "Gracias. Te escribiremos con novedades de IAESTE y de tu comité local. Puedes darte de baja en cualquier correo."
+    },
+    "expired": {
+      "title": "El enlace ha caducado",
+      "body": "Este enlace de confirmación ya no es válido. Vuelve a dejar tus datos y te enviaremos uno nuevo."
+    },
+    "invalid": {
+      "title": "El enlace no es válido",
+      "body": "No hemos podido reconocer este enlace. Comprueba que lo has copiado completo o vuelve a dejar tus datos."
+    },
+    "unsubscribed": {
+      "title": "Te has dado de baja",
+      "body": "No te enviaremos más correos. Si cambias de opinión, puedes volver a dejar tus datos cuando quieras."
+    },
+    "unsubscribeInvalid": {
+      "title": "No hemos podido darte de baja",
+      "body": "Este enlace no es válido. Si sigues recibiendo correos, escríbenos y lo resolvemos."
+    },
+    "home": "Ir al inicio",
+    "retry": "Volver a empezar",
+    "contact": "Escríbenos",
+    "metaTitle": "Estado de tu suscripción"
   }
 }

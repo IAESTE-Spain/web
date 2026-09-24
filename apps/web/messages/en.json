@@ -1,11 +1,142 @@
 {
   "Metadata": {
     "title": "IAESTE Spain",
-    "description": "Paid technical internships abroad for university students."
+    "description": "Paid technical internships abroad for university students, run by a network of local committees across Spain."
   },
-  "HomePage": {
-    "title": "IAESTE Spain",
-    "lead": "Paid internships abroad for students of science, engineering and applied arts.",
-    "notice": "The new website is on its way."
+  "Layout": {
+    "country": "Spain",
+    "skipToContent": "Skip to content",
+    "homeLabel": "IAESTE Spain, home",
+    "mainNav": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu",
+    "headerCta": "Go abroad",
+    "languageLabel": "Language",
+    "switchTo": "View in {language}"
+  },
+  "Nav": {
+    "students": "Students",
+    "companies": "Companies",
+    "universities": "Universities",
+    "experiences": "Experiences",
+    "committees": "Committees",
+    "getInvolved": "Get involved",
+    "about": "About us",
+    "blog": "Blog",
+    "events": "Events",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "privacy": "Privacy"
+  },
+  "Footer": {
+    "tagline": "Paid technical internships abroad, run by student volunteers at universities across Spain.",
+    "programme": "The programme",
+    "network": "The network",
+    "organisation": "IAESTE Spain",
+    "follow": "Follow us",
+    "partOf": "A member of IAESTE, the international technical internship network since 1948.",
+    "rights": "© {year} IAESTE Spain"
+  },
+  "Common": {
+    "readMore": "Read more",
+    "allExperiences": "All experiences",
+    "allPosts": "The whole blog",
+    "allEvents": "All events",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "nextEvent": "Next event",
+    "noEvents": "No events are scheduled right now. Follow us on social media to hear about the next ones.",
+    "noPosts": "No articles published yet.",
+    "noExperiences": "No experiences published yet.",
+    "sources": "Sources",
+    "source": "Source",
+    "checked": "checked {date}",
+    "worldwide": "IAESTE worldwide",
+    "spain": "IAESTE Spain",
+    "photoPlaceholder": "Photo to come",
+    "originallyPublished": "Originally published on <link>{source}</link>.",
+    "register": "Register",
+    "online": "Online",
+    "date": "Date",
+    "time": "Time",
+    "place": "Place",
+    "committee": "Committee",
+    "university": "University",
+    "degree": "Studies",
+    "role": "Role in IAESTE",
+    "published": "Published {date}",
+    "backTo": "Back to {section}",
+    "moreExperiences": "More experiences",
+    "faqFor": "Questions from {audience}",
+    "email": "Email",
+    "website": "Website",
+    "address": "Address",
+    "sampleContent": "Sample content",
+    "hostOrganisation": "Host organisation"
+  },
+  "Home": {
+    "sourcesNote": "Sources:",
+    "exchangeHere": "Your city",
+    "exchangeAbroad": "Another country",
+    "exchangeIncoming": "Someone arrives",
+    "exchangeOutgoing": "You go",
+    "legendCommittee": "Local committee",
+    "legendCity": "Other university cities",
+    "networkMapLabel": "Map of Spain showing IAESTE local committees and other university cities",
+    "experiencesRail": "Experiences, scroll sideways"
+  },
+  "Committees": {
+    "listTitle": "Active committees",
+    "mapTitle": "The network map",
+    "mapSoon": "Soon you will be able to search for your city and university on an interactive map.",
+    "noCommittee": "Is your university missing?",
+    "noCommitteeBody": "You can start a committee on your campus. We will help you get going.",
+    "contact": "Contact"
+  },
+  "Contact": {
+    "committeeFirst": "Are you a student?",
+    "committeeFirstBody": "Your local committee allocates places and answers your questions.",
+    "findCommittee": "Find your committee",
+    "office": "National office",
+    "companies": "Companies and sponsorship",
+    "write": "Write to us"
+  },
+  "Faq": {
+    "students": "Students",
+    "companies": "Companies",
+    "universities": "Universities",
+    "jumpTo": "Jump to"
+  },
+  "NotFound": {
+    "title": "This page does not exist",
+    "body": "The link may be wrong, or the page may have moved.",
+    "home": "Go to the home page"
+  },
+  "Outcome": {
+    "confirmed": {
+      "title": "Subscription confirmed",
+      "body": "Thank you. We will write to you with news from IAESTE and your local committee. You can unsubscribe from any email."
+    },
+    "expired": {
+      "title": "This link has expired",
+      "body": "This confirmation link is no longer valid. Leave your details again and we will send you a new one."
+    },
+    "invalid": {
+      "title": "This link is not valid",
+      "body": "We could not recognise this link. Check that you copied all of it, or leave your details again."
+    },
+    "unsubscribed": {
+      "title": "You have unsubscribed",
+      "body": "We will not email you again. If you change your mind, you can leave your details at any time."
+    },
+    "unsubscribeInvalid": {
+      "title": "We could not unsubscribe you",
+      "body": "This link is not valid. If you keep receiving emails, write to us and we will sort it out."
+    },
+    "home": "Go to the home page",
+    "retry": "Start again",
+    "contact": "Write to us",
+    "metaTitle": "Your subscription"
   }
 }

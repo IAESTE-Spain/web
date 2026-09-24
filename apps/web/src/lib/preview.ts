@@ -1,0 +1,93 @@
+/**
+ * Signed preview links from the CMS. The wire format is defined by
+ * `apps/cms/src/lib/preview-token.ts`; a test on each side pins it.
+ *
+ *   /api/preview?collection=posts&id=12&slug=hola&locale=es&exp=…&sig=…
+ *   /api/preview?global=home&locale=en&exp=…&sig=…
+ *
+ * `sig` is the hex HMAC-SHA256, keyed with `CMS_PREVIEW_SECRET`, of
+ * `collection`, `global`, `id`, `slug`, `locale`, `exp` joined by `\n`, with
+ * absent values as empty strings. `exp` is Unix time in seconds.
+ */
+import { createHmac, timingSafeEqual } from "node:crypto";
+
+import type { Locale } from "@iaeste/validators/locale";
+import { isLocale } from "@iaeste/validators/locale";
+
+import type { AppPathname } from "@/i18n/routing";
+import { localizedPath } from "@/lib/routes";
+
+export interface PreviewRequest {
+  collection: string;
+  global: string;
+  id: string;
+  slug: string;
+  locale: Locale;
+  exp: number;
+}
+
+const FIELDS = ["collection", "global", "id", "slug", "locale", "exp"] as const;
+
+export function verifyPreviewParams(
+  secret: string,
+  search: URLSearchParams,
+  now: number = Date.now(),
+): PreviewRequest | null {
+  const values = FIELDS.map((field) => search.get(field) ?? "");
+  const expected = createHmac("sha256", secret)
+    .update(values.join("\n"))
+    .digest();
+  const given = Buffer.from(search.get("sig") ?? "", "hex");
+  if (given.length !== expected.length || !timingSafeEqual(given, expected)) {
+    return null;
+  }
+
+  const [collection = "", global = "", id = "", slug = "", locale = "", exp] =
+    values;
+  const expiry = Number(exp);
+  if (!Number.isFinite(expiry) || expiry * 1000 < now) return null;
+  if (Boolean(collection) === Boolean(global)) return null;
+  if (!isLocale(locale)) return null;
+
+  return { collection, global, id, slug, locale, exp: expiry };
+}
+
+const COLLECTION_ROUTES: Record<
+  string,
+  { detail: AppPathname; index: AppPathname }
+> = {
+  posts: { detail: "/blog/[slug]", index: "/blog" },
+  experiences: { detail: "/experiences/[slug]", index: "/experiences" },
+  events: { detail: "/events/[slug]", index: "/events" },
+};
+
+const GLOBAL_ROUTES: Record<string, AppPathname> = {
+  home: "/",
+  about: "/about",
+  students: "/students",
+  companies: "/companies",
+  universities: "/universities",
+  join: "/get-involved",
+  contact: "/contact",
+  legal: "/privacy",
+};
+
+/**
+ * The site URL that shows a previewed document. An untitled draft has no slug
+ * yet, so it opens the collection index. Returns null for unknown documents.
+ */
+export function previewPath(request: PreviewRequest): string | null {
+  const { locale } = request;
+  if (request.global) {
+    const route = GLOBAL_ROUTES[request.global];
+    return route ? localizedPath(locale, route) : null;
+  }
+  const routes = COLLECTION_ROUTES[request.collection];
+  if (!routes) return null;
+  return request.slug
+    ? localizedPath(locale, routes.detail, { slug: request.slug })
+    : localizedPath(locale, routes.index);
+}
+
+/** Cookie that tells draft reads which document is being previewed. */
+export const PREVIEW_COOKIE = "iaeste-preview";
