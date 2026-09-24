@@ -1,0 +1,73 @@
+# AGENTS.md
+
+Operational rules for coding agents working in this repository. `README.md` explains what the project is; this file covers how to change it without breaking it.
+
+## Layout
+
+| Path                  | What it is                                                                                      |
+| --------------------- | ----------------------------------------------------------------------------------------------- |
+| `apps/web`            | Public site. Next.js 16, next-intl (`es` default, `en`), Tailwind v4. See `apps/web/AGENTS.md`. |
+| `apps/cms`            | Payload 3 on Next.js 16. Own database `iaeste_cms`. See `apps/cms/AGENTS.md`.                   |
+| `apps/api`            | Hono on Node. Own database `iaeste_app`. The only code that touches it.                         |
+| `packages/api-client` | `createApiClient(baseUrl)`: typed Hono RPC client for `apps/api`.                               |
+| `packages/db`         | Drizzle schema, client and migrations for the API database.                                     |
+| `packages/env`        | t3-env schemas, one per app. The only place that reads `process.env`.                           |
+| `packages/ui`         | shadcn/ui components and `theme.css` (design tokens).                                           |
+| `packages/validators` | Zod v4 schemas shared by web and API, plus the locale list.                                     |
+| `tooling/eslint`      | Flat ESLint config: `base`, `react`, `nextjs`.                                                  |
+| `tooling/prettier`    | Prettier config with import sorting and Tailwind class sorting.                                 |
+| `tooling/typescript`  | `base.json`, `internal-package.json`, `nextjs.json`, `react-library.json`.                      |
+
+Workspace packages are consumed as TypeScript source. They have no build step; the apps compile them.
+
+## Commands
+
+Run from the repository root. Everything goes through Turborepo.
+
+```sh
+pnpm lint          # ESLint; errors fail, warnings do not
+pnpm typecheck     # tsc --noEmit everywhere
+pnpm test          # node:test via tsx
+pnpm build         # needs a .env (cp .env.example .env); no database needed
+pnpm format        # prettier --write
+```
+
+Scope to one workspace while iterating: `pnpm --filter @iaeste/validators test`, or `pnpm turbo run lint --filter @iaeste/web`.
+
+## Where things live
+
+| Need                       | Import from                                                      |
+| -------------------------- | ---------------------------------------------------------------- |
+| Configuration for an app   | `@iaeste/env/web`, `@iaeste/env/cms`, `@iaeste/env/api`          |
+| Lead form shape and rules  | `@iaeste/validators/lead` (`createLeadFormSchema`)               |
+| Supported locales          | `@iaeste/validators/locale`                                      |
+| Calling the API            | `@iaeste/api-client` (`createApiClient`)                         |
+| UI primitives              | `@iaeste/ui/components/<name>`, `cn` from `@iaeste/ui/lib/utils` |
+| API database schema/client | `@iaeste/db/schema`, `@iaeste/db/client` (apps/api only)         |
+
+## Rules
+
+**Configuration goes through `@iaeste/env`.** Reading `process.env` anywhere else is a lint error. To add a variable: add it to the schema in `packages/env/src`, document it in `.env.example`, and add it to `globalEnv` in `turbo.json`. Turborepo runs in strict env mode, so a variable missing from `globalEnv` is invisible to tasks.
+
+**Validation lives in `@iaeste/validators`.** Define a schema once and import it on both sides. The API re-validates every request; the client-side check is a convenience, not the boundary. Localised messages come from passing a translator to the schema factory. Never fork a schema to change its messages.
+
+**Only `apps/api` touches the API database.** Importing `@iaeste/db` from anywhere except `apps/api` and `packages/db` is a lint error. The web app and the CMS go through `@iaeste/api-client`. The CMS uses its own database through Payload and never reads `iaeste_app`.
+
+**Generated files are never edited by hand.** Regenerate them instead:
+
+- `apps/cms/src/payload-types.ts`: `pnpm --filter @iaeste/cms generate:types`
+- `apps/cms/src/app/(payload)/admin/importMap.js`: `pnpm --filter @iaeste/cms generate:importmap`
+- `apps/cms/src/migrations/*`: `pnpm --filter @iaeste/cms migrate:create`
+- `packages/db/drizzle/*`: `pnpm --filter @iaeste/db db:generate`
+
+CI fails when the committed Payload types or import map are stale.
+
+**Declare what you import.** Every workspace lists its own dependencies. Shared versions go in the `catalog:` in `pnpm-workspace.yaml`. All `payload` and `@payloadcms/*` packages stay on one exact version.
+
+**Keep files short.** ESLint warns above 450 lines and errors above 900 (blank lines and comments excluded). Split the file rather than raising the limit or disabling the rule.
+
+**Do not weaken the gates.** No `eslint-disable` without a comment explaining why, no `@ts-ignore`, no `any`. Do not add `--max-warnings` or relax a rule to make CI pass.
+
+## Before you finish
+
+Run `pnpm format && pnpm lint && pnpm typecheck && pnpm test`. All four are CI gates and are green on `main`.

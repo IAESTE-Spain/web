@@ -1,0 +1,64 @@
+# IAESTE Spain
+
+Source for [iaeste.es](https://iaeste.es), the website of IAESTE Spain. IAESTE places students of science, engineering and applied arts in paid internships abroad.
+
+The site is a public Next.js front end, a Payload CMS that the marketing team uses to edit content, and a small Hono API that collects and manages leads from the sign-up form.
+
+## Layout
+
+| Path                  | What it is                                                                       |
+| --------------------- | -------------------------------------------------------------------------------- |
+| `apps/web`            | Public site. Next.js 16 App Router, next-intl (`es` default, `en`), Tailwind v4. |
+| `apps/cms`            | Payload 3 on Next.js 16. Content, media and the admin for leads.                 |
+| `apps/api`            | Hono on Node. Leads, double opt-in, unsubscribe and email broadcasts.            |
+| `packages/api-client` | Typed Hono RPC client for `apps/api`.                                            |
+| `packages/db`         | Drizzle schema and migrations for the API database.                              |
+| `packages/env`        | Validated environment variables for every app.                                   |
+| `packages/ui`         | shadcn/ui components and the design tokens.                                      |
+| `packages/validators` | Zod schemas shared by the site and the API.                                      |
+| `tooling/*`           | Shared ESLint, Prettier and TypeScript configuration.                            |
+
+The API and the CMS each own a Postgres database (`iaeste_app` and `iaeste_cms`). Neither reads the other's.
+
+## Getting started
+
+You need Node.js 22 (see `.nvmrc`), pnpm 11 and Docker.
+
+```sh
+pnpm install
+cp .env.example .env
+pnpm db:up          # Postgres on localhost:5432 with both databases
+pnpm dev            # web :3000, cms :3001, api :3002
+```
+
+If port 5432 is taken, set `POSTGRES_PORT` in `.env` and change the port in `DATABASE_URL` and `CMS_DATABASE_URL` to match.
+
+Open http://localhost:3001/admin to create the first CMS user. In development Payload syncs the CMS schema automatically.
+
+## Commands
+
+Run these from the repository root. They go through Turborepo, so only what changed is rebuilt.
+
+| Command             | What it does                                    |
+| ------------------- | ----------------------------------------------- |
+| `pnpm dev`          | Start every app in watch mode.                  |
+| `pnpm build`        | Build every app.                                |
+| `pnpm lint`         | ESLint. Errors fail, warnings do not.           |
+| `pnpm lint:fix`     | ESLint with autofix.                            |
+| `pnpm typecheck`    | `tsc --noEmit` in every workspace.              |
+| `pnpm test`         | Unit tests (`node:test` through `tsx`).         |
+| `pnpm format`       | Format with Prettier.                           |
+| `pnpm format:check` | Check formatting without writing.               |
+| `pnpm clean`        | Delete build output, caches and `node_modules`. |
+| `pnpm db:up`        | Start the local Postgres container.             |
+| `pnpm db:down`      | Stop it.                                        |
+
+To work on one workspace, filter: `pnpm --filter @iaeste/web dev`.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents should also read [AGENTS.md](AGENTS.md).
+
+## License
+
+[MIT](LICENSE)
