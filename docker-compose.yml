@@ -1,0 +1,25 @@
+# Local development services. Production runs its own managed Postgres.
+name: iaeste-spain
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: iaeste
+      POSTGRES_PASSWORD: iaeste
+      POSTGRES_DB: postgres
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      # Creates iaeste_app (API) and iaeste_cms (Payload) on first start.
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iaeste -d iaeste_cms"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres-data:
