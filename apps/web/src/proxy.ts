@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 
 import { routing } from "./i18n/routing";
+import { serializeUtm, UTM_COOKIE, utmFromSearchParams } from "./lib/leads/utm";
 import { markdownRewrite } from "./lib/markdown/negotiate";
 
 const handleI18nRouting = createMiddleware(routing);
@@ -12,6 +13,9 @@ const handleI18nRouting = createMiddleware(routing);
  *    `Accept: text/markdown`, is rewritten to the markdown route handler.
  * 2. Everything else goes through next-intl, which negotiates `/` and keeps
  *    the locale prefix.
+ * 3. The first page of a session that carries `utm_*` parameters stores them
+ *    in a session cookie, so a lead sent later credits the campaign that
+ *    brought the visitor.
  *
  * Pages answer differently depending on `Accept`, so every response varies on
  * it and caches keep the HTML and markdown versions apart.
@@ -33,6 +37,17 @@ export default function proxy(request: NextRequest) {
 
   const response = handleI18nRouting(request);
   response.headers.append("Vary", "Accept");
+
+  const utm = utmFromSearchParams(request.nextUrl.searchParams);
+  if (utm && !request.cookies.has(UTM_COOKIE)) {
+    // No `maxAge`: the cookie ends with the browser session.
+    response.cookies.set(UTM_COOKIE, serializeUtm(utm), {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: request.nextUrl.protocol === "https:",
+      path: "/",
+    });
+  }
   return response;
 }
 

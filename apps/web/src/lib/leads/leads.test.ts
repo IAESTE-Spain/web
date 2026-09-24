@@ -1,0 +1,218 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import type { LeadErrorTranslator } from "./api-errors";
+import { leadStateFromApi } from "./api-errors";
+import { clientIpFromHeaders } from "./client-ip";
+import { cityPrefill, leadFormValues, leadInputFromFormData } from "./form";
+import { parseUtmCookie, serializeUtm, utmFromSearchParams } from "./utm";
+import { validateLead } from "./validate";
+
+const t: LeadErrorTranslator = (key, values) =>
+  values ? `${key}:${JSON.stringify(values)}` : key;
+
+function form(entries: Record<string, string>) {
+  const data = new FormData();
+  for (const [key, value] of Object.entries(entries)) data.append(key, value);
+  return data;
+}
+
+const filled = {
+  name: " Ana García ",
+  email: "Ana@Example.com",
+  city: "Valencia",
+  cityOther: "ignored",
+  university: "UPV",
+  degree: "Ingeniería Química",
+  studyYear: "3",
+  interest: "go_abroad",
+  consent: "on",
+  website: "",
+};
+
+describe("leadInputFromFormData and validateLead", () => {
+  it("builds a lead the shared schema accepts, with UTMs and locale", () => {
+    const input = leadInputFromFormData(form(filled), {
+      locale: "en",
+      utm: { utmSource: "instagram" },
+    });
+    const result = validateLead(input, t);
+    assert.ok(result.ok);
+    assert.equal(result.data.email, "ana@example.com");
+    assert.equal(result.data.name, "Ana García");
+    assert.equal(result.data.locale, "en");
+    assert.equal(result.data.utmSource, "instagram");
+    assert.equal(result.data.cityOther, undefined, "only sent for other");
+    assert.equal(result.data.website, undefined);
+  });
+
+  it("reports each invalid field once, with the localised message", () => {
+    const input = leadInputFromFormData(
+      form({
+        ...filled,
+        name: "",
+        email: "nope",
+        consent: "",
+      }),
+      { locale: "es", utm: {} },
+    );
+    const result = validateLead(input, t);
+    assert.ok(!result.ok);
+    assert.deepEqual(result.fieldErrors, {
+      name: "nameRequired",
+      email: "emailInvalid",
+      consent: "consentRequired",
+    });
+  });
+
+  it("asks for the city name when the city is another one", () => {
+    const input = leadInputFromFormData(
+      form({ ...filled, city: "other", cityOther: " " }),
+      { locale: "es", utm: {} },
+    );
+    const result = validateLead(input, t);
+    assert.ok(!result.ok);
+    assert.deepEqual(result.fieldErrors, { cityOther: "cityOtherRequired" });
+  });
+
+  it("keeps what the person typed for the next render", () => {
+    assert.equal(leadFormValues(form(filled)).degree, "Ingeniería Química");
+  });
+});
+
+describe("cityPrefill", () => {
+  const cities = ["València", "Zaragoza"];
+  it("selects a committee city regardless of accents", () => {
+    assert.deepEqual(cityPrefill("valencia", cities), {
+      city: "València",
+      cityOther: "",
+    });
+  });
+  it("falls back to another city", () => {
+    assert.deepEqual(cityPrefill(" Soria ", cities), {
+      city: "other",
+      cityOther: "Soria",
+    });
+  });
+  it("ignores an empty name", () => {
+    assert.equal(cityPrefill("  ", cities), null);
+  });
+});
+
+describe("leadStateFromApi", () => {
+  const context = { email: "ana@example.com", values: { name: "Ana" }, t };
+
+  it("treats 202 as success", () => {
+    assert.deepEqual(
+      leadStateFromApi(
+        { kind: "response", status: 202, body: { status: "accepted" } },
+        context,
+      ),
+      { status: "success", email: "ana@example.com" },
+    );
+  });
+
+  it("maps 400 issues to localised field errors", () => {
+    const state = leadStateFromApi(
+      {
+        kind: "response",
+        status: 400,
+        body: {
+          error: "invalid_request",
+          issues: [
+            { path: ["email"], message: "Enter a valid email address." },
+            { path: ["email"], message: "again" },
+            { path: ["degree"], message: "Enter your degree." },
+            { path: ["unknown"], message: "?" },
+          ],
+        },
+      },
+      context,
+    );
+    assert.deepEqual(state, {
+      status: "error",
+      fieldErrors: { email: "emailInvalid", degree: "degreeRequired" },
+      formError: undefined,
+      values: { name: "Ana" },
+    });
+  });
+
+  it("falls back to a form error when a 400 names no known field", () => {
+    const state = leadStateFromApi(
+      { kind: "response", status: 400, body: {} },
+      context,
+    );
+    assert.equal(state.status === "error" && state.formError, "invalid");
+  });
+
+  it("explains the rate limit in minutes", () => {
+    const state = leadStateFromApi(
+      {
+        kind: "response",
+        status: 429,
+        body: { error: "rate_limited", retryAfterSeconds: 130 },
+      },
+      context,
+    );
+    assert.equal(
+      state.status === "error" && state.formError,
+      'rateLimited:{"minutes":3}',
+    );
+  });
+
+  it("puts an undeliverable opt-in on the email field", () => {
+    const state = leadStateFromApi(
+      { kind: "response", status: 502, body: { error: "email_failed" } },
+      context,
+    );
+    assert.deepEqual(state.status === "error" && state.fieldErrors, {
+      email: "emailFailed",
+    });
+  });
+
+  it("reports an unreachable or failing API", () => {
+    for (const outcome of [
+      { kind: "unreachable" } as const,
+      { kind: "response", status: 500, body: null } as const,
+    ]) {
+      const state = leadStateFromApi(outcome, context);
+      assert.equal(state.status === "error" && state.formError, "unavailable");
+    }
+  });
+});
+
+describe("utm", () => {
+  it("reads utm parameters and ignores the rest", () => {
+    assert.deepEqual(
+      utmFromSearchParams(
+        new URLSearchParams("utm_source=ig&utm_campaign=%20otono%20&x=1"),
+      ),
+      { utmSource: "ig", utmCampaign: "otono" },
+    );
+    assert.equal(utmFromSearchParams(new URLSearchParams("x=1")), null);
+  });
+
+  it("round-trips through the cookie and survives junk", () => {
+    const utm = { utmSource: "ig", utmMedium: "social" };
+    assert.deepEqual(parseUtmCookie(serializeUtm(utm)), utm);
+    assert.deepEqual(parseUtmCookie("{not json"), {});
+    assert.deepEqual(parseUtmCookie('{"utmSource":42}'), {});
+    assert.deepEqual(parseUtmCookie(undefined), {});
+  });
+});
+
+describe("clientIpFromHeaders", () => {
+  it("trusts only the entry the proxy appended", () => {
+    assert.equal(
+      clientIpFromHeaders(
+        new Headers({ "x-forwarded-for": "1.1.1.1, 203.0.113.9" }),
+      ),
+      "203.0.113.9",
+    );
+    assert.equal(
+      clientIpFromHeaders(new Headers({ "x-real-ip": "198.51.100.1" })),
+      "198.51.100.1",
+    );
+    assert.equal(clientIpFromHeaders(new Headers()), undefined);
+  });
+});

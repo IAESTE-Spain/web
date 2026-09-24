@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
 
-import { CtaBand } from "@/components/sections/cta-band";
+import { LeadSection } from "@/components/leads/lead-section";
 import { FaqSection } from "@/components/sections/faq-section";
 import { StaticPageView } from "@/components/sections/static-page";
 import { content } from "@/lib/content";
@@ -22,10 +22,11 @@ export async function generateMetadata({
 
 export default async function StudentsPage({ params }: PageProps) {
   const { locale } = await params;
-  const [page, home, faqs, t] = await Promise.all([
+  const [page, home, faqs, committees, t] = await Promise.all([
     content.getStaticPage("students", locale),
     content.getHomePage(locale),
     content.listFaqs(locale, "students"),
+    content.listCommittees(locale),
     getTranslations({ locale }),
   ]);
 
@@ -37,12 +38,12 @@ export default async function StudentsPage({ params }: PageProps) {
         })}
         items={faqs}
       />
-      <CtaBand
-        id="info"
+      <LeadSection
         title={home.cta.title}
         lead={home.cta.lead}
-        primary={{ label: t("Contact.findCommittee"), href: "/committees" }}
-        secondary={home.cta.secondary}
+        image={home.cta.image}
+        committees={committees}
+        locale={locale}
       />
     </StaticPageView>
   );
