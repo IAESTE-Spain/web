@@ -11,6 +11,7 @@ Operational rules for coding agents working in this repository. `README.md` expl
 | `apps/api`            | Hono on Node. Own database `iaeste_app`. The only code that touches it.                         |
 | `packages/api-client` | `createApiClient(baseUrl)`: typed Hono RPC client for `apps/api`.                               |
 | `packages/db`         | Drizzle schema, client and migrations for the API database.                                     |
+| `packages/email`      | React Email templates and the Resend sender. Used by `apps/api`.                                |
 | `packages/env`        | t3-env schemas, one per app. The only place that reads `process.env`.                           |
 | `packages/ui`         | shadcn/ui components and `theme.css` (design tokens).                                           |
 | `packages/validators` | Zod v4 schemas shared by web and API, plus the locale list.                                     |
@@ -44,6 +45,7 @@ Scope to one workspace while iterating: `pnpm --filter @iaeste/validators test`,
 | Calling the API            | `@iaeste/api-client` (`createApiClient`)                         |
 | UI primitives              | `@iaeste/ui/components/<name>`, `cn` from `@iaeste/ui/lib/utils` |
 | API database schema/client | `@iaeste/db/schema`, `@iaeste/db/client` (apps/api only)         |
+| Admin and email-link API   | `docs/api.md`                                                    |
 
 ## Rules
 
