@@ -37,7 +37,6 @@
 // Fails open: anything unexpected here marks every app affected rather
 // than silently skipping one. Shipping an unnecessary rebuild costs a few
 // CI minutes; skipping a real change ships a stale image.
-
 import { execFileSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
 
@@ -124,9 +123,7 @@ function report({ affected, reasons, base }) {
     appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${body}\n`);
   }
   if (process.env.GITHUB_OUTPUT) {
-    const outputs = APPS.map((app) => `${app}=${affected.has(app)}`).join(
-      "\n",
-    );
+    const outputs = APPS.map((app) => `${app}=${affected.has(app)}`).join("\n");
     appendFileSync(process.env.GITHUB_OUTPUT, `${outputs}\n`);
   }
 }

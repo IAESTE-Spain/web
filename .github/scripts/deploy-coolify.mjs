@@ -63,7 +63,10 @@ async function queueDeployment(webhook, token, rollback, imageTag) {
   }
 
   const response = await fetch(
-    apiUrl(webhook, `applications/${encodeURIComponent(resourceUuid)}/rollback`),
+    apiUrl(
+      webhook,
+      `applications/${encodeURIComponent(resourceUuid)}/rollback`,
+    ),
     {
       method: "POST",
       headers: { ...headers, "Content-Type": "application/json" },
@@ -124,7 +127,9 @@ async function waitForHealth(healthUrl) {
     await wait(pollIntervalMs);
   }
 
-  throw new Error("Deployed resource did not become healthy within 2.5 minutes");
+  throw new Error(
+    "Deployed resource did not become healthy within 2.5 minutes",
+  );
 }
 
 const webhook = new URL(requiredEnvironmentVariable("COOLIFY_DEPLOY_WEBHOOK"));
@@ -133,7 +138,12 @@ const healthUrl = new URL(requiredEnvironmentVariable("COOLIFY_HEALTH_URL"));
 const rollback = process.env.ROLLBACK === "true";
 const imageTag = process.env.IMAGE_TAG?.trim() ?? "";
 
-const deploymentUuid = await queueDeployment(webhook, token, rollback, imageTag);
+const deploymentUuid = await queueDeployment(
+  webhook,
+  token,
+  rollback,
+  imageTag,
+);
 console.log("Coolify accepted the deployment");
 await waitForDeployment(webhook, token, deploymentUuid);
 await waitForHealth(healthUrl);
