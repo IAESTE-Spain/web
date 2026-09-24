@@ -1,0 +1,49 @@
+# Keeps the Docker build context small and keeps secrets and unrelated build
+# output out of image layers. The build context is the repository root (every
+# Dockerfile starts with `turbo prune`, see docs/deployment.md), so this file
+# has to cover every workspace.
+
+# git
+.git
+.gitignore
+
+# dependencies (reinstalled inside the image via `pnpm install`)
+**/node_modules
+
+# build output
+**/.next
+**/.turbo
+**/dist
+**/out
+**/build
+**/.cache
+*.tsbuildinfo
+
+# env files — never bake real secrets into a layer. `.env.example` is the
+# exception: it carries only non-secret placeholders (the same ones CI
+# builds with), and the Dockerfiles copy it in as `.env` so `next build` has
+# a complete, schema-valid set of values without any real config touching
+# an image layer (see docs/deployment.md).
+.env
+.env.*
+!.env.example
+
+# local data (uploads, database volumes)
+.data/
+apps/cms/media/
+
+# editor / OS cruft
+.DS_Store
+.idea/
+*.swp
+.vscode/
+*.pem
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# docs and repo metadata aren't needed to build an image
+*.md
+.github
