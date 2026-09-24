@@ -1,0 +1,96 @@
+/**
+ * Pure helpers over the route table in `@/i18n/routing`. They turn an
+ * internal route plus params into a public URL path and back, without
+ * importing Next, so sitemaps, metadata, markdown and tests share one
+ * implementation.
+ */
+import type { Locale } from "@iaeste/validators/locale";
+import { isLocale } from "@iaeste/validators/locale";
+
+import type { AppPathname, StaticPathname } from "@/i18n/routing";
+import { pathnames } from "@/i18n/routing";
+
+export type RouteParams = Record<string, string>;
+
+export interface RouteMatch {
+  locale: Locale;
+  route: AppPathname;
+  params: RouteParams;
+}
+
+function template(route: AppPathname, locale: Locale): string {
+  const entry = pathnames[route];
+  return typeof entry === "string" ? entry : entry[locale];
+}
+
+/** `/experiences/[slug]` + `{ slug }` in `es` → `/es/experiencias/<slug>`. */
+export function localizedPath(
+  locale: Locale,
+  route: AppPathname,
+  params: RouteParams = {},
+): string {
+  const path = template(route, locale).replace(
+    /\[(\w+)\]/g,
+    (_, name: string) => {
+      const value = params[name];
+      if (value === undefined) {
+        throw new Error(`Missing param "${name}" for route ${route}`);
+      }
+      return encodeURIComponent(value);
+    },
+  );
+  return path === "/" ? `/${locale}` : `/${locale}${path}`;
+}
+
+/** The inverse of `localizedPath`. Returns null for unknown paths. */
+export function matchPath(pathname: string): RouteMatch | null {
+  const segments = pathname.split("/").filter(Boolean);
+  const [first, ...rest] = segments;
+  if (!first || !isLocale(first)) return null;
+
+  for (const route of Object.keys(pathnames) as AppPathname[]) {
+    const parts = template(route, first).split("/").filter(Boolean);
+    if (parts.length !== rest.length) continue;
+
+    const params: RouteParams = {};
+    const matches = parts.every((part, index) => {
+      const segment = rest[index] ?? "";
+      const param = /^\[(\w+)\]$/.exec(part);
+      if (param?.[1]) {
+        params[param[1]] = decodeURIComponent(segment);
+        return true;
+      }
+      return part === segment;
+    });
+    if (matches) return { locale: first, route, params };
+  }
+  return null;
+}
+
+/** Internal routes without params: the fixed pages and collection indexes. */
+export const staticRoutes = (Object.keys(pathnames) as AppPathname[]).filter(
+  (route): route is StaticPathname => !route.includes("["),
+);
+
+/**
+ * Content stores links as internal routes (`/students`, `/students#apply`) or
+ * full URLs. Returns the public path for internal routes and leaves anything
+ * else untouched.
+ */
+export function publicHref(locale: Locale, href: string): string {
+  if (!href.startsWith("/")) return href;
+  const [path = "/", hash] = href.split("#");
+  if (!(path in pathnames) || path.includes("[")) return href;
+  const localized = localizedPath(locale, path as AppPathname);
+  return hash ? `${localized}#${hash}` : localized;
+}
+
+/** The internal route for an internal href, or null for external links. */
+export function internalRoute(
+  href: string,
+): { route: StaticPathname; hash?: string } | null {
+  if (!href.startsWith("/")) return null;
+  const [path = "/", hash] = href.split("#");
+  if (!(path in pathnames) || path.includes("[")) return null;
+  return { route: path as StaticPathname, hash };
+}

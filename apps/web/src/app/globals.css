@@ -1,1 +1,111 @@
 @import "@iaeste/ui/theme.css";
+
+:root {
+  --header-height: 4.5rem;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --header-height: 5.25rem;
+  }
+}
+
+/*
+ * The header starts transparent over the night band that opens every page,
+ * then gains a night backdrop as the page scrolls. Browsers without
+ * scroll-driven animations get the backdrop from the start.
+ */
+.site-header {
+  background-color: oklch(0.2 0.05 238 / 0.92);
+  backdrop-filter: blur(12px);
+}
+
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    background-color: transparent;
+    backdrop-filter: none;
+    animation: header-backdrop linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 12rem;
+  }
+}
+
+@keyframes header-backdrop {
+  from {
+    background-color: oklch(0.2 0.05 238 / 0);
+    box-shadow: none;
+    backdrop-filter: blur(0);
+  }
+  to {
+    background-color: oklch(0.2 0.05 238 / 0.9);
+    box-shadow: 0 1px 0 oklch(1 0 0 / 0.08);
+    backdrop-filter: blur(12px);
+  }
+}
+
+/*
+ * The one authored entrance: hero lines rise out of a mask, in sequence.
+ * Content is visible by default; the motion only runs when the visitor has
+ * not asked for reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 900ms var(--ease-out-expo) both;
+    animation-delay: calc(var(--rise-index, 0) * 90ms + 80ms);
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.6em);
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      clip-path: inset(0 0 -20% 0);
+    }
+  }
+
+  /* Lines that draw themselves as they scroll into view. */
+  @supports (animation-timeline: view()) {
+    .draw-on-view {
+      stroke-dasharray: var(--path-length, 1);
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+
+    .fade-on-view {
+      animation: fade-in linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 40%;
+    }
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: var(--path-length, 1);
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Horizontal rails: hide the scrollbar only where scroll-snap handles it. */
+.rail {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(1 0 0 / 0.3) transparent;
+}
