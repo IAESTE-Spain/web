@@ -1,0 +1,9 @@
+{
+  "extends": "@iaeste/tsconfig/react-library.json",
+  "compilerOptions": {
+    "paths": {
+      "@iaeste/ui/*": ["./src/*"]
+    }
+  },
+  "include": ["."]
+}
