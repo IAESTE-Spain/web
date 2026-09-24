@@ -3,14 +3,17 @@ import type { CSSProperties } from "react";
 /**
  * Brand values for email. Mail clients ignore stylesheets and custom fonts
  * unevenly, so everything is inline and the font is a system stack.
+ *
+ * Navy is the IAESTE logo colour; the neutrals come from iaeste.org. The
+ * brighter IAESTE blue (#1A84D7) is left out on purpose: white text on it
+ * falls below WCAG AA contrast at body sizes, so buttons and links use navy.
  */
 export const colors = {
-  navy: "#1B3F7F",
-  navyDark: "#132D5C",
-  ink: "#1F2937",
-  muted: "#6B7280",
-  line: "#E5E7EB",
-  canvas: "#F3F4F6",
+  navy: "#0B3D59",
+  ink: "#1A1A1A",
+  muted: "#666666",
+  line: "#E1E1E1",
+  canvas: "#F9F9F9",
   white: "#FFFFFF",
 } as const;
 
