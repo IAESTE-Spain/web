@@ -1,0 +1,49 @@
+{
+  "name": "@iaeste/cms",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm with-env next build",
+    "clean": "git clean -xdf .cache .next .turbo node_modules",
+    "dev": "pnpm with-env next dev --port 3001",
+    "format": "prettier --check . --ignore-path ../../.gitignore --ignore-path ../../.prettierignore",
+    "generate:importmap": "pnpm with-env payload generate:importmap",
+    "generate:types": "pnpm with-env payload generate:types",
+    "lint": "eslint --flag unstable_native_nodejs_ts_config",
+    "migrate": "pnpm with-env payload migrate",
+    "migrate:create": "pnpm with-env payload migrate:create",
+    "payload": "pnpm with-env payload",
+    "start": "pnpm with-env next start --port 3001",
+    "typecheck": "tsc --noEmit",
+    "typegen": "next typegen",
+    "with-env": "dotenv -e ../../.env --"
+  },
+  "dependencies": {
+    "@iaeste/env": "workspace:*",
+    "@payloadcms/db-postgres": "catalog:",
+    "@payloadcms/next": "catalog:",
+    "@payloadcms/richtext-lexical": "catalog:",
+    "@payloadcms/translations": "catalog:",
+    "@payloadcms/ui": "catalog:",
+    "graphql": "catalog:",
+    "next": "catalog:",
+    "payload": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "sharp": "catalog:"
+  },
+  "devDependencies": {
+    "@iaeste/eslint-config": "workspace:*",
+    "@iaeste/prettier-config": "workspace:*",
+    "@iaeste/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "dotenv-cli": "catalog:",
+    "eslint": "catalog:",
+    "prettier": "catalog:",
+    "typescript": "catalog:"
+  },
+  "prettier": "@iaeste/prettier-config"
+}
