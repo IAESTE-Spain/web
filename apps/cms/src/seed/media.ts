@@ -100,16 +100,18 @@ async function uploadImage(
   });
 }
 
-/** Uploads every seed image that is missing and returns all of them by key. */
+/**
+ * Uploads every seed image that is missing and returns all of them by key.
+ * One at a time: operations that share a `req` share its database
+ * connection, and running them in parallel makes Postgres reject the inserts.
+ */
 export async function seedMedia(
   payload: Payload,
   req: PayloadRequest,
 ): Promise<Record<ImageKey, Media>> {
-  const entries = await Promise.all(
-    (Object.entries(IMAGES) as [ImageKey, ImageSpec][]).map(
-      async ([key, spec]) =>
-        [key, await uploadImage(payload, req, spec)] as const,
-    ),
-  );
-  return Object.fromEntries(entries) as Record<ImageKey, Media>;
+  const media: Partial<Record<ImageKey, Media>> = {};
+  for (const [key, spec] of Object.entries(IMAGES) as [ImageKey, ImageSpec][]) {
+    media[key] = await uploadImage(payload, req, spec);
+  }
+  return media as Record<ImageKey, Media>;
 }
