@@ -57,7 +57,7 @@ export function leadInputFromFormData(
 ): Record<keyof LeadFormInput, unknown> {
   const optional = (name: string) => {
     const value = text(formData, name)?.trim();
-    return value ? value : undefined;
+    return value === "" ? undefined : value;
   };
   const city = text(formData, "city") ?? "";
   return {

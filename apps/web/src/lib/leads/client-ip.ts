@@ -12,5 +12,5 @@ export function clientIpFromHeaders(headers: Headers): string | undefined {
     if (last) return last;
   }
   const realIp = headers.get("x-real-ip")?.trim();
-  return realIp ? realIp : undefined;
+  return realIp === "" ? undefined : realIp;
 }

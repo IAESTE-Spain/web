@@ -155,9 +155,12 @@ function build({ detail, digits }: Variant): FeatureCollection {
   const regionsObject = ign.objects.autonomous_regions as GeometryObject<{
     name: string;
   }>;
-  const isGibraltar = (geometry: GeometryObject<{ name?: string }>) => {
-    const name: string = geometry.properties?.name ?? "";
-    return name.startsWith("Gibraltar");
+  const isGibraltar = (geometry: GeometryObject) => {
+    const properties: { name?: unknown } = geometry.properties ?? {};
+    return (
+      typeof properties.name === "string" &&
+      properties.name.startsWith("Gibraltar")
+    );
   };
   // Shared edges only: the coast comes from Natural Earth, and the edge with
   // Gibraltar is a national border, not a regional one.

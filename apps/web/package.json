@@ -8,6 +8,7 @@
     "clean": "git clean -xdf .cache .next .turbo node_modules",
     "dev": "pnpm with-env next dev --port 3000",
     "format": "prettier --check . --ignore-path ../../.gitignore --ignore-path ../../.prettierignore",
+    "generate:geo": "tsx scripts/generate-geo.ts",
     "lint": "eslint --flag unstable_native_nodejs_ts_config",
     "start": "pnpm with-env next start --port 3000",
     "test": "tsx --test \"src/**/*.test.ts\"",

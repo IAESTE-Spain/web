@@ -16,7 +16,7 @@ export function finderQuery(
     const trimmed = (Array.isArray(value) ? value[0] : value)
       ?.trim()
       .slice(0, 120);
-    return trimmed ? trimmed : undefined;
+    return trimmed === "" ? undefined : trimmed;
   };
   return { q: first(params.q), region: first(params.region) };
 }
