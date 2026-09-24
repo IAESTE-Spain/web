@@ -1,0 +1,41 @@
+{
+  "name": "@iaeste/eslint-config",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    "./base": "./base.ts",
+    "./react": "./react.ts",
+    "./nextjs": "./nextjs.ts"
+  },
+  "scripts": {
+    "clean": "git clean -xdf .cache .turbo node_modules",
+    "format": "prettier --check . --ignore-path ../../.gitignore --ignore-path ../../.prettierignore",
+    "lint": "eslint --flag unstable_native_nodejs_ts_config",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eslint/config-helpers": "0.7.0",
+    "@eslint/js": "9.39.5",
+    "@next/eslint-plugin-next": "16.3.6",
+    "eslint-plugin-import": "2.32.0",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-turbo": "2.11.3",
+    "globals": "17.12.0",
+    "typescript-eslint": "8.70.1"
+  },
+  "devDependencies": {
+    "@iaeste/prettier-config": "workspace:*",
+    "@iaeste/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "prettier": "catalog:",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "eslint": "^9.39.0",
+    "turbo": "^2.11.0"
+  },
+  "prettier": "@iaeste/prettier-config"
+}
