@@ -13,6 +13,8 @@ const SOURCE = {
   url: "https://iaeste.es/experiencias/",
 };
 
+const PHOTO_CREDIT = "IAESTE España";
+
 const fixtures: LocalizedDoc<Omit<Experience, "slug">>[] = [
   {
     id: "exp-irene",
@@ -23,6 +25,22 @@ const fixtures: LocalizedDoc<Omit<Experience, "slug">>[] = [
     person: "Irene Delgado",
     committeeSlug: "zaragoza",
     city: "Zaragoza",
+    photo: {
+      es: {
+        url: "/images/experience-irene.jpg",
+        alt: "Retrato de Irene Delgado, Secretaria Nacional de IAESTE España",
+        width: 600,
+        height: 507,
+        credit: PHOTO_CREDIT,
+      },
+      en: {
+        url: "/images/experience-irene.jpg",
+        alt: "Portrait of Irene Delgado, National Secretary of IAESTE Spain",
+        width: 600,
+        height: 507,
+        credit: PHOTO_CREDIT,
+      },
+    },
     publishedAt: "2024-12-01",
     updatedAt: "2026-09-24",
     source: SOURCE,
@@ -78,6 +96,22 @@ const fixtures: LocalizedDoc<Omit<Experience, "slug">>[] = [
     city: "Valencia",
     degree: "Ingeniería Industrial",
     homeUniversity: "Universitat Politècnica de València",
+    photo: {
+      es: {
+        url: "/images/experience-blanca.jpg",
+        alt: "Retrato de Blanca Marquina, Presidenta de IAESTE España",
+        width: 547,
+        height: 600,
+        credit: PHOTO_CREDIT,
+      },
+      en: {
+        url: "/images/experience-blanca.jpg",
+        alt: "Portrait of Blanca Marquina, President of IAESTE Spain",
+        width: 547,
+        height: 600,
+        credit: PHOTO_CREDIT,
+      },
+    },
     publishedAt: "2024-12-01",
     updatedAt: "2026-09-24",
     source: SOURCE,
@@ -135,6 +169,22 @@ const fixtures: LocalizedDoc<Omit<Experience, "slug">>[] = [
     committeeSlug: "valencia",
     city: "Valencia",
     homeUniversity: "Universitat Politècnica de València",
+    photo: {
+      es: {
+        url: "/images/experience-valencia-delegate.jpg",
+        alt: "Retrato del delegado de IAESTE en la Comunitat Valenciana",
+        width: 600,
+        height: 600,
+        credit: PHOTO_CREDIT,
+      },
+      en: {
+        url: "/images/experience-valencia-delegate.jpg",
+        alt: "Portrait of the IAESTE delegate for the Valencian Community",
+        width: 600,
+        height: 600,
+        credit: PHOTO_CREDIT,
+      },
+    },
     publishedAt: "2024-12-01",
     updatedAt: "2026-09-24",
     source: SOURCE,

@@ -8,6 +8,12 @@ export const pagesEn: Record<StaticPageKey, Draft> = {
   about: {
     title: "About IAESTE Spain",
     lead: "A non-profit student association and part of an international network founded in 1948.",
+    heroImage: {
+      url: "/images/placeholder-hero-3.jpg",
+      alt: "Decorative navy background with the IAESTE emblem",
+      width: 2400,
+      height: 1350,
+    },
     sections: [
       {
         id: "who",
@@ -32,6 +38,12 @@ export const pagesEn: Record<StaticPageKey, Draft> = {
             "Hundreds of student volunteers make it work: they welcome new arrivals, run events and marketing, talk to companies and handle the paperwork. It is real work, and a way to learn.",
           ),
         ),
+        image: {
+          url: "/images/placeholder-section-1.jpg",
+          alt: "Decorative illustration with the IAESTE emblem on a navy background",
+          width: 1200,
+          height: 800,
+        },
       },
       {
         id: "values",
@@ -50,6 +62,12 @@ export const pagesEn: Record<StaticPageKey, Draft> = {
   students: {
     title: "Internships abroad",
     lead: "Paid internships in your field, from 6 weeks to a year, at companies, labs and universities in other countries.",
+    heroImage: {
+      url: "/images/placeholder-hero-4.jpg",
+      alt: "Decorative navy background with the IAESTE emblem",
+      width: 2400,
+      height: 1350,
+    },
     cta: { label: "Find your committee", href: "/committees" },
     sections: [
       {
@@ -102,6 +120,12 @@ export const pagesEn: Record<StaticPageKey, Draft> = {
   companies: {
     title: "Technical talent from around the world",
     lead: "Host students from other countries as interns, with the profile you need and no management fee.",
+    heroImage: {
+      url: "/images/placeholder-hero-5.jpg",
+      alt: "Decorative navy background with the IAESTE emblem",
+      width: 2400,
+      height: 1350,
+    },
     cta: { label: "Email IAESTE", href: "mailto:office@iaeste.es" },
     sections: [
       {
@@ -143,6 +167,12 @@ export const pagesEn: Record<StaticPageKey, Draft> = {
   universities: {
     title: "Put your university on the map",
     lead: "As an IAESTE member centre, your students get access to technical internships worldwide.",
+    heroImage: {
+      url: "/images/placeholder-hero-5.jpg",
+      alt: "Decorative navy background with the IAESTE emblem",
+      width: 2400,
+      height: 1350,
+    },
     cta: { label: "Contact us", href: "/contact" },
     sections: [
       {
@@ -200,6 +230,12 @@ export const pagesEn: Record<StaticPageKey, Draft> = {
   "get-involved": {
     title: "Join the network",
     lead: "Join the committee at your university or start a new one. You learn by doing here, and make friends for life.",
+    heroImage: {
+      url: "/images/placeholder-hero-4.jpg",
+      alt: "Decorative navy background with the IAESTE emblem",
+      width: 2400,
+      height: 1350,
+    },
     sections: [
       {
         id: "join",
@@ -240,6 +276,12 @@ export const pagesEn: Record<StaticPageKey, Draft> = {
   privacy: {
     title: "Privacy",
     lead: "How IAESTE Spain handles personal data.",
+    heroImage: {
+      url: "/images/placeholder-hero-3.jpg",
+      alt: "Decorative navy background with the IAESTE emblem",
+      width: 2400,
+      height: 1350,
+    },
     sections: [
       {
         id: "controller",

@@ -18,6 +18,20 @@ const fixtures: LocalizedDoc<Omit<EventItem, "slug">>[] = [
     place: { es: "Lugar por confirmar", en: "Venue to be confirmed" },
     city: "Valencia",
     updatedAt: "2026-09-24",
+    cover: {
+      es: {
+        url: "/images/placeholder-card-3.jpg",
+        alt: "Fondo decorativo azul marino con el emblema de IAESTE",
+        width: 1200,
+        height: 750,
+      },
+      en: {
+        url: "/images/placeholder-card-3.jpg",
+        alt: "Decorative navy background with the IAESTE emblem",
+        width: 1200,
+        height: 750,
+      },
+    },
     title: {
       es: "Ejemplo: sesión informativa sobre prácticas",
       en: "Example: internship information session",
@@ -46,6 +60,20 @@ const fixtures: LocalizedDoc<Omit<EventItem, "slug">>[] = [
     place: { es: "En línea", en: "Online" },
     online: true,
     updatedAt: "2026-09-24",
+    cover: {
+      es: {
+        url: "/images/placeholder-card-4.jpg",
+        alt: "Fondo decorativo azul marino con el emblema de IAESTE",
+        width: 1200,
+        height: 750,
+      },
+      en: {
+        url: "/images/placeholder-card-4.jpg",
+        alt: "Decorative navy background with the IAESTE emblem",
+        width: 1200,
+        height: 750,
+      },
+    },
     title: {
       es: "Ejemplo: charla en línea",
       en: "Example: online talk",
