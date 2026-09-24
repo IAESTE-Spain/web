@@ -1,0 +1,33 @@
+import { createEnv } from "@t3-oss/env-nextjs";
+import { z } from "zod";
+
+import { nodeEnv, secret, skipValidation } from "./shared";
+
+/** Configuration for `apps/web`. */
+export const env = createEnv({
+  shared: {
+    NODE_ENV: nodeEnv,
+  },
+  server: {
+    /** Canonical public origin, e.g. https://iaeste.es. Used as `metadataBase`. */
+    WEB_PUBLIC_URL: z.url(),
+    /** CMS origin on the internal network, for server-side content fetches. */
+    CMS_INTERNAL_URL: z.url(),
+    /** Public CMS origin, for media URLs sent to the browser. */
+    CMS_PUBLIC_URL: z.url(),
+    /** Shared secret the CMS sends to `/api/revalidate`. */
+    WEB_REVALIDATE_SECRET: secret,
+    /** Shared secret that signs draft-preview links. */
+    CMS_PREVIEW_SECRET: secret,
+  },
+  client: {
+    /** Public API origin the browser posts forms to. */
+    NEXT_PUBLIC_API_URL: z.url(),
+  },
+  experimental__runtimeEnv: {
+    NODE_ENV: process.env.NODE_ENV,
+    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
+  },
+  emptyStringAsUndefined: true,
+  skipValidation,
+});
