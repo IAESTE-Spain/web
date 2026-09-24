@@ -1,0 +1,170 @@
+/**
+ * Resolves a route to the facts every consumer needs about a page: title,
+ * description, a short label for social cards, its image, when it changed and
+ * where its translations live. Metadata, Open Graph images, markdown and
+ * `llms.txt` all read from here, so they never disagree.
+ */
+import type { Locale } from "@iaeste/validators/locale";
+import { locales } from "@iaeste/validators/locale";
+
+import type { AppPathname } from "@/i18n/routing";
+import type { Media, StaticPageKey } from "@/lib/content";
+import type { RouteMatch, RouteParams } from "@/lib/routes";
+import { content } from "@/lib/content";
+import { localizedPath } from "@/lib/routes";
+
+export type PageKind = "home" | "page" | "experience" | "post" | "event";
+
+export interface ResolvedPage {
+  kind: PageKind;
+  match: RouteMatch;
+  /** Public path in this locale, e.g. `/es/experiencias/ana`. */
+  path: string;
+  /** Public path per locale, only for locales where the page exists. */
+  alternates: Partial<Record<Locale, string>>;
+  title: string;
+  description: string;
+  /** Short label above the title on social cards, e.g. the section name. */
+  eyebrow: string;
+  image?: Media;
+  updatedAt: string;
+  publishedAt?: string;
+}
+
+const SITE_LABEL: Record<Locale, string> = {
+  es: "IAESTE España",
+  en: "IAESTE Spain",
+};
+
+/** Internal route → key of the fixed page that owns its copy. */
+const STATIC_KEYS: Partial<Record<AppPathname, StaticPageKey>> = {
+  "/about": "about",
+  "/students": "students",
+  "/companies": "companies",
+  "/universities": "universities",
+  "/experiences": "experiences",
+  "/blog": "blog",
+  "/events": "events",
+  "/committees": "committees",
+  "/get-involved": "get-involved",
+  "/contact": "contact",
+  "/faq": "faq",
+  "/privacy": "privacy",
+};
+
+function everyLocale(route: AppPathname, params: RouteParams = {}) {
+  return Object.fromEntries(
+    locales.map((locale) => [locale, localizedPath(locale, route, params)]),
+  ) as Record<Locale, string>;
+}
+
+function slugAlternates(
+  route: AppPathname,
+  slugs: Record<Locale, string>,
+): Partial<Record<Locale, string>> {
+  return Object.fromEntries(
+    locales.map((locale) => [
+      locale,
+      localizedPath(locale, route, { slug: slugs[locale] }),
+    ]),
+  );
+}
+
+export async function resolvePage(
+  match: RouteMatch,
+): Promise<ResolvedPage | null> {
+  const { locale, route, params } = match;
+  const base = { match, path: localizedPath(locale, route, params) };
+
+  if (route === "/") {
+    const home = await content.getHomePage(locale);
+    return {
+      ...base,
+      kind: "home",
+      alternates: everyLocale(route),
+      title: home.seo?.title ?? home.hero.title,
+      description: home.seo?.description ?? home.hero.lead,
+      eyebrow: SITE_LABEL[locale],
+      image: home.seo?.image ?? home.hero.image,
+      updatedAt: home.updatedAt,
+    };
+  }
+
+  const staticKey = STATIC_KEYS[route];
+  if (staticKey) {
+    const page = await content.getStaticPage(staticKey, locale);
+    return {
+      ...base,
+      kind: "page",
+      alternates: everyLocale(route),
+      title: page.seo?.title ?? page.title,
+      description: page.seo?.description ?? page.lead,
+      eyebrow: SITE_LABEL[locale],
+      image: page.seo?.image ?? page.heroImage,
+      updatedAt: page.updatedAt,
+    };
+  }
+
+  const slug = params.slug;
+  if (!slug) return null;
+
+  if (route === "/experiences/[slug]") {
+    const [doc, section] = await Promise.all([
+      content.getExperience(locale, slug),
+      content.getStaticPage("experiences", locale),
+    ]);
+    if (!doc) return null;
+    return {
+      ...base,
+      kind: "experience",
+      alternates: slugAlternates(route, doc.slugs),
+      title: doc.seo?.title ?? doc.title,
+      description: doc.seo?.description ?? doc.excerpt,
+      eyebrow: [section.title, doc.country ?? doc.city]
+        .filter(Boolean)
+        .join(" · "),
+      image: doc.seo?.image ?? doc.photo,
+      updatedAt: doc.updatedAt,
+      publishedAt: doc.publishedAt,
+    };
+  }
+
+  if (route === "/blog/[slug]") {
+    const [doc, section] = await Promise.all([
+      content.getPost(locale, slug),
+      content.getStaticPage("blog", locale),
+    ]);
+    if (!doc) return null;
+    return {
+      ...base,
+      kind: "post",
+      alternates: slugAlternates(route, doc.slugs),
+      title: doc.seo?.title ?? doc.title,
+      description: doc.seo?.description ?? doc.excerpt,
+      eyebrow: section.title,
+      image: doc.seo?.image ?? doc.cover,
+      updatedAt: doc.updatedAt,
+      publishedAt: doc.publishedAt,
+    };
+  }
+
+  if (route === "/events/[slug]") {
+    const [doc, section] = await Promise.all([
+      content.getEvent(locale, slug),
+      content.getStaticPage("events", locale),
+    ]);
+    if (!doc) return null;
+    return {
+      ...base,
+      kind: "event",
+      alternates: slugAlternates(route, doc.slugs),
+      title: doc.seo?.title ?? doc.title,
+      description: doc.seo?.description ?? doc.excerpt,
+      eyebrow: section.title,
+      image: doc.seo?.image ?? doc.cover,
+      updatedAt: doc.updatedAt,
+    };
+  }
+
+  return null;
+}
