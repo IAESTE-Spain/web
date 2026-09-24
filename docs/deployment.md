@@ -250,6 +250,7 @@ Add these repository variables:
 
 | Variable | Value |
 | --- | --- |
+| `DEPLOY_ENABLED` | `true` to build and deploy on every push to `main`; while unset, pushes deploy nothing (manual rollbacks still run) |
 | `NEXT_PUBLIC_API_URL` | public API origin, e.g. `https://api.iaeste.es` |
 | `COOLIFY_API_HEALTH_URL` | public API health URL, e.g. `https://api.iaeste.es/health` |
 | `COOLIFY_CMS_HEALTH_URL` | public CMS health URL, e.g. `https://cms.iaeste.es/api/health` |
