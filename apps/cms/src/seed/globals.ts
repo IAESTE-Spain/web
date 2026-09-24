@@ -1,6 +1,8 @@
 import type { Payload, PayloadRequest } from "payload";
 
-import type { Config } from "../payload-types";
+import type { Config, Media } from "../payload-types";
+import type { ImageKey } from "./media";
+import { seedMedia } from "./media";
 
 /** Pages with a hero. Legal texts have none and are written from scratch. */
 type PageSlug = Exclude<keyof Config["globals"], "site-settings" | "legal">;
@@ -47,18 +49,47 @@ const heroes: Record<PageSlug, { heading: string; subheading?: string }> = {
   },
 };
 
-/** Other slots a page needs before it can be published. */
-const extras: Partial<Record<PageSlug, Record<string, unknown>>> = {
-  home: {
-    audiences: {
-      students: { title: "Estudiantes" },
-      companies: { title: "Empresas" },
-      universities: { title: "Universidades" },
-    },
-  },
+/** Which generated placeholder backs each page's hero. Contact has none. */
+const HERO_IMAGE_KEY: Partial<
+  Record<
+    PageSlug,
+    | "heroHome"
+    | "heroAbout"
+    | "heroStudentsOrJoin"
+    | "heroCompaniesOrUniversities"
+  >
+> = {
+  home: "heroHome",
+  about: "heroAbout",
+  students: "heroStudentsOrJoin",
+  join: "heroStudentsOrJoin",
+  companies: "heroCompaniesOrUniversities",
+  universities: "heroCompaniesOrUniversities",
 };
 
+/** Other slots a page needs before it can be published. */
+function buildExtras(
+  media: Record<ImageKey, Media>,
+): Partial<Record<PageSlug, Record<string, unknown>>> {
+  return {
+    home: {
+      audiences: {
+        students: { title: "Estudiantes", image: media.cardPost.id },
+        companies: { title: "Empresas", image: media.cardEvent.id },
+        universities: { title: "Universidades", image: media.cardExample.id },
+      },
+      cta: { image: media.heroCta.id },
+    },
+    about: {
+      whoWeAre: { image: media.section.id },
+    },
+  };
+}
+
 export async function seedGlobals(payload: Payload, req: PayloadRequest) {
+  const media = await seedMedia(payload, req);
+  const extras = buildExtras(media);
+
   for (const [slug, hero] of Object.entries(heroes) as [
     PageSlug,
     (typeof heroes)[PageSlug],
@@ -71,10 +102,15 @@ export async function seedGlobals(payload: Payload, req: PayloadRequest) {
       continue;
     }
 
+    const imageKey = HERO_IMAGE_KEY[slug];
+    const heroWithImage = imageKey
+      ? { ...hero, image: media[imageKey].id }
+      : hero;
+
     await payload.updateGlobal({
       slug,
       req,
-      data: { _status: "published", hero, ...extras[slug] },
+      data: { _status: "published", hero: heroWithImage, ...extras[slug] },
     });
     payload.logger.info(`Seed: página «${slug}» creada`);
   }

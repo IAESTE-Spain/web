@@ -16,6 +16,20 @@ const fixtures: LocalizedDoc<Omit<Post, "slug">>[] = [
     publishedAt: "2026-09-01",
     updatedAt: "2026-09-24",
     tags: { es: ["Estudiantes", "Programa"], en: ["Students", "Programme"] },
+    cover: {
+      es: {
+        url: "/images/placeholder-card-1.jpg",
+        alt: "Fondo decorativo azul marino con el emblema de IAESTE",
+        width: 1200,
+        height: 750,
+      },
+      en: {
+        url: "/images/placeholder-card-1.jpg",
+        alt: "Decorative navy background with the IAESTE emblem",
+        width: 1200,
+        height: 750,
+      },
+    },
     title: {
       es: "Cómo funciona el intercambio de prácticas de IAESTE",
       en: "How the IAESTE internship exchange works",
@@ -84,6 +98,20 @@ const fixtures: LocalizedDoc<Omit<Post, "slug">>[] = [
     publishedAt: "2026-08-15",
     updatedAt: "2026-09-24",
     tags: { es: ["Comités"], en: ["Committees"] },
+    cover: {
+      es: {
+        url: "/images/placeholder-card-2.jpg",
+        alt: "Fondo decorativo azul marino con el emblema de IAESTE",
+        width: 1200,
+        height: 750,
+      },
+      en: {
+        url: "/images/placeholder-card-2.jpg",
+        alt: "Decorative navy background with the IAESTE emblem",
+        width: 1200,
+        height: 750,
+      },
+    },
     title: {
       es: "Qué es un comité local y qué hace",
       en: "What a local committee is and what it does",

@@ -119,6 +119,12 @@ const home: Localized<Omit<HomePage, "facts">> = {
     hero: {
       title: "Prácticas en el extranjero, con toda una red detrás",
       lead: "IAESTE España es una red de estudiantes voluntarios en universidades de todo el país. Conseguimos prácticas técnicas remuneradas fuera de España para estudiantes de ingeniería, ciencias y arquitectura.",
+      image: {
+        url: "/images/placeholder-hero-1.jpg",
+        alt: "Fondo decorativo azul marino con el emblema de IAESTE",
+        width: 2400,
+        height: 1500,
+      },
       primary: { label: "Quiero irme de prácticas", href: "/students" },
       secondary: { label: "Encuentra tu comité", href: "/committees" },
     },
@@ -188,6 +194,12 @@ const home: Localized<Omit<HomePage, "facts">> = {
     cta: {
       title: "Empieza por tu comité",
       lead: "Cuéntanos tu ciudad, tu universidad y lo que estudias, y te decimos cómo participar.",
+      image: {
+        url: "/images/placeholder-hero-2.jpg",
+        alt: "Fondo decorativo azul marino con el emblema de IAESTE",
+        width: 2400,
+        height: 1500,
+      },
       primary: { label: "Quiero información", href: "/students#info" },
       secondary: { label: "Escríbenos", href: "/contact" },
     },
@@ -197,6 +209,12 @@ const home: Localized<Omit<HomePage, "facts">> = {
     hero: {
       title: "Internships abroad, with a whole network behind you",
       lead: "IAESTE Spain is a network of student volunteers at universities across the country. We find paid technical internships outside Spain for students of engineering, science and architecture.",
+      image: {
+        url: "/images/placeholder-hero-1.jpg",
+        alt: "Decorative navy background with the IAESTE emblem",
+        width: 2400,
+        height: 1500,
+      },
       primary: { label: "I want to go abroad", href: "/students" },
       secondary: { label: "Find your committee", href: "/committees" },
     },
@@ -266,6 +284,12 @@ const home: Localized<Omit<HomePage, "facts">> = {
     cta: {
       title: "Start with your committee",
       lead: "Tell us your city, your university and what you study, and we will tell you how to take part.",
+      image: {
+        url: "/images/placeholder-hero-2.jpg",
+        alt: "Decorative navy background with the IAESTE emblem",
+        width: 2400,
+        height: 1500,
+      },
       primary: { label: "Get information", href: "/students#info" },
       secondary: { label: "Write to us", href: "/contact" },
     },

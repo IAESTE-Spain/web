@@ -1,47 +1,10 @@
 import type { Payload, PayloadRequest } from "payload";
-import sharp from "sharp";
 
+import { seedMedia } from "./media";
 import { paragraphs } from "./rich-text";
 
 const EXAMPLE_NOTE =
   "Contenido de ejemplo para desarrollo. No describe hechos reales.";
-
-/** A plain navy placeholder image, generated so the seed needs no files. */
-async function placeholderImage(payload: Payload, req: PayloadRequest) {
-  const existing = await payload.find({
-    collection: "media",
-    where: { filename: { equals: "ejemplo.jpg" } },
-    limit: 1,
-    req,
-  });
-  if (existing.docs[0]) return existing.docs[0];
-
-  const data = await sharp({
-    create: {
-      width: 1600,
-      height: 900,
-      channels: 3,
-      background: { r: 27, g: 48, b: 104 },
-    },
-  })
-    .jpeg({ quality: 80 })
-    .toBuffer();
-
-  return payload.create({
-    collection: "media",
-    req,
-    data: {
-      alt: "Imagen de ejemplo: un rectángulo azul marino",
-      credit: "Generada por el script de datos de ejemplo",
-    },
-    file: {
-      data,
-      mimetype: "image/jpeg",
-      name: "ejemplo.jpg",
-      size: data.length,
-    },
-  });
-}
 
 async function exists(
   payload: Payload,
@@ -66,7 +29,7 @@ async function exists(
  * it is not a real person's story, so it is never marked as consented.
  */
 export async function seedExamples(payload: Payload, req: PayloadRequest) {
-  const image = await placeholderImage(payload, req);
+  const media = await seedMedia(payload, req);
 
   const postTitle = "Ejemplo: noticia de prueba";
   if (!(await exists(payload, req, "posts", "title", postTitle))) {
@@ -77,7 +40,7 @@ export async function seedExamples(payload: Payload, req: PayloadRequest) {
         _status: "published",
         title: postTitle,
         excerpt: EXAMPLE_NOTE,
-        cover: image.id,
+        cover: media.cardPost.id,
         body: paragraphs(EXAMPLE_NOTE, "Segundo párrafo de ejemplo."),
       },
     });
@@ -96,7 +59,7 @@ export async function seedExamples(payload: Payload, req: PayloadRequest) {
         degree: "Estudios de ejemplo",
         country: "DE",
         quote: EXAMPLE_NOTE,
-        photo: image.id,
+        photo: media.cardExample.id,
         body: paragraphs(EXAMPLE_NOTE),
       },
     });
@@ -116,6 +79,7 @@ export async function seedExamples(payload: Payload, req: PayloadRequest) {
         startsAt: startsAt.toISOString(),
         excerpt: EXAMPLE_NOTE,
         location: { online: true },
+        cover: media.cardEvent.id,
         body: paragraphs(EXAMPLE_NOTE),
       },
     });
@@ -139,7 +103,11 @@ export async function seedExamples(payload: Payload, req: PayloadRequest) {
     await payload.create({
       collection: "team",
       req,
-      data: { name: memberName, role: "Cargo de ejemplo" },
+      data: {
+        name: memberName,
+        role: "Cargo de ejemplo",
+        photo: media.cardExample.id,
+      },
     });
   }
 

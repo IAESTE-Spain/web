@@ -8,6 +8,12 @@ export const pagesEs: Record<GlobalPageKey, Draft> = {
   about: {
     title: "Sobre IAESTE España",
     lead: "Una asociación de estudiantes, sin ánimo de lucro, que forma parte de una red internacional nacida en 1948.",
+    heroImage: {
+      url: "/images/placeholder-hero-3.jpg",
+      alt: "Fondo decorativo azul marino con el emblema de IAESTE",
+      width: 2400,
+      height: 1350,
+    },
     sections: [
       {
         id: "who",
@@ -32,6 +38,12 @@ export const pagesEs: Record<GlobalPageKey, Draft> = {
             "Todo lo mueven cientos de estudiantes voluntarios: reciben a quienes llegan, organizan eventos, hacen marketing, hablan con empresas y se ocupan de los trámites. Es trabajo real, y también una forma de aprender.",
           ),
         ),
+        image: {
+          url: "/images/placeholder-section-1.jpg",
+          alt: "Ilustración decorativa con el emblema de IAESTE sobre fondo azul",
+          width: 1200,
+          height: 800,
+        },
       },
       {
         id: "values",
@@ -50,6 +62,12 @@ export const pagesEs: Record<GlobalPageKey, Draft> = {
   students: {
     title: "Prácticas en el extranjero",
     lead: "Prácticas remuneradas en tu campo, de 6 semanas a un año, en empresas, laboratorios y universidades de otros países.",
+    heroImage: {
+      url: "/images/placeholder-hero-4.jpg",
+      alt: "Fondo decorativo azul marino con el emblema de IAESTE",
+      width: 2400,
+      height: 1350,
+    },
     cta: { label: "Encuentra tu comité", href: "/committees" },
     sections: [
       {
@@ -102,6 +120,12 @@ export const pagesEs: Record<GlobalPageKey, Draft> = {
   companies: {
     title: "Talento técnico de todo el mundo",
     lead: "Acoge a estudiantes de otros países en prácticas, con el perfil que necesitas y sin coste de gestión.",
+    heroImage: {
+      url: "/images/placeholder-hero-5.jpg",
+      alt: "Fondo decorativo azul marino con el emblema de IAESTE",
+      width: 2400,
+      height: 1350,
+    },
     cta: { label: "Escribir a IAESTE", href: "mailto:office@iaeste.es" },
     sections: [
       {
@@ -143,6 +167,12 @@ export const pagesEs: Record<GlobalPageKey, Draft> = {
   universities: {
     title: "Tu universidad, en la red",
     lead: "Como centro miembro de IAESTE, tus estudiantes acceden a prácticas técnicas en todo el mundo.",
+    heroImage: {
+      url: "/images/placeholder-hero-5.jpg",
+      alt: "Fondo decorativo azul marino con el emblema de IAESTE",
+      width: 2400,
+      height: 1350,
+    },
     cta: { label: "Contactar", href: "/contact" },
     sections: [
       {
@@ -179,6 +209,12 @@ export const pagesEs: Record<GlobalPageKey, Draft> = {
   "get-involved": {
     title: "Únete a la red",
     lead: "Entra en el comité de tu universidad o funda uno nuevo. Aquí se aprende haciendo, y se hacen amigos para siempre.",
+    heroImage: {
+      url: "/images/placeholder-hero-4.jpg",
+      alt: "Fondo decorativo azul marino con el emblema de IAESTE",
+      width: 2400,
+      height: 1350,
+    },
     sections: [
       {
         id: "join",
@@ -214,6 +250,12 @@ export const pagesEs: Record<GlobalPageKey, Draft> = {
   privacy: {
     title: "Privacidad",
     lead: "Cómo trata IAESTE España los datos personales.",
+    heroImage: {
+      url: "/images/placeholder-hero-3.jpg",
+      alt: "Fondo decorativo azul marino con el emblema de IAESTE",
+      width: 2400,
+      height: 1350,
+    },
     sections: [
       {
         id: "controller",
