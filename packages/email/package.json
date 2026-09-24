@@ -1,0 +1,35 @@
+{
+  "name": "@iaeste/email",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing.ts"
+  },
+  "scripts": {
+    "clean": "git clean -xdf .cache .turbo node_modules",
+    "format": "prettier --check . --ignore-path ../../.gitignore --ignore-path ../../.prettierignore",
+    "lint": "eslint --flag unstable_native_nodejs_ts_config",
+    "test": "tsx --test \"src/**/*.test.{ts,tsx}\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@iaeste/validators": "workspace:*",
+    "@react-email/components": "catalog:",
+    "react": "catalog:",
+    "resend": "catalog:"
+  },
+  "devDependencies": {
+    "@iaeste/eslint-config": "workspace:*",
+    "@iaeste/prettier-config": "workspace:*",
+    "@iaeste/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "eslint": "catalog:",
+    "prettier": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
+  },
+  "prettier": "@iaeste/prettier-config"
+}

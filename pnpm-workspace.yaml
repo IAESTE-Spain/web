@@ -43,6 +43,10 @@ catalog:
   "@t3-oss/env-core": 0.13.11
   "@t3-oss/env-nextjs": 0.13.11
 
+  # Email
+  resend: 6.28.1
+  "@react-email/components": 1.0.12
+
   # Styling
   tailwindcss: 4.3.3
   "@tailwindcss/postcss": 4.3.3
