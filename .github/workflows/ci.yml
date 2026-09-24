@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  TURBO_TELEMETRY_DISABLED: 1
+  FORCE_COLOR: 1
+
+jobs:
+  format:
+    name: Format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm format:check
+
+  verify:
+    name: Lint, types, tests, build
+    runs-on: ubuntu-latest
+    steps:
+      # Full history so `--affected` can diff against the base branch.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Restore Turborepo cache
+        uses: actions/cache@v6
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            turbo-${{ runner.os }}-
+
+      # The example values are complete and non-secret, which is all the
+      # builds need. Nothing here talks to a database.
+      - name: Create .env
+        run: cp .env.example .env
+
+      # Pull requests check only what the change can affect. Pushes to main
+      # check everything, so main is always verified as a whole.
+      - name: Select scope
+        id: scope
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "args=--affected" >> "$GITHUB_OUTPUT"
+          else
+            echo "args=" >> "$GITHUB_OUTPUT"
+          fi
+
+      # ESLint warnings (such as the soft file-length limit) are printed but
+      # do not fail the job; errors do.
+      - name: Lint, typecheck, test, build
+        run: pnpm turbo run lint typecheck test build ${{ steps.scope.outputs.args }} --continue
+        env:
+          TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha }}
+
+      # Payload's types and admin import map are generated from the config and
+      # committed. A diff here means someone changed the config without
+      # regenerating them.
+      - name: Payload generated files are current
+        run: |
+          pnpm --filter @iaeste/cms generate:types
+          pnpm --filter @iaeste/cms generate:importmap
+          git diff --exit-code -- apps/cms/src/payload-types.ts "apps/cms/src/app/(payload)/admin/importMap.js"
