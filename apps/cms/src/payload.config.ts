@@ -1,15 +1,30 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { postgresAdapter } from "@payloadcms/db-postgres";
-import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { es } from "@payloadcms/translations/languages/es";
 import { buildConfig } from "payload";
 import sharp from "sharp";
 
 import { env } from "@iaeste/env/cms";
 
+import { customViews, navLinks } from "./admin/views";
+import { Committees } from "./collections/Committees";
+import { Events } from "./collections/Events";
+import { Experiences } from "./collections/Experiences";
+import { Faq } from "./collections/Faq";
 import { Media } from "./collections/Media";
+import { Posts } from "./collections/Posts";
+import { Tags } from "./collections/Tags";
+import { Team } from "./collections/Team";
 import { Users } from "./collections/Users";
+import { About } from "./globals/About";
+import { Companies, Students, Universities } from "./globals/audience-pages";
+import { Contact } from "./globals/Contact";
+import { Home } from "./globals/Home";
+import { Join } from "./globals/Join";
+import { Legal } from "./globals/Legal";
+import { SiteSettings } from "./globals/SiteSettings";
+import { richTextEditor } from "./lib/lexical";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -21,10 +36,48 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: dirname },
     meta: { titleSuffix: " · IAESTE Spain" },
+    dateFormat: "d 'de' MMMM 'de' yyyy, HH:mm",
+    components: {
+      graphics: {
+        Logo: "/components/Logo#Logo",
+        Icon: "/components/Icon#Icon",
+      },
+      views: customViews,
+      afterNavLinks: navLinks,
+    },
+    livePreview: {
+      breakpoints: [
+        { name: "mobile", label: "Móvil", width: 390, height: 844 },
+        { name: "tablet", label: "Tableta", width: 820, height: 1180 },
+        { name: "desktop", label: "Escritorio", width: 1440, height: 900 },
+      ],
+    },
   },
 
-  collections: [Users, Media],
-  editor: lexicalEditor(),
+  // Navigation groups follow this order: collections first, then globals.
+  collections: [
+    Posts,
+    Experiences,
+    Events,
+    Faq,
+    Team,
+    Tags,
+    Media,
+    Committees,
+    Users,
+  ],
+  globals: [
+    Home,
+    About,
+    Students,
+    Companies,
+    Universities,
+    Join,
+    Contact,
+    Legal,
+    SiteSettings,
+  ],
+  editor: richTextEditor,
 
   db: postgresAdapter({
     pool: { connectionString: env.CMS_DATABASE_URL },
@@ -47,6 +100,15 @@ export default buildConfig({
   i18n: {
     supportedLanguages: { es },
     fallbackLanguage: "es",
+  },
+
+  // Scheduled publishing queues a job; this runs due jobs every minute in
+  // the long-lived server process.
+  jobs: {
+    autoRun: [{ cron: "* * * * *", queue: "default" }],
+    access: {
+      run: ({ req }) => Boolean(req.user),
+    },
   },
 
   cors: [env.CMS_PUBLIC_URL, env.WEB_PUBLIC_URL],
