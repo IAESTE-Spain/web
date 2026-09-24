@@ -189,6 +189,97 @@ describe("lexicalToBlocks", () => {
     ]);
   });
 
+  it("clamps deeper headings to h4 and reads ordered lists from the tag", () => {
+    const blocks = lexicalToBlocks(
+      doc(
+        { type: "heading", tag: "h6", children: [text(" Six ")] },
+        {
+          type: "list",
+          tag: "ol",
+          children: [
+            { type: "listitem", children: [text("  ")] },
+            { type: "listitem", children: [text("Only")] },
+          ],
+        },
+        { type: "list", listType: "bullet", children: [] },
+      ),
+      ORIGIN,
+    );
+    assert.deepEqual(blocks, [
+      { type: "heading", level: 4, text: "Six" },
+      {
+        type: "list",
+        ordered: true,
+        items: [[{ type: "text", text: "Only" }]],
+      },
+    ]);
+  });
+
+  it("keeps the text of links without a URL and of unknown inline nodes", () => {
+    const blocks = lexicalToBlocks(
+      doc({
+        type: "paragraph",
+        children: [
+          { type: "link", fields: {}, children: [text("no link", 1)] },
+          { type: "mention", text: " @iaeste" },
+          { type: "tab", text: "\t" },
+        ],
+      }),
+      ORIGIN,
+    );
+    assert.deepEqual(blocks, [
+      {
+        type: "paragraph",
+        children: [
+          { type: "text", text: "no link", bold: true },
+          { type: "text", text: " @iaeste" },
+          { type: "text", text: "\t" },
+        ],
+      },
+    ]);
+  });
+
+  it("maps images without a caption and ignores other upload collections", () => {
+    const blocks = lexicalToBlocks(
+      doc(
+        {
+          type: "upload",
+          relationTo: "media",
+          value: {
+            id: 5,
+            alt: "Logo",
+            url: "/api/media/file/logo.png",
+            width: 400,
+            height: 200,
+          },
+        },
+        {
+          type: "upload",
+          relationTo: "documents",
+          value: {
+            id: 6,
+            alt: "PDF",
+            url: "/api/documents/file/a.pdf",
+            width: 1,
+            height: 1,
+          },
+        },
+      ),
+      ORIGIN,
+    );
+    assert.deepEqual(blocks, [
+      {
+        type: "image",
+        image: {
+          url: `${ORIGIN}/api/media/file/logo.png`,
+          width: 400,
+          height: 200,
+          alt: "Logo",
+        },
+      },
+    ]);
+  });
+
   it("returns no blocks for empty or missing documents", () => {
     assert.deepEqual(lexicalToBlocks(null, ORIGIN), []);
     assert.deepEqual(lexicalToBlocks({ root: null }, ORIGIN), []);

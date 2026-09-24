@@ -10,6 +10,7 @@ import {
   mapFaq,
   mapPost,
   mapSlugs,
+  mapTeamMember,
 } from "./collections";
 
 const es: MapContext = { locale: "es", mediaOrigin: "https://cms.test" };
@@ -164,6 +165,46 @@ describe("mapFaq", () => {
     assert.equal(
       mapFaq({ id: 1, question: "¿Qué?", category: "otra" }, es),
       null,
+    );
+  });
+});
+
+describe("mapTeamMember", () => {
+  it("needs a name and leaves out empty optional fields", () => {
+    assert.equal(mapTeamMember({ id: 1, name: " " }, es), null);
+    assert.deepEqual(
+      mapTeamMember({ id: 2, name: "Ana", role: null, linkedin: "" }, es),
+      { id: "2", name: "Ana", role: "" },
+    );
+    assert.deepEqual(
+      mapTeamMember(
+        {
+          id: 3,
+          name: "Luis",
+          role: "Presidente",
+          linkedin: "https://linkedin.com/in/luis",
+          photo: {
+            id: 9,
+            alt: "Luis",
+            url: "/api/media/file/luis.jpg",
+            width: 600,
+            height: 600,
+          },
+        },
+        es,
+      ),
+      {
+        id: "3",
+        name: "Luis",
+        role: "Presidente",
+        photo: {
+          url: "https://cms.test/api/media/file/luis.jpg",
+          width: 600,
+          height: 600,
+          alt: "Luis",
+        },
+        linkedin: "https://linkedin.com/in/luis",
+      },
     );
   });
 });
