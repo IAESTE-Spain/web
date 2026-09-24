@@ -10,7 +10,7 @@ import { RichText } from "@/components/content/rich-text";
 import { initials, Photo } from "@/components/media/photo";
 import { NightBand } from "@/components/sections/night-band";
 import { Link } from "@/i18n/navigation";
-import { content } from "@/lib/content";
+import { content, prerenderAtBuild } from "@/lib/content";
 import { loadDetail } from "@/lib/detail";
 import { localizedPath } from "@/lib/routes";
 import { articleJsonLd, JsonLd } from "@/lib/seo/json-ld";
@@ -21,6 +21,8 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
+  // With the CMS, documents render on first request (see `prerenderAtBuild`).
+  if (!prerenderAtBuild()) return [];
   const lists = await Promise.all(
     locales.map(async (locale) =>
       (await content.listExperiences(locale)).map((doc) => ({
@@ -98,7 +100,11 @@ export default async function ExperiencePage({ params }: PageProps) {
             </h1>
             <p className="rise text-lead mt-6 text-white/85">
               <span className="font-bold text-white">{doc.person}</span>
-              <span className="block text-white/70">{doc.role}</span>
+              {(doc.role ?? doc.degree) ? (
+                <span className="block text-white/70">
+                  {doc.role ?? doc.degree}
+                </span>
+              ) : null}
             </p>
           </div>
           <div className="relative aspect-[4/5] w-full max-w-sm overflow-hidden rounded-lg md:justify-self-end">

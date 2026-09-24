@@ -87,7 +87,7 @@ export default async function CommitteesPage({
       <LeadSection
         title={t("Finder.formTitle")}
         lead={t("Finder.formLead")}
-        image={home.cta.image}
+        image={home.cta?.image}
         committees={committees}
         initialCity={city?.slice(0, 120)}
         locale={locale}

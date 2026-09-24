@@ -73,7 +73,8 @@
     "website": "Website",
     "address": "Address",
     "sampleContent": "Sample content",
-    "hostOrganisation": "Host organisation"
+    "hostOrganisation": "Host organisation",
+    "team": "Team"
   },
   "Home": {
     "sourcesNote": "Sources:",
@@ -85,6 +86,7 @@
     "legendCity": "Other university cities",
     "networkMapLabel": "Map of Spain showing IAESTE local committees and other university cities",
     "experiencesRail": "Experiences, scroll sideways",
+    "networkCta": "Join or start a committee",
     "legendCanaries": "Canary Islands",
     "mapCredit": "Geometry: Natural Earth (public domain) and regional boundaries © Instituto Geográfico Nacional (CC BY 4.0)."
   },
@@ -99,13 +101,15 @@
     "findCommittee": "Find your committee",
     "office": "National office",
     "companies": "Companies and sponsorship",
-    "write": "Write to us"
+    "write": "Write to us",
+    "channels": "Who to write to"
   },
   "Faq": {
     "students": "Students",
     "companies": "Companies",
     "universities": "Universities",
-    "jumpTo": "Jump to"
+    "jumpTo": "Jump to",
+    "general": "General"
   },
   "NotFound": {
     "title": "This page does not exist",
@@ -137,6 +141,17 @@
     "retry": "Start again",
     "contact": "Write to us",
     "metaTitle": "Your subscription"
+  },
+  "Preview": {
+    "label": "Draft preview",
+    "body": "You are seeing unpublished changes. Other visitors see the published version.",
+    "exit": "Leave preview"
+  },
+  "Error": {
+    "title": "We could not load this page",
+    "body": "The content is not available right now. Please try again in a few minutes.",
+    "retry": "Try again",
+    "home": "Go to the home page"
   },
   "Finder": {
     "title": "Find your committee",

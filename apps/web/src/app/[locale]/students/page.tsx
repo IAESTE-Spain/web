@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@iaeste/validators/locale";
 
 import { LeadSection } from "@/components/leads/lead-section";
+import { CtaBand } from "@/components/sections/cta-band";
 import { FaqSection } from "@/components/sections/faq-section";
 import { StaticPageView } from "@/components/sections/static-page";
 import { content } from "@/lib/content";
@@ -30,18 +31,39 @@ export default async function StudentsPage({ params }: PageProps) {
     getTranslations({ locale }),
   ]);
 
+  // The closing band is the `#info` slot that "interest form" links open.
+  const closing = page.closing ?? home.cta;
   return (
-    <StaticPageView page={page}>
+    <StaticPageView
+      page={page}
+      locale={locale}
+      closing={
+        <CtaBand
+          id="info"
+          title={closing?.title ?? t("Contact.committeeFirst")}
+          lead={closing?.lead ?? t("Contact.committeeFirstBody")}
+          image={closing?.image}
+          primary={
+            closing?.primary ?? {
+              label: t("Contact.findCommittee"),
+              href: "/committees",
+            }
+          }
+          secondary={closing?.secondary}
+        />
+      }
+    >
       <FaqSection
-        title={t("Common.faqFor", {
-          audience: t("Faq.students").toLowerCase(),
-        })}
+        title={
+          page.faq?.title ??
+          t("Common.faqFor", { audience: t("Faq.students").toLowerCase() })
+        }
         items={faqs}
       />
       <LeadSection
-        title={home.cta.title}
-        lead={home.cta.lead}
-        image={home.cta.image}
+        title={home.cta?.title ?? t("Finder.formTitle")}
+        lead={home.cta?.lead ?? t("Finder.formLead")}
+        image={home.cta?.image}
         committees={committees}
         locale={locale}
       />

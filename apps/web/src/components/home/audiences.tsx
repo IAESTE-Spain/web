@@ -2,32 +2,45 @@ import { ArrowUpRightIcon } from "lucide-react";
 
 import { cn } from "@iaeste/ui/lib/utils";
 
-import type { Audience } from "@/lib/content";
+import type { HomePage } from "@/lib/content";
 import { SmartLink } from "../content/smart-link";
 
 /**
- * The four ways into IAESTE as an index, not a card grid: each audience is a
- * full-width row whose name is set in the display face.
+ * The ways into IAESTE as an index, not a card grid: each audience is a
+ * full-width row whose name is set in the display face. Without a visible
+ * heading from the content, `heading` labels the section for screen readers.
  */
 export function Audiences({
   audiences,
   headingId,
   heading,
 }: {
-  audiences: Audience[];
+  audiences: HomePage["audiences"];
   headingId: string;
   heading: string;
 }) {
+  if (audiences.items.length === 0) return null;
   return (
     <section
       aria-labelledby={headingId}
       className="max-w-page px-gutter py-section mx-auto"
     >
-      <h2 id={headingId} className="sr-only">
-        {heading}
-      </h2>
+      {audiences.title ? (
+        <div className="mb-10 max-w-2xl">
+          <h2 id={headingId} className="type-display text-display-md text-navy">
+            {audiences.title}
+          </h2>
+          {audiences.lead ? (
+            <p className="text-lead text-ink-soft mt-5">{audiences.lead}</p>
+          ) : null}
+        </div>
+      ) : (
+        <h2 id={headingId} className="sr-only">
+          {heading}
+        </h2>
+      )}
       <ul className="border-ink/15 border-t">
-        {audiences.map((audience, index) => (
+        {audiences.items.map((audience, index) => (
           <li key={audience.key} className="border-ink/15 border-b">
             <SmartLink
               href={audience.href}
@@ -45,7 +58,9 @@ export function Audiences({
                 {audience.summary}
               </span>
               <span className="text-ink inline-flex items-center gap-2 font-bold md:justify-self-end">
-                {audience.cta}
+                {audience.cta ?? (
+                  <span className="sr-only">{audience.title}</span>
+                )}
                 <span className="border-ink/20 group-hover:border-navy group-hover:bg-navy grid size-10 place-items-center rounded-full border transition-[background-color,border-color,color,rotate] duration-300 ease-(--ease-out-expo) group-hover:rotate-45 group-hover:text-white">
                   <ArrowUpRightIcon className="size-4" />
                 </span>

@@ -26,7 +26,7 @@ export async function renderLlmsTxt(absolute: Absolute): Promise<string> {
   const settings = await content.getSiteSettings("en");
   const sections: string[] = [
     `# IAESTE Spain`,
-    `> ${settings.description}`,
+    settings.description ? `> ${settings.description}` : "",
     "IAESTE Spain (IAESTE España) is the Spanish member of IAESTE, the International Association for the Exchange of Students for Technical Experience. The site is published in Spanish (`/es`) and English (`/en`). Append `.md` to any page URL, or send `Accept: text/markdown`, to get its markdown version.",
   ];
 

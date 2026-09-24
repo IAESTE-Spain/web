@@ -30,11 +30,13 @@ export async function ExperiencesRail({
               id="experiences-title"
               className="type-display text-display-md text-white"
             >
-              {intro.title}
+              {intro?.title ?? t("Nav.experiences")}
             </h2>
-            <p className="text-lead mt-4 max-w-md text-white/75">
-              {intro.lead}
-            </p>
+            {intro?.lead ? (
+              <p className="text-lead mt-4 max-w-md text-white/75">
+                {intro.lead}
+              </p>
+            ) : null}
           </div>
           <Button asChild variant="outline-light">
             <Link href="/experiences">

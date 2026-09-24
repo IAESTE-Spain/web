@@ -9,7 +9,7 @@ import { locales } from "@iaeste/validators/locale";
 import { RichText } from "@/components/content/rich-text";
 import { PageHero } from "@/components/sections/page-hero";
 import { Link } from "@/i18n/navigation";
-import { content } from "@/lib/content";
+import { content, prerenderAtBuild } from "@/lib/content";
 import { loadDetail } from "@/lib/detail";
 import { localizedPath } from "@/lib/routes";
 import { eventJsonLd, JsonLd } from "@/lib/seo/json-ld";
@@ -22,6 +22,8 @@ interface PageProps {
 const TIME_ZONE = "Europe/Madrid";
 
 export async function generateStaticParams() {
+  // With the CMS, documents render on first request (see `prerenderAtBuild`).
+  if (!prerenderAtBuild()) return [];
   const lists = await Promise.all(
     locales.map(async (locale) =>
       (await content.listEvents(locale)).map((doc) => ({

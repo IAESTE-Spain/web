@@ -1,11 +1,12 @@
 import type {
   ContentSource,
-  EventItem,
   FaqCategory,
   ListOptions,
   Locale,
   StaticPageKey,
 } from "../types";
+import { isListingPage, listingPage } from "../listing-pages";
+import { byPublishedDesc, sortEvents } from "../sort";
 import { committees } from "./committees";
 import { eventsFor } from "./events";
 import { experiencesFor } from "./experiences";
@@ -19,40 +20,38 @@ function limit<T>(items: T[], options?: ListOptions): T[] {
   return options?.limit === undefined ? items : items.slice(0, options.limit);
 }
 
-function byDateDesc<T extends { publishedAt: string }>(a: T, b: T) {
-  return b.publishedAt.localeCompare(a.publishedAt);
-}
-
-/** Upcoming soonest first, then past newest first. */
-export function sortEvents(events: EventItem[], now = new Date()) {
-  const time = now.toISOString();
-  const upcoming = events
-    .filter((event) => (event.endsAt ?? event.startsAt) >= time)
-    .sort((a, b) => a.startsAt.localeCompare(b.startsAt));
-  const past = events
-    .filter((event) => (event.endsAt ?? event.startsAt) < time)
-    .sort((a, b) => b.startsAt.localeCompare(a.startsAt));
-  return [...upcoming, ...past];
-}
-
 const pages = { es: pagesEs, en: pagesEn };
 
-/** In-memory content used until the CMS is wired in. */
+/**
+ * In-memory content for tests and for working on the site without a running
+ * CMS (`CONTENT_SOURCE=fixtures`).
+ */
 export const fixtureSource: ContentSource = {
   getSiteSettings: (locale) => Promise.resolve(settingsFor(locale)),
   getHomePage: (locale) => Promise.resolve(homeFor(locale)),
   getStaticPage: (key: StaticPageKey, locale: Locale) =>
-    Promise.resolve({ key, updatedAt: "2026-09-24", ...pages[locale][key] }),
+    Promise.resolve(
+      isListingPage(key)
+        ? listingPage(key, locale)
+        : { key, updatedAt: "2026-09-24", ...pages[locale][key] },
+    ),
 
   listExperiences: (locale, options) =>
-    Promise.resolve(limit(experiencesFor(locale).sort(byDateDesc), options)),
+    Promise.resolve(
+      limit(
+        experiencesFor(locale)
+          .filter((doc) => !options?.featured || doc.featured)
+          .sort(byPublishedDesc),
+        options,
+      ),
+    ),
   getExperience: (locale, slug) =>
     Promise.resolve(
       experiencesFor(locale).find((e) => e.slug === slug) ?? null,
     ),
 
   listPosts: (locale, options) =>
-    Promise.resolve(limit(postsFor(locale).sort(byDateDesc), options)),
+    Promise.resolve(limit(postsFor(locale).sort(byPublishedDesc), options)),
   getPost: (locale, slug) =>
     Promise.resolve(postsFor(locale).find((p) => p.slug === slug) ?? null),
 

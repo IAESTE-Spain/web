@@ -1,0 +1,328 @@
+/**
+ * The parts of Payload's REST responses the site reads. Written by hand
+ * from `apps/cms/src/payload-types.ts` rather than imported, so the site
+ * depends on the documented contract (`apps/cms/AGENTS.md`), not on the CMS
+ * package. Every field is optional or nullable: an editor can leave slots
+ * empty, and a relation is an id when it is not populated.
+ */
+
+export type Maybe<T> = T | null | undefined;
+
+/** A relation: the populated document, or its id at depth 0. */
+export type Relation<T> = T | number | string;
+
+export interface WireMediaSize {
+  url?: Maybe<string>;
+  width?: Maybe<number>;
+  height?: Maybe<number>;
+}
+
+export interface WireMedia {
+  id: number | string;
+  alt?: Maybe<string>;
+  caption?: Maybe<string>;
+  credit?: Maybe<string>;
+  url?: Maybe<string>;
+  width?: Maybe<number>;
+  height?: Maybe<number>;
+  sizes?: Maybe<Partial<Record<string, Maybe<WireMediaSize>>>>;
+}
+
+/** A serialised Lexical node. Only the fields the site reads are typed. */
+export interface LexicalNode {
+  type: string;
+  children?: LexicalNode[];
+  text?: string;
+  /** Bitmask on text nodes: 1 bold, 2 italic. */
+  format?: number | string;
+  tag?: string;
+  listType?: string;
+  fields?: Maybe<{ url?: Maybe<string>; newTab?: Maybe<boolean> }>;
+  relationTo?: string;
+  value?: unknown;
+}
+
+export interface WireRichText {
+  root?: Maybe<{ children?: Maybe<LexicalNode[]> }>;
+}
+
+export type PageKey =
+  | "home"
+  | "about"
+  | "students"
+  | "companies"
+  | "universities"
+  | "join"
+  | "contact"
+  | "experiences"
+  | "posts"
+  | "events"
+  | "committees"
+  | "faq"
+  | "interest-form"
+  | "legal";
+
+export interface WireLink {
+  label?: Maybe<string>;
+  type?: Maybe<"internal" | "external">;
+  /** A `PageKey`; unknown values from newer CMS versions are ignored. */
+  page?: Maybe<string>;
+  url?: Maybe<string>;
+}
+
+export interface WireSeo {
+  title?: Maybe<string>;
+  description?: Maybe<string>;
+  image?: Maybe<Relation<WireMedia>>;
+}
+
+export interface WireHero {
+  eyebrow?: Maybe<string>;
+  heading?: Maybe<string>;
+  subheading?: Maybe<string>;
+  image?: Maybe<Relation<WireMedia>>;
+  primaryCta?: Maybe<WireLink>;
+  secondaryCta?: Maybe<WireLink>;
+}
+
+export interface WireSection {
+  heading?: Maybe<string>;
+  intro?: Maybe<string>;
+}
+
+export interface WireItem {
+  id?: Maybe<string>;
+  title?: Maybe<string>;
+  description?: Maybe<string>;
+}
+
+export interface WireStat {
+  id?: Maybe<string>;
+  value?: Maybe<string>;
+  label?: Maybe<string>;
+  source?: Maybe<string>;
+  sourceUrl?: Maybe<string>;
+  asOf?: Maybe<string>;
+}
+
+export interface WireCta {
+  heading?: Maybe<string>;
+  body?: Maybe<string>;
+  button?: Maybe<WireLink>;
+  image?: Maybe<Relation<WireMedia>>;
+}
+
+export interface WireAudienceCard {
+  title?: Maybe<string>;
+  body?: Maybe<string>;
+  linkLabel?: Maybe<string>;
+  image?: Maybe<Relation<WireMedia>>;
+}
+
+export interface WireGlobalBase {
+  hero?: Maybe<WireHero>;
+  seo?: Maybe<WireSeo>;
+  updatedAt?: Maybe<string>;
+  createdAt?: Maybe<string>;
+}
+
+export interface WireHome extends WireGlobalBase {
+  audiences?: Maybe<
+    WireSection & {
+      students?: Maybe<WireAudienceCard>;
+      companies?: Maybe<WireAudienceCard>;
+      universities?: Maybe<WireAudienceCard>;
+    }
+  >;
+  about?: Maybe<WireSection & { linkLabel?: Maybe<string> }>;
+  stats?: Maybe<WireStat[]>;
+  experiences?: Maybe<WireSection>;
+  events?: Maybe<WireSection>;
+  network?: Maybe<WireSection>;
+  cta?: Maybe<WireCta>;
+}
+
+export interface WireAbout extends WireGlobalBase {
+  whoWeAre?: Maybe<{
+    heading?: Maybe<string>;
+    body?: Maybe<WireRichText>;
+    image?: Maybe<Relation<WireMedia>>;
+  }>;
+  milestones?: Maybe<
+    {
+      id?: Maybe<string>;
+      year?: Maybe<number>;
+      title?: Maybe<string>;
+      description?: Maybe<string>;
+    }[]
+  >;
+  stats?: Maybe<WireStat[]>;
+  mission?: Maybe<{ heading?: Maybe<string>; body?: Maybe<string> }>;
+  vision?: Maybe<{ heading?: Maybe<string>; body?: Maybe<string> }>;
+  values?: Maybe<WireSection & { items?: Maybe<WireItem[]> }>;
+  team?: Maybe<WireSection>;
+}
+
+export interface WireAudiencePage extends WireGlobalBase {
+  benefits?: Maybe<WireSection & { items?: Maybe<WireItem[]> }>;
+  process?: Maybe<WireSection & { steps?: Maybe<WireItem[]> }>;
+  details?: Maybe<{ heading?: Maybe<string>; body?: Maybe<WireRichText> }>;
+  sponsorship?: Maybe<WireSection & { logos?: Maybe<Relation<WireMedia>[]> }>;
+  stats?: Maybe<WireStat[]>;
+  faq?: Maybe<WireSection>;
+  cta?: Maybe<WireCta>;
+}
+
+export interface WireJoin extends WireGlobalBase {
+  volunteer?: Maybe<WireSection & { items?: Maybe<WireItem[]> }>;
+  startCommittee?: Maybe<WireSection & { steps?: Maybe<WireItem[]> }>;
+  network?: Maybe<WireSection>;
+  cta?: Maybe<WireCta>;
+}
+
+export interface WireContact extends WireGlobalBase {
+  channels?: Maybe<
+    {
+      label?: Maybe<string>;
+      email?: Maybe<string>;
+      description?: Maybe<string>;
+    }[]
+  >;
+  form?: Maybe<WireSection>;
+  office?: Maybe<{
+    name?: Maybe<string>;
+    address?: Maybe<string>;
+    latitude?: Maybe<number>;
+    longitude?: Maybe<number>;
+  }>;
+}
+
+export interface WireLegalText {
+  title?: Maybe<string>;
+  updatedOn?: Maybe<string>;
+  body?: Maybe<WireRichText>;
+}
+
+export interface WireLegal extends WireGlobalBase {
+  privacy?: Maybe<WireLegalText>;
+  legalNotice?: Maybe<WireLegalText>;
+}
+
+export interface WireSiteSettings {
+  emails?: Maybe<{
+    general?: Maybe<string>;
+    companies?: Maybe<string>;
+    students?: Maybe<string>;
+    universities?: Maybe<string>;
+  }>;
+  socials?: Maybe<{ platform?: Maybe<string>; url?: Maybe<string> }[]>;
+  applicationUrl?: Maybe<string>;
+  footer?: Maybe<{ about?: Maybe<string>; legalName?: Maybe<string> }>;
+  seo?: Maybe<{
+    description?: Maybe<string>;
+    image?: Maybe<Relation<WireMedia>>;
+  }>;
+}
+
+interface WireDocument {
+  id: number | string;
+  slug?: Maybe<string>;
+  publishedAt?: Maybe<string>;
+  updatedAt?: Maybe<string>;
+  createdAt?: Maybe<string>;
+  seo?: Maybe<WireSeo>;
+}
+
+export interface WireTag {
+  id: number | string;
+  name?: Maybe<string>;
+}
+
+export interface WirePost extends WireDocument {
+  title?: Maybe<string>;
+  excerpt?: Maybe<string>;
+  cover?: Maybe<Relation<WireMedia>>;
+  body?: Maybe<WireRichText>;
+  tags?: Maybe<Relation<WireTag>[]>;
+  author?: Maybe<string>;
+}
+
+export interface WireCommittee {
+  id: number | string;
+  name?: Maybe<string>;
+  slug?: Maybe<string>;
+  active?: Maybe<boolean>;
+  city?: Maybe<string>;
+  region?: Maybe<string>;
+  location?: Maybe<{ latitude?: Maybe<number>; longitude?: Maybe<number> }>;
+  universities?: Maybe<
+    {
+      name?: Maybe<string>;
+      shortName?: Maybe<string>;
+      website?: Maybe<string>;
+    }[]
+  >;
+  email?: Maybe<string>;
+  website?: Maybe<string>;
+  socials?: Maybe<{ platform?: Maybe<string>; url?: Maybe<string> }[]>;
+}
+
+export interface WireExperience extends WireDocument {
+  title?: Maybe<string>;
+  featured?: Maybe<boolean>;
+  studentName?: Maybe<string>;
+  degree?: Maybe<string>;
+  homeUniversity?: Maybe<string>;
+  committee?: Maybe<Relation<WireCommittee>>;
+  country?: Maybe<string>;
+  city?: Maybe<string>;
+  hostCompany?: Maybe<string>;
+  startDate?: Maybe<string>;
+  endDate?: Maybe<string>;
+  quote?: Maybe<string>;
+  photo?: Maybe<Relation<WireMedia>>;
+  body?: Maybe<WireRichText>;
+}
+
+export interface WireEvent extends WireDocument {
+  title?: Maybe<string>;
+  startsAt?: Maybe<string>;
+  endsAt?: Maybe<string>;
+  excerpt?: Maybe<string>;
+  location?: Maybe<{
+    online?: Maybe<boolean>;
+    name?: Maybe<string>;
+    city?: Maybe<string>;
+    address?: Maybe<string>;
+  }>;
+  registrationUrl?: Maybe<string>;
+  cover?: Maybe<Relation<WireMedia>>;
+  body?: Maybe<WireRichText>;
+}
+
+export interface WireFaq {
+  id: number | string;
+  question?: Maybe<string>;
+  answer?: Maybe<WireRichText>;
+  category?: Maybe<string>;
+}
+
+export interface WireTeamMember {
+  id: number | string;
+  name?: Maybe<string>;
+  role?: Maybe<string>;
+  photo?: Maybe<Relation<WireMedia>>;
+  linkedin?: Maybe<string>;
+}
+
+/** `GET /api/<collection>` */
+export interface WireList<T> {
+  docs: T[];
+  totalDocs?: number;
+}
+
+/** A document read with `locale=all`: localised fields keyed by locale. */
+export interface WireSlugs {
+  id: number | string;
+  slug?: Maybe<Partial<Record<string, Maybe<string>>>>;
+}

@@ -47,6 +47,8 @@ describe("richTextToMarkdown", () => {
         items: [[{ type: "text", text: "first" }]],
       },
       { type: "quote", text: "Quoted", cite: "Someone" },
+      { type: "heading", level: 4, text: "Small" },
+      { type: "rule" },
     ]);
     assert.equal(
       markdown,
@@ -56,6 +58,8 @@ describe("richTextToMarkdown", () => {
         "- one\n- two",
         "1. first",
         "> Quoted\n>\n> — Someone",
+        "#### Small",
+        "---",
       ].join("\n\n"),
     );
   });

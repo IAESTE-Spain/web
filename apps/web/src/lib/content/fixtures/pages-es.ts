@@ -1,10 +1,10 @@
-import type { StaticPage, StaticPageKey } from "../types";
+import type { GlobalPageKey, StaticPage } from "../types";
 import { h3, p, rich, ul } from "./helpers";
 
 type Draft = Omit<StaticPage, "key" | "updatedAt">;
 
 /** Development fixtures for the fixed pages, in Spanish. */
-export const pagesEs: Record<StaticPageKey, Draft> = {
+export const pagesEs: Record<GlobalPageKey, Draft> = {
   about: {
     title: "Sobre IAESTE España",
     lead: "Una asociación de estudiantes, sin ánimo de lucro, que forma parte de una red internacional nacida en 1948.",
@@ -176,27 +176,6 @@ export const pagesEs: Record<StaticPageKey, Draft> = {
       },
     ],
   },
-  experiences: {
-    title: "Experiencias",
-    lead: "Personas de la red cuentan lo que han vivido con IAESTE.",
-    sections: [],
-  },
-  blog: {
-    title: "Blog",
-    lead: "Cómo funciona IAESTE, novedades de la red y guías para irte de prácticas.",
-    sections: [],
-  },
-  events: {
-    title: "Eventos",
-    lead: "Sesiones informativas, encuentros y actividades de los comités.",
-    sections: [],
-  },
-  committees: {
-    title: "Comités locales",
-    lead: "Cada comité es un grupo de estudiantes de una universidad. Es tu primer contacto con IAESTE.",
-    cta: { label: "Fundar un comité", href: "/get-involved" },
-    sections: [],
-  },
   "get-involved": {
     title: "Únete a la red",
     lead: "Entra en el comité de tu universidad o funda uno nuevo. Aquí se aprende haciendo, y se hacen amigos para siempre.",
@@ -230,11 +209,6 @@ export const pagesEs: Record<StaticPageKey, Draft> = {
   contact: {
     title: "Contacto",
     lead: "Para empezar, lo mejor es tu comité local. Para todo lo demás, escríbenos.",
-    sections: [],
-  },
-  faq: {
-    title: "Preguntas frecuentes",
-    lead: "Lo que más nos preguntan estudiantes, empresas y universidades.",
     sections: [],
   },
   privacy: {

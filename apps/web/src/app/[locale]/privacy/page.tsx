@@ -20,5 +20,5 @@ export async function generateMetadata({
 export default async function PrivacyPage({ params }: PageProps) {
   const { locale } = await params;
   const page = await content.getStaticPage("privacy", locale);
-  return <StaticPageView page={page} />;
+  return <StaticPageView page={page} locale={locale} />;
 }

@@ -19,5 +19,8 @@ The public site. Read the root `AGENTS.md` first.
 - Server components by default. Add `"use client"` only for interactive pieces such as forms, maps and carousels.
 - Styles come from Tailwind v4 and the tokens in `@iaeste/ui/theme.css`. Use the semantic colours (`bg-primary`, `text-muted-foreground`) rather than raw palette values.
 - Sentence case everywhere. Never use `uppercase` or `text-transform: uppercase`; `src/lib/sentence-case.test.ts` fails CI if you do.
-- Page copy and collections come from `@/lib/content` (`content.*`). Never import fixtures directly; the fixture source is swapped for the CMS there.
+- Page copy and collections come from `@/lib/content` (`content.*`). Never import fixtures directly. `CONTENT_SOURCE` picks the backend: `cms` (Payload REST on `CMS_INTERNAL_URL`, the production default) or `fixtures` (the development and test default). Tests always run on fixtures.
+- CMS reads are cached under the CMS cache tags plus `cms` (`src/lib/content/payload/client.ts`), so `/api/revalidate` refreshes them. The build never contacts the CMS: with `cms`, `generateStaticParams` returns nothing and pages render on first request, then stay cached until their tags are revalidated (or after an hour). If the CMS is down, cached pages keep being served and uncached ones show `[locale]/error.tsx`.
+- In Draft Mode the previewed document is read from the CMS draft endpoint and the layout renders the preview bar with `RefreshRouteOnSave`.
+- CMS images are served through the Next.js optimiser from `CMS_PUBLIC_URL`, which must be set at build time (`next.config.ts`).
 - Route names are the internal English paths in `src/i18n/routing.ts`. Use `localizedPath`/`matchPath` from `@/lib/routes` outside React, and `generatePageMetadata` from `@/lib/seo/metadata` in every page.

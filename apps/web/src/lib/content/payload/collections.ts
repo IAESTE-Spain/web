@@ -1,0 +1,269 @@
+import { defaultLocale, locales } from "@iaeste/validators/locale";
+
+import type {
+  Committee,
+  EventItem,
+  Experience,
+  FaqCategory,
+  FaqItem,
+  Locale,
+  LocalizedSlugs,
+  Post,
+  TeamMember,
+} from "../types";
+import type { MapContext } from "./shared";
+import type {
+  Maybe,
+  WireCommittee,
+  WireEvent,
+  WireExperience,
+  WireFaq,
+  WirePost,
+  WireSlugs,
+  WireTeamMember,
+} from "./wire";
+import { lexicalToBlocks } from "./lexical";
+import { isPopulated, mapMedia } from "./media";
+import { compact, id, mapSeo, str } from "./shared";
+
+/**
+ * Slugs per locale from a `locale=all` read. A document not yet translated
+ * has no slug of its own in that language; it keeps the Spanish one, which
+ * is also what localised listings return through fallback.
+ */
+export function mapSlugs(
+  wire: Maybe<WireSlugs>,
+  fallback: string,
+): LocalizedSlugs {
+  const base = str(wire?.slug?.[defaultLocale]) ?? fallback;
+  return Object.fromEntries(
+    locales.map((locale) => [locale, str(wire?.slug?.[locale]) ?? base]),
+  ) as LocalizedSlugs;
+}
+
+interface Slugged {
+  slug?: Maybe<string>;
+  id: number | string;
+}
+
+/** Slug in the page's locale; falls back to the id for untitled drafts. */
+function slugOf(wire: Slugged): string {
+  return str(wire.slug) ?? id(wire.id);
+}
+
+function dates(wire: {
+  publishedAt?: Maybe<string>;
+  updatedAt?: Maybe<string>;
+  createdAt?: Maybe<string>;
+}) {
+  const updatedAt = wire.updatedAt ?? wire.createdAt ?? "";
+  return {
+    publishedAt: wire.publishedAt ?? wire.createdAt ?? updatedAt,
+    updatedAt,
+  };
+}
+
+export function mapPost(
+  wire: WirePost,
+  slugs: Maybe<WireSlugs>,
+  ctx: MapContext,
+): Post {
+  const slug = slugOf(wire);
+  const tags = (wire.tags ?? []).flatMap((tag) =>
+    isPopulated(tag) && str(tag.name) ? [str(tag.name) ?? ""] : [],
+  );
+  return compact({
+    id: id(wire.id),
+    slug,
+    slugs: mapSlugs(slugs, slug),
+    title: str(wire.title) ?? "",
+    excerpt: str(wire.excerpt) ?? "",
+    cover: mapMedia(wire.cover, ctx.mediaOrigin),
+    body: lexicalToBlocks(wire.body, ctx.mediaOrigin),
+    tags,
+    author: str(wire.author),
+    seo: mapSeo(wire.seo, ctx),
+    ...dates(wire),
+  });
+}
+
+const regionNames = new Map<Locale, Intl.DisplayNames>();
+
+/** A country name in the page's language: `DE` → «Alemania» / "Germany". */
+export function countryName(code: string, locale: Locale): string {
+  let names = regionNames.get(locale);
+  if (!names) {
+    names = new Intl.DisplayNames([locale], { type: "region" });
+    regionNames.set(locale, names);
+  }
+  try {
+    return names.of(code.toUpperCase()) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+export function mapExperience(
+  wire: WireExperience,
+  slugs: Maybe<WireSlugs>,
+  ctx: MapContext,
+): Experience {
+  const slug = slugOf(wire);
+  const code = str(wire.country);
+  const quote = str(wire.quote) ?? "";
+  const seo = mapSeo(wire.seo, ctx);
+  return compact({
+    id: id(wire.id),
+    slug,
+    slugs: mapSlugs(slugs, slug),
+    title: str(wire.title) ?? "",
+    person: str(wire.studentName) ?? "",
+    photo: mapMedia(wire.photo, ctx.mediaOrigin),
+    country: code ? countryName(code, ctx.locale) : undefined,
+    countryCode: code?.toUpperCase(),
+    city: str(wire.city),
+    hostOrganisation: str(wire.hostCompany),
+    degree: str(wire.degree),
+    homeUniversity: str(wire.homeUniversity),
+    committeeSlug: isPopulated(wire.committee)
+      ? str(wire.committee.slug)
+      : undefined,
+    startDate: str(wire.startDate),
+    endDate: str(wire.endDate),
+    quote,
+    // Experiences have no summary field: the SEO description, else the quote.
+    excerpt: seo?.description ?? quote,
+    body: lexicalToBlocks(wire.body, ctx.mediaOrigin),
+    featured: wire.featured ?? undefined,
+    seo,
+    ...dates(wire),
+  });
+}
+
+const ONLINE: Record<Locale, string> = { es: "En línea", en: "Online" };
+
+export function mapEvent(
+  wire: WireEvent,
+  slugs: Maybe<WireSlugs>,
+  ctx: MapContext,
+): EventItem {
+  const slug = slugOf(wire);
+  const location = wire.location;
+  const online = location?.online ?? false;
+  const city = str(location?.city);
+  const place =
+    str(location?.name) ??
+    (online ? ONLINE[ctx.locale] : undefined) ??
+    str(location?.address) ??
+    city ??
+    "";
+  return compact({
+    id: id(wire.id),
+    slug,
+    slugs: mapSlugs(slugs, slug),
+    title: str(wire.title) ?? "",
+    excerpt: str(wire.excerpt) ?? "",
+    startsAt: wire.startsAt ?? "",
+    endsAt: str(wire.endsAt),
+    place,
+    city,
+    online: online || undefined,
+    registrationUrl: str(wire.registrationUrl),
+    cover: mapMedia(wire.cover, ctx.mediaOrigin),
+    body: lexicalToBlocks(wire.body, ctx.mediaOrigin),
+    seo: mapSeo(wire.seo, ctx),
+    updatedAt: wire.updatedAt ?? wire.createdAt ?? "",
+  });
+}
+
+/** Autonomous communities, keyed as the CMS stores them. */
+const REGIONS: Record<string, Record<Locale, string>> = {
+  andalucia: { es: "Andalucía", en: "Andalusia" },
+  aragon: { es: "Aragón", en: "Aragon" },
+  asturias: { es: "Asturias", en: "Asturias" },
+  baleares: { es: "Illes Balears", en: "Balearic Islands" },
+  canarias: { es: "Canarias", en: "Canary Islands" },
+  cantabria: { es: "Cantabria", en: "Cantabria" },
+  "castilla-la-mancha": { es: "Castilla-La Mancha", en: "Castilla-La Mancha" },
+  "castilla-y-leon": { es: "Castilla y León", en: "Castile and León" },
+  cataluna: { es: "Cataluña", en: "Catalonia" },
+  "comunidad-valenciana": {
+    es: "Comunidad Valenciana",
+    en: "Valencian Community",
+  },
+  extremadura: { es: "Extremadura", en: "Extremadura" },
+  galicia: { es: "Galicia", en: "Galicia" },
+  madrid: { es: "Comunidad de Madrid", en: "Community of Madrid" },
+  murcia: { es: "Región de Murcia", en: "Region of Murcia" },
+  navarra: { es: "Navarra", en: "Navarre" },
+  "pais-vasco": { es: "País Vasco", en: "Basque Country" },
+  "la-rioja": { es: "La Rioja", en: "La Rioja" },
+  ceuta: { es: "Ceuta", en: "Ceuta" },
+  melilla: { es: "Melilla", en: "Melilla" },
+};
+
+/** Committees without a position cannot be drawn and are left out. */
+export function mapCommittee(
+  wire: WireCommittee,
+  ctx: MapContext,
+): Committee | null {
+  const lat = wire.location?.latitude;
+  const lng = wire.location?.longitude;
+  const city = str(wire.city);
+  if (typeof lat !== "number" || typeof lng !== "number" || !city) return null;
+  const region = str(wire.region);
+  const instagram = (wire.socials ?? []).find(
+    (social) => social.platform === "instagram",
+  );
+  return compact({
+    id: id(wire.id),
+    slug: str(wire.slug) ?? id(wire.id),
+    name: str(wire.name) ?? city,
+    city,
+    region: region ? (REGIONS[region]?.[ctx.locale] ?? region) : "",
+    universities: (wire.universities ?? []).flatMap((university) => {
+      const name = str(university.name);
+      return name ? [name] : [];
+    }),
+    lat,
+    lng,
+    email: str(wire.email),
+    website: str(wire.website),
+    instagram: str(instagram?.url),
+    active: wire.active ?? false,
+  });
+}
+
+const FAQ_CATEGORIES = new Set<FaqCategory>([
+  "students",
+  "companies",
+  "universities",
+  "general",
+]);
+
+export function mapFaq(wire: WireFaq, ctx: MapContext): FaqItem | null {
+  const question = str(wire.question);
+  const category = wire.category as FaqCategory;
+  if (!question || !FAQ_CATEGORIES.has(category)) return null;
+  return {
+    id: id(wire.id),
+    question,
+    answer: lexicalToBlocks(wire.answer, ctx.mediaOrigin),
+    category,
+  };
+}
+
+export function mapTeamMember(
+  wire: WireTeamMember,
+  ctx: MapContext,
+): TeamMember | null {
+  const name = str(wire.name);
+  if (!name) return null;
+  return compact({
+    id: id(wire.id),
+    name,
+    role: str(wire.role) ?? "",
+    photo: mapMedia(wire.photo, ctx.mediaOrigin),
+    linkedin: str(wire.linkedin),
+  });
+}

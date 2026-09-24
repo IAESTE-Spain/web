@@ -28,11 +28,12 @@ export default async function CompaniesPage({ params }: PageProps) {
   ]);
 
   return (
-    <StaticPageView page={page}>
+    <StaticPageView page={page} locale={locale}>
       <FaqSection
-        title={t("Common.faqFor", {
-          audience: t("Faq.companies").toLowerCase(),
-        })}
+        title={
+          page.faq?.title ??
+          t("Common.faqFor", { audience: t("Faq.companies").toLowerCase() })
+        }
         items={faqs}
       />
     </StaticPageView>

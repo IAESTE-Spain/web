@@ -10,6 +10,7 @@ import { NightBand } from "./night-band";
 /**
  * The closing call to action: a night photo band with the white emblem. The
  * lead form will sit in the right-hand column (`#info`) in a later release.
+ * The lead sentence and the buttons are optional.
  */
 export function CtaBand({
   id,
@@ -21,9 +22,9 @@ export function CtaBand({
 }: {
   id?: string;
   title: string;
-  lead: string;
+  lead?: string;
   image?: Media;
-  primary: CallToAction;
+  primary?: CallToAction;
   secondary?: CallToAction;
 }) {
   const headingId = `${id ?? "cta"}-title`;
@@ -41,15 +42,19 @@ export function CtaBand({
           >
             {title}
           </h2>
-          <p className="text-lead mt-5 max-w-xl text-white/80">{lead}</p>
+          {lead ? (
+            <p className="text-lead mt-5 max-w-xl text-white/80">{lead}</p>
+          ) : null}
         </div>
         <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch">
-          <Button asChild variant="sky" size="lg">
-            <SmartLink href={primary.href}>
-              {primary.label}
-              <ArrowRightIcon className="transition-transform duration-300 ease-(--ease-out-expo) group-hover/button:translate-x-1" />
-            </SmartLink>
-          </Button>
+          {primary ? (
+            <Button asChild variant="sky" size="lg">
+              <SmartLink href={primary.href}>
+                {primary.label}
+                <ArrowRightIcon className="transition-transform duration-300 ease-(--ease-out-expo) group-hover/button:translate-x-1" />
+              </SmartLink>
+            </Button>
+          ) : null}
           {secondary ? (
             <Button asChild variant="outline-light" size="lg">
               <SmartLink href={secondary.href}>{secondary.label}</SmartLink>

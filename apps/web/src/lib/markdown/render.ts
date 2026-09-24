@@ -5,7 +5,13 @@
 import type { Locale } from "@iaeste/validators/locale";
 import { locales } from "@iaeste/validators/locale";
 
-import type { RichText, StaticPageKey } from "@/lib/content";
+import type {
+  CallToAction,
+  PageSection,
+  RichText,
+  SourcedFact,
+  StaticPageKey,
+} from "@/lib/content";
 import type { ResolvedPage } from "@/lib/pages";
 import type { RouteMatch } from "@/lib/routes";
 import { content } from "@/lib/content";
@@ -31,6 +37,7 @@ const LABELS = {
       students: "Estudiantes",
       companies: "Empresas",
       universities: "Universidades",
+      general: "General",
     },
   },
   en: {
@@ -50,6 +57,7 @@ const LABELS = {
       students: "Students",
       companies: "Companies",
       universities: "Universities",
+      general: "General",
     },
   },
 } as const;
@@ -151,7 +159,12 @@ async function pageAppendix(
   const { locale, t } = w;
   if (key === "faq") {
     const faqs = await content.listFaqs(locale);
-    const categories = ["students", "companies", "universities"] as const;
+    const categories = [
+      "students",
+      "companies",
+      "universities",
+      "general",
+    ] as const;
     return categories
       .map((category) => {
         const items = faqs.filter((faq) => faq.category === category);
@@ -165,60 +178,138 @@ async function pageAppendix(
       .join("\n\n");
   }
   if (key === "contact") {
-    const settings = await content.getSiteSettings(locale);
-    const address = [
-      ...settings.address.lines,
-      `${settings.address.postalCode} ${settings.address.city}`,
-    ].join(", ");
+    const [settings, page] = await Promise.all([
+      content.getSiteSettings(locale),
+      content.getStaticPage("contact", locale),
+    ]);
     const socials = settings.socials
       .map((social) => `[${social.handle}](${social.url})`)
       .join(", ");
-    return list([
-      `**${t.email}:** ${settings.email}`,
-      `**${t.address}:** ${address}`,
-      `**${t.follow}:** ${socials}`,
-    ]);
+    const channels = (page.channels ?? []).map(
+      (channel) => `**${channel.label}:** ${channel.email}`,
+    );
+    return list(
+      [
+        ...(channels.length > 0
+          ? channels
+          : [`**${t.email}:** ${settings.emails.general}`]),
+        settings.office?.lines.length
+          ? `**${t.address}:** ${settings.office.lines.join(", ")}`
+          : "",
+        socials ? `**${t.follow}:** ${socials}` : "",
+      ].filter(Boolean),
+    );
   }
   return null;
 }
 
+function sectionBody(section: PageSection, w: Writer): string {
+  switch (section.kind) {
+    case "list":
+      return section.items
+        .map((item, index) => {
+          const lead =
+            section.style === "timeline" && item.label
+              ? `**${item.label}:** ${item.title}.`
+              : `**${item.title}.**`;
+          const text = [lead, item.description].filter(Boolean).join(" ");
+          return section.style === "steps"
+            ? `${String(index + 1)}. ${text}`
+            : `- ${text}`;
+        })
+        .join("\n");
+    case "logos":
+      return list(section.logos.map((logo) => logo.alt).filter(Boolean));
+    default:
+      return w.rich(section.body);
+  }
+}
+
+function sectionMarkdown(section: PageSection, w: Writer): string {
+  return [
+    section.heading ? `## ${section.heading}` : "",
+    section.intro ?? "",
+    sectionBody(section, w),
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+function factsMarkdown(facts: SourcedFact[]): string {
+  return list(
+    facts.map((fact) => {
+      const source = fact.source.url
+        ? `[${fact.source.name}](${fact.source.url})`
+        : fact.source.name;
+      return `**${fact.value}**: ${fact.label} (${source})`;
+    }),
+  );
+}
+
+const linkMarkdown = (cta: CallToAction | undefined, w: Writer) =>
+  cta ? `[${cta.label}](${w.href(cta.href)})` : "";
+
 async function staticBody(key: StaticPageKey, w: Writer): Promise<string[]> {
   const page = await content.getStaticPage(key, w.locale);
-  const sections = page.sections.map(
-    (section) => `## ${section.heading}\n\n${w.rich(section.body)}`,
-  );
-  const cta = page.cta ? `[${page.cta.label}](${w.href(page.cta.href)})` : "";
+  const sections = page.sections.map((section) => sectionMarkdown(section, w));
+  const cta = linkMarkdown(page.cta, w);
+  const facts = page.facts?.length ? factsMarkdown(page.facts) : "";
+  const closing = page.closing
+    ? [
+        `## ${page.closing.title}`,
+        page.closing.lead ?? "",
+        linkMarkdown(page.closing.primary, w),
+      ]
+        .filter(Boolean)
+        .join("\n\n")
+    : "";
   const [index, appendix] = await Promise.all([
     collectionIndex(key, w),
     pageAppendix(key, w),
   ]);
-  return [index ?? "", ...sections, appendix ?? "", cta];
+  return [index ?? "", ...sections, facts, appendix ?? "", cta, closing];
 }
 
 async function homeBody(w: Writer): Promise<string[]> {
   const home = await content.getHomePage(w.locale);
-  const facts = list(
-    home.facts.map(
-      (fact) =>
-        `**${fact.value}**: ${fact.label} ([${fact.source.name}](${fact.source.url}))`,
-    ),
-  );
   const audiences = list(
-    home.audiences.map(
+    home.audiences.items.map(
       (audience) =>
         `[${audience.title}](${w.href(audience.href)}): ${audience.summary}`,
     ),
   );
-  const steps = home.exchange.steps
-    .map((step, index) => `${index + 1}. **${step.title}.** ${step.body}`)
+  const section = (
+    heading: string | undefined,
+    ...parts: (string | undefined)[]
+  ) =>
+    heading ? [`## ${heading}`, ...parts].filter(Boolean).join("\n\n") : "";
+  const steps = (home.about?.steps ?? [])
+    .map(
+      (step, index) => `${String(index + 1)}. **${step.title}.** ${step.body}`,
+    )
     .join("\n");
   return [
-    `[${home.hero.primary.label}](${w.href(home.hero.primary.href)})`,
-    facts,
-    `## ${w.t.whoFor}\n\n${audiences}`,
-    `## ${home.exchange.title}\n\n${home.exchange.lead}\n\n${steps}`,
-    `## ${home.network.title}\n\n${home.network.lead}\n\n[${home.network.cta.label}](${w.href(home.network.cta.href)})`,
-    `## ${home.cta.title}\n\n${home.cta.lead}\n\n[${home.cta.primary.label}](${w.href(home.cta.primary.href)})`,
+    linkMarkdown(home.hero.primary, w),
+    home.facts.length > 0 ? factsMarkdown(home.facts) : "",
+    home.audiences.items.length > 0
+      ? `## ${home.audiences.title ?? w.t.whoFor}\n\n${audiences}`
+      : "",
+    section(
+      home.about?.title,
+      home.about?.lead,
+      steps,
+      linkMarkdown(home.about?.link, w),
+    ),
+    section(
+      home.network?.title,
+      home.network?.lead,
+      linkMarkdown(home.network?.cta, w),
+    ),
+    section(
+      home.cta?.title,
+      home.cta?.lead,
+      linkMarkdown(home.cta?.primary, w),
+    ),
   ];
 }
 
@@ -238,7 +329,7 @@ async function bodyFor(page: ResolvedPage, w: Writer): Promise<string[]> {
         ? `${t.source} [${doc.source.name}](${doc.source.url}).`
         : "";
       return [
-        `> ${doc.quote}\n>\n> ${doc.person}, ${doc.role}`,
+        `> ${doc.quote}\n>\n> ${[doc.person, doc.role ?? doc.degree].filter(Boolean).join(", ")}`,
         w.rich(doc.body),
         source,
       ];
