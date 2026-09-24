@@ -7,7 +7,8 @@
     "./api": "./src/api.ts",
     "./cms": "./src/cms.ts",
     "./db": "./src/db.ts",
-    "./web": "./src/web.ts"
+    "./web": "./src/web.ts",
+    "./test": "./src/test.ts"
   },
   "scripts": {
     "clean": "git clean -xdf .cache .turbo node_modules",
