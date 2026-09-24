@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import { ArrowRightIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
+import { Button } from "@iaeste/ui/components/button";
 
+import { SmartLink } from "@/components/content/smart-link";
 import { CommitteeFinder } from "@/components/finder/committee-finder";
 import { NetworkMap } from "@/components/home/network-map";
 import { LeadSection } from "@/components/leads/lead-section";
 import { PageHero } from "@/components/sections/page-hero";
+import { PageSections } from "@/components/sections/page-sections";
 import { content } from "@/lib/content";
 import { committeeRegions, finderQuery } from "@/lib/finder";
 import { generatePageMetadata } from "@/lib/seo/metadata";
@@ -25,7 +29,9 @@ export async function generateMetadata({
 
 /**
  * The committee finder: search and list on the left, the interactive map on
- * the right, and the lead form for cities without a committee.
+ * the right, then the page's own sections and the lead form for cities
+ * without a committee. `?q=` and `?region=` filter the list on the server,
+ * and `?city=` prefills the form, so the page works without JavaScript.
  */
 export default async function CommitteesPage({
   params,
@@ -33,8 +39,9 @@ export default async function CommitteesPage({
 }: PageProps) {
   const { locale } = await params;
   const query = await searchParams;
-  const [page, committees, t] = await Promise.all([
+  const [page, home, committees, t] = await Promise.all([
     content.getStaticPage("committees", locale),
+    content.getHomePage(locale),
     content.listCommittees(locale),
     getTranslations({ locale }),
   ]);
@@ -42,7 +49,21 @@ export default async function CommitteesPage({
 
   return (
     <>
-      <PageHero title={page.title} lead={page.lead} size="compact" />
+      <PageHero
+        title={page.title}
+        lead={page.lead}
+        image={page.heroImage}
+        size="compact"
+      >
+        {page.cta ? (
+          <Button asChild variant="sky" size="lg">
+            <SmartLink href={page.cta.href}>
+              {page.cta.label}
+              <ArrowRightIcon />
+            </SmartLink>
+          </Button>
+        ) : null}
+      </PageHero>
       <div className="max-w-page px-gutter py-section mx-auto">
         <CommitteeFinder
           committees={committees}
@@ -62,9 +83,11 @@ export default async function CommitteesPage({
           }
         />
       </div>
+      <PageSections sections={page.sections} />
       <LeadSection
         title={t("Finder.formTitle")}
         lead={t("Finder.formLead")}
+        image={home.cta.image}
         committees={committees}
         initialCity={city?.slice(0, 120)}
         locale={locale}

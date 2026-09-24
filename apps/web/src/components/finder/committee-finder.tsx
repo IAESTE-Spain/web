@@ -203,11 +203,26 @@ export function CommitteeFinder({
         </form>
 
         <div className="border-line mt-8 flex items-center justify-between gap-4 border-b pb-3">
-          <p aria-live="polite" className="text-ink-soft text-sm font-medium">
-            {query
-              ? t("resultsFor", { count: results.length, query })
-              : t("results", { count: results.length })}
-          </p>
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <p aria-live="polite" className="text-ink-soft text-sm font-medium">
+              {query
+                ? t("resultsFor", { count: results.length, query })
+                : t("results", { count: results.length })}
+            </p>
+            {hydrated && (query || region) ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setQ("");
+                  setRegion("");
+                  setSelectedId(null);
+                }}
+                className="text-navy text-sm font-semibold underline-offset-3 hover:underline"
+              >
+                {t("clear")}
+              </button>
+            ) : null}
+          </div>
           {hydrated ? (
             <div
               role="group"
