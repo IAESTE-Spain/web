@@ -1,4 +1,8 @@
 {
   "extends": "@iaeste/tsconfig/internal-package.json",
+  "compilerOptions": {
+    // `@iaeste/email` templates are compiled as part of this app.
+    "jsx": "react-jsx"
+  },
   "include": ["."]
 }
