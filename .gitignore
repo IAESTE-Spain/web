@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+out/
+dist/
+build/
+next-env.d.ts
+
+# Caches
+.turbo/
+.cache/
+*.tsbuildinfo
+
+# Environment
+.env
+.env*.local
+
+# Local data (uploads, database volumes)
+.data/
+apps/cms/media/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS and editor
+.DS_Store
+.idea/
+*.swp
+.vscode/
