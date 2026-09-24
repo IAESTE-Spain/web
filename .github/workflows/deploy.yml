@@ -1,0 +1,241 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: Existing immutable image tag, e.g. sha-0123... (40 hex characters)
+        required: true
+        type: string
+      target:
+        description: Resource to roll back
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - api
+          - cms
+          - web
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_PREFIX: iaeste-spain
+
+jobs:
+  # Which of the three images this push actually needs to rebuild and
+  # redeploy, diffed against the last commit that deployed successfully
+  # (the `deployed` tag — see .github/scripts/detect-affected.mjs and the
+  # mark-deployed job below). Skipped entirely on a rollback: that always
+  # names its own target explicitly. Pushes deploy only once the repository
+  # variable DEPLOY_ENABLED is "true", so main stays green until the Coolify
+  # resources and secrets exist; every later job keys off this one's outputs.
+  detect-affected:
+    name: Detect affected images
+    if: github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      api: ${{ steps.affected.outputs.api }}
+      cms: ${{ steps.affected.outputs.cms }}
+      web: ${{ steps.affected.outputs.web }}
+      matrix: ${{ steps.matrix.outputs.include }}
+    steps:
+      # Full history and tags: the affected diff needs the `deployed` tag
+      # and every commit back to it, which a shallow clone would not have.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Which images does this push affect?
+        id: affected
+        run: node .github/scripts/detect-affected.mjs
+
+      - name: Build image matrix
+        id: matrix
+        env:
+          API: ${{ steps.affected.outputs.api }}
+          CMS: ${{ steps.affected.outputs.cms }}
+          WEB: ${{ steps.affected.outputs.web }}
+        run: |
+          include=$(jq -cn \
+            --argjson api "$API" --argjson cms "$CMS" --argjson web "$WEB" \
+            '[{app:"api",affected:$api},{app:"cms",affected:$cms},{app:"web",affected:$web}]
+             | map(select(.affected)) | map({app})')
+          echo "include=$include" >> "$GITHUB_OUTPUT"
+
+  # Builds only the affected images and pushes both a moving `main` tag and
+  # an immutable `sha-<full sha>` tag, which the rollback dispatch input
+  # targets. One job per image via the matrix, so a slow apps/cms build
+  # never blocks apps/api's image from being ready to deploy.
+  build:
+    name: Build ${{ matrix.app }} image
+    if: github.event_name == 'push' && needs.detect-affected.outputs.matrix != '[]'
+    needs: detect-affected
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.detect-affected.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/metadata-action@v5
+        id: meta
+        with:
+          images: ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_PREFIX }}-${{ matrix.app }}
+          tags: |
+            type=raw,value=main
+            type=sha,format=long
+
+      # Only apps/web inlines a build-time value (NEXT_PUBLIC_API_URL is
+      # compiled into the client bundle); apps/api and apps/cms take no
+      # build args at all — see their Dockerfiles for how they get schema-
+      # valid configuration without one (SKIP_ENV_VALIDATION or the
+      # .env.example placeholder set).
+      - name: Build args
+        id: build-args
+        run: |
+          if [ "${{ matrix.app }}" = "web" ]; then
+            echo "value=NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/${{ matrix.app }}/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: ${{ steps.build-args.outputs.value }}
+          cache-from: type=gha,scope=${{ matrix.app }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.app }}
+
+  # Deploy order is api, then cms, then web — the API entrypoint applies the
+  # shared Drizzle migrations and the CMS entrypoint applies its own Payload
+  # migrations, and apps/web reads the CMS at request time. Each stage waits
+  # for Coolify to report the previous one finished and healthy before it
+  # starts, so web can never ship ahead of a cms or api it depends on.
+  #
+  # `!contains(needs.*.result, 'failure')` rather than
+  # `needs.deploy-api.result == 'success'`: deploy-api is skipped, not
+  # successful, on the (common) push where nothing touched it, and a
+  # skipped dependency must not block cms or web.
+  deploy-api:
+    name: Deploy api
+    if: >-
+      always() && !cancelled() &&
+      ((github.event_name == 'push' && needs.detect-affected.outputs.api == 'true' &&
+      !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')) ||
+      (github.event_name == 'workflow_dispatch' && (inputs.target == 'all' || inputs.target == 'api')))
+    needs: [detect-affected, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Deploy and wait for health
+        run: node .github/scripts/deploy-coolify.mjs
+        env:
+          COOLIFY_DEPLOY_WEBHOOK: ${{ secrets.COOLIFY_API_DEPLOY_WEBHOOK }}
+          COOLIFY_HEALTH_URL: ${{ vars.COOLIFY_API_HEALTH_URL }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+          IMAGE_TAG: ${{ inputs.image_tag }}
+          ROLLBACK: ${{ github.event_name == 'workflow_dispatch' }}
+
+  deploy-cms:
+    name: Deploy cms
+    if: >-
+      always() && !cancelled() &&
+      ((github.event_name == 'push' && needs.detect-affected.outputs.cms == 'true' &&
+      !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')) ||
+      (github.event_name == 'workflow_dispatch' && (inputs.target == 'cms' ||
+      (inputs.target == 'all' && needs.deploy-api.result == 'success'))))
+    needs: [detect-affected, build, deploy-api]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      # apps/cms/docker-entrypoint.sh runs `payload migrate` before Next
+      # starts, so this step also waits on that migration succeeding.
+      - name: Deploy and wait for health
+        run: node .github/scripts/deploy-coolify.mjs
+        env:
+          COOLIFY_DEPLOY_WEBHOOK: ${{ secrets.COOLIFY_CMS_DEPLOY_WEBHOOK }}
+          COOLIFY_HEALTH_URL: ${{ vars.COOLIFY_CMS_HEALTH_URL }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+          IMAGE_TAG: ${{ inputs.image_tag }}
+          ROLLBACK: ${{ github.event_name == 'workflow_dispatch' }}
+
+  deploy-web:
+    name: Deploy web
+    if: >-
+      always() && !cancelled() &&
+      ((github.event_name == 'push' && needs.detect-affected.outputs.web == 'true' &&
+      !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')) ||
+      (github.event_name == 'workflow_dispatch' && (inputs.target == 'web' ||
+      (inputs.target == 'all' && needs.deploy-cms.result == 'success'))))
+    needs: [detect-affected, build, deploy-api, deploy-cms]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Deploy and wait for health
+        run: node .github/scripts/deploy-coolify.mjs
+        env:
+          COOLIFY_DEPLOY_WEBHOOK: ${{ secrets.COOLIFY_WEB_DEPLOY_WEBHOOK }}
+          COOLIFY_HEALTH_URL: ${{ vars.COOLIFY_WEB_HEALTH_URL }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+          IMAGE_TAG: ${{ inputs.image_tag }}
+          ROLLBACK: ${{ github.event_name == 'workflow_dispatch' }}
+
+  # Moves the `deployed` tag to this commit once every app the push
+  # affected has deployed and passed its health check, so the next push's
+  # detect-affected job diffs against what is actually running rather than
+  # against the previous push regardless of whether it succeeded.
+  #
+  # Only runs for a push. A rollback deliberately does not move this tag:
+  # it is a stopgap for one resource, not a statement that production as a
+  # whole now matches an older commit. The fix belongs in a new forward
+  # push, which redeploys whatever that push actually touches.
+  mark-deployed:
+    name: Record deployed commit
+    if: >-
+      github.event_name == 'push' && always() && !cancelled() &&
+      !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
+    needs: [detect-affected, deploy-api, deploy-cms, deploy-web]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Move the deployed tag to this commit
+        run: |
+          git tag -f deployed "${GITHUB_SHA}"
+          git push origin refs/tags/deployed --force

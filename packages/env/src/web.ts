@@ -25,6 +25,12 @@ export const env = createEnv({
      * in production, `fixtures` otherwise (see `apps/web/src/lib/content`).
      */
     CONTENT_SOURCE: z.enum(["cms", "fixtures"]).optional(),
+    /**
+     * API origin on the internal network. The lead form's server action
+     * posts here, forwarding the visitor's address. Falls back to
+     * `NEXT_PUBLIC_API_URL` when unset.
+     */
+    API_INTERNAL_URL: z.url().optional(),
   },
   client: {
     /** Public API origin the browser posts forms to. */
