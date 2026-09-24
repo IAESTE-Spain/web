@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./client": "./src/client.ts",
+    "./migrate": "./src/migrate.ts",
     "./schema": "./src/schema.ts"
   },
   "scripts": {
@@ -19,6 +20,7 @@
     "with-env": "dotenv -e ../../.env --"
   },
   "dependencies": {
+    "@iaeste/validators": "workspace:*",
     "drizzle-orm": "catalog:",
     "postgres": "catalog:"
   },
