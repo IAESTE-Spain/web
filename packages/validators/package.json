@@ -5,8 +5,11 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./broadcast": "./src/broadcast.ts",
     "./lead": "./src/lead.ts",
-    "./locale": "./src/locale.ts"
+    "./lead-admin": "./src/lead-admin.ts",
+    "./locale": "./src/locale.ts",
+    "./query": "./src/query.ts"
   },
   "scripts": {
     "clean": "git clean -xdf .cache .turbo node_modules",

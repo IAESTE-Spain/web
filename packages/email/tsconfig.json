@@ -1,0 +1,7 @@
+{
+  "extends": "@iaeste/tsconfig/internal-package.json",
+  "compilerOptions": {
+    "jsx": "react-jsx"
+  },
+  "include": ["."]
+}

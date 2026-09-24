@@ -1,4 +1,8 @@
-import { pgEnum, pgTable } from "drizzle-orm/pg-core";
+import { index, pgEnum, pgTable, uniqueIndex } from "drizzle-orm/pg-core";
+
+import type { BroadcastFilters } from "@iaeste/validators/broadcast";
+import type { LeadInterest, StudyYear } from "@iaeste/validators/lead";
+import type { Locale } from "@iaeste/validators/locale";
 
 export const leadStatus = pgEnum("lead_status", [
   "pending",
@@ -10,26 +14,99 @@ export const leadStatus = pgEnum("lead_status", [
  * People who filled in the lead form. A row starts as `pending` and becomes
  * `confirmed` after the double opt-in. Columns mirror
  * `@iaeste/validators/lead`; keep the two in step.
+ *
+ * `email` is unique: submitting the form again updates the row rather than
+ * adding one.
  */
-export const leads = pgTable("leads", (t) => ({
+export const leads = pgTable(
+  "leads",
+  (t) => ({
+    id: t.uuid().primaryKey().defaultRandom(),
+    email: t.text().notNull().unique(),
+    name: t.text().notNull(),
+    city: t.text().notNull(),
+    cityOther: t.text("city_other"),
+    /**
+     * `cityKey()` of the city the person is in (`city_other` when set,
+     * otherwise `city`). Filters and the expansion report group by it, so
+     * "València" and "valencia" count as one city.
+     */
+    cityKey: t.text("city_key").notNull(),
+    university: t.text().notNull(),
+    degree: t.text().notNull(),
+    studyYear: t.text("study_year").$type<StudyYear>().notNull(),
+    interest: t.text().$type<LeadInterest>().notNull(),
+    locale: t.text().$type<Locale>().notNull(),
+    utmSource: t.text("utm_source"),
+    utmMedium: t.text("utm_medium"),
+    utmCampaign: t.text("utm_campaign"),
+    status: leadStatus().notNull().default("pending"),
+    /** When and from where marketing consent was last given. */
+    consentAt: t.timestamp("consent_at", { withTimezone: true }).notNull(),
+    consentIp: t.text("consent_ip"),
+    /**
+     * SHA-256 of the opt-in token. The token itself only exists in the
+     * email, so a database leak cannot confirm anyone.
+     */
+    confirmTokenHash: t.text("confirm_token_hash").unique(),
+    confirmTokenExpiresAt: t.timestamp("confirm_token_expires_at", {
+      withTimezone: true,
+    }),
+    /**
+     * Opaque token in every broadcast's unsubscribe link. Stored as is,
+     * because each broadcast has to put it in a URL.
+     */
+    unsubscribeToken: t.text("unsubscribe_token").notNull().unique(),
+    confirmedAt: t.timestamp("confirmed_at", { withTimezone: true }),
+    unsubscribedAt: t.timestamp("unsubscribed_at", { withTimezone: true }),
+    createdAt: t
+      .timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: t
+      .timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdateFn(() => new Date()),
+  }),
+  (table) => [
+    index("leads_status_idx").on(table.status),
+    index("leads_created_at_idx").on(table.createdAt),
+    index("leads_city_key_idx").on(table.cityKey),
+  ],
+);
+
+export type Lead = typeof leads.$inferSelect;
+export type NewLead = typeof leads.$inferInsert;
+
+export const broadcastStatus = pgEnum("broadcast_status", [
+  "draft",
+  "sending",
+  "sent",
+  "failed",
+]);
+
+/**
+ * An email written in the CMS and sent to the confirmed leads that match
+ * `filters`. Only drafts can be edited. The counters are refreshed from
+ * `broadcast_recipients` while sending, so they survive a lead being erased.
+ */
+export const broadcasts = pgTable("broadcasts", (t) => ({
   id: t.uuid().primaryKey().defaultRandom(),
-  email: t.text().notNull().unique(),
-  name: t.text().notNull(),
-  city: t.text().notNull(),
-  cityOther: t.text("city_other"),
-  university: t.text().notNull(),
-  degree: t.text().notNull(),
-  studyYear: t.text("study_year").notNull(),
-  interest: t.text().notNull(),
-  locale: t.text().notNull(),
-  utmSource: t.text("utm_source"),
-  utmMedium: t.text("utm_medium"),
-  utmCampaign: t.text("utm_campaign"),
-  status: leadStatus().notNull().default("pending"),
-  consentAt: t.timestamp("consent_at", { withTimezone: true }).notNull(),
-  consentIp: t.text("consent_ip"),
-  confirmedAt: t.timestamp("confirmed_at", { withTimezone: true }),
-  unsubscribedAt: t.timestamp("unsubscribed_at", { withTimezone: true }),
+  subject: t.text().notNull(),
+  /** Markdown with `{{placeholders}}`. */
+  body: t.text().notNull(),
+  filters: t.jsonb().$type<BroadcastFilters>().notNull().default({}),
+  status: broadcastStatus().notNull().default("draft"),
+  recipientCount: t.integer("recipient_count").notNull().default(0),
+  queuedCount: t.integer("queued_count").notNull().default(0),
+  sentCount: t.integer("sent_count").notNull().default(0),
+  failedCount: t.integer("failed_count").notNull().default(0),
+  skippedCount: t.integer("skipped_count").notNull().default(0),
+  /** Why the last send attempt stopped, when it did. */
+  lastError: t.text("last_error"),
+  sendStartedAt: t.timestamp("send_started_at", { withTimezone: true }),
+  sentAt: t.timestamp("sent_at", { withTimezone: true }),
   createdAt: t
     .timestamp("created_at", { withTimezone: true })
     .notNull()
@@ -41,5 +118,54 @@ export const leads = pgTable("leads", (t) => ({
     .$onUpdateFn(() => new Date()),
 }));
 
-export type Lead = typeof leads.$inferSelect;
-export type NewLead = typeof leads.$inferInsert;
+export type Broadcast = typeof broadcasts.$inferSelect;
+export type NewBroadcast = typeof broadcasts.$inferInsert;
+
+export const broadcastRecipientStatus = pgEnum("broadcast_recipient_status", [
+  "queued",
+  "sent",
+  "failed",
+  "skipped",
+]);
+
+/**
+ * The send log: one row per person a broadcast was addressed to. The
+ * audience is snapshotted here when sending starts, and each row records what
+ * the mail provider answered. A lead who unsubscribes before their row goes
+ * out is `skipped`.
+ */
+export const broadcastRecipients = pgTable(
+  "broadcast_recipients",
+  (t) => ({
+    id: t.uuid().primaryKey().defaultRandom(),
+    broadcastId: t
+      .uuid("broadcast_id")
+      .notNull()
+      .references(() => broadcasts.id, { onDelete: "cascade" }),
+    leadId: t
+      .uuid("lead_id")
+      .notNull()
+      .references(() => leads.id, { onDelete: "cascade" }),
+    email: t.text().notNull(),
+    status: broadcastRecipientStatus().notNull().default("queued"),
+    providerMessageId: t.text("provider_message_id"),
+    error: t.text(),
+    sentAt: t.timestamp("sent_at", { withTimezone: true }),
+    createdAt: t
+      .timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  }),
+  (table) => [
+    uniqueIndex("broadcast_recipients_broadcast_lead_idx").on(
+      table.broadcastId,
+      table.leadId,
+    ),
+    index("broadcast_recipients_status_idx").on(
+      table.broadcastId,
+      table.status,
+    ),
+  ],
+);
+
+export type BroadcastRecipient = typeof broadcastRecipients.$inferSelect;

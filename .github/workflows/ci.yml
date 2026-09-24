@@ -37,6 +37,22 @@ jobs:
   verify:
     name: Lint, types, tests, build
     runs-on: ubuntu-latest
+    # The API's repository tests run against a real Postgres when
+    # TEST_DATABASE_URL is set. Everything else runs without a database.
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: iaeste
+          POSTGRES_PASSWORD: iaeste
+          POSTGRES_DB: iaeste_app_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U iaeste -d iaeste_app_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       # Full history so `--affected` can diff against the base branch.
       - uses: actions/checkout@v7
@@ -61,7 +77,7 @@ jobs:
             turbo-${{ runner.os }}-
 
       # The example values are complete and non-secret, which is all the
-      # builds need. Nothing here talks to a database.
+      # builds need. Only the API tests talk to a database (the service above).
       - name: Create .env
         run: cp .env.example .env
 
@@ -82,6 +98,7 @@ jobs:
         run: pnpm turbo run lint typecheck test build ${{ steps.scope.outputs.args }} --continue
         env:
           TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha }}
+          TEST_DATABASE_URL: postgres://iaeste:iaeste@localhost:5432/iaeste_app_test
 
       # Payload's types and admin import map are generated from the config and
       # committed. A diff here means someone changed the config without

@@ -1,0 +1,119 @@
+# API contract
+
+`apps/api` serves two audiences. The public site posts the lead form and people follow links from emails. The CMS server calls `/v1/admin/*` to power the leads and broadcasts views.
+
+Types come from the routes. `createApiClient(baseUrl)` from `@iaeste/api-client` gives typed request and response bodies for every endpoint below, including the error bodies per status code. Schemas and record types live in `@iaeste/validators` (`lead`, `lead-admin`, `broadcast`, `query`).
+
+Every 400 has the same body:
+
+```json
+{ "error": "invalid_request", "issues": [{ "path": ["email"], "message": "..." }] }
+```
+
+Timestamps are ISO 8601 strings in UTC.
+
+## Public endpoints
+
+| Method and path                  | Does                                                                                   | Answers                                                                                   |
+| -------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `POST /v1/leads`                 | Stores or updates the lead, sends the opt-in, tells `LEADS_NOTIFY_TO`.                 | `202 { status: "accepted" }`, `400`, `429 { error: "rate_limited", retryAfterSeconds }`, `502 { error: "email_failed" }` |
+| `GET /v1/leads/confirm?token=`   | Confirms the lead.                                                                     | `303` to the site, see below                                                              |
+| `POST /v1/unsubscribe?token=`    | RFC 8058 one-click unsubscribe. This is the URL in `List-Unsubscribe`.                  | `200 { status: "unsubscribed" }`, `404 { error: "invalid_token" }`                         |
+| `GET /v1/unsubscribe?token=`     | The footer link. Unsubscribes, then redirects.                                         | `303` to the site, see below                                                              |
+
+`POST /v1/leads` takes `leadFormSchema`. It answers 202 for a new address, a pending one and a confirmed one alike, so the form cannot reveal who is on the list. A filled `website` honeypot also gets 202 and nothing is stored. The per-IP limit is 60 submissions per 15 minutes, sized for a lecture hall behind one university address.
+
+When the address already exists:
+
+- `pending`: details are updated and the opt-in is sent again with a new link, unless the last submission was under a minute ago.
+- `confirmed`: details are updated, no opt-in, and the team gets a "Contacto actualizado" email.
+- `unsubscribed`: the lead goes back to `pending` and gets a new opt-in. Submitting the form is fresh consent.
+
+### Pages the site must provide
+
+The API redirects to these pages with a `result` query parameter. The locale is the lead's, or `es` when the token matched nobody.
+
+| Page             | `es`            | `en`               | `result` values                       |
+| ---------------- | --------------- | ------------------ | ------------------------------------- |
+| After confirming | `/es/confirmado` | `/en/confirmed`    | `confirmed`, `expired`, `invalid`     |
+| After leaving    | `/es/baja`       | `/en/unsubscribed` | `unsubscribed`, `invalid`             |
+
+Opt-in links expire after 7 days. An expired link means filling in the form again.
+
+The form's `city` field should carry the committee's city name as people read it ("València", not a slug). It appears in the team notification, fills `{{city}}` in broadcasts, and feeds the expansion report.
+
+## Admin endpoints
+
+All of them require `Authorization: Bearer <API_ADMIN_TOKEN>`. A missing or wrong token gets `401 { error: "unauthorized" }`. The API compares the token in constant time and does no further authorisation: the CMS checks the editor's role before it calls.
+
+### Filters
+
+Leads, the CSV export and broadcast audiences share `leadFiltersSchema`. Every field is optional. In a query string, repeat a key for several values (`?status=pending&status=confirmed`). In JSON, send an array or a single value.
+
+| Field                      | Matches                                                                   |
+| -------------------------- | ------------------------------------------------------------------------- |
+| `status`                   | `pending`, `confirmed`, `unsubscribed`. Not allowed on broadcasts.        |
+| `interest`                 | `go_abroad`, `join_committee`, `company`                                  |
+| `studyYear`                | `1` to `6`, `master`, `phd`, `graduated`                                  |
+| `locale`                   | `es`, `en`                                                                |
+| `city`                     | City name, ignoring case and accents. Checks the free-text city too.      |
+| `university`, `degree`     | Substring, ignoring case                                                  |
+| `q`                        | Substring of name or email                                                |
+| `createdFrom`, `createdTo` | `YYYY-MM-DD`, both inclusive, UTC days                                    |
+
+Lists take `page` (from 1) and `pageSize` (1 to 200, default 50) and answer `{ items, total, page, pageSize }`.
+
+### Leads
+
+| Method and path                            | Body or query                                    | Answers                                             |
+| ------------------------------------------ | ------------------------------------------------ | --------------------------------------------------- |
+| `GET /v1/admin/leads`                      | filters, `page`, `pageSize`                      | `200 Page<LeadRecord>`, newest first                |
+| `GET /v1/admin/leads/export.csv`           | filters                                          | `200 text/csv` (UTF-8 with BOM, up to 50,000 rows)  |
+| `GET /v1/admin/leads/uncovered-cities`     | `committee` (repeatable), optional `status`      | `200 { items: UncoveredCity[] }`                    |
+| `GET /v1/admin/leads/:id`                  |                                                  | `200 LeadRecord`, `404`                             |
+| `DELETE /v1/admin/leads/:id`               |                                                  | `204`, `404`. Erases the lead and its send log.     |
+
+`LeadRecord` has `id, email, name, city, cityOther, university, degree, studyYear, interest, locale, utmSource, utmMedium, utmCampaign, status, consentAt, consentIp, confirmedAt, unsubscribedAt, createdAt, updatedAt`. Tokens never leave the API.
+
+`uncovered-cities` groups leads by city and leaves out every city passed as `committee`. Committees live in Payload, so the CMS sends its list of committee cities with each call. Each item is `{ city, leads, confirmed, latestAt }`, most leads first. `city` is the spelling most people used.
+
+### Broadcasts
+
+A broadcast is a draft until it is sent. The body is markdown, where a single line break stays a line break. Subject and body may use `{{name}}`, `{{city}}` and `{{university}}`. Any other placeholder is a 400 when the draft is saved. Values are escaped before the markdown is rendered, so a name cannot add formatting or HTML.
+
+| Method and path                               | Body or query                                   | Answers                                                           |
+| --------------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------- |
+| `GET /v1/admin/broadcasts`                    | `page`, `pageSize`                              | `200 Page<BroadcastRecord>`, newest first                         |
+| `POST /v1/admin/broadcasts`                   | `{ subject, body, filters? }`                   | `201 BroadcastRecord`                                             |
+| `GET /v1/admin/broadcasts/:id`                |                                                 | `200 BroadcastRecord`, `404`                                      |
+| `PATCH /v1/admin/broadcasts/:id`              | any of `{ subject, body, filters }`             | `200 BroadcastRecord`, `404`, `409 { error: "not_draft" }`        |
+| `DELETE /v1/admin/broadcasts/:id`             |                                                 | `204`, `404`, `409 { error: "not_draft" }`                        |
+| `POST /v1/admin/broadcasts/audience`          | `{ filters }`                                   | `200 { recipients: number }`, confirmed leads only                |
+| `POST /v1/admin/broadcasts/preview`           | `{ subject, body, locale? }`                    | `200 { subject, html, text }` with sample values                  |
+| `POST /v1/admin/broadcasts/:id/test`          | `{ to, locale? }`                               | `200 { status: "sent", messageId }`, `404`, `502 { error: "email_failed", detail }` |
+| `POST /v1/admin/broadcasts/:id/send`          | `{ expectedRecipients }`                        | see below                                                         |
+| `GET /v1/admin/broadcasts/:id/recipients`     | `page`, `pageSize`                              | `200 Page<BroadcastRecipientRecord>`, `404`                       |
+
+`BroadcastRecord` is `{ id, subject, body, filters, status, stats, lastError, createdAt, updatedAt, sendStartedAt, sentAt }`. `status` is `draft`, `sending`, `sent` or `failed`. `stats` is `{ recipients, queued, sent, failed, skipped }`.
+
+`BroadcastRecipientRecord` is `{ id, leadId, email, status, providerMessageId, error, sentAt }`, with `status` one of `queued`, `sent`, `failed`, `skipped`.
+
+The preview renders the same template the send uses, so the HTML can go straight into a sandboxed iframe. The test send goes to whatever `to` says. The CMS should pass the signed-in editor's address rather than a free-text field.
+
+### Sending
+
+`POST /v1/admin/broadcasts/:id/send` with `{ "expectedRecipients": n }`, where `n` is the count the editor confirmed from `/audience`.
+
+1. If the audience no longer has `n` people: `409 { error: "recipient_count_changed", expected, actual }`. Nothing is sent.
+2. The API marks the broadcast `sending` and copies the matching confirmed leads into the send log.
+3. It sends one message per person through Resend's batch endpoint, 100 per request, each with `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click`. Every log row records the provider's message id or its error. A lead who unsubscribed after step 2 is `skipped`.
+4. It answers `200 BroadcastRecord` with status `sent`. Individual failures show in `stats.failed` and in the recipients log.
+
+The call is synchronous. A few hundred recipients take a few seconds.
+
+Calling it again is safe:
+
+- On a `sent` broadcast: `409 { error: "already_sent", broadcast }`.
+- While another call is sending: `409 { error: "send_in_progress", broadcast }`.
+- If sending stopped on an error, the broadcast is `failed` with `lastError` set, and the call answered `502 { error: "send_failed", detail, broadcast }`. Calling send again resumes with the rows still queued. People already sent to are not sent to again.
+- A broadcast stuck in `sending` for 10 minutes (a crashed process) can be resumed the same way.

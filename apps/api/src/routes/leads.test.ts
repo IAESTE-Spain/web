@@ -1,0 +1,276 @@
+import assert from "node:assert/strict";
+import { beforeEach, describe, it } from "node:test";
+
+import {
+  createTestApp,
+  NOTIFY_TO,
+  postJson,
+  tokenFromEmail,
+  validLead,
+  WEB_URL,
+} from "../test-support/app";
+
+let t = createTestApp();
+beforeEach(() => {
+  t = createTestApp();
+});
+
+const submit = (body: unknown = validLead, headers = {}) =>
+  t.app.request(postJson("/v1/leads", body, headers));
+
+function onlyLead() {
+  const leads = [...t.store.leads.values()];
+  assert.equal(leads.length, 1);
+  const [lead] = leads;
+  assert.ok(lead);
+  return lead;
+}
+
+describe("POST /v1/leads", () => {
+  it("stores a pending lead, sends the opt-in and tells the team", async () => {
+    const res = await submit(validLead, {
+      "x-forwarded-for": "10.0.0.1, 203.0.113.9",
+    });
+
+    assert.equal(res.status, 202);
+    assert.deepEqual(await res.json(), { status: "accepted" });
+
+    const lead = onlyLead();
+    assert.equal(lead.status, "pending");
+    assert.equal(lead.email, "ana@example.com");
+    assert.equal(lead.cityKey, "valencia");
+    assert.equal(lead.consentIp, "203.0.113.9");
+    assert.ok(lead.confirmTokenHash);
+
+    const [optIn, notice] = t.email.outbox;
+    assert.equal(optIn?.to, "ana@example.com");
+    assert.match(optIn.subject, /Confirma tu correo/);
+    assert.equal(notice?.to, NOTIFY_TO);
+    assert.equal(notice.replyTo, "ana@example.com");
+    assert.match(notice.subject, /Nuevo contacto: Ana García/);
+  });
+
+  it("keys a city without a committee by the name typed", async () => {
+    await submit({ ...validLead, city: "other", cityOther: "Soria " });
+
+    const lead = onlyLead();
+    assert.equal(lead.cityOther, "Soria");
+    assert.equal(lead.cityKey, "soria");
+  });
+
+  it("rejects an invalid body with the shared error shape", async () => {
+    const res = await submit({ email: "not-an-email" });
+    const body = (await res.json()) as { error: string; issues: unknown[] };
+
+    assert.equal(res.status, 400);
+    assert.equal(body.error, "invalid_request");
+    assert.ok(body.issues.length > 0);
+  });
+
+  it("accepts but drops a submission with the honeypot filled", async () => {
+    const res = await submit({ ...validLead, website: "https://spam.test" });
+
+    assert.equal(res.status, 202);
+    assert.equal(t.store.leads.size, 0);
+    assert.equal(t.email.outbox.length, 0);
+  });
+
+  it("limits submissions per IP", async () => {
+    t = createTestApp({ leadRateLimit: { limit: 2, windowMs: 60_000 } });
+    const ip = { "x-forwarded-for": "198.51.100.7" };
+
+    assert.equal((await submit(validLead, ip)).status, 202);
+    assert.equal((await submit(validLead, ip)).status, 202);
+    const limited = await submit(validLead, ip);
+
+    assert.equal(limited.status, 429);
+    assert.ok(Number(limited.headers.get("retry-after")) > 0);
+    assert.equal(
+      (await submit(validLead, { "x-forwarded-for": "198.51.100.8" })).status,
+      202,
+    );
+  });
+
+  it("answers 502 when the opt-in email cannot be sent", async () => {
+    t.email.failFor("ana@example.com", "mailbox unavailable");
+
+    const res = await submit();
+
+    assert.equal(res.status, 502);
+    assert.deepEqual(await res.json(), { error: "email_failed" });
+    assert.equal(onlyLead().status, "pending");
+  });
+
+  describe("when the address is already known", () => {
+    it("resends the opt-in to a pending lead, but not twice in a minute", async () => {
+      await submit();
+      t.email.clear();
+
+      await submit({ ...validLead, degree: "Arquitectura" });
+      assert.equal(t.email.outbox.length, 0, "throttled");
+
+      t.clock.advance(61_000);
+      await submit({ ...validLead, degree: "Arquitectura" });
+
+      const lead = onlyLead();
+      assert.equal(lead.degree, "Arquitectura");
+      assert.deepEqual(
+        t.email.outbox.map((message) => message.to),
+        ["ana@example.com"],
+        "only the opt-in, the team already knows about this lead",
+      );
+    });
+
+    it("updates a confirmed lead without another opt-in", async () => {
+      await submit();
+      const lead = onlyLead();
+      await t.leads.update(lead.id, { status: "confirmed" });
+      t.email.clear();
+
+      const res = await submit({ ...validLead, university: "UV" });
+
+      assert.equal(res.status, 202);
+      const updated = onlyLead();
+      assert.equal(updated.status, "confirmed");
+      assert.equal(updated.university, "UV");
+      assert.deepEqual(
+        t.email.outbox.map((message) => message.to),
+        [NOTIFY_TO],
+      );
+      assert.match(t.email.outbox[0]?.subject ?? "", /Contacto actualizado/);
+    });
+
+    it("puts an unsubscribed lead back through the opt-in", async () => {
+      await submit();
+      const lead = onlyLead();
+      await t.leads.update(lead.id, {
+        status: "unsubscribed",
+        unsubscribedAt: t.clock.now(),
+      });
+      t.email.clear();
+
+      await submit();
+
+      const again = onlyLead();
+      assert.equal(again.status, "pending");
+      assert.equal(again.unsubscribedAt, null);
+      assert.ok(t.email.outbox.some((m) => m.to === "ana@example.com"));
+    });
+  });
+});
+
+describe("GET /v1/leads/confirm", () => {
+  async function submitAndGetToken() {
+    await submit({ ...validLead, locale: "en" });
+    const optIn = t.email.outbox[0];
+    assert.ok(optIn?.text);
+    return tokenFromEmail(optIn.text, "/v1/leads/confirm");
+  }
+
+  it("confirms the lead and redirects to the site in its language", async () => {
+    const token = await submitAndGetToken();
+
+    const res = await t.app.request(`/v1/leads/confirm?token=${token}`);
+
+    assert.equal(res.status, 303);
+    assert.equal(
+      res.headers.get("location"),
+      `${WEB_URL}/en/confirmed?result=confirmed`,
+    );
+    const lead = onlyLead();
+    assert.equal(lead.status, "confirmed");
+    assert.deepEqual(lead.confirmedAt, t.clock.now());
+
+    const again = await t.app.request(`/v1/leads/confirm?token=${token}`);
+    assert.match(again.headers.get("location") ?? "", /result=confirmed/);
+  });
+
+  it("refuses an expired link", async () => {
+    const token = await submitAndGetToken();
+    t.clock.advance(8 * 24 * 60 * 60 * 1000);
+
+    const res = await t.app.request(`/v1/leads/confirm?token=${token}`);
+
+    assert.equal(
+      res.headers.get("location"),
+      `${WEB_URL}/en/confirmed?result=expired`,
+    );
+    assert.equal(onlyLead().status, "pending");
+  });
+
+  it("refuses an unknown or malformed token", async () => {
+    for (const token of ["", "nope", "A".repeat(43)]) {
+      const res = await t.app.request(`/v1/leads/confirm?token=${token}`);
+      assert.equal(
+        res.headers.get("location"),
+        `${WEB_URL}/es/confirmado?result=invalid`,
+      );
+    }
+  });
+
+  it("does not bring back someone who unsubscribed", async () => {
+    const token = await submitAndGetToken();
+    const lead = onlyLead();
+    await t.leads.update(lead.id, { status: "unsubscribed" });
+
+    const res = await t.app.request(`/v1/leads/confirm?token=${token}`);
+
+    assert.match(res.headers.get("location") ?? "", /result=invalid/);
+    assert.equal(onlyLead().status, "unsubscribed");
+  });
+});
+
+describe("/v1/unsubscribe", () => {
+  async function confirmedLead() {
+    await submit();
+    const lead = onlyLead();
+    await t.leads.update(lead.id, { status: "confirmed" });
+    return lead;
+  }
+
+  it("unsubscribes with an RFC 8058 one-click POST", async () => {
+    const lead = await confirmedLead();
+
+    const res = await t.app.request(
+      `/v1/unsubscribe?token=${lead.unsubscribeToken}`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/x-www-form-urlencoded" },
+        body: "List-Unsubscribe=One-Click",
+      },
+    );
+
+    assert.equal(res.status, 200);
+    const updated = onlyLead();
+    assert.equal(updated.status, "unsubscribed");
+    assert.deepEqual(updated.unsubscribedAt, t.clock.now());
+  });
+
+  it("unsubscribes from the footer link and redirects", async () => {
+    const lead = await confirmedLead();
+
+    const res = await t.app.request(
+      `/v1/unsubscribe?token=${lead.unsubscribeToken}`,
+    );
+
+    assert.equal(res.status, 303);
+    assert.equal(
+      res.headers.get("location"),
+      `${WEB_URL}/es/baja?result=unsubscribed`,
+    );
+    assert.equal(onlyLead().status, "unsubscribed");
+  });
+
+  it("reports an unknown token", async () => {
+    const post = await t.app.request("/v1/unsubscribe?token=nope", {
+      method: "POST",
+    });
+    const get = await t.app.request("/v1/unsubscribe?token=nope");
+
+    assert.equal(post.status, 404);
+    assert.equal(
+      get.headers.get("location"),
+      `${WEB_URL}/es/baja?result=invalid`,
+    );
+  });
+});

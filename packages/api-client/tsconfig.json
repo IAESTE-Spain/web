@@ -1,4 +1,8 @@
 {
   "extends": "@iaeste/tsconfig/internal-package.json",
+  "compilerOptions": {
+    // `AppType` reaches the API's email templates, which are TSX.
+    "jsx": "react-jsx"
+  },
   "include": ["."]
 }
