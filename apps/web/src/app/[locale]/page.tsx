@@ -26,12 +26,17 @@ export async function generateMetadata({
 export default async function HomePage({ params }: HomeProps) {
   const { locale } = await params;
 
-  const [home, experiences, committees, events] = await Promise.all([
+  const [home, featured, committees, events] = await Promise.all([
     content.getHomePage(locale),
-    content.listExperiences(locale, { limit: 3 }),
+    content.listExperiences(locale, { featured: true, limit: 3 }),
     content.listCommittees(locale),
     content.listEvents(locale, { limit: 1 }),
   ]);
+  // Featured experiences lead; without any, the latest ones.
+  const experiences =
+    featured.length > 0
+      ? featured
+      : await content.listExperiences(locale, { limit: 3 });
 
   return (
     <>
@@ -42,21 +47,29 @@ export default async function HomePage({ params }: HomeProps) {
         headingId="audiences-title"
         heading={home.hero.title}
       />
-      <Exchange exchange={home.exchange} locale={locale} />
+      {home.about ? <Exchange exchange={home.about} locale={locale} /> : null}
       <ExperiencesRail
         intro={home.experiences}
         experiences={experiences}
         locale={locale}
       />
-      <Network network={home.network} committees={committees} locale={locale} />
-      <CtaBand
-        id="info"
-        title={home.cta.title}
-        lead={home.cta.lead}
-        image={home.cta.image}
-        primary={home.cta.primary}
-        secondary={home.cta.secondary}
-      />
+      {home.network ? (
+        <Network
+          network={home.network}
+          committees={committees}
+          locale={locale}
+        />
+      ) : null}
+      {home.cta ? (
+        <CtaBand
+          id="info"
+          title={home.cta.title}
+          lead={home.cta.lead}
+          image={home.cta.image}
+          primary={home.cta.primary}
+          secondary={home.cta.secondary}
+        />
+      ) : null}
     </>
   );
 }

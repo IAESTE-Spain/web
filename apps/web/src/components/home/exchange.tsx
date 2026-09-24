@@ -1,8 +1,11 @@
+import { ArrowRightIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
+import { Button } from "@iaeste/ui/components/button";
 
 import type { HomePage } from "@/lib/content";
+import { SmartLink } from "../content/smart-link";
 
 /**
  * The reciprocal exchange, drawn: an internship offered in your city travels
@@ -118,11 +121,12 @@ async function ExchangeDiagram({ locale }: { locale: Locale }) {
   );
 }
 
+/** The home page's "about" slot: what IAESTE is and how the exchange works. */
 export function Exchange({
   exchange,
   locale,
 }: {
-  exchange: HomePage["exchange"];
+  exchange: NonNullable<HomePage["about"]>;
   locale: Locale;
 }) {
   return (
@@ -135,25 +139,40 @@ export function Exchange({
           >
             {exchange.title}
           </h2>
-          <p className="text-lead text-ink-soft mt-5 max-w-lg">
-            {exchange.lead}
-          </p>
-          <ol className="mt-10 space-y-7">
-            {exchange.steps.map((step, index) => (
-              <li key={step.title} className="grid grid-cols-[3rem_1fr] gap-4">
-                <span
-                  aria-hidden
-                  className="type-display border-navy text-navy grid size-12 place-items-center rounded-full border-2 text-2xl"
+          {exchange.lead ? (
+            <p className="text-lead text-ink-soft mt-5 max-w-lg">
+              {exchange.lead}
+            </p>
+          ) : null}
+          {exchange.steps.length > 0 ? (
+            <ol className="mt-10 space-y-7">
+              {exchange.steps.map((step, index) => (
+                <li
+                  key={step.title}
+                  className="grid grid-cols-[3rem_1fr] gap-4"
                 >
-                  {index + 1}
-                </span>
-                <div>
-                  <h3 className="text-ink text-lg font-bold">{step.title}</h3>
-                  <p className="text-ink-soft mt-1">{step.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+                  <span
+                    aria-hidden
+                    className="type-display border-navy text-navy grid size-12 place-items-center rounded-full border-2 text-2xl"
+                  >
+                    {index + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-ink text-lg font-bold">{step.title}</h3>
+                    <p className="text-ink-soft mt-1">{step.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          ) : null}
+          {exchange.link ? (
+            <Button asChild size="lg" className="mt-9">
+              <SmartLink href={exchange.link.href}>
+                {exchange.link.label}
+                <ArrowRightIcon className="transition-transform duration-300 ease-(--ease-out-expo) group-hover/button:translate-x-1" />
+              </SmartLink>
+            </Button>
+          ) : null}
         </div>
         <div className="bg-paper shadow-soft rounded-xl p-6 sm:p-10">
           <ExchangeDiagram locale={locale} />

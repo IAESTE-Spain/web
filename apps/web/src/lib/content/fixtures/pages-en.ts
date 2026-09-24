@@ -1,10 +1,10 @@
-import type { StaticPage, StaticPageKey } from "../types";
+import type { GlobalPageKey, StaticPage } from "../types";
 import { h3, p, rich, ul } from "./helpers";
 
 type Draft = Omit<StaticPage, "key" | "updatedAt">;
 
 /** Development fixtures for the fixed pages, in English. */
-export const pagesEn: Record<StaticPageKey, Draft> = {
+export const pagesEn: Record<GlobalPageKey, Draft> = {
   about: {
     title: "About IAESTE Spain",
     lead: "A non-profit student association and part of an international network founded in 1948.",
@@ -206,27 +206,6 @@ export const pagesEn: Record<StaticPageKey, Draft> = {
       },
     ],
   },
-  experiences: {
-    title: "Experiences",
-    lead: "People from the network on what IAESTE has meant to them.",
-    sections: [],
-  },
-  blog: {
-    title: "Blog",
-    lead: "How IAESTE works, news from the network and guides to going abroad.",
-    sections: [],
-  },
-  events: {
-    title: "Events",
-    lead: "Information sessions, meetups and committee activities.",
-    sections: [],
-  },
-  committees: {
-    title: "Local committees",
-    lead: "Each committee is a group of students at one university. It is your first contact with IAESTE.",
-    cta: { label: "Start a committee", href: "/get-involved" },
-    sections: [],
-  },
   "get-involved": {
     title: "Join the network",
     lead: "Join the committee at your university or start a new one. You learn by doing here, and make friends for life.",
@@ -266,11 +245,6 @@ export const pagesEn: Record<StaticPageKey, Draft> = {
   contact: {
     title: "Contact",
     lead: "Your local committee is the best place to start. For anything else, write to us.",
-    sections: [],
-  },
-  faq: {
-    title: "Frequently asked questions",
-    lead: "What students, companies and universities ask us most.",
     sections: [],
   },
   privacy: {

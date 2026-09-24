@@ -19,6 +19,18 @@ export const env = createEnv({
     WEB_REVALIDATE_SECRET: secret,
     /** Shared secret that signs draft-preview links. */
     CMS_PREVIEW_SECRET: secret,
+    /**
+     * Where content comes from: `cms` (the Payload REST API) or `fixtures`
+     * (local sample content, for working without a CMS). When unset: `cms`
+     * in production, `fixtures` otherwise (see `apps/web/src/lib/content`).
+     */
+    CONTENT_SOURCE: z.enum(["cms", "fixtures"]).optional(),
+    /**
+     * API origin on the internal network. The lead form's server action
+     * posts here, forwarding the visitor's address. Falls back to
+     * `NEXT_PUBLIC_API_URL` when unset.
+     */
+    API_INTERNAL_URL: z.url().optional(),
   },
   client: {
     /** Public API origin the browser posts forms to. */

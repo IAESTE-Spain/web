@@ -4,7 +4,7 @@ import type { Locale } from "@iaeste/validators/locale";
 
 import type { SourcedFact } from "@/lib/content";
 
-/** Figures with their scope and source, so each can be checked. */
+/** Figures with their source and date (and scope), so each can be checked. */
 export async function FactList({
   facts,
   locale,
@@ -32,13 +32,22 @@ export async function FactList({
                 {fact.value}
               </dd>
               <dd className="text-ink-soft order-3 mt-auto pt-3 text-xs">
-                {fact.scope === "worldwide" ? t("worldwide") : t("spain")} ·{" "}
-                <a
-                  href={fact.source.url}
-                  className="decoration-ink/30 hover:text-ink underline underline-offset-2"
-                >
-                  {fact.source.name}
-                </a>
+                {fact.scope ? (
+                  <>
+                    {fact.scope === "worldwide" ? t("worldwide") : t("spain")}{" "}
+                    ·{" "}
+                  </>
+                ) : null}
+                {fact.source.url ? (
+                  <a
+                    href={fact.source.url}
+                    className="decoration-ink/30 hover:text-ink underline underline-offset-2"
+                  >
+                    {fact.source.name}
+                  </a>
+                ) : (
+                  fact.source.name
+                )}
                 ,{" "}
                 {t("checked", {
                   date: format.dateTime(new Date(fact.source.checkedAt), {

@@ -83,7 +83,7 @@ export async function resolvePage(
       kind: "home",
       alternates: everyLocale(route),
       title: home.seo?.title ?? home.hero.title,
-      description: home.seo?.description ?? home.hero.lead,
+      description: home.seo?.description ?? home.hero.lead ?? "",
       eyebrow: SITE_LABEL[locale],
       image: home.seo?.image ?? home.hero.image,
       updatedAt: home.updatedAt,

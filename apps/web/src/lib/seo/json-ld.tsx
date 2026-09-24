@@ -38,6 +38,8 @@ export function plainText(value: RichText): string {
             .join(" ");
         case "image":
           return block.caption ?? "";
+        case "rule":
+          return "";
       }
     })
     .filter(Boolean)
@@ -53,15 +55,17 @@ export function organizationJsonLd(settings: SiteSettings): Thing {
     alternateName: ["IAESTE España", "IAESTE Spain"],
     url: absoluteUrl("/"),
     logo: absoluteUrl("/brand/lockup-navy.svg"),
-    email: settings.email,
-    description: settings.description,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: settings.address.lines.join(", "),
-      postalCode: settings.address.postalCode,
-      addressLocality: settings.address.city,
-      addressCountry: "ES",
-    },
+    ...(settings.emails.general ? { email: settings.emails.general } : {}),
+    ...(settings.description ? { description: settings.description } : {}),
+    ...(settings.office?.lines.length
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: settings.office.lines.join(", "),
+            addressCountry: "ES",
+          },
+        }
+      : {}),
     parentOrganization: {
       "@type": "Organization",
       name: "IAESTE",

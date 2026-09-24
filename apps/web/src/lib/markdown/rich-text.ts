@@ -42,6 +42,8 @@ export function richTextToMarkdown(
           const cite = block.cite ? `\n>\n> — ${escape(block.cite)}` : "";
           return `> ${escape(block.text)}${cite}`;
         }
+        case "rule":
+          return "---";
         case "image": {
           const image = `![${escape(block.image.alt)}](${resolveHref(block.image.url)})`;
           return block.caption

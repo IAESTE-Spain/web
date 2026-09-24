@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -8,8 +9,9 @@ import { fontVariables } from "@iaeste/ui/lib/fonts";
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { PreviewBar } from "@/components/preview/preview-bar";
 import { routing } from "@/i18n/routing";
-import { content } from "@/lib/content";
+import { loadSiteSettings, prerenderAtBuild } from "@/lib/content";
 import { JsonLd, organizationJsonLd } from "@/lib/seo/json-ld";
 import { SITE_NAME, siteOrigin } from "@/lib/site";
 
@@ -20,7 +22,13 @@ interface LocaleLayoutProps {
   params: Promise<{ locale: string }>;
 }
 
+/**
+ * With fixture content every page is rendered at build time. With the CMS,
+ * which the build cannot rely on, pages render on their first request and
+ * are then served from the cache until the CMS revalidates their tags.
+ */
 export function generateStaticParams() {
+  if (!prerenderAtBuild()) return [];
   return routing.locales.map((locale) => ({ locale }));
 }
 
@@ -53,9 +61,10 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
 
-  const [t, settings] = await Promise.all([
+  const [t, settings, draft] = await Promise.all([
     getTranslations({ locale, namespace: "Layout" }),
-    content.getSiteSettings(locale),
+    loadSiteSettings(locale),
+    draftMode(),
   ]);
 
   return (
@@ -73,6 +82,7 @@ export default async function LocaleLayout({
             {children}
           </main>
           <Footer locale={locale} />
+          {draft.isEnabled ? <PreviewBar locale={locale} /> : null}
         </NextIntlClientProvider>
         <JsonLd data={organizationJsonLd(settings)} />
       </body>

@@ -4,7 +4,7 @@ import type { Locale } from "@iaeste/validators/locale";
 import { defaultLocale, locales } from "@iaeste/validators/locale";
 
 import type { ResolvedPage } from "@/lib/pages";
-import { content } from "@/lib/content";
+import { content, renderAtRequestTime } from "@/lib/content";
 import { resolvePage } from "@/lib/pages";
 import { localizedPath, matchPath, staticRoutes } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/site";
@@ -46,6 +46,7 @@ async function pathsFor(locale: Locale): Promise<string[]> {
 
 /** Every page in every locale, each with its hreflang alternates. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await renderAtRequestTime();
   const paths = (await Promise.all(locales.map(pathsFor))).flat();
   const pages = await Promise.all(
     paths.map((path) => {

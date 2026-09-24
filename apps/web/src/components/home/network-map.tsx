@@ -1,89 +1,45 @@
 import { cn } from "@iaeste/ui/lib/utils";
 
-import type { LatLng } from "./spain-geo";
 import type { Committee } from "@/lib/content";
+import type { LngLat, Point } from "@/lib/geo/projection";
+import { UNIVERSITY_CITIES } from "@/lib/geo/cities";
 import {
-  CANARIES,
-  FRAME,
-  ISLANDS,
-  MAINLAND,
-  UNIVERSITY_CITIES,
-} from "./spain-geo";
+  arc,
+  isInside,
+  isNear,
+  labelBox,
+  labelSides,
+  nearestNeighbourEdges,
+} from "@/lib/geo/network";
+import {
+  createSpainLayout,
+  splitCanaries,
+  svgPath,
+} from "@/lib/geo/projection";
+import { spainOutline } from "@/lib/geo/spain-outline";
 
-const SCALE = 64;
-const KX = Math.cos((40 * Math.PI) / 180);
-const WIDTH = Math.round((FRAME.east - FRAME.west) * SCALE * KX);
-const HEIGHT = Math.round((FRAME.north - FRAME.south) * SCALE);
+const WIDTH = 800;
+const LABEL = { offset: 19, fontSize: 26 };
 
-const INSET_SCALE = 34;
-const INSET_KX = Math.cos((28.5 * Math.PI) / 180);
-const INSET = {
-  x: 12,
-  y: HEIGHT - 12 - (CANARIES.north - CANARIES.south) * INSET_SCALE,
-  width: (CANARIES.east - CANARIES.west) * INSET_SCALE * INSET_KX,
-  height: (CANARIES.north - CANARIES.south) * INSET_SCALE,
+// The geography never changes between requests: project it once per server.
+const layout = createSpainLayout(spainOutline.spain, {
+  width: WIDTH,
+  padding: 28,
+  insetPadding: 16,
+});
+const frame = { x: 0, y: 0, width: layout.width, height: layout.height };
+const { main, canaries } = splitCanaries(spainOutline.spain);
+const paths = {
+  neighbours: svgPath(layout.mainland, spainOutline.neighbours, frame),
+  main: svgPath(layout.mainland, main, frame),
+  regions: svgPath(layout.mainland, spainOutline.regions, frame),
+  canaries: svgPath(layout.canaries, canaries),
 };
 
-function inCanaries([lat, lng]: LatLng) {
-  return lat < 30 && lng < -12;
-}
-
-function project(point: LatLng): [number, number] {
-  const [lat, lng] = point;
-  if (inCanaries(point)) {
-    return [
-      INSET.x + (lng - CANARIES.west) * INSET_SCALE * INSET_KX,
-      INSET.y + (CANARIES.north - lat) * INSET_SCALE,
-    ];
-  }
-  return [(lng - FRAME.west) * SCALE * KX, (FRAME.north - lat) * SCALE];
-}
-
-function polygon(points: LatLng[]): string {
-  return points
-    .map((point, index) => {
-      const [x, y] = project(point);
-      return `${index === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`;
-    })
-    .join(" ")
-    .concat(" Z");
-}
-
-/** Each committee linked to its two nearest neighbours: the family web. */
-function edges(points: [number, number][]): [number, number][] {
-  const seen = new Set<string>();
-  const result: [number, number][] = [];
-  points.forEach((from, i) => {
-    points
-      .map((to, j) => ({ j, d: Math.hypot(to[0] - from[0], to[1] - from[1]) }))
-      .filter(({ j }) => j !== i)
-      .sort((a, b) => a.d - b.d)
-      .slice(0, 2)
-      .forEach(({ j }) => {
-        const key = [i, j].sort((a, b) => a - b).join("-");
-        if (!seen.has(key)) {
-          seen.add(key);
-          result.push([i, j]);
-        }
-      });
-  });
-  return result;
-}
-
-function curve(a: [number, number], b: [number, number]): string {
-  const mx = (a[0] + b[0]) / 2;
-  const my = (a[1] + b[1]) / 2;
-  const dx = b[0] - a[0];
-  const dy = b[1] - a[1];
-  // Bow each link slightly so the web reads as connections, not borders.
-  const bow = 0.18;
-  return `M${a[0].toFixed(1)} ${a[1].toFixed(1)} Q${(mx - dy * bow).toFixed(1)} ${(my + dx * bow).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
-}
-
 /**
- * Spain as a network: university cities as faint points, local committees
- * lit and linked. The interactive finder will replace this on the committees
- * page; on the home page it stays as the picture of the network.
+ * Spain as a network: local committees lit and linked, other university
+ * cities as faint points. Drawn on the server from Natural Earth and IGN
+ * geometry in a conic conformal projection; the page ships no map script.
  */
 export function NetworkMap({
   committees,
@@ -93,126 +49,197 @@ export function NetworkMap({
 }: {
   committees: Committee[];
   label: string;
-  legend: { committee: string; city: string };
+  legend: {
+    committee: string;
+    city: string;
+    canaries: string;
+    credit: string;
+  };
   className?: string;
 }) {
-  const committeePoints = committees.map((committee) =>
-    project([committee.lat, committee.lng]),
+  const places: LngLat[] = committees.map((c) => [c.lng, c.lat]);
+  const points: Point[] = places.map(layout.project);
+  const sides = labelSides(points, { width: WIDTH, labelWidth: 150 });
+  const labels = committees.map((committee, index) =>
+    labelBox(
+      points[index] ?? [0, 0],
+      sides[index] ?? "right",
+      committee.city,
+      LABEL,
+    ),
   );
-  const committeeCities = new Set(
-    committees.map((committee) => committee.city.toLowerCase()),
+  // Leave out cities that already have a committee or sit under a label.
+  const cities = UNIVERSITY_CITIES.map((city) => ({
+    name: city.name,
+    point: layout.project(city.at),
+  })).filter(
+    ({ point }) =>
+      !isNear(point, points, 18) &&
+      !labels.some((box) => isInside(point, box, 4)),
   );
+  const { inset } = layout;
 
   return (
     <figure className={cn("relative", className)}>
       <svg
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        viewBox={`0 0 ${layout.width} ${layout.height}`}
         role="img"
         aria-label={label}
-        className="h-auto w-full overflow-visible"
+        className="h-auto w-full"
       >
+        <defs>
+          <path id="network-map-main" d={paths.main} />
+          <path id="network-map-canaries" d={paths.canaries} />
+          <radialGradient
+            id="network-map-fade-fill"
+            cx="0.5"
+            cy="0.45"
+            r="0.52"
+          >
+            <stop offset="0.6" stopColor="#fff" />
+            <stop offset="1" stopColor="#000" />
+          </radialGradient>
+          <mask id="network-map-fade">
+            <rect
+              width={layout.width}
+              height={layout.height}
+              fill="url(#network-map-fade-fill)"
+            />
+          </mask>
+          <filter
+            id="network-map-lift"
+            x="-5%"
+            y="-5%"
+            width="110%"
+            height="115%"
+          >
+            <feDropShadow
+              dx="0"
+              dy="6"
+              stdDeviation="9"
+              floodColor="var(--night)"
+              floodOpacity="0.12"
+            />
+          </filter>
+        </defs>
+
+        {/* Neighbouring coasts, fading out towards the edges. */}
         <path
-          d={polygon(MAINLAND)}
+          d={paths.neighbours}
           fill="var(--paper-deep)"
-          stroke="var(--line)"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
+          mask="url(#network-map-fade)"
         />
-        {ISLANDS.map((island, index) => (
-          <path
-            key={index}
-            d={polygon(island)}
-            fill="var(--paper-deep)"
-            stroke="var(--line)"
-            strokeWidth="1.5"
-            strokeLinejoin="round"
+
+        {/* Spain, lifted off the page, with the Canary Islands inset. */}
+        <g filter="url(#network-map-lift)">
+          <use href="#network-map-main" fill="var(--card)" />
+          <rect
+            x={inset.x}
+            y={inset.y}
+            width={inset.width}
+            height={inset.height}
+            rx="12"
+            fill="var(--paper)"
           />
-        ))}
+        </g>
         <rect
-          x={INSET.x - 6}
-          y={INSET.y - 6}
-          width={INSET.width + 12}
-          height={INSET.height + 12}
-          rx="10"
+          x={inset.x + 0.5}
+          y={inset.y + 0.5}
+          width={inset.width - 1}
+          height={inset.height - 1}
+          rx="12"
           fill="none"
           stroke="var(--line)"
-          strokeDasharray="4 4"
         />
+        <use href="#network-map-canaries" fill="var(--card)" />
+        <text
+          x={inset.x + 14}
+          y={inset.y + 14}
+          dy="0.8em"
+          className="fill-ink-soft text-[22px] md:text-[14px]"
+        >
+          {legend.canaries}
+        </text>
 
-        {UNIVERSITY_CITIES.filter(
-          (city) => !committeeCities.has(city.name.toLowerCase()),
-        ).map((city) => {
-          const [x, y] = project(city.at);
-          return (
-            <circle
-              key={city.name}
-              cx={x}
-              cy={y}
-              r="3.5"
-              fill="var(--ink)"
-              opacity="0.28"
-            >
-              <title>{city.name}</title>
+        <path
+          d={paths.regions}
+          fill="none"
+          stroke="var(--line)"
+          strokeWidth="1"
+          strokeLinejoin="round"
+        />
+        <g
+          fill="none"
+          stroke="var(--navy)"
+          strokeOpacity="0.3"
+          strokeWidth="0.8"
+          strokeLinejoin="round"
+        >
+          <use href="#network-map-main" />
+          <use href="#network-map-canaries" />
+        </g>
+
+        <g fill="var(--ink)" opacity="0.26">
+          {cities.map(({ name, point: [x, y] }) => (
+            <circle key={name} cx={x.toFixed(1)} cy={y.toFixed(1)} r="3">
+              <title>{name}</title>
             </circle>
-          );
-        })}
+          ))}
+        </g>
 
-        {edges(committeePoints).map(([i, j]) => {
-          const a = committeePoints[i];
-          const b = committeePoints[j];
-          if (!a || !b) return null;
-          return (
-            <path
-              key={`${i}-${j}`}
-              d={curve(a, b)}
-              pathLength={1}
-              fill="none"
-              stroke="var(--blue)"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              className="draw-on-view"
-            />
-          );
-        })}
+        <g
+          fill="none"
+          stroke="var(--blue)"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        >
+          {nearestNeighbourEdges(places).map(([i, j]) => {
+            const a = points[i];
+            const b = points[j];
+            if (!a || !b) return null;
+            return (
+              <path
+                key={`${i}-${j}`}
+                d={arc(a, b)}
+                pathLength={1}
+                className="draw-on-view"
+              />
+            );
+          })}
+        </g>
 
         {committees.map((committee, index) => {
-          const point = committeePoints[index];
+          const point = points[index];
           if (!point) return null;
           const [x, y] = point;
-          // Put the label left of the dot when a neighbour sits to the right.
-          const crowded = committeePoints.some(
-            ([ox, oy], other) =>
-              other !== index &&
-              ox - x > 0 &&
-              ox - x < 130 &&
-              Math.abs(oy - y) < 30,
-          );
+          const left = sides[index] === "left";
           return (
             <g
               key={committee.id}
               className="fade-on-view"
               style={{
-                transformOrigin: `${x}px ${y}px`,
+                transformOrigin: `${x.toFixed(1)}px ${y.toFixed(1)}px`,
                 transformBox: "view-box",
               }}
             >
-              <circle cx={x} cy={y} r="16" fill="var(--sky)" opacity="0.45" />
+              <circle cx={x} cy={y} r="15" fill="var(--sky)" opacity="0.35" />
               <circle
                 cx={x}
                 cy={y}
-                r="7.5"
+                r="7"
                 fill="var(--navy)"
-                stroke="var(--paper)"
+                stroke="var(--card)"
                 strokeWidth="2.5"
               />
               <text
-                x={crowded ? x - 20 : x + 20}
-                y={y + 5}
-                textAnchor={crowded ? "end" : "start"}
-                className="fill-ink text-[19px] font-bold"
+                x={left ? x - LABEL.offset : x + LABEL.offset}
+                y={y}
+                dy="0.35em"
+                textAnchor={left ? "end" : "start"}
+                className="fill-ink text-[26px] font-bold md:text-[19px]"
                 paintOrder="stroke"
-                stroke="var(--paper)"
-                strokeWidth="4"
+                stroke="var(--card)"
+                strokeWidth="5"
                 strokeLinejoin="round"
               >
                 {committee.city}
@@ -221,18 +248,21 @@ export function NetworkMap({
           );
         })}
       </svg>
-      <figcaption className="text-ink-soft mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      <figcaption className="text-ink-soft mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
         <span className="inline-flex items-center gap-2">
           <span
             aria-hidden
-            className="bg-navy ring-sky/50 size-3 rounded-full ring-4"
+            className="bg-navy ring-sky/40 size-3 rounded-full ring-4"
           />
           {legend.committee}
         </span>
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="bg-ink/30 size-2 rounded-full" />
+          <span aria-hidden className="bg-ink/25 size-2 rounded-full" />
           {legend.city}
         </span>
+        <small className="w-full text-xs leading-snug opacity-80">
+          {legend.credit}
+        </small>
       </figcaption>
     </figure>
   );

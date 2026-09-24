@@ -73,7 +73,8 @@
     "website": "Website",
     "address": "Address",
     "sampleContent": "Sample content",
-    "hostOrganisation": "Host organisation"
+    "hostOrganisation": "Host organisation",
+    "team": "Team"
   },
   "Home": {
     "sourcesNote": "Sources:",
@@ -84,12 +85,12 @@
     "legendCommittee": "Local committee",
     "legendCity": "Other university cities",
     "networkMapLabel": "Map of Spain showing IAESTE local committees and other university cities",
-    "experiencesRail": "Experiences, scroll sideways"
+    "experiencesRail": "Experiences, scroll sideways",
+    "networkCta": "Join or start a committee",
+    "legendCanaries": "Canary Islands",
+    "mapCredit": "Geometry: Natural Earth (public domain) and regional boundaries © Instituto Geográfico Nacional (CC BY 4.0)."
   },
   "Committees": {
-    "listTitle": "Active committees",
-    "mapTitle": "The network map",
-    "mapSoon": "Soon you will be able to search for your city and university on an interactive map.",
     "noCommittee": "Is your university missing?",
     "noCommitteeBody": "You can start a committee on your campus. We will help you get going.",
     "contact": "Contact"
@@ -100,13 +101,15 @@
     "findCommittee": "Find your committee",
     "office": "National office",
     "companies": "Companies and sponsorship",
-    "write": "Write to us"
+    "write": "Write to us",
+    "channels": "Who to write to"
   },
   "Faq": {
     "students": "Students",
     "companies": "Companies",
     "universities": "Universities",
-    "jumpTo": "Jump to"
+    "jumpTo": "Jump to",
+    "general": "General"
   },
   "NotFound": {
     "title": "This page does not exist",
@@ -138,5 +141,108 @@
     "retry": "Start again",
     "contact": "Write to us",
     "metaTitle": "Your subscription"
+  },
+  "Preview": {
+    "label": "Draft preview",
+    "body": "You are seeing unpublished changes. Other visitors see the published version.",
+    "exit": "Leave preview"
+  },
+  "Error": {
+    "title": "We could not load this page",
+    "body": "The content is not available right now. Please try again in a few minutes.",
+    "retry": "Try again",
+    "home": "Go to the home page"
+  },
+  "Finder": {
+    "title": "Find your committee",
+    "search": "City or university",
+    "searchPlaceholder": "For example, Zaragoza or Politècnica",
+    "region": "Region",
+    "allRegions": "All",
+    "submit": "Search",
+    "clear": "Clear filters",
+    "results": "{count, plural, =0 {No committees} one {# committee} other {# committees}}",
+    "resultsFor": "{count, plural, =0 {No committees} one {# committee} other {# committees}} for “{query}”",
+    "viewList": "List",
+    "viewMap": "Map",
+    "showOnMap": "Show on the map",
+    "mapLabel": "Interactive map of IAESTE local committees in Spain",
+    "mapLoading": "Loading the map…",
+    "mapError": "The interactive map could not load. The list has all the details.",
+    "committeeOn": "{city}, local committee",
+    "close": "Close",
+    "universities": "Universities",
+    "instagram": "Instagram",
+    "canaries": "Canary Islands",
+    "peninsula": "Peninsula and Balearics",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "emptyTitle": "No committee in your city?",
+    "emptyBody": "Leave your details anyway. It shows us where there is interest, we will tell you about anything nearby and, if you like, help you start a committee on your campus.",
+    "emptyBodyQuery": "There is no committee in “{query}” yet. Leave your details: it tells us there is interest there, and we will help you get started.",
+    "emptyCta": "Leave your details",
+    "missingTitle": "Is your city missing?",
+    "missingBody": "Tell us where you study and we will tell you how to take part from there.",
+    "formTitle": "We will help you from your city",
+    "formLead": "Tell us where you study. If there is a committee, we put you in touch; if not, we would love your help starting one."
+  },
+  "LeadForm": {
+    "name": "Full name",
+    "email": "Email",
+    "emailHint": "We will send you a link to confirm it.",
+    "city": "City where you study",
+    "cityPlaceholder": "Choose your city",
+    "cityOtherOption": "Another city",
+    "cityOther": "Which city?",
+    "university": "University",
+    "universityHint": "Start typing and pick from the list, or type it in full.",
+    "degree": "What you study",
+    "degreePlaceholder": "For example, Chemical Engineering",
+    "studyYear": "Year",
+    "studyYearPlaceholder": "Choose your year",
+    "years": {
+      "1": "First",
+      "2": "Second",
+      "3": "Third",
+      "4": "Fourth",
+      "5": "Fifth",
+      "6": "Sixth",
+      "master": "Master's",
+      "phd": "PhD",
+      "graduated": "Recent graduate"
+    },
+    "interest": "You are interested in",
+    "interests": {
+      "go_abroad": "An internship abroad",
+      "join_committee": "Joining or starting a committee",
+      "company": "Hosting a student at my company"
+    },
+    "consent": "I want to receive emails from IAESTE Spain about internships, deadlines and my committee's activities. I have read the <link>privacy policy</link>.",
+    "consentHint": "You can unsubscribe from any email.",
+    "honeypot": "Leave this field empty",
+    "optional": "optional",
+    "submit": "Get information",
+    "submitting": "Sending…",
+    "summary": "{count, plural, one {Check the highlighted field.} other {Check the # highlighted fields.}}",
+    "successTitle": "Check your inbox",
+    "successBody": "We have sent a link to <strong>{email}</strong>. Open it to confirm your address; we will not write to you until you do.",
+    "successHint": "If it has not arrived in a few minutes, look in your spam or promotions folder. The link expires in 7 days.",
+    "successAgain": "Send another response",
+    "errors": {
+      "nameRequired": "Enter your name.",
+      "emailInvalid": "Enter a valid email address, like name@example.com.",
+      "cityRequired": "Choose your city, or “Another city”.",
+      "cityOtherRequired": "Tell us which city you study in.",
+      "universityRequired": "Enter your university.",
+      "degreeRequired": "Enter what you study.",
+      "studyYearInvalid": "Choose your year.",
+      "interestInvalid": "Choose what you are interested in.",
+      "consentRequired": "We need your agreement before we can email you.",
+      "tooLong": "This is too long. Please shorten it.",
+      "rateLimited": "We have received a lot of submissions from your connection. Try again in {minutes} minutes.",
+      "emailFailed": "We could not send an email to this address. Check it or try another one.",
+      "unavailable": "We could not send your details. Try again in a few minutes or write to office@iaeste.es.",
+      "invalid": "Something in the form does not add up. Check your details and send it again."
+    }
   }
 }

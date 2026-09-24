@@ -1,0 +1,77 @@
+import type {
+  ListingPageKey,
+  Locale,
+  StaticPage,
+  StaticPageKey,
+} from "./types";
+
+type ListingCopy = Pick<StaticPage, "title" | "lead" | "cta">;
+
+/** Date the copy below last changed, for sitemaps. */
+const UPDATED_AT = "2026-09-24";
+
+/**
+ * Headings for the collection indexes. The CMS has no page for these (their
+ * content is the collection itself), so the copy is part of the site and is
+ * the same whichever content source is active.
+ */
+const pages: Record<Locale, Record<ListingPageKey, ListingCopy>> = {
+  es: {
+    experiences: {
+      title: "Experiencias",
+      lead: "Personas de la red cuentan lo que han vivido con IAESTE.",
+    },
+    blog: {
+      title: "Blog",
+      lead: "Cómo funciona IAESTE, novedades de la red y guías para irte de prácticas.",
+    },
+    events: {
+      title: "Eventos",
+      lead: "Sesiones informativas, encuentros y actividades de los comités.",
+    },
+    committees: {
+      title: "Comités locales",
+      lead: "Cada comité es un grupo de estudiantes de una universidad. Es tu primer contacto con IAESTE.",
+      cta: { label: "Fundar un comité", href: "/get-involved" },
+    },
+    faq: {
+      title: "Preguntas frecuentes",
+      lead: "Lo que más nos preguntan estudiantes, empresas y universidades.",
+    },
+  },
+  en: {
+    experiences: {
+      title: "Experiences",
+      lead: "People from the network on what IAESTE has meant to them.",
+    },
+    blog: {
+      title: "Blog",
+      lead: "How IAESTE works, news from the network and guides to going abroad.",
+    },
+    events: {
+      title: "Events",
+      lead: "Information sessions, meetups and committee activities.",
+    },
+    committees: {
+      title: "Local committees",
+      lead: "Each committee is a group of students at one university. It is your first contact with IAESTE.",
+      cta: { label: "Start a committee", href: "/get-involved" },
+    },
+    faq: {
+      title: "Frequently asked questions",
+      lead: "What students, companies and universities ask us most.",
+    },
+  },
+};
+
+const LISTING_KEYS = new Set<StaticPageKey>(
+  Object.keys(pages.es) as ListingPageKey[],
+);
+
+export function isListingPage(key: StaticPageKey): key is ListingPageKey {
+  return LISTING_KEYS.has(key);
+}
+
+export function listingPage(key: ListingPageKey, locale: Locale): StaticPage {
+  return { key, sections: [], updatedAt: UPDATED_AT, ...pages[locale][key] };
+}

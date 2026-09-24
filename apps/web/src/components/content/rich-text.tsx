@@ -52,23 +52,32 @@ export function RichText({
         switch (block.type) {
           case "paragraph":
             return (
-              <p key={index}>
+              <p key={index} className="whitespace-pre-line">
                 <InlineNodes nodes={block.children} />
               </p>
             );
           case "heading":
-            return block.level === 2 ? (
-              <h2
-                key={index}
-                className="type-display text-display-xs text-ink pt-6"
-              >
-                {block.text}
-              </h2>
-            ) : (
+            if (block.level === 2) {
+              return (
+                <h2
+                  key={index}
+                  className="type-display text-display-xs text-ink pt-6"
+                >
+                  {block.text}
+                </h2>
+              );
+            }
+            return block.level === 3 ? (
               <h3 key={index} className="text-ink pt-3 text-lg font-bold">
                 {block.text}
               </h3>
+            ) : (
+              <h4 key={index} className="text-ink pt-2 font-bold">
+                {block.text}
+              </h4>
             );
+          case "rule":
+            return <hr key={index} className="border-ink/15 my-10" />;
           case "list": {
             const Tag = block.ordered ? "ol" : "ul";
             return (
