@@ -42,7 +42,12 @@ export async function Network({
         <NetworkMap
           committees={committees}
           label={t("networkMapLabel")}
-          legend={{ committee: t("legendCommittee"), city: t("legendCity") }}
+          legend={{
+            committee: t("legendCommittee"),
+            city: t("legendCity"),
+            canaries: t("legendCanaries"),
+            credit: t("mapCredit"),
+          }}
           className="lg:-mr-8"
         />
       </div>

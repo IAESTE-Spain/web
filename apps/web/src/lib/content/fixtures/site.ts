@@ -183,7 +183,7 @@ const home: Localized<Omit<HomePage, "facts">> = {
     cta: {
       title: "Empieza por tu comité",
       lead: "Cuéntanos tu ciudad, tu universidad y lo que estudias, y te decimos cómo participar.",
-      primary: { label: "Quiero información", href: "/students" },
+      primary: { label: "Quiero información", href: "/students#info" },
       secondary: { label: "Escríbenos", href: "/contact" },
     },
   },
@@ -259,7 +259,7 @@ const home: Localized<Omit<HomePage, "facts">> = {
     cta: {
       title: "Start with your committee",
       lead: "Tell us your city, your university and what you study, and we will tell you how to take part.",
-      primary: { label: "Get information", href: "/students" },
+      primary: { label: "Get information", href: "/students#info" },
       secondary: { label: "Write to us", href: "/contact" },
     },
   },
