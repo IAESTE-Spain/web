@@ -2,12 +2,13 @@ import { z } from "zod";
 
 /**
  * Skip validation where the real values are not available and not needed:
- * linting, and Docker image builds (which set `SKIP_ENV_VALIDATION=1` and get
- * the real values at runtime).
+ * linting, route type generation (which loads `next.config.ts`), and Docker
+ * image builds (which set `SKIP_ENV_VALIDATION=1` and get the real values at
+ * runtime).
  */
 export const skipValidation =
   ["1", "true"].includes(process.env.SKIP_ENV_VALIDATION ?? "") ||
-  process.env.npm_lifecycle_event === "lint";
+  ["lint", "typegen"].includes(process.env.npm_lifecycle_event ?? "");
 
 export const nodeEnv = z
   .enum(["development", "test", "production"])
