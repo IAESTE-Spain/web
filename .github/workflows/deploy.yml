@@ -33,10 +33,12 @@ jobs:
   # redeploy, diffed against the last commit that deployed successfully
   # (the `deployed` tag — see .github/scripts/detect-affected.mjs and the
   # mark-deployed job below). Skipped entirely on a rollback: that always
-  # names its own target explicitly.
+  # names its own target explicitly. Pushes deploy only once the repository
+  # variable DEPLOY_ENABLED is "true", so main stays green until the Coolify
+  # resources and secrets exist; every later job keys off this one's outputs.
   detect-affected:
     name: Detect affected images
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
