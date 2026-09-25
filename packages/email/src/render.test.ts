@@ -37,6 +37,19 @@ describe("renderLeadConfirmation", () => {
     assert.match(en.text, /expires in 7 days/);
   });
 
+  it("keeps headings in sentence case in the plain-text part", async () => {
+    const email = await renderLeadConfirmation({
+      locale: "es",
+      name: "Ana",
+      confirmUrl,
+      expiresInDays: 7,
+      siteUrl,
+    });
+
+    assert.match(email.text, /Confirma tu correo/);
+    assert.doesNotMatch(email.text, /CONFIRMA/);
+  });
+
   it("escapes what people typed", async () => {
     const email = await renderLeadConfirmation({
       locale: "es",
