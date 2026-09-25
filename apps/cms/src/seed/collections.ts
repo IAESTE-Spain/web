@@ -9,7 +9,7 @@ const EXAMPLE_NOTE =
 async function exists(
   payload: Payload,
   req: PayloadRequest,
-  collection: "posts" | "experiences" | "events" | "faq" | "team",
+  collection: "posts" | "events" | "team",
   field: string,
   value: string,
 ): Promise<boolean> {
@@ -19,14 +19,16 @@ async function exists(
     limit: 1,
     draft: true,
     req,
+    locale: "es",
   });
   return result.totalDocs > 0;
 }
 
 /**
- * A handful of entries, every one titled «Ejemplo», so each part of the site
- * has something to render in development. The experience stays a draft:
- * it is not a real person's story, so it is never marked as consented.
+ * Entries titled «Ejemplo» for the parts of the site that have no real
+ * content yet (news, events and the team), so each has something to render
+ * in development. Questions and experiences come from the old site instead;
+ * see `content.ts`.
  */
 export async function seedExamples(payload: Payload, req: PayloadRequest) {
   const media = await seedMedia(payload, req);
@@ -36,31 +38,13 @@ export async function seedExamples(payload: Payload, req: PayloadRequest) {
     await payload.create({
       collection: "posts",
       req,
+      locale: "es",
       data: {
         _status: "published",
         title: postTitle,
         excerpt: EXAMPLE_NOTE,
         cover: media.cardPost.id,
         body: paragraphs(EXAMPLE_NOTE, "Segundo párrafo de ejemplo."),
-      },
-    });
-  }
-
-  const experienceTitle = "Ejemplo: experiencia de prueba";
-  if (!(await exists(payload, req, "experiences", "title", experienceTitle))) {
-    await payload.create({
-      collection: "experiences",
-      req,
-      draft: true,
-      data: {
-        _status: "draft",
-        title: experienceTitle,
-        studentName: "Nombre de ejemplo",
-        degree: "Estudios de ejemplo",
-        country: "DE",
-        quote: EXAMPLE_NOTE,
-        photo: media.cardExample.id,
-        body: paragraphs(EXAMPLE_NOTE),
       },
     });
   }
@@ -73,6 +57,7 @@ export async function seedExamples(payload: Payload, req: PayloadRequest) {
     await payload.create({
       collection: "events",
       req,
+      locale: "es",
       data: {
         _status: "published",
         title: eventTitle,
@@ -85,24 +70,12 @@ export async function seedExamples(payload: Payload, req: PayloadRequest) {
     });
   }
 
-  const question = "Ejemplo: ¿pregunta de prueba?";
-  if (!(await exists(payload, req, "faq", "question", question))) {
-    await payload.create({
-      collection: "faq",
-      req,
-      data: {
-        question,
-        category: "students",
-        answer: paragraphs(EXAMPLE_NOTE),
-      },
-    });
-  }
-
   const memberName = "Ejemplo: persona del equipo";
   if (!(await exists(payload, req, "team", "name", memberName))) {
     await payload.create({
       collection: "team",
       req,
+      locale: "es",
       data: {
         name: memberName,
         role: "Cargo de ejemplo",

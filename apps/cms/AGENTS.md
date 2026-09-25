@@ -37,7 +37,7 @@ pnpm --filter @iaeste/cms seed         # development data (see below)
 pnpm --filter @iaeste/cms test         # unit tests for the pure helpers
 ```
 
-`seed` refuses to run with `NODE_ENV=production` and only creates what is missing. It creates the administrator from `CMS_SEED_ADMIN_EMAIL` / `CMS_SEED_ADMIN_PASSWORD`, a published hero for each page, the site settings (contact address and social profiles from the previous site), the committees on public record (Valencia, Lleida) and one entry per collection titled «Ejemplo». The example experience stays a draft: it is not a real person's story.
+`seed` refuses to run with `NODE_ENV=production` and only creates what is missing. It creates the administrator from `CMS_SEED_ADMIN_EMAIL` / `CMS_SEED_ADMIN_PASSWORD`, then real content from public sources, all under `src/seed/data/`: the local committees (evidence in `committees.md`; those without activity since 2024 are `active: false`), the page copy in Spanish and English adapted from the old iaeste.es, its FAQ, the site settings, and its three volunteer testimonials as drafts with the consent box unticked. The old privacy policy and legal notice are saved as a draft of `legal` that needs legal review before it is published. News, events and the team have no real content yet and get one entry titled «Ejemplo» each. A page is only written while it holds nothing but the first seed's starter heading, so editors' changes are never overwritten.
 
 ## Layout
 
