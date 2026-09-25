@@ -1,12 +1,8 @@
 /**
  * Pieces shared by the Spanish and English page copy: links to site pages
- * and the sourced figures. Figure values and dates are not localised in the
- * CMS, so both languages use the same ones.
+ * and the figures each page shows. Figure values are not localised in the
+ * CMS, so both languages use the same ones and only the label changes.
  */
-
-const IAESTE_COUNTRIES = "https://iaeste.org/countries";
-const IAESTE_SPAIN = "https://iaeste.org/member-countries/spain";
-const AS_OF = "2026-09-01T00:00:00.000Z";
 
 export const interestForm = (label: string) => ({
   label,
@@ -24,101 +20,83 @@ export const contactLink = (label: string) => ({
   page: "contact" as const,
 });
 
+const STUDENTS_SINCE_1948 = "374 000+";
+
 export const figures = {
   es: {
-    world: [
+    home: [
+      { value: "100+", label: "países con prácticas IAESTE" },
       {
-        value: "100+",
-        label: "países con prácticas IAESTE",
-        source: "IAESTE (mundial)",
-        sourceUrl: IAESTE_COUNTRIES,
-        asOf: AS_OF,
-      },
-      {
-        value: "374\u00a0000+",
+        value: STUDENTS_SINCE_1948,
         label: "estudiantes de prácticas desde 1948",
-        source: "IAESTE (mundial)",
-        sourceUrl: IAESTE_COUNTRIES,
-        asOf: AS_OF,
       },
-      {
-        value: "3000+",
-        label: "organizaciones que acogen estudiantes",
-        source: "IAESTE (mundial)",
-        sourceUrl: IAESTE_COUNTRIES,
-        asOf: AS_OF,
-      },
+      { value: "8", label: "comités locales en España" },
+      { value: "60", label: "estudiantes salen de España cada año" },
     ],
-    spain: [
+    about: [
+      { value: "1948", label: "nace IAESTE en Londres" },
+      { value: "1951", label: "España entra en la red" },
+      { value: "300", label: "voluntarios en España" },
+      { value: "3000+", label: "organizaciones acogen estudiantes" },
+    ],
+    students: [
+      { value: "100+", label: "países a los que puedes ir" },
+      { value: "4–52", label: "semanas de duración" },
       {
-        value: "1951",
-        label: "año en que España se unió a IAESTE",
-        source: "IAESTE, ficha de España",
-        sourceUrl: IAESTE_SPAIN,
-        asOf: AS_OF,
+        value: STUDENTS_SINCE_1948,
+        label: "estudiantes de prácticas desde 1948",
       },
-      {
-        value: "300",
-        label: "voluntarios en España",
-        source: "IAESTE, ficha de España",
-        sourceUrl: IAESTE_SPAIN,
-        asOf: AS_OF,
-      },
-      {
-        value: "8",
-        label: "comités locales en España",
-        source: "IAESTE, ficha de España",
-        sourceUrl: IAESTE_SPAIN,
-        asOf: AS_OF,
-      },
+      { value: "60", label: "estudiantes salen de España cada año" },
+    ],
+    companies: [
+      { value: "3000+", label: "organizaciones acogen estudiantes IAESTE" },
+      { value: "160+", label: "nacionalidades entre los estudiantes" },
+      { value: "1000+", label: "universidades en la red" },
+      { value: "100+", label: "países de origen" },
+    ],
+    universities: [
+      { value: "1000+", label: "universidades en la red" },
+      { value: "100+", label: "países con prácticas IAESTE" },
+      { value: "1951", label: "España es miembro desde" },
+      { value: "2500+", label: "voluntarios en todo el mundo" },
     ],
   },
   en: {
-    world: [
+    home: [
+      { value: "100+", label: "countries with IAESTE internships" },
       {
-        value: "100+",
-        label: "countries with IAESTE internships",
-        source: "IAESTE (worldwide)",
-        sourceUrl: IAESTE_COUNTRIES,
-        asOf: AS_OF,
-      },
-      {
-        value: "374\u00a0000+",
+        value: STUDENTS_SINCE_1948,
         label: "students sent on internships since 1948",
-        source: "IAESTE (worldwide)",
-        sourceUrl: IAESTE_COUNTRIES,
-        asOf: AS_OF,
       },
-      {
-        value: "3000+",
-        label: "organisations that host interns",
-        source: "IAESTE (worldwide)",
-        sourceUrl: IAESTE_COUNTRIES,
-        asOf: AS_OF,
-      },
+      { value: "8", label: "local committees in Spain" },
+      { value: "60", label: "students leave Spain every year" },
     ],
-    spain: [
+    about: [
+      { value: "1948", label: "IAESTE is founded in London" },
+      { value: "1951", label: "Spain joins the network" },
+      { value: "300", label: "volunteers in Spain" },
+      { value: "3000+", label: "organisations host interns" },
+    ],
+    students: [
+      { value: "100+", label: "countries you can go to" },
+      { value: "4–52", label: "weeks long" },
       {
-        value: "1951",
-        label: "year Spain joined IAESTE",
-        source: "IAESTE, Spain country page",
-        sourceUrl: IAESTE_SPAIN,
-        asOf: AS_OF,
+        value: STUDENTS_SINCE_1948,
+        label: "students sent on internships since 1948",
       },
-      {
-        value: "300",
-        label: "volunteers in Spain",
-        source: "IAESTE, Spain country page",
-        sourceUrl: IAESTE_SPAIN,
-        asOf: AS_OF,
-      },
-      {
-        value: "8",
-        label: "local committees in Spain",
-        source: "IAESTE, Spain country page",
-        sourceUrl: IAESTE_SPAIN,
-        asOf: AS_OF,
-      },
+      { value: "60", label: "students leave Spain every year" },
+    ],
+    companies: [
+      { value: "3000+", label: "organisations host IAESTE interns" },
+      { value: "160+", label: "nationalities among the students" },
+      { value: "1000+", label: "universities in the network" },
+      { value: "100+", label: "countries of origin" },
+    ],
+    universities: [
+      { value: "1000+", label: "universities in the network" },
+      { value: "100+", label: "countries with IAESTE internships" },
+      { value: "1951", label: "Spain a member since" },
+      { value: "2500+", label: "volunteers worldwide" },
     ],
   },
 };

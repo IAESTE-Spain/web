@@ -3,16 +3,10 @@ import type { LocalizedDoc } from "./helpers";
 import { localizeDoc, p, rich } from "./helpers";
 
 /**
- * Development fixtures. These three first-person accounts were published on
- * the previous iaeste.es "Experiencias" page, lightly condensed. They describe
- * volunteering with IAESTE Spain, not internships abroad; internship stories
- * come from the CMS.
+ * Development fixtures: three first-person accounts from IAESTE Spain
+ * volunteers. They describe volunteering with the association, not
+ * internships abroad; internship stories come from the CMS.
  */
-const SOURCE = {
-  name: "iaeste.es",
-  url: "https://iaeste.es/experiencias/",
-};
-
 const PHOTO_CREDIT = "IAESTE España";
 
 const fixtures: LocalizedDoc<Omit<Experience, "slug">>[] = [
@@ -42,8 +36,7 @@ const fixtures: LocalizedDoc<Omit<Experience, "slug">>[] = [
       },
     },
     publishedAt: "2024-12-01",
-    updatedAt: "2026-09-24",
-    source: SOURCE,
+    updatedAt: "2026-09-25",
     title: {
       es: "De voluntaria en Zaragoza a Secretaria Nacional",
       en: "From volunteer in Zaragoza to National Secretary",
@@ -54,33 +47,33 @@ const fixtures: LocalizedDoc<Omit<Experience, "slug">>[] = [
     },
     quote: {
       es: "IAESTE me ha dado la oportunidad de conocer lugares y personas maravillosas alrededor del mundo.",
-      en: "IAESTE gave me the chance to meet wonderful places and people around the world.",
+      en: "IAESTE has given me the chance to get to know wonderful places and people around the world.",
     },
     excerpt: {
-      es: "Siete años en IAESTE: empezó como voluntaria en el comité local de Zaragoza y hoy coordina la asociación a nivel nacional.",
-      en: "Seven years with IAESTE: she started as a volunteer in the Zaragoza local committee and now coordinates the association nationally.",
+      es: "Siete años en IAESTE. Empezó como voluntaria en el comité local de Zaragoza y hoy coordina la asociación a nivel nacional.",
+      en: "Seven years in IAESTE. She started as a volunteer in the Zaragoza local committee and now coordinates the association nationally.",
     },
     body: {
       es: rich(
         p(
-          "Llevo participando en IAESTE desde hace siete años. Empecé como una voluntaria más en el comité local de Zaragoza y he ido creciendo en la asociación hasta ocupar el cargo de Secretaria Nacional.",
+          "Mi nombre es Irene Delgado y llevo siete años en IAESTE. Empecé como una voluntaria más en el comité local de Zaragoza y he ido creciendo en la asociación hasta ocupar el cargo de Secretaria Nacional.",
         ),
         p(
-          "IAESTE me ha aportado gran parte de mis aptitudes profesionales y personales, y me ha dado la oportunidad de conocer lugares y personas maravillosas alrededor del mundo.",
+          "IAESTE me ha aportado gran parte de mis aptitudes profesionales y personales. Me ha dado la oportunidad de conocer lugares y personas maravillosas alrededor del mundo, y todo eso ha enriquecido mi formación.",
         ),
         p(
-          "Como Secretaria Nacional, mi trabajo se centra en la gestión y coordinación de la asociación en España. Junto con la presidenta formamos la Secretaría General: representamos a IAESTE España a nivel internacional y trabajamos cada día con el resto de países, con nuestros estudiantes y con empresas y universidades españolas para seguir creciendo.",
+          "Como Secretaria Nacional, mi trabajo se centra en la gestión y coordinación de la asociación a nivel nacional. Junto con la presidenta, Blanca Marquina, formamos la Secretaría General. Representamos a IAESTE España a nivel internacional y trabajamos día a día con el resto de países, con nuestros estudiantes y con empresas y universidades españolas para seguir creciendo.",
         ),
       ),
       en: rich(
         p(
-          "I have been part of IAESTE for seven years. I started as one more volunteer in the Zaragoza local committee and grew within the association until I became National Secretary.",
+          "My name is Irene Delgado and I have been in IAESTE for seven years. I started as one more volunteer in the Zaragoza local committee and grew within the association until I became National Secretary.",
         ),
         p(
-          "IAESTE has given me much of my professional and personal skill set, and the chance to meet wonderful places and people around the world.",
+          "IAESTE has given me much of my professional and personal skill set. It has let me get to know wonderful places and people around the world, and all of that has enriched my training.",
         ),
         p(
-          "As National Secretary I manage and coordinate the association in Spain. Together with the president we form the General Secretariat: we represent IAESTE Spain internationally and work every day with other countries, our students, and Spanish companies and universities so we can keep growing.",
+          "As National Secretary, my work is about managing and coordinating the association nationally. Together with the president, Blanca Marquina, we form the General Secretariat. We represent IAESTE Spain internationally and work day to day with the other countries, with our students, and with Spanish companies and universities so we can keep growing.",
         ),
       ),
     },
@@ -113,8 +106,7 @@ const fixtures: LocalizedDoc<Omit<Experience, "slug">>[] = [
       },
     },
     publishedAt: "2024-12-01",
-    updatedAt: "2026-09-24",
-    source: SOURCE,
+    updatedAt: "2026-09-25",
     title: {
       es: "Una vía para crecer, dentro y fuera del trabajo",
       en: "A way to grow, at work and beyond",
@@ -124,8 +116,8 @@ const fixtures: LocalizedDoc<Omit<Experience, "slug">>[] = [
       en: "President, IAESTE Spain",
     },
     quote: {
-      es: "Representar a IAESTE me da la oportunidad de conocer personas, culturas y lugares increíbles.",
-      en: "Representing IAESTE lets me meet incredible people, cultures and places.",
+      es: "IAESTE cambia vidas.",
+      en: "IAESTE changes lives.",
     },
     excerpt: {
       es: "Ingeniera industrial. Empezó como voluntaria en la Universitat Politècnica de València y hoy preside IAESTE España.",
@@ -134,24 +126,24 @@ const fixtures: LocalizedDoc<Omit<Experience, "slug">>[] = [
     body: {
       es: rich(
         p(
-          "Soy ingeniera industrial y presidenta de IAESTE España. Para mí, IAESTE ha sido y es una vía para desarrollarme tanto personal como profesionalmente.",
+          "Soy Blanca, ingeniera industrial y presidenta de IAESTE España. Junto con mi compañera Irene formo parte de la Secretaría General.",
         ),
         p(
-          "Desde que empecé como voluntaria en la Universitat Politècnica de València he asumido muchas funciones que me han acercado al mundo laboral y me han permitido desarrollar competencias transversales.",
+          "Para mí, IAESTE ha sido y es una vía para desarrollarme tanto personal como profesionalmente. Desde que empecé como voluntaria en la Universitat Politècnica de València he asumido multitud de funciones que me han acercado al mundo laboral y me han permitido desarrollar mis competencias transversales.",
         ),
         p(
-          "Representar a IAESTE a nivel internacional me da la oportunidad de conocer personas, culturas y lugares increíbles que son clave en mi desarrollo.",
+          "Representar a IAESTE a nivel internacional me da la oportunidad de conocer personas, culturas y lugares increíbles que son clave en mi desarrollo profesional y personal. IAESTE cambia vidas.",
         ),
       ),
       en: rich(
         p(
-          "I am an industrial engineer and the president of IAESTE Spain. IAESTE has been, and still is, a way for me to grow both personally and professionally.",
+          "I am Blanca, an industrial engineer and the president of IAESTE Spain. Together with my colleague Irene I am part of the General Secretariat.",
         ),
         p(
-          "Since I started as a volunteer at the Universitat Politècnica de València I have taken on many roles that brought me closer to working life and built my transferable skills.",
+          "For me, IAESTE has been and still is a way to grow both personally and professionally. Since I started as a volunteer at the Universitat Politècnica de València I have taken on many roles that brought me closer to working life and let me build my transferable skills.",
         ),
         p(
-          "Representing IAESTE internationally lets me meet incredible people, cultures and places that shape my development.",
+          "Representing IAESTE internationally gives me the chance to meet incredible people, cultures and places that are key to my professional and personal development. IAESTE changes lives.",
         ),
       ),
     },
@@ -186,8 +178,7 @@ const fixtures: LocalizedDoc<Omit<Experience, "slug">>[] = [
       },
     },
     publishedAt: "2024-12-01",
-    updatedAt: "2026-09-24",
-    source: SOURCE,
+    updatedAt: "2026-09-25",
     title: {
       es: "Una decisión en segundo de carrera",
       en: "A decision in my second year",
@@ -197,8 +188,8 @@ const fixtures: LocalizedDoc<Omit<Experience, "slug">>[] = [
       en: "Started as a school delegate at UPV",
     },
     quote: {
-      es: "He hecho amigos de todo el mundo y he construido conexiones profesionales en Valencia.",
-      en: "I have made friends from all over the world and built professional connections in Valencia.",
+      es: "IAESTE te marca en la vida.",
+      en: "IAESTE leaves its mark on your life.",
     },
     excerpt: {
       es: "Empezó como delegado de su escuela en la UPV y hoy representa a IAESTE en toda la Comunitat Valenciana.",
@@ -207,18 +198,24 @@ const fixtures: LocalizedDoc<Omit<Experience, "slug">>[] = [
     body: {
       es: rich(
         p(
-          "Mi recorrido en IAESTE comenzó en segundo de carrera, como delegado de mi escuela en la Universitat Politècnica de València. Esa decisión me cambió la vida. Hoy soy el delegado de IAESTE en la Comunitat Valenciana.",
+          "Mi recorrido en IAESTE comenzó en segundo de carrera, como delegado de mi escuela en la Universitat Politècnica de València. Esa decisión me cambió la vida. Hoy tengo el honor de ser el delegado de IAESTE en la Comunitat Valenciana.",
         ),
         p(
-          "IAESTE te permite sumergirte al cien por cien en otra cultura. He hecho amigos de todo el mundo y he construido conexiones profesionales aquí, en Valencia.",
+          "IAESTE ofrece una experiencia única. Te permite sumergirte al cien por cien en otra cultura. He hecho amigos de todo el mundo y he construido conexiones profesionales aquí, en la Comunitat Valenciana.",
+        ),
+        p(
+          "La influencia de IAESTE es tan profunda que mis compañeros en Valencia suelen decir que IAESTE te marca en la vida. No subestimes el impacto que puede tener en la tuya.",
         ),
       ),
       en: rich(
         p(
-          "My time with IAESTE began in my second year, as my school's delegate at the Universitat Politècnica de València. That decision changed my life. Today I am IAESTE's delegate for the Valencian Community.",
+          "My time in IAESTE began in my second year, as my school's delegate at the Universitat Politècnica de València. That decision changed my life. Today I have the honour of being IAESTE's delegate for the Valencian Community.",
         ),
         p(
-          "IAESTE lets you immerse yourself fully in another culture. I have made friends from all over the world and built professional connections here in Valencia.",
+          "IAESTE is a one-of-a-kind experience. It lets you immerse yourself fully in another culture. I have made friends from all over the world and built professional connections here in the Valencian Community.",
+        ),
+        p(
+          "IAESTE's influence runs so deep that my colleagues in Valencia often say IAESTE leaves its mark on your life. Do not underestimate the impact it can have on yours.",
         ),
       ),
     },

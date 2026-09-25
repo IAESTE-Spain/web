@@ -100,9 +100,6 @@ export interface WireStat {
   id?: Maybe<string>;
   value?: Maybe<string>;
   label?: Maybe<string>;
-  source?: Maybe<string>;
-  sourceUrl?: Maybe<string>;
-  asOf?: Maybe<string>;
 }
 
 export interface WireCta {

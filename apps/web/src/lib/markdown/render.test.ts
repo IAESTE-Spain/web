@@ -73,11 +73,13 @@ describe("richTextToMarkdown", () => {
 });
 
 describe("renderMarkdown", () => {
-  it("renders the home page with its title, facts and sources", async () => {
+  it("renders the home page with its title and facts", async () => {
     const home = await content.getHomePage("es");
     const markdown = await renderPage("/es");
     assert.ok(markdown.startsWith(`# ${home.hero.title}\n`));
-    assert.match(markdown, /https:\/\/iaeste\.org\/countries/);
+    const [fact] = home.facts;
+    assert.ok(fact);
+    assert.ok(markdown.includes(`**${fact.value}** ${fact.label}`));
     assert.match(markdown, /\[English\]\(https:\/\/iaeste\.test\/en\.md\)/);
   });
 

@@ -1,10 +1,4 @@
-/**
- * Site settings from public sources, checked 2026-09-25: the contact
- * address and profiles on the old iaeste.es and on iaeste.org's Spain page
- * (https://iaeste.org/member-countries/spain), which also lists the YouTube
- * channel. The old site's footer showed iaestesp@gmail.com, but its company
- * pages, its legal notice and iaeste.org all use office@iaeste.es.
- */
+/** Site settings: the national office's contact address and profiles. */
 export const settingsCopy = {
   es: {
     emails: { general: "office@iaeste.es", companies: "office@iaeste.es" },
@@ -31,7 +25,7 @@ export const settingsCopy = {
     footer: {
       legalName: "IAESTE España",
       about:
-        "Asociación de estudiantes sin ánimo de lucro, miembro de IAESTE desde 1951. Prácticas técnicas remuneradas en el extranjero.",
+        "Comité Español para el Intercambio de Estudiantes Técnicos, miembro de IAESTE desde 1951. Prácticas técnicas remuneradas en más de 100 países.",
     },
     seo: {
       description:
@@ -41,7 +35,7 @@ export const settingsCopy = {
   en: {
     footer: {
       about:
-        "A non-profit student association, an IAESTE member since 1951. Paid technical internships abroad.",
+        "The Spanish Committee for the Exchange of Technical Students, an IAESTE member since 1951. Paid technical internships in more than 100 countries.",
     },
     seo: {
       description:

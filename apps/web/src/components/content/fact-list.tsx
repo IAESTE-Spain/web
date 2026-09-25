@@ -1,15 +1,14 @@
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
 
-import type { SourcedFact } from "@/lib/content";
+import type { Fact } from "@/lib/content";
 import { Container } from "../sections/container";
 import { Section, SectionHeading } from "../sections/section";
 
 /**
- * Figures with their source and date (and scope), so each can be checked.
- * `variant="section"` is the full list with a heading; `variant="strip"` is
- * the slim band under the home hero, with the sources on one line.
+ * Figures shown as large numbers. `variant="section"` is the full list with
+ * a heading; `variant="strip"` is the slim band under the home hero.
  */
 export async function FactList({
   facts,
@@ -17,24 +16,16 @@ export async function FactList({
   title,
   variant = "section",
 }: {
-  facts: SourcedFact[];
+  facts: Fact[];
   locale: Locale;
   /** The heading, or the accessible name of the strip. */
   title: string;
   variant?: "section" | "strip";
 }) {
-  const [t, format] = await Promise.all([
-    getTranslations({ locale }),
-    getFormatter({ locale }),
-  ]);
+  const t = await getTranslations({ locale, namespace: "Common" });
   if (facts.length === 0) return null;
 
   if (variant === "strip") {
-    const sources = [
-      ...new Map(
-        facts.map((fact) => [fact.source.url ?? fact.source.name, fact.source]),
-      ).values(),
-    ];
     return (
       <section aria-label={title} className="border-line border-b">
         <Container className="py-6 lg:py-7">
@@ -50,24 +41,6 @@ export async function FactList({
               </div>
             ))}
           </dl>
-          <p className="text-ink-soft text-2xs mt-4 font-mono">
-            {t("Home.sourcesNote")}{" "}
-            {sources.map((source, index) => (
-              <span key={source.url ?? source.name}>
-                {index > 0 ? " · " : null}
-                {source.url ? (
-                  <a
-                    href={source.url}
-                    className="decoration-ink/30 hover:text-ink underline underline-offset-2"
-                  >
-                    {source.name}
-                  </a>
-                ) : (
-                  source.name
-                )}
-              </span>
-            ))}
-          </p>
         </Container>
       </section>
     );
@@ -83,33 +56,11 @@ export async function FactList({
             <dd className="type-display tabular text-display-sm text-navy order-1">
               {fact.value}
             </dd>
-            <dd className="text-ink-soft order-3 mt-auto pt-3 text-xs">
-              {fact.scope ? (
-                <>
-                  {fact.scope === "worldwide"
-                    ? t("Common.worldwide")
-                    : t("Common.spain")}{" "}
-                  ·{" "}
-                </>
-              ) : null}
-              {fact.source.url ? (
-                <a
-                  href={fact.source.url}
-                  className="decoration-ink/30 hover:text-ink underline underline-offset-2"
-                >
-                  {fact.source.name}
-                </a>
-              ) : (
-                fact.source.name
-              )}
-              ,{" "}
-              {t("Common.checked", {
-                date: format.dateTime(new Date(fact.source.checkedAt), {
-                  month: "long",
-                  year: "numeric",
-                }),
-              })}
-            </dd>
+            {fact.scope ? (
+              <dd className="text-ink-soft order-3 mt-auto pt-3 text-xs">
+                {fact.scope === "worldwide" ? t("worldwide") : t("spain")}
+              </dd>
+            ) : null}
           </div>
         ))}
       </dl>

@@ -48,9 +48,9 @@ function sharedSlots(media: Record<ImageKey, Media>): Record<PageSlug, Tree> {
     universities: hero("heroCompaniesOrUniversities"),
     contact: {
       office: {
-        name: "Secretariado Nacional de IAESTE España",
+        name: "Secretaría General de IAESTE España",
         address:
-          "Universitat Politècnica de València, Edificio 8K\nCamino de Vera s/n\n46022 Valencia",
+          "Universitat Politècnica de València, Edificio 8K\nCamino de Vera s/n\n46022 Valencia\n+34 963 699 480",
         latitude: 39.4809,
         longitude: -0.342,
       },

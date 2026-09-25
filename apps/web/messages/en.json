@@ -50,13 +50,10 @@
     "noEvents": "No events are scheduled right now. Follow us on social media to hear about the next ones.",
     "noPosts": "No articles published yet.",
     "noExperiences": "No experiences published yet.",
-    "sources": "Sources",
-    "source": "Source",
-    "checked": "checked {date}",
+    "figures": "IAESTE in numbers",
     "worldwide": "IAESTE worldwide",
     "spain": "IAESTE Spain",
     "photoPlaceholder": "Photo to come",
-    "originallyPublished": "Originally published on <link>{source}</link>.",
     "register": "Register",
     "online": "Online",
     "date": "Date",
@@ -78,20 +75,19 @@
     "team": "Team"
   },
   "Home": {
-    "sourcesNote": "Sources:",
     "factsLabel": "IAESTE in numbers",
     "steps": {
       "find": {
         "title": "Your committee finds an internship",
-        "body": "Students at your university find a company in your city willing to host someone from abroad."
+        "body": "Between October and December, students at your university persuade a company in your city to host someone from abroad."
       },
       "exchange": {
         "title": "The place is exchanged",
-        "body": "IAESTE exchanges that internship with another member country in the network."
+        "body": "In January, at the IAESTE annual conference, that internship is swapped one for one with the other countries. In February the places are shared out at the national auction."
       },
       "go": {
         "title": "You go",
-        "body": "A place abroad goes to your committee. When you land, IAESTE in the host country meets you."
+        "body": "Your committee decides who takes each place based on the work done. You apply in March and, once the employer accepts you, IAESTE meets you when you land."
       }
     },
     "committeeCount": "{count, plural, one {# local committee} other {# local committees}}",

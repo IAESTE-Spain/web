@@ -13,60 +13,61 @@ export const audiencesEn = {
     hero: {
       heading: "Do your internship in another country",
       subheading:
-        "Paid internships in your field, from 6 weeks to a year, at companies, labs and universities abroad.",
+        "Paid internships in your field, from 4 to 52 weeks, at companies, labs and universities in more than 100 countries. You earn your place by working in your committee.",
       primaryCta: interestForm("I want an internship abroad"),
       secondaryCta: committeesLink("Find your committee"),
     },
     benefits: {
       heading: "What you get",
       intro:
-        "Since 1948 IAESTE has complemented university studies with experience abroad.",
+        "Since 1948 IAESTE has rounded off technical degrees with work abroad. More than 374,000 students have done it.",
       items: [
         {
-          title: "Experience in your field",
+          title: "Real work in your field",
           description:
-            "Real technical work related to your studies, at a company or institution abroad.",
+            "A technical position related to your studies, with an assigned supervisor and tasks set out in advance in the offer.",
         },
         {
           title: "Paid internships",
           description:
-            "The pay covers at least accommodation, food and transport.",
+            "The employer pays you an allowance that covers at least housing, food and local transport. The first payment arrives within six weeks of starting.",
         },
         {
-          title: "An international network",
+          title: "Someone is waiting for you",
           description:
-            "Students from all over the world who share your interests and work on common projects.",
+            "The IAESTE committee in the host country finds you housing, meets you on arrival and goes with you on your first day.",
         },
         {
-          title: "Contacts for life",
-          description: "Friends and professional contacts on every continent.",
+          title: "A network for life",
+          description:
+            "Students of more than 160 nationalities, a social programme where you intern and an alumni network around the world.",
         },
       ],
     },
     process: {
       heading: "How it works",
       intro:
-        "It is an exchange: the internships your committee finds in your city are traded for places abroad.",
+        "It is an exchange. The internships your committee finds in your city are swapped one for one for places in other countries, and the calendar is the same every year.",
       steps: [
         {
-          title: "Contact your local committee",
+          title: "Join your committee, in September",
           description:
-            "Sign up and take part in IAESTE activities at your university.",
+            "Sign up with the committee at your university and take part. The earlier you start, the more points you have when places are shared out.",
         },
         {
-          title: "Your committee finds internships",
+          title: "Your committee finds internships, October to December",
           description:
-            "It looks for companies in your city to host foreign students. The more it finds, the more places to go abroad.",
+            "You look for companies in your city willing to host a foreign student. Offers are handed in by mid-December.",
         },
         {
-          title: "Choose and apply",
+          title: "Exchange and auction, in January and February",
           description:
-            "Each committee sets the order of choice. The host employer decides on your application.",
+            "At the IAESTE annual conference in January, Spain swaps its offers with the other countries. In February the national auction shares the places among the centres, and your committee decides who chooses first.",
         },
         {
-          title: "Go",
+          title: "Application and departure, from March",
           description:
-            "IAESTE in the host country meets you on arrival and supports you during your stay.",
+            "You prepare your nomination in March. The employer answers within a few weeks and, once accepted, you usually leave between June and December.",
         },
       ],
     },
@@ -74,17 +75,18 @@ export const audiencesEn = {
       heading: "Requirements and conditions",
       body: richText(
         ul([
-          "Be enrolled at a university or school that has an agreement with IAESTE Spain.",
-          "Internships last from 6 weeks to a year.",
-          "You must take out insurance for the whole stay.",
-          "If you are accepted, there is a processing fee for the student; your committee will confirm the current amount.",
+          "Be enrolled on a bachelor's, master's or PhD at a member centre of IAESTE Spain, or have graduated less than a year ago. Most offers are in engineering, science, architecture, computing and other technical degrees.",
+          "Meet what each offer asks for. Many require two completed years, a level of English and sometimes another language or a specific tool.",
+          "The student fee is 220 € (320 € if your centre is not a member) and is paid when you apply. It is refunded in full if the employer cancels for reasons unrelated to your profile, and by half if you withdraw at least 45 days before the start.",
+          "You need travel, health and accident insurance for the whole stay. We recommend Swisscare. Travel, visa and insurance are at your cost.",
+          "Do not contact the employer until they accept you. Applications always go through your committee and the IAESTE exchange platform.",
         ]),
         p(
-          "Each committee has its own selection criteria. Ask yours for the details.",
+          "Each committee sets the order in which its members choose a place based on the work done during the year. Ask yours how the points are counted.",
         ),
       ),
     },
-    stats: figures.en.world,
+    stats: figures.en.students,
     faq: { heading: "Frequently asked questions" },
     cta: {
       heading: "Interested?",
@@ -96,7 +98,7 @@ export const audiencesEn = {
     hero: {
       heading: "Bring in international talent",
       subheading:
-        "Host students from other countries on technical internships. You define the profile; IAESTE finds, shortlists and supports.",
+        "Host a technical student from another country at your company. You define the profile and the dates. IAESTE shortlists, handles the paperwork and takes care of arrival and housing.",
       primaryCta: contactLink("Offer an internship"),
       secondaryCta: {
         label: "Email office@iaeste.es",
@@ -107,22 +109,27 @@ export const audiencesEn = {
     benefits: {
       heading: "Why IAESTE",
       intro:
-        "Diversity and excellence, with no management fee for the company.",
+        "More than 3,000 organisations host IAESTE interns every year. There is no management fee for the company.",
       items: [
         {
           title: "A tailored profile",
           description:
-            "Choose the field, level of study, languages, duration and any other requirements.",
+            "Field, level of study, languages, duration, dates and the tools or techniques you need. All of it goes in the offer.",
         },
         {
-          title: "Time saved",
+          title: "Candidates already screened",
           description:
-            "IAESTE assesses and filters candidates and presents the best fit.",
+            "IAESTE committees in the home country check transcripts, languages and motivation before presenting the candidate. You make the final decision.",
         },
         {
-          title: "Settling in",
+          title: "No arrival paperwork",
           description:
-            "IAESTE Spain volunteers stay in touch with the student throughout the stay to help them settle in.",
+            "The local committee in your city meets the student, finds them housing, helps with the visa if needed and runs their social programme.",
+        },
+        {
+          title: "You can hire them afterwards",
+          description:
+            "If the internship goes well, the company can offer a contract at the end. That is an agreement between you, outside the programme.",
         },
       ],
     },
@@ -132,17 +139,22 @@ export const audiencesEn = {
         {
           title: "Write to us",
           description:
-            "Email office@iaeste.es or your local committee and we will get back to you.",
+            "Email office@iaeste.es or your nearest local committee. Offers for the January exchange are handed in by mid-December, though you can offer an internship at any time of year.",
         },
         {
-          title: "Define the profile",
+          title: "Fill in the offer",
           description:
-            "Field and level of study, specific requirements, languages and dates.",
+            "Field and level of study, languages, duration, dates, pay and tasks. It is the document the other countries use to present candidates.",
         },
         {
-          title: "Meet your candidate",
+          title: "Choose the candidate",
           description:
-            "IAESTE makes the selection and presents the person who fits best.",
+            "You receive the application between March and April, with CV, transcript and motivation letter. If it does not fit, we ask for a second one.",
+        },
+        {
+          title: "Welcome the student",
+          description:
+            "We take care of their arrival. You assign a supervisor and tasks that match their training.",
         },
       ],
     },
@@ -151,22 +163,24 @@ export const audiencesEn = {
       body: richText(
         ul([
           "IAESTE charges the company nothing for its work.",
-          "The company pays the student enough to cover their stay in Spain, plus the corresponding social security and income tax.",
-          "The company sets the duration, usually between three and eighteen months.",
-          "More students are available in summer and at the start of the year.",
+          "The company pays the student at least 800 € net a month, to cover their stay in Spain, and covers social security and income tax. The first payment is made within six weeks of starting.",
+          "Internships last from 6 weeks to 12 months and the company sets the length. Students from outside the European Economic Area usually stay up to 12 weeks.",
+          "Internships can start between 1 June and 31 May of the following year. Most take place in summer.",
+          "Each student has an assigned supervisor, a working day of around 8 hours and tasks that match their training. Manual work and restrictions by sex are not accepted.",
+          "At the end, the company fills in a short report on the internship.",
         ]),
       ),
     },
     sponsorship: {
       heading: "Sponsors",
       intro:
-        "Would you like to support IAESTE Spain as a sponsor? Email office@iaeste.es and we will be in touch.",
+        "IAESTE Spain is a non-profit association run by volunteers. If your company wants to support it as a sponsor, email office@iaeste.es.",
     },
-    stats: figures.en.world,
+    stats: figures.en.companies,
     faq: { heading: "Questions from companies" },
     cta: {
       heading: "Have an internship to offer?",
-      body: "Write to us and we will explain the next steps.",
+      body: "Write to us and we will send you the offer form.",
       button: contactLink("Contact us"),
     },
   },
@@ -174,70 +188,71 @@ export const audiencesEn = {
     hero: {
       heading: "Open the world to your students",
       subheading:
-        "Become an IAESTE member school and offer your students paid technical internships abroad.",
-      primaryCta: contactLink("Become a member school"),
+        "Make your school or faculty a member centre of IAESTE Spain. Your students will be able to apply for paid technical internships in more than 100 countries.",
+      primaryCta: contactLink("Become a member centre"),
       secondaryCta: committeesLink("See local committees"),
     },
     benefits: {
-      heading: "Why become a member school",
+      heading: "Why become a member centre",
       items: [
         {
-          title: "Professional internships",
+          title: "Internships abroad",
           description:
-            "Your students apply what they learn in real workplaces in other countries.",
+            "Your students work at companies, labs and universities in other countries, with a supervisor, pay and a position that matches what they study.",
         },
         {
-          title: "Internationalisation",
+          title: "Internationalisation at home",
           description:
-            "Intercultural skills, adaptability and open minds across your student body.",
+            "Students from other countries intern at companies in your city and mix with yours. UPV and UMH recognise IAESTE work as credits.",
         },
         {
-          title: "A global network",
+          title: "A network of 1,000 universities",
           description:
-            "Your university joins a network of institutions and employers committed to exchange and technical cooperation.",
+            "Direct contact with institutions and employers in more than 70 countries that have been exchanging students since 1948.",
         },
         {
-          title: "Support from start to finish",
+          title: "A committee that trains",
           description:
-            "From application to the end of the stay, IAESTE advises and supports students.",
+            "Committee students learn to negotiate with companies, handle paperwork and run events. Many leave with an internship of their own.",
         },
       ],
     },
     process: {
-      heading: "How to become a member school",
+      heading: "How to become a member centre",
       steps: [
         {
-          title: "Apply",
-          description: "Apply to the IAESTE Spain National Secretariat.",
+          title: "Application",
+          description:
+            "A letter to the IAESTE Spain General Secretariat backed by the centre's academic office, naming the degrees it teaches, the responsible lecturer and the centre delegate.",
         },
         {
-          title: "Registration and fee",
+          title: "Approval and fee",
           description:
-            "The school fills in basic details and pays an annual fee.",
+            "The Standing Committee approves the membership. The centre pays an annual fee, receives a centre code and its offers count from that moment.",
         },
         {
-          title: "Named contacts",
+          title: "First campaign",
           description:
-            "The school names a responsible lecturer and a school delegate, the student who coordinates activity.",
+            "The committee secures its first offers before mid-December and takes part in the national auction in February.",
         },
       ],
     },
     details: {
-      heading: "Member schools",
+      heading: "Member centres",
       body: richText(
         p(
-          "Membership does not oblige a school to host exchange students: places for students coming to Spain are offered by companies and other organisations. The university can also offer an internship itself.",
+          "Membership does not oblige a centre to host exchange students. Places for those coming to Spain are offered by companies and other organisations, though a university department can also offer an internship.",
         ),
         p(
-          "Internships are allocated under IAESTE Spain's internal rules, and any student at the school who meets the requirements can apply.",
+          "The centre has a voice and a vote at the General Assembly, which meets every November, and chooses its delegate. Internships are shared among centres at the national auction according to the offers each brings, and any student at the centre who meets the requirements can apply for one.",
         ),
       ),
     },
-    stats: figures.en.world,
+    stats: figures.en.universities,
     faq: { heading: "Questions from universities" },
     cta: {
       heading: "Shall we talk?",
-      body: "Write to us and we will explain how to start.",
+      body: "Write to us and we will explain the deadlines of the current campaign.",
       button: contactLink("Contact us"),
     },
   },

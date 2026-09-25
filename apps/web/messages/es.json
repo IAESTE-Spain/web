@@ -50,13 +50,10 @@
     "noEvents": "No hay eventos programados ahora mismo. Síguenos en redes para enterarte de los próximos.",
     "noPosts": "Todavía no hay artículos publicados.",
     "noExperiences": "Todavía no hay experiencias publicadas.",
-    "sources": "Fuentes",
-    "source": "Fuente",
-    "checked": "consultado en {date}",
+    "figures": "IAESTE en cifras",
     "worldwide": "IAESTE en el mundo",
     "spain": "IAESTE España",
     "photoPlaceholder": "Foto pendiente",
-    "originallyPublished": "Publicado originalmente en <link>{source}</link>.",
     "register": "Inscribirse",
     "online": "En línea",
     "date": "Fecha",
@@ -78,20 +75,19 @@
     "team": "Equipo"
   },
   "Home": {
-    "sourcesNote": "Fuentes:",
     "factsLabel": "IAESTE en cifras",
     "steps": {
       "find": {
         "title": "Tu comité consigue una práctica",
-        "body": "Estudiantes de tu universidad encuentran una empresa de tu ciudad dispuesta a acoger a alguien de otro país."
+        "body": "Entre octubre y diciembre, estudiantes de tu universidad convencen a una empresa de tu ciudad para acoger a alguien de otro país."
       },
       "exchange": {
         "title": "La plaza se intercambia",
-        "body": "IAESTE intercambia esa práctica con otro de los países miembros de la red."
+        "body": "En enero, en la conferencia anual de IAESTE, esa práctica se cambia una por una con los demás países. En febrero se reparten en la subasta nacional."
       },
       "go": {
         "title": "Te vas tú",
-        "body": "Una plaza en el extranjero queda para tu comité. Al llegar, te recibe IAESTE del país de destino."
+        "body": "Tu comité decide quién ocupa cada plaza según el trabajo hecho. Presentas tu candidatura en marzo y, si la empresa te acepta, IAESTE te recibe al llegar."
       }
     },
     "committeeCount": "{count, plural, one {# comité local} other {# comités locales}}",

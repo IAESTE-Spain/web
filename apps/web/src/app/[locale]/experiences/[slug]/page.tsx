@@ -143,21 +143,6 @@ export default async function ExperiencePage({ params }: PageProps) {
             <p>“{doc.quote}”</p>
           </blockquote>
           <RichText value={doc.body} className="mt-10" />
-          {doc.source ? (
-            <p className="text-ink-soft mt-10 text-sm">
-              {t.rich("originallyPublished", {
-                source: doc.source.name,
-                link: (chunks) => (
-                  <a
-                    href={doc.source?.url}
-                    className="decoration-ink/30 hover:text-ink underline underline-offset-2"
-                  >
-                    {chunks}
-                  </a>
-                ),
-              })}
-            </p>
-          ) : null}
         </div>
       </Container>
 

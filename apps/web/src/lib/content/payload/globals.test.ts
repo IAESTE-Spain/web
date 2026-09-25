@@ -89,14 +89,8 @@ describe("mapHome", () => {
         },
         about: { heading: "Qué es IAESTE", linkLabel: "Más" },
         stats: [
-          {
-            value: "1948",
-            label: "Fundación",
-            source: "iaeste.org",
-            sourceUrl: "https://iaeste.org",
-            asOf: "2026-09-01T00:00:00.000Z",
-          },
-          { value: "10", label: "Sin fuente" },
+          { value: "1948", label: "Fundación" },
+          { value: "10", label: " " },
         ],
         network: { heading: "", intro: "Sin título" },
         cta: {
@@ -125,12 +119,7 @@ describe("mapHome", () => {
       title: "Qué es IAESTE",
       link: { label: "Más", href: "/about" },
     });
-    assert.equal(home.facts.length, 1);
-    assert.deepEqual(home.facts[0]?.source, {
-      name: "iaeste.org",
-      url: "https://iaeste.org",
-      checkedAt: "2026-09-01T00:00:00.000Z",
-    });
+    assert.deepEqual(home.facts, [{ value: "1948", label: "Fundación" }]);
     assert.equal(home.network, undefined);
     assert.deepEqual(home.cta, {
       title: "Empieza",

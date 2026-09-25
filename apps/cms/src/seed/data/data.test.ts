@@ -44,10 +44,7 @@ describe("page seed data", () => {
   it("keeps figures identical across languages, since they are not localised", () => {
     const figures = (page: object) =>
       "stats" in page && Array.isArray(page.stats)
-        ? page.stats.map((stat: { value: string; asOf: string }) => [
-            stat.value,
-            stat.asOf,
-          ])
+        ? page.stats.map((stat: { value: string }) => stat.value)
         : undefined;
     for (const slug of Object.keys(pagesEs) as (keyof typeof pagesEs)[]) {
       assert.deepEqual(figures(pagesEn[slug]), figures(pagesEs[slug]), slug);

@@ -3,11 +3,7 @@ import { h, p, richText } from "../rich-text";
 import { audiencesEn } from "./audiences-en";
 import { committeesLink, figures, interestForm } from "./page-parts";
 
-/**
- * Page copy in English, matching `pages-es.ts` slot for slot. Based on the
- * English version of the old iaeste.es where it existed (/en/…, checked
- * 2026-09-25), rewritten in plain British English.
- */
+/** Page copy in English, matching `pages-es.ts` slot for slot. */
 
 export const pagesEn = {
   home: {
@@ -15,52 +11,53 @@ export const pagesEn = {
       eyebrow: "Work · Experience · Discover",
       heading: "Paid internships abroad",
       subheading:
-        "IAESTE connects science, engineering, technology and applied arts students with paid technical internships at companies in other countries.",
+        "IAESTE finds paid technical internships in more than 100 countries for students of engineering, science, architecture and other technical degrees. In Spain, eight local committees of student volunteers make it happen.",
       primaryCta: interestForm("I want an internship abroad"),
       secondaryCta: committeesLink("Find your committee"),
     },
     audiences: {
       heading: "Who IAESTE is for",
-      intro: "Students, companies and universities each have their own way in.",
+      intro: "Students, companies and universities. Each has its own way in.",
       students: {
         title: "Students",
-        body: "Live abroad while gaining work experience in your field, on a paid internship.",
+        body: "Paid internships of 4 to 52 weeks at companies, labs and universities in other countries. You earn your place by working in your committee.",
         linkLabel: "How to go abroad",
       },
       companies: {
         title: "Companies",
-        body: "Bring in international talent: you define the profile, we find and shortlist the candidate.",
+        body: "Host a technical student from another country. You set the profile and the dates. IAESTE shortlists and handles the arrival.",
         linkLabel: "Host a student",
       },
       universities: {
         title: "Universities",
-        body: "Become a member school and open technical internships worldwide to your students.",
-        linkLabel: "Become a member school",
+        body: "Make your school or faculty a member centre and your students can apply for internships worldwide.",
+        linkLabel: "Become a member centre",
       },
     },
     about: {
-      heading: "What IAESTE is",
+      heading: "A place here is a place abroad",
       intro:
-        "IAESTE (International Association for the Exchange of Students for Technical Experience) is an international, non-profit student association that arranges paid internships abroad. Every year students from Spanish universities go abroad, and students from around the world come to Spain for theirs.",
+        "IAESTE is not a job board. Every internship a committee finds in its city for a foreign student is swapped, one for one, for an internship in another country for a student from here. It has worked that way since 1948.",
       linkLabel: "About IAESTE Spain",
     },
-    stats: figures.en.world,
+    stats: figures.en.home,
     experiences: {
       heading: "Experiences",
-      intro: "In the words of the people who lived them.",
+      intro: "The people who lived it, in their own words.",
     },
     events: {
       heading: "Upcoming events",
-      intro: "Talks and activities run by the local committees.",
+      intro:
+        "Talks, information sessions and activities run by the local committees.",
     },
     network: {
-      heading: "A network of committees across Spain",
+      heading: "Eight committees across Spain",
       intro:
-        "Each local committee is a group of students at your university. They find companies, welcome new arrivals and decide who goes. If your campus has none, you can start one.",
+        "Each local committee is a group of students at your university. They find companies, welcome new arrivals and decide who goes. If your campus has none, we will help you start one.",
     },
     cta: {
       heading: "Start with your committee",
-      body: "Leave your details and we will tell you how it works at your university.",
+      body: "Tell us where you study and we will tell you how to take part from your university.",
       button: interestForm("Tell me more"),
     },
   },
@@ -68,23 +65,23 @@ export const pagesEn = {
     hero: {
       heading: "About IAESTE Spain",
       subheading:
-        "A non-profit student association, part of an international network founded in 1948.",
+        "We are the Spanish Committee for the Exchange of Technical Students, an IAESTE member since 1951. Student volunteers who find internships for other students.",
     },
     whoWeAre: {
       heading: "Who we are",
       body: richText(
         p(
-          "IAESTE is an international non-profit association. It represents the interests of students, companies and universities through paid internships abroad lasting from one month to a year.",
+          "IAESTE, the International Association for the Exchange of Students for Technical Experience, is an international non-profit association based in Luxembourg with consultative status at the UN Economic and Social Council and UNESCO. It arranges paid internships in more than 100 countries for students of technical and scientific degrees.",
         ),
         p(
-          "Beyond the professional experience, an internship is a personal and cultural one: it opens new perspectives and helps overcome prejudice.",
+          "In Spain, IAESTE is a student association. Its members are schools and faculties across the country, organised in local committees and regional delegations, with a General Secretariat at the Universitat Politècnica de València. We joined the network in 1951. At first only the industrial engineering schools of Madrid and Barcelona took part.",
         ),
         h("h3", "What we do"),
         p(
-          "In Spain, our students go abroad while students from all over the world come here for their internships.",
+          "Every year we find internships at Spanish companies for students from other countries, exchange them at the IAESTE annual conference and share the places we bring back among our own students. Around 60 students leave Spain each year, and about as many arrive to intern here.",
         ),
         p(
-          "Student volunteers run all of it: they welcome new arrivals, organise events, do the marketing, talk to companies and handle the paperwork. It is real work, and a way to learn.",
+          "Some 300 volunteers run all of it. They talk to companies, process applications, meet arriving students, find them housing and organise their social programme. It is real work, and it is also how you earn a place.",
         ),
       ),
     },
@@ -93,44 +90,88 @@ export const pagesEn = {
         year: 1948,
         title: "IAESTE is founded",
         description:
-          "Representatives of 10 European countries found it in January 1948 at Imperial College London.",
+          "Ten European countries found it in January 1948 at Imperial College London, at the initiative of James Newby, who ran the college's vacation work committee.",
       },
       {
         year: 1951,
         title: "Spain joins",
-        description: "Spain becomes an IAESTE member country.",
+        description:
+          "The Spanish Committee for the Exchange of Technical Students joins IAESTE. The industrial engineering schools of Madrid and Barcelona start, and Bilbao organises the same year.",
+      },
+      {
+        year: 1959,
+        title: "Beyond Europe",
+        description:
+          "With a UNESCO grant, IAESTE reaches Asia, South America and Africa.",
+      },
+      {
+        year: 1981,
+        title: "Regional delegations",
+        description:
+          "IAESTE Catalunya becomes the first delegation with a decentralised model. Valencia organises as a federation in 1986 and Andalusia founds its committee in Málaga in 1993.",
+      },
+      {
+        year: 1985,
+        title: "200,000 students",
+        description:
+          "IAESTE celebrates its 200,000th intern during the UN International Youth Year.",
       },
       {
         year: 2005,
-        title: "Registered in Luxembourg",
+        title: "An association in Luxembourg",
         description:
-          "IAESTE becomes a registered association under Luxembourg law.",
+          "IAESTE registers as a non-profit association based in Luxembourg.",
+      },
+      {
+        year: 2020,
+        title: "Remote internships",
+        description:
+          "IAESTE opens remote internships and, from 2021, accepts students from countries without a committee.",
       },
     ],
-    stats: figures.en.spain,
+    stats: figures.en.about,
     mission: {
       heading: "Mission",
-      body: "To promote international understanding, cooperation and trust between students, academic institutions, employers and society; to offer a high-quality practical training programme; and to do so regardless of origin, culture, sex, sexual orientation, gender identity or expression, beliefs or disability.",
+      body: "To promote international understanding, cooperation and trust among students, academic institutions, employers and society. To run a high-quality internship programme between member countries. To operate regardless of origin, culture, sex, sexual orientation, gender identity or expression, beliefs or disability.",
     },
     vision: {
       heading: "Vision",
-      body: "We build bridges between all cultures through technical experience.",
+      body: "We bridge all cultures through technical experience.",
     },
     values: {
       heading: "Values",
       intro:
-        "We are committed to fostering international understanding and shaping the future of young people.",
+        "Give students technical experience relevant to their studies, give employers prepared and motivated people, and enrich those who travel and those who host. Five values guide the work of every committee.",
       items: [
-        { title: "Trust" },
-        { title: "Commitment" },
-        { title: "Diversity" },
-        { title: "Growth" },
-        { title: "Friendship" },
+        {
+          title: "Trust",
+          description:
+            "Between countries, committees, employers and students. The whole exchange rests on it.",
+        },
+        {
+          title: "Commitment",
+          description:
+            "To the student who arrives and to the company that hosts them.",
+        },
+        {
+          title: "Diversity",
+          description: "Students of more than 160 nationalities.",
+        },
+        {
+          title: "Growth",
+          description:
+            "Professional and personal, for those who travel and those who organise.",
+        },
+        {
+          title: "Friendship",
+          description: "The network that remains once the internship ends.",
+        },
       ],
     },
     team: {
       heading: "Team",
-      intro: "The people who coordinate IAESTE Spain.",
+      intro:
+        "The people who coordinate IAESTE Spain from the General Secretariat and the delegations.",
     },
   },
   ...audiencesEn,
@@ -138,55 +179,56 @@ export const pagesEn = {
     hero: {
       heading: "Get involved with IAESTE",
       subheading:
-        "Join the committee at your university or start a new one. You learn by doing here, and make friends for life.",
+        "Join the committee at your university or start a new one. You learn by doing here, and the work you put in is what earns you a place.",
       primaryCta: committeesLink("Find your committee"),
       secondaryCta: interestForm("My university has no committee"),
     },
     volunteer: {
       heading: "Volunteer",
       intro:
-        "Volunteering is the best way to prepare for working life, and the route to your own internship.",
+        "A local committee is a group of students who make the exchange work in their city. There is a job for every profile, and each year the association meets at the General Assembly in November and the international conference in January.",
       items: [
         {
-          title: "Personal development",
+          title: "Companies",
           description:
-            "Presenting, running events, people management, technology and public relations.",
+            "You find companies in your city and persuade them to host a foreign student. Every offer you secure is a place abroad for your committee.",
         },
         {
-          title: "Internationalisation",
+          title: "Reception",
           description:
-            "A network of students from around the world, shared events and projects.",
+            "You meet whoever arrives, help them with housing and go with them on their first day at work.",
         },
         {
-          title: "Reach your goals",
+          title: "Events and social programme",
           description:
-            "Get your own internship abroad and help other students get theirs.",
+            "You organise the activities for the students interning in your city and the information sessions at your university.",
         },
         {
-          title: "Grow your network",
+          title: "Marketing, finance and IT",
           description:
-            "Professional contacts at companies and friends on every continent.",
+            "Social media, accounts, the website and the committee's tools. What you learn here goes on your CV.",
         },
       ],
     },
     startCommittee: {
       heading: "Start a committee",
-      intro: "If your campus has no committee, we will help you set one up.",
+      intro:
+        "If your school or faculty is not a member centre, we will help you set one up.",
       steps: [
         {
           title: "Write to us",
           description:
-            "Leave your details or email office@iaeste.es and we will tell you what it takes.",
+            "Leave your details or email office@iaeste.es. We will tell you the deadlines of the current campaign and the centre fee.",
         },
         {
           title: "Talk to your university",
           description:
-            "The school becomes a member and names a responsible lecturer and a delegate.",
+            "The centre applies to the General Secretariat with a letter backed by its academic office. It needs a responsible lecturer and a centre delegate, the student who coordinates the day to day.",
         },
         {
           title: "Find the first companies",
           description:
-            "Every internship you secure in your city is a place abroad for your committee.",
+            "Offers are handed in by mid-December. Every internship you secure in your city is a place abroad for your committee.",
         },
       ],
     },
@@ -204,23 +246,25 @@ export const pagesEn = {
     hero: {
       heading: "Contact",
       subheading:
-        "If you are a student, your local committee is the best place to start. For anything else, write to us.",
+        "If you are a student, your local committee is the best place to start. For anything else, write to the General Secretariat.",
     },
     channels: [
       {
         label: "Companies and sponsors",
         email: "office@iaeste.es",
-        description: "Offer an internship or partner with IAESTE Spain.",
+        description:
+          "Offer an internship at your company or partner with IAESTE Spain.",
       },
       {
         label: "Universities",
         email: "office@iaeste.es",
-        description: "Become a member school.",
+        description: "Become a member centre or start a committee.",
       },
       {
         label: "Everything else",
         email: "office@iaeste.es",
-        description: "IAESTE Spain National Secretariat.",
+        description:
+          "IAESTE Spain General Secretariat, at the Universitat Politècnica de València. Phone +34 963 699 480.",
       },
     ],
     form: {
