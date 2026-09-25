@@ -24,3 +24,4 @@ The public site. Read the root `AGENTS.md` first.
 - In Draft Mode the previewed document is read from the CMS draft endpoint and the layout renders the preview bar with `RefreshRouteOnSave`.
 - CMS images are served through the Next.js optimiser from `CMS_PUBLIC_URL`, which must be set at build time (`next.config.ts`).
 - Route names are the internal English paths in `src/i18n/routing.ts`. Use `localizedPath`/`matchPath` from `@/lib/routes` outside React, and `generatePageMetadata` from `@/lib/seo/metadata` in every page.
+- Changes to metadata, the sitemap, social cards, markdown routes or redirects: run `pnpm --filter @iaeste/web check:seo <base-url>` against a production build (`docs/seo.md`).

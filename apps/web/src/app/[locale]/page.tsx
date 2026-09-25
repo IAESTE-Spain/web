@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import type { Locale } from "@iaeste/validators/locale";
+import { isLocale } from "@iaeste/validators/locale";
 
 import { Audiences } from "@/components/home/audiences";
 import { Exchange } from "@/components/home/exchange";
@@ -25,6 +27,8 @@ export async function generateMetadata({
 
 export default async function HomePage({ params }: HomeProps) {
   const { locale } = await params;
+  // `/favicon.ico` and other root files that do not exist land here.
+  if (!isLocale(locale)) notFound();
 
   const [home, featured, committees, events] = await Promise.all([
     content.getHomePage(locale),

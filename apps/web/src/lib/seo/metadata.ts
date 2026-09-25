@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import type { Locale } from "@iaeste/validators/locale";
-import { defaultLocale } from "@iaeste/validators/locale";
+import { defaultLocale, isLocale } from "@iaeste/validators/locale";
 
 import type { AppPathname } from "@/i18n/routing";
 import type { ResolvedPage } from "@/lib/pages";
@@ -89,13 +89,16 @@ export function metadataFor(page: ResolvedPage): Metadata {
 
 /**
  * `generateMetadata` for a route. Calls `notFound()` when the content does
- * not exist, so metadata and page agree.
+ * not exist, so metadata and page agree. The locale is checked too: a
+ * request such as `/favicon.ico` reaches `[locale]` without going through
+ * the proxy.
  */
 export async function generatePageMetadata(
   locale: Locale,
   route: AppPathname,
   params: RouteParams = {},
 ): Promise<Metadata> {
+  if (!isLocale(locale)) notFound();
   const page = await resolvePage({ locale, route, params });
   if (!page) notFound();
   return metadataFor(page);

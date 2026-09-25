@@ -1,5 +1,8 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import sharp from "sharp";
+
+import { OG_IMAGE_SIZE } from "@/lib/seo/metadata";
 
 type Weight = 600 | 700;
 
@@ -42,4 +45,30 @@ export function loadEmblem(): Promise<string> {
     path.join(process.cwd(), "public/brand/emblem-white.svg"),
   ).then((svg) => `data:image/svg+xml;base64,${svg.toString("base64")}`);
   return emblem;
+}
+
+const PHOTO_TIMEOUT_MS = 8000;
+
+/**
+ * A page's photo, cropped to the card and re-encoded as a JPEG data URI.
+ * Satori cannot decode WebP, which is what the CMS serves, and a pre-sized
+ * JPEG keeps the final card small. Returns undefined when the photo cannot be
+ * fetched or decoded, so the card falls back to the plain background.
+ */
+export async function loadPhoto(url: string): Promise<string | undefined> {
+  try {
+    const response = await fetch(url, {
+      signal: AbortSignal.timeout(PHOTO_TIMEOUT_MS),
+      next: { revalidate: 86_400 },
+    });
+    if (!response.ok) throw new Error(`status ${String(response.status)}`);
+    const jpeg = await sharp(Buffer.from(await response.arrayBuffer()))
+      .resize(OG_IMAGE_SIZE.width, OG_IMAGE_SIZE.height, { fit: "cover" })
+      .jpeg({ quality: 82 })
+      .toBuffer();
+    return `data:image/jpeg;base64,${jpeg.toString("base64")}`;
+  } catch (error) {
+    console.error(`Social card photo unavailable: ${url}`, error);
+    return undefined;
+  }
 }

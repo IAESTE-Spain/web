@@ -34,9 +34,13 @@ export function OgCard({ title, eyebrow, emblem, photo, host }: OgCardProps) {
         display: "flex",
         position: "relative",
         backgroundColor: OG_COLORS.night,
-        backgroundImage: photo
-          ? undefined
-          : `radial-gradient(120% 90% at 85% 0%, ${OG_COLORS.blue} 0%, ${OG_COLORS.navy} 40%, ${OG_COLORS.night} 80%)`,
+        // Satori fails on a style property set to undefined, so the gradient
+        // is only spread in when there is no photo.
+        ...(photo
+          ? {}
+          : {
+              backgroundImage: `radial-gradient(120% 90% at 85% 0%, ${OG_COLORS.blue} 0%, ${OG_COLORS.navy} 40%, ${OG_COLORS.night} 80%)`,
+            }),
         fontFamily: "Geist",
         color: "white",
       }}

@@ -46,6 +46,7 @@ Scope to one workspace while iterating: `pnpm --filter @iaeste/validators test`,
 | UI primitives              | `@iaeste/ui/components/<name>`, `cn` from `@iaeste/ui/lib/utils` |
 | API database schema/client | `@iaeste/db/schema`, `@iaeste/db/client` (apps/api only)         |
 | Admin and email-link API   | `docs/api.md`                                                    |
+| SEO surface and its checks | `docs/seo.md`                                                    |
 
 ## Rules
 

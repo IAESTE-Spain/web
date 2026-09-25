@@ -36,6 +36,19 @@ const SITE_LABEL: Record<Locale, string> = {
   en: "IAESTE Spain",
 };
 
+/**
+ * Descriptions for fixed pages whose content has no lead, so search results
+ * and link previews never go without one. The page's SEO fields win.
+ */
+const FALLBACK_DESCRIPTION: Partial<
+  Record<StaticPageKey, Record<Locale, string>>
+> = {
+  privacy: {
+    es: "Cómo trata IAESTE España los datos personales que recoge esta web, con qué fin y cómo ejercer tus derechos.",
+    en: "How IAESTE Spain handles the personal data this site collects, what for, and how to exercise your rights.",
+  },
+};
+
 /** Internal route → key of the fixed page that owns its copy. */
 const STATIC_KEYS: Partial<Record<AppPathname, StaticPageKey>> = {
   "/about": "about",
@@ -98,7 +111,11 @@ export async function resolvePage(
       kind: "page",
       alternates: everyLocale(route),
       title: page.seo?.title ?? page.title,
-      description: page.seo?.description ?? page.lead,
+      description:
+        page.seo?.description ??
+        (page.lead !== ""
+          ? page.lead
+          : (FALLBACK_DESCRIPTION[staticKey]?.[locale] ?? "")),
       eyebrow: SITE_LABEL[locale],
       image: page.seo?.image ?? page.heroImage,
       updatedAt: page.updatedAt,

@@ -15,6 +15,10 @@ import { content } from "@/lib/content";
 import { committeeRegions, finderQuery } from "@/lib/finder";
 import { generatePageMetadata } from "@/lib/seo/metadata";
 
+// Reads `searchParams`, so it renders per request. The CMS reads it makes are
+// still served from the data cache.
+export const dynamic = "force-dynamic";
+
 interface PageProps {
   params: Promise<{ locale: Locale }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;

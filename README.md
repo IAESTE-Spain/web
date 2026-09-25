@@ -55,6 +55,8 @@ Run these from the repository root. They go through Turborepo, so only what chan
 
 To work on one workspace, filter: `pnpm --filter @iaeste/web dev`.
 
+To check the SEO surface of a running site (titles, `hreflang`, social cards, sitemap, markdown, redirects), run `pnpm --filter @iaeste/web check:seo <base-url>`. See [docs/seo.md](docs/seo.md).
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents should also read [AGENTS.md](AGENTS.md).

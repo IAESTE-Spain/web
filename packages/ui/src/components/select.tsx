@@ -33,7 +33,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       className={cn(
         fieldClassName,
-        "data-placeholder:text-ink-soft/80 flex h-12 cursor-pointer items-center justify-between gap-2 text-left *:data-[slot=select-value]:line-clamp-1 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "data-placeholder:text-ink-soft flex h-12 cursor-pointer items-center justify-between gap-2 text-left *:data-[slot=select-value]:line-clamp-1 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className,
       )}
       {...props}

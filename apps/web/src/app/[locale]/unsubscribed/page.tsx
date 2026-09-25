@@ -6,6 +6,10 @@ import type { Locale } from "@iaeste/validators/locale";
 
 import { Outcome } from "@/components/sections/outcome";
 
+// Reads `searchParams`, so it renders per request. The CMS reads it makes are
+// still served from the data cache.
+export const dynamic = "force-dynamic";
+
 interface PageProps {
   params: Promise<{ locale: Locale }>;
   searchParams: Promise<{ result?: string }>;

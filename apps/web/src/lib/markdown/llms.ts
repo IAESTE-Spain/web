@@ -70,5 +70,5 @@ export async function renderLlmsTxt(absolute: Absolute): Promise<string> {
       );
     }
   }
-  return `${sections.join("\n\n")}\n`;
+  return `${sections.filter(Boolean).join("\n\n")}\n`;
 }
