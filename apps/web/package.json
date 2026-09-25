@@ -32,6 +32,7 @@
     "react-dom": "catalog:",
     "server-only": "catalog:",
     "sharp": "catalog:",
+    "simple-icons": "^16.32.0",
     "zod": "catalog:"
   },
   "devDependencies": {

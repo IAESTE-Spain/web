@@ -1,7 +1,5 @@
 import type { StyleSpecification } from "maplibre-gl";
 
-import { UNIVERSITY_CITIES } from "./cities";
-
 /**
  * Colours of the finder map. MapLibre paints on a canvas and cannot read CSS
  * custom properties, so these are the theme tokens from
@@ -13,7 +11,6 @@ export const MAP_COLOURS = {
   land: "#ffffff",
   regions: "#e1e1e1",
   coast: "#0b3d59",
-  cities: "#1a1a1a",
 } as const;
 
 /** Where the map opens: the Peninsula and the Balearic Islands. */
@@ -36,7 +33,8 @@ export const MAX_BOUNDS: [[number, number], [number, number]] = [
 /**
  * A self-contained style: no tiles, fonts or sprites from third parties.
  * The land comes from one GeoJSON file the site serves itself (see
- * `scripts/generate-geo.ts`); labels are HTML markers, so no glyphs either.
+ * `scripts/generate-geo.ts`); the committees are HTML markers, so no glyphs
+ * either.
  */
 export function finderMapStyle(geometryUrl: string): StyleSpecification {
   const kind = (value: string) =>
@@ -50,17 +48,6 @@ export function finderMapStyle(geometryUrl: string): StyleSpecification {
         data: geometryUrl,
         attribution:
           'Natural Earth · <a href="https://www.ign.es" target="_blank" rel="noreferrer">© IGN</a> CC BY 4.0',
-      },
-      cities: {
-        type: "geojson",
-        data: {
-          type: "FeatureCollection",
-          features: UNIVERSITY_CITIES.map((city) => ({
-            type: "Feature",
-            properties: { name: city.name },
-            geometry: { type: "Point", coordinates: [...city.at] },
-          })),
-        },
       },
     },
     layers: [
@@ -102,16 +89,6 @@ export function finderMapStyle(geometryUrl: string): StyleSpecification {
           "line-color": MAP_COLOURS.coast,
           "line-opacity": 0.3,
           "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.6, 9, 1.2],
-        },
-      },
-      {
-        id: "cities",
-        type: "circle",
-        source: "cities",
-        paint: {
-          "circle-color": MAP_COLOURS.cities,
-          "circle-opacity": 0.22,
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 2, 9, 4],
         },
       },
     ],

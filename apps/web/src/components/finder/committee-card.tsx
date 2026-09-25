@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
-import { ArrowUpRightIcon, AtSignIcon, MailIcon } from "lucide-react";
+import { ArrowUpRightIcon, MailIcon } from "lucide-react";
 
 import { cn } from "@iaeste/ui/lib/utils";
 
 import type { Committee } from "@/lib/content";
+import { SocialIcon } from "../brand/social-icon";
 
 /** Instagram accepts a handle (`@iaeste_lleida`) or a full profile URL. */
 export function instagramUrl(value: string): string {
@@ -103,7 +104,9 @@ export function CommitteeCard({
           {committee.instagram ? (
             <ContactLink
               href={instagramUrl(committee.instagram)}
-              icon={<AtSignIcon aria-hidden className="size-4 shrink-0" />}
+              icon={
+                <SocialIcon network="instagram" className="size-4 shrink-0" />
+              }
             >
               <span className="sr-only">{labels.instagram} </span>
               {instagramHandle(committee.instagram).slice(1)}

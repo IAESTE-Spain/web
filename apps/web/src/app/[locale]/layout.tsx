@@ -67,8 +67,10 @@ export default async function LocaleLayout({
     draftMode(),
   ]);
 
+  // `data-scroll-behavior` tells the router to skip the smooth scroll when it
+  // scrolls a new page to the top, so pages open at their hero, not mid-way.
   return (
-    <html lang={locale} className={fontVariables}>
+    <html lang={locale} className={fontVariables} data-scroll-behavior="smooth">
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
