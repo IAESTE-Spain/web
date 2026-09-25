@@ -71,6 +71,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents should also read [AGENTS.m
 - [docs/deployment.md](docs/deployment.md): images, Coolify resources, DNS and the deploy pipeline.
 - [docs/guia-marketing.md](docs/guia-marketing.md): guide to the CMS panel for the marketing team (Spanish).
 - [docs/launch-checklist.md](docs/launch-checklist.md): what IAESTE Spain must provide and the go-live steps.
+- [docs/knowledge/](docs/knowledge/README.md): what we know about IAESTE and IAESTE Spain, the exchange rules, and the decisions behind the site's copy.
 
 ## License
 
