@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
 import { isLocale } from "@iaeste/validators/locale";
 
+import { FactList } from "@/components/content/fact-list";
 import { Audiences } from "@/components/home/audiences";
 import { Exchange } from "@/components/home/exchange";
 import { ExperiencesRail } from "@/components/home/experiences-rail";
@@ -25,12 +27,18 @@ export async function generateMetadata({
   return generatePageMetadata(locale, "/");
 }
 
+/**
+ * The order tells the story a first-time visitor needs: the offer and its
+ * proof, how the exchange works, which way in is theirs, the network that
+ * makes it real, people who did it, and the ask.
+ */
 export default async function HomePage({ params }: HomeProps) {
   const { locale } = await params;
   // `/favicon.ico` and other root files that do not exist land here.
   if (!isLocale(locale)) notFound();
 
-  const [home, featured, committees, events] = await Promise.all([
+  const [t, home, featured, committees, events] = await Promise.all([
+    getTranslations({ locale, namespace: "Home" }),
     content.getHomePage(locale),
     content.listExperiences(locale, { featured: true, limit: 3 }),
     content.listCommittees(locale),
@@ -44,18 +52,19 @@ export default async function HomePage({ params }: HomeProps) {
 
   return (
     <>
-      <HomeHero hero={home.hero} facts={home.facts} locale={locale} />
+      <HomeHero hero={home.hero} />
+      <FactList
+        variant="strip"
+        facts={home.facts}
+        locale={locale}
+        title={t("factsLabel")}
+      />
       <NextEvent event={events[0]} locale={locale} />
+      {home.about ? <Exchange exchange={home.about} locale={locale} /> : null}
       <Audiences
         audiences={home.audiences}
         headingId="audiences-title"
         heading={home.hero.title}
-      />
-      {home.about ? <Exchange exchange={home.about} locale={locale} /> : null}
-      <ExperiencesRail
-        intro={home.experiences}
-        experiences={experiences}
-        locale={locale}
       />
       {home.network ? (
         <Network
@@ -64,6 +73,11 @@ export default async function HomePage({ params }: HomeProps) {
           locale={locale}
         />
       ) : null}
+      <ExperiencesRail
+        intro={home.experiences}
+        experiences={experiences}
+        locale={locale}
+      />
       {home.cta ? (
         <CtaBand
           id="info"

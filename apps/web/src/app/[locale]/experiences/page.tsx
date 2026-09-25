@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@iaeste/validators/locale";
 
 import { ExperienceCard } from "@/components/content/experience-card";
+import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { content } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/seo/metadata";
@@ -30,7 +31,7 @@ export default async function ExperiencesPage({ params }: PageProps) {
   return (
     <>
       <PageHero title={page.title} lead={page.lead} size="compact" />
-      <div className="max-w-page px-gutter py-section mx-auto">
+      <Container className="py-section">
         {experiences.length === 0 ? (
           <p className="text-lead text-ink-soft">{t("noExperiences")}</p>
         ) : (
@@ -47,7 +48,7 @@ export default async function ExperiencesPage({ params }: PageProps) {
             ))}
           </ul>
         )}
-      </div>
+      </Container>
     </>
   );
 }

@@ -439,7 +439,7 @@ export function LeadForm({ cities, universities, initialCity }: LeadFormProps) {
           ) : (
             <>
               {t("submit")}
-              <ArrowRightIcon className="transition-transform duration-300 ease-(--ease-out-expo) group-hover/button:translate-x-1" />
+              <ArrowRightIcon />
             </>
           )}
         </Button>

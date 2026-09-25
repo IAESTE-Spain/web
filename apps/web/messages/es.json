@@ -11,6 +11,7 @@
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
     "menu": "Menú",
+    "moreLinks": "Más",
     "headerCta": "Quiero irme",
     "languageLabel": "Idioma",
     "switchTo": "Ver en {language}"
@@ -78,10 +79,21 @@
   },
   "Home": {
     "sourcesNote": "Fuentes:",
-    "exchangeHere": "Tu ciudad",
-    "exchangeAbroad": "Otro país",
-    "exchangeIncoming": "Llega alguien de fuera",
-    "exchangeOutgoing": "Te vas tú",
+    "factsLabel": "IAESTE en cifras",
+    "steps": {
+      "find": {
+        "title": "Tu comité consigue una práctica",
+        "body": "Estudiantes de tu universidad encuentran una empresa de tu ciudad dispuesta a acoger a alguien de otro país."
+      },
+      "exchange": {
+        "title": "La plaza se intercambia",
+        "body": "IAESTE intercambia esa práctica con otro de los países miembros de la red."
+      },
+      "go": {
+        "title": "Te vas tú",
+        "body": "Una plaza en el extranjero queda para tu comité. Al llegar, te recibe IAESTE del país de destino."
+      }
+    },
     "legendCommittee": "Comité local",
     "legendCity": "Otras ciudades universitarias",
     "networkMapLabel": "Mapa de España con los comités locales de IAESTE y otras ciudades universitarias",

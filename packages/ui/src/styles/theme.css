@@ -36,8 +36,13 @@
  */
 @custom-variant dark (&:is(.dark *));
 
-/* Content sitting on a night band: `on-night:bg-white`. */
-@custom-variant on-night (&:where(.on-night, .on-night *));
+/*
+ * Content sitting on a night band: `on-night:bg-white`. Buttons, badges and
+ * headings restyle themselves through it, so a call site never picks a
+ * colour. A light surface inside a band (`.on-paper`, e.g. a white card)
+ * opts its contents back out.
+ */
+@custom-variant on-night (&:where(.on-night, .on-night *):not(:where(.on-paper, .on-paper *)));
 
 :root {
   /* Official IAESTE colours. */
@@ -208,6 +213,10 @@
   :where(.on-night) :focus-visible,
   .on-night:focus-visible {
     outline-color: var(--sky);
+  }
+
+  :where(.on-paper) :focus-visible {
+    outline-color: var(--blue);
   }
 
   .on-night {

@@ -8,6 +8,7 @@ import { locales } from "@iaeste/validators/locale";
 
 import { RichText } from "@/components/content/rich-text";
 import { Photo } from "@/components/media/photo";
+import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { Link } from "@/i18n/navigation";
 import { content, prerenderAtBuild } from "@/lib/content";
@@ -76,13 +77,11 @@ export default async function PostPage({ params }: PageProps) {
             })}
           </time>
           {doc.tags.map((tag) => (
-            <Badge key={tag} variant="on-night">
-              {tag}
-            </Badge>
+            <Badge key={tag}>{tag}</Badge>
           ))}
         </div>
       </PageHero>
-      <div className="max-w-page px-gutter py-section mx-auto">
+      <Container className="py-section">
         <div className="mx-auto max-w-prose">
           {doc.cover ? (
             <Photo
@@ -93,7 +92,7 @@ export default async function PostPage({ params }: PageProps) {
           ) : null}
           <RichText value={doc.body} />
         </div>
-      </div>
+      </Container>
       <JsonLd
         data={articleJsonLd(
           doc,

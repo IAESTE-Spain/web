@@ -1,5 +1,6 @@
 import type { FaqItem } from "@/lib/content";
 import { FaqList } from "../content/faq-list";
+import { Section, SectionHeading } from "./section";
 
 export function FaqSection({
   title,
@@ -12,16 +13,11 @@ export function FaqSection({
 }) {
   if (items.length === 0) return null;
   return (
-    <section aria-labelledby={`${id}-title`} className="bg-paper-deep">
-      <div className="max-w-page px-gutter py-section mx-auto grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12">
-        <h2
-          id={`${id}-title`}
-          className="type-display text-display-sm text-navy"
-        >
-          {title}
-        </h2>
+    <Section tone="paper-deep" aria-labelledby={`${id}-title`}>
+      <div className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12">
+        <SectionHeading id={`${id}-title`} title={title} size="sm" />
         <FaqList items={items} />
       </div>
-    </section>
+    </Section>
   );
 }

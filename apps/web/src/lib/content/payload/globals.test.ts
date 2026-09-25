@@ -123,7 +123,6 @@ describe("mapHome", () => {
     assert.equal(home.audiences.title, "Para quién");
     assert.deepEqual(home.about, {
       title: "Qué es IAESTE",
-      steps: [],
       link: { label: "Más", href: "/about" },
     });
     assert.equal(home.facts.length, 1);

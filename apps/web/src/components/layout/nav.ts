@@ -19,7 +19,7 @@ export interface NavItem {
   href: StaticPathname;
 }
 
-/** Shown in the header on large screens. */
+/** The main destinations: the header on large screens, the top of the menu. */
 export const primaryNav: NavItem[] = [
   { key: "students", href: "/students" },
   { key: "companies", href: "/companies" },
@@ -29,7 +29,17 @@ export const primaryNav: NavItem[] = [
   { key: "getInvolved", href: "/get-involved" },
 ];
 
-/** Footer columns; the mobile menu shows all of them. */
+/** Everything else, listed small under the main destinations in the menu. */
+export const secondaryNav: NavItem[] = [
+  { key: "about", href: "/about" },
+  { key: "events", href: "/events" },
+  { key: "blog", href: "/blog" },
+  { key: "faq", href: "/faq" },
+  { key: "contact", href: "/contact" },
+  { key: "privacy", href: "/privacy" },
+];
+
+/** Footer columns. */
 export const footerNav: {
   title: "programme" | "network" | "organisation";
   items: NavItem[];

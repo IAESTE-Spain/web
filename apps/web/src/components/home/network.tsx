@@ -6,8 +6,11 @@ import { Button } from "@iaeste/ui/components/button";
 
 import type { Committee, HomePage } from "@/lib/content";
 import { SmartLink } from "../content/smart-link";
+import { Actions } from "../sections/actions";
+import { Section, SectionHeading } from "../sections/section";
 import { NetworkMap } from "./network-map";
 
+/** The committees on the map. On a phone the map comes before the button. */
 export async function Network({
   network,
   committees,
@@ -24,27 +27,14 @@ export async function Network({
   };
 
   return (
-    <section aria-labelledby="network-title" className="overflow-hidden">
-      <div className="max-w-page px-gutter py-section mx-auto grid items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-        <div>
-          <h2
-            id="network-title"
-            className="type-display text-display-md text-navy"
-          >
-            {network.title}
-          </h2>
-          {network.lead ? (
-            <p className="text-lead text-ink-soft mt-5 max-w-md">
-              {network.lead}
-            </p>
-          ) : null}
-          <Button asChild size="lg" className="mt-9">
-            <SmartLink href={cta.href}>
-              {cta.label}
-              <ArrowRightIcon className="transition-transform duration-300 ease-(--ease-out-expo) group-hover/button:translate-x-1" />
-            </SmartLink>
-          </Button>
-        </div>
+    <Section aria-labelledby="network-title" className="overflow-hidden">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-8">
+        <SectionHeading
+          id="network-title"
+          title={network.title}
+          lead={network.lead}
+          className="lg:col-start-1 lg:row-start-1"
+        />
         <NetworkMap
           committees={committees}
           label={t("networkMapLabel")}
@@ -54,9 +44,17 @@ export async function Network({
             canaries: t("legendCanaries"),
             credit: t("mapCredit"),
           }}
-          className="lg:-mr-8"
+          className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:-mr-8 lg:self-center"
         />
+        <Actions className="lg:col-start-1 lg:row-start-2 lg:self-start">
+          <Button asChild size="lg">
+            <SmartLink href={cta.href}>
+              {cta.label}
+              <ArrowRightIcon />
+            </SmartLink>
+          </Button>
+        </Actions>
       </div>
-    </section>
+    </Section>
   );
 }

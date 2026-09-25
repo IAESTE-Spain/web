@@ -15,6 +15,7 @@ import type {
 import type { ResolvedPage } from "@/lib/pages";
 import type { RouteMatch } from "@/lib/routes";
 import { content } from "@/lib/content";
+import { exchangeSteps } from "@/lib/home-steps";
 import { resolvePage } from "@/lib/pages";
 import { localizedPath, publicHref } from "@/lib/routes";
 import { richTextToMarkdown } from "./rich-text";
@@ -283,7 +284,7 @@ async function homeBody(w: Writer): Promise<string[]> {
     ...parts: (string | undefined)[]
   ) =>
     heading ? [`## ${heading}`, ...parts].filter(Boolean).join("\n\n") : "";
-  const steps = (home.about?.steps ?? [])
+  const steps = exchangeSteps(w.locale)
     .map(
       (step, index) => `${String(index + 1)}. **${step.title}.** ${step.body}`,
     )

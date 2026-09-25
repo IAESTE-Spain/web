@@ -3,11 +3,13 @@ import type { ReactNode } from "react";
 import { cn } from "@iaeste/ui/lib/utils";
 
 import type { Media } from "@/lib/content";
+import { Container } from "./container";
 import { NightBand } from "./night-band";
 
 /**
- * The opening band of every inner page: title set large in the display face,
- * a lead, and room for actions or facts below.
+ * The opening band of every inner page: title in the display face, a lead,
+ * and room for actions or facts below. On phones it is as tall as its text;
+ * from `lg` it takes a fixed share of the viewport.
  */
 export function PageHero({
   title,
@@ -28,24 +30,24 @@ export function PageHero({
 }) {
   return (
     <NightBand image={image} priority as="header" scrim="bottom">
-      <div
+      <Container
         className={cn(
-          "max-w-page px-gutter mx-auto flex flex-col justify-end pt-[calc(var(--header-height)+3rem)]",
+          "flex flex-col justify-end pt-[calc(var(--header-height)+2rem)] lg:pt-[calc(var(--header-height)+3rem)]",
           size === "default"
-            ? "min-h-[min(34rem,78svh)] pb-16 sm:pb-20"
-            : "min-h-[24rem] pb-14",
+            ? "pb-12 lg:min-h-[min(34rem,78svh)] lg:pb-20"
+            : "pb-10 lg:min-h-[24rem] lg:pb-14",
         )}
       >
-        {before ? <div className="rise mb-6">{before}</div> : null}
+        {before ? <div className="rise mb-5">{before}</div> : null}
         <h1
-          className="rise type-display text-display-lg max-w-[18ch] text-white"
+          className="rise type-display text-display-md lg:text-display-lg max-w-[18ch] text-white"
           style={{ "--rise-index": 1 } as React.CSSProperties}
         >
           {title}
         </h1>
         {lead ? (
           <p
-            className="rise text-lead mt-6 max-w-2xl text-white/82"
+            className="rise text-lead mt-5 max-w-2xl text-white/82 lg:mt-6"
             style={{ "--rise-index": 2 } as React.CSSProperties}
           >
             {lead}
@@ -53,13 +55,13 @@ export function PageHero({
         ) : null}
         {children ? (
           <div
-            className="rise mt-8"
+            className="rise mt-7 lg:mt-8"
             style={{ "--rise-index": 3 } as React.CSSProperties}
           >
             {children}
           </div>
         ) : null}
-      </div>
+      </Container>
     </NightBand>
   );
 }

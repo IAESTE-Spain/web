@@ -1,11 +1,13 @@
 import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
+import { Button } from "@iaeste/ui/components/button";
 
 import type { SocialLink } from "@/lib/content";
 import { Link } from "@/i18n/navigation";
 import { loadSiteSettings } from "@/lib/content";
 import { Lockup } from "../brand/logo";
+import { Container } from "../sections/container";
 import { footerNav } from "./nav";
 
 const NETWORK_NAMES: Record<SocialLink["network"], string> = {
@@ -25,9 +27,9 @@ export async function Footer({ locale }: { locale: Locale }) {
 
   return (
     <footer className="on-night bg-night relative overflow-hidden">
-      <div className="max-w-page px-gutter mx-auto grid gap-14 pt-20 pb-10 lg:grid-cols-[1.1fr_2fr] lg:gap-20">
-        <div className="flex flex-col gap-8">
-          <Lockup className="w-28" />
+      <Container className="grid gap-12 pt-16 pb-10 lg:grid-cols-[1.1fr_2fr] lg:gap-20 lg:pt-20">
+        <div className="flex flex-col gap-6 lg:gap-8">
+          <Lockup className="w-24 lg:w-28" />
           <p className="max-w-sm text-white/75">
             {settings.footer.about ?? t("Footer.tagline")}
           </p>
@@ -51,13 +53,13 @@ export async function Footer({ locale }: { locale: Locale }) {
           </address>
         </div>
 
-        <div className="grid gap-10 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
           {footerNav.map((group) => (
             <nav key={group.title} aria-label={t(`Footer.${group.title}`)}>
               <p className="text-sky text-sm font-semibold">
                 {t(`Footer.${group.title}`)}
               </p>
-              <ul className="mt-4 space-y-1">
+              <ul className="mt-3 space-y-0.5">
                 {group.items.map((item) => (
                   <li key={item.key}>
                     <Link
@@ -71,29 +73,27 @@ export async function Footer({ locale }: { locale: Locale }) {
               </ul>
             </nav>
           ))}
-          <div className="sm:col-span-3">
+          <div className="col-span-2 sm:col-span-3">
             <p className="text-sky text-sm font-semibold">
               {t("Footer.follow")}
             </p>
-            <ul className="mt-4 flex flex-wrap gap-2">
+            <ul className="mt-3 flex flex-wrap gap-2">
               {settings.socials.map((social) => (
                 <li key={social.network}>
-                  <a
-                    href={social.url}
-                    rel="me noopener"
-                    className="inline-flex h-11 items-center rounded-full border border-white/20 px-4 text-sm font-semibold text-white/85 transition-colors hover:border-white hover:text-white"
-                  >
-                    {NETWORK_NAMES[social.network]}
-                    <span className="sr-only">: {social.handle}</span>
-                  </a>
+                  <Button asChild variant="outline" size="sm">
+                    <a href={social.url} rel="me noopener">
+                      {NETWORK_NAMES[social.network]}
+                      <span className="sr-only">: {social.handle}</span>
+                    </a>
+                  </Button>
                 </li>
               ))}
             </ul>
           </div>
         </div>
-      </div>
+      </Container>
 
-      <div className="max-w-page px-gutter mx-auto flex flex-col gap-3 border-t border-white/10 py-6 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
+      <Container className="flex flex-col gap-3 border-t border-white/10 py-6 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
         <p>
           {settings.footer.legalName
             ? `© ${String(new Date().getFullYear())} ${settings.footer.legalName}`
@@ -107,7 +107,7 @@ export async function Footer({ locale }: { locale: Locale }) {
             {t("Footer.partOf")}
           </a>
         </p>
-      </div>
+      </Container>
     </footer>
   );
 }

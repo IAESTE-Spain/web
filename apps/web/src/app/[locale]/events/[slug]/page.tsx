@@ -4,9 +4,11 @@ import { getFormatter, getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
 import { Button } from "@iaeste/ui/components/button";
+import { Card } from "@iaeste/ui/components/card";
 import { locales } from "@iaeste/validators/locale";
 
 import { RichText } from "@/components/content/rich-text";
+import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { Link } from "@/i18n/navigation";
 import { content, prerenderAtBuild } from "@/lib/content";
@@ -92,31 +94,31 @@ export default async function EventPage({ params }: PageProps) {
           </Link>
         }
       />
-      <div className="max-w-page px-gutter py-section mx-auto grid gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-16">
+      <Container className="py-section grid gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-16">
         <aside className="md:sticky md:top-[calc(var(--header-height)+2rem)] md:self-start">
-          <dl className="bg-card shadow-soft flex flex-col gap-5 rounded-xl p-6">
-            {facts.map((fact) => (
-              <div key={fact.label}>
-                <dt className="text-ink-soft text-sm font-medium">
-                  {fact.label}
-                </dt>
-                <dd className="text-ink first-letter: mt-1 font-semibold">
-                  {fact.value}
-                </dd>
-              </div>
-            ))}
+          <Card className="gap-5 sm:p-6">
+            <dl className="flex flex-col gap-5">
+              {facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt className="text-ink-soft text-sm font-medium">
+                    {fact.label}
+                  </dt>
+                  <dd className="text-ink mt-1 font-semibold">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
             {doc.registrationUrl ? (
-              <Button asChild size="lg" className="mt-2">
+              <Button asChild size="lg" className="mt-1">
                 <a href={doc.registrationUrl}>
                   {t("register")}
                   <ArrowUpRightIcon />
                 </a>
               </Button>
             ) : null}
-          </dl>
+          </Card>
         </aside>
         <RichText value={doc.body} />
-      </div>
+      </Container>
       <JsonLd
         data={eventJsonLd(
           doc,

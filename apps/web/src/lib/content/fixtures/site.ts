@@ -167,20 +167,6 @@ const home: Localized<Omit<HomePage, "facts">> = {
     about: {
       title: "Una plaza aquí es una plaza fuera",
       lead: "IAESTE no es una bolsa de empleo. Funciona por intercambio, y lo mueven los propios estudiantes.",
-      steps: [
-        {
-          title: "Tu comité consigue una práctica",
-          body: "Estudiantes de tu universidad encuentran una empresa de tu ciudad dispuesta a acoger a alguien de otro país.",
-        },
-        {
-          title: "La plaza se intercambia",
-          body: "IAESTE intercambia esa práctica con otro de los países miembros de la red.",
-        },
-        {
-          title: "Te vas tú",
-          body: "Una plaza en el extranjero queda para tu comité. Al llegar, te recibe IAESTE del país de destino.",
-        },
-      ],
     },
     network: {
       title: "Una red de comités en toda España",
@@ -257,20 +243,6 @@ const home: Localized<Omit<HomePage, "facts">> = {
     about: {
       title: "A place here is a place abroad",
       lead: "IAESTE is not a job board. It works as an exchange, and students run it.",
-      steps: [
-        {
-          title: "Your committee finds an internship",
-          body: "Students at your university find a company in your city willing to host someone from abroad.",
-        },
-        {
-          title: "The place is exchanged",
-          body: "IAESTE exchanges that internship with another member country in the network.",
-        },
-        {
-          title: "You go",
-          body: "A place abroad goes to your committee. When you land, IAESTE in the host country meets you.",
-        },
-      ],
     },
     network: {
       title: "A network of committees across Spain",

@@ -11,6 +11,7 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "menu": "Menu",
+    "moreLinks": "More",
     "headerCta": "Go abroad",
     "languageLabel": "Language",
     "switchTo": "View in {language}"
@@ -78,10 +79,21 @@
   },
   "Home": {
     "sourcesNote": "Sources:",
-    "exchangeHere": "Your city",
-    "exchangeAbroad": "Another country",
-    "exchangeIncoming": "Someone arrives",
-    "exchangeOutgoing": "You go",
+    "factsLabel": "IAESTE in numbers",
+    "steps": {
+      "find": {
+        "title": "Your committee finds an internship",
+        "body": "Students at your university find a company in your city willing to host someone from abroad."
+      },
+      "exchange": {
+        "title": "The place is exchanged",
+        "body": "IAESTE exchanges that internship with another member country in the network."
+      },
+      "go": {
+        "title": "You go",
+        "body": "A place abroad goes to your committee. When you land, IAESTE in the host country meets you."
+      }
+    },
     "legendCommittee": "Local committee",
     "legendCity": "Other university cities",
     "networkMapLabel": "Map of Spain showing IAESTE local committees and other university cities",

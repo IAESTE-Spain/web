@@ -4,6 +4,7 @@ import { useParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 
 import type { Locale } from "@iaeste/validators/locale";
+import { buttonVariants } from "@iaeste/ui/components/button";
 import { cn } from "@iaeste/ui/lib/utils";
 import { locales } from "@iaeste/validators/locale";
 
@@ -14,8 +15,15 @@ const NAMES: Record<Locale, string> = { es: "Español", en: "English" };
 /**
  * Links to the current page in the other languages. Detail pages keep the
  * current slug in the link; the target page redirects to its translated slug.
+ * `labels="names"` spells the languages out, for the menu.
  */
-export function LocaleSwitcher({ className }: { className?: string }) {
+export function LocaleSwitcher({
+  className,
+  labels = "codes",
+}: {
+  className?: string;
+  labels?: "codes" | "names";
+}) {
   const t = useTranslations("Layout");
   const current = useLocale();
   const pathname = usePathname();
@@ -47,13 +55,14 @@ export function LocaleSwitcher({ className }: { className?: string }) {
                     : t("switchTo", { language: NAMES[locale] })
                 }
                 className={cn(
-                  "grid h-9 min-w-9 place-items-center rounded-full px-2 text-xs font-bold transition-colors",
-                  active
-                    ? "bg-white/15 text-white"
-                    : "text-white/70 hover:bg-white/10 hover:text-white",
+                  buttonVariants({ variant: "ghost", size: "sm" }),
+                  "aria-[current]:bg-ink/10 on-night:aria-[current]:bg-white/15 on-night:aria-[current]:text-white",
+                  labels === "codes"
+                    ? "min-w-9 px-2 text-xs"
+                    : "text-ink-soft on-night:text-white/75",
                 )}
               >
-                {locale}
+                {labels === "codes" ? locale : NAMES[locale]}
               </Link>
             </li>
           );
