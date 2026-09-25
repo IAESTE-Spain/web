@@ -82,6 +82,10 @@ export default buildConfig({
   db: postgresAdapter({
     pool: { connectionString: env.CMS_DATABASE_URL },
     migrationDir: path.resolve(dirname, "migrations"),
+    // Schema changes go through migrations everywhere. Dev-mode push marks
+    // the database as pushed, and `payload migrate` then stops to ask for
+    // confirmation, which hangs any non-interactive run (seed, Docker, CI).
+    push: false,
   }),
 
   // Content languages. Spanish is the source; English falls back to it

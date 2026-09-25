@@ -25,7 +25,7 @@ Payload 3 running inside Next.js 16. Read the root `AGENTS.md` first. This file 
 - Every figure (`stats` arrays) carries a source and a date. The site prints both.
 - Everything under `src/app/(payload)` comes from the Payload installer, apart from `custom.css` and its import in `layout.tsx`. `importMap.js` and `payload-types.ts` are generated.
 - After changing a collection, global or field, run `pnpm generate:types` and `pnpm generate:importmap` and commit the output. If the database schema changed, also run `pnpm migrate:create <name>` against a database that has every existing migration applied, and commit the migration.
-- Deployed environments run `pnpm migrate` before starting; development pushes schema changes directly. Uploads go to `CMS_MEDIA_DIR`, a persistent volume in production.
+- Every environment, development included, changes the schema only through migrations: run `pnpm migrate` after pulling and before `pnpm dev`. Dev-mode schema push is disabled. Uploads go to `CMS_MEDIA_DIR`, a persistent volume in production.
 - `tsconfig.json` turns off `verbatimModuleSyntax` because generated migrations import types as values and the Payload CLI loader honours that option.
 
 ## Commands
