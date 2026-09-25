@@ -120,8 +120,9 @@ export function SendPanel({
         Probar y enviar
       </h2>
       <p className="iaeste-panel__intro">
-        La prueba llega a tu email ({userEmail}) con «[Prueba]» en el asunto y
-        datos de ejemplo en lugar de los de cada persona.
+        La prueba llega a tu email ({userEmail}) con «
+        {locale === "en" ? "[Test]" : "[Prueba]"}» en el asunto y datos de
+        ejemplo en lugar de los de cada persona.
       </p>
       {problem ? <Notice type="error">{problem}</Notice> : null}
       <div className="iaeste-actions">
