@@ -8,6 +8,7 @@
     "./broadcast": "./src/broadcast.ts",
     "./lead": "./src/lead.ts",
     "./lead-admin": "./src/lead-admin.ts",
+    "./lead-options": "./src/lead-options.ts",
     "./locale": "./src/locale.ts",
     "./query": "./src/query.ts"
   },

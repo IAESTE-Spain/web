@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { leadFiltersSchema } from "./lead-admin";
-import { localeSchema } from "./locale";
+import { localeSchema } from "./locale-schema";
 import { paginationSchema } from "./query";
 
 /**

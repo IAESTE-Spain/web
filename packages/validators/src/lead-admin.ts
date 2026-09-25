@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { leadInterests, studyYears } from "./lead";
-import { localeSchema } from "./locale";
+import { localeSchema } from "./locale-schema";
 import { oneOrMany, paginationSchema, searchTerm } from "./query";
 
 /**
