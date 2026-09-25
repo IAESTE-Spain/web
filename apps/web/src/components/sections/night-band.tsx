@@ -30,7 +30,7 @@ export function NightBand({
   return (
     <Tag
       className={cn(
-        "on-night bg-night relative isolate overflow-hidden",
+        "on-night bg-night relative isolate overflow-clip",
         className,
       )}
       {...props}

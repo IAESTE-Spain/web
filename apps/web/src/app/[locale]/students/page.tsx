@@ -4,7 +4,6 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@iaeste/validators/locale";
 
 import { LeadSection } from "@/components/leads/lead-section";
-import { CtaBand } from "@/components/sections/cta-band";
 import { FaqSection } from "@/components/sections/faq-section";
 import { StaticPageView } from "@/components/sections/static-page";
 import { content } from "@/lib/content";
@@ -31,28 +30,11 @@ export default async function StudentsPage({ params }: PageProps) {
     getTranslations({ locale }),
   ]);
 
-  // The lead form is the `#info` slot that "interest form" links open, so the
-  // closing band keeps the default id.
+  // The lead form is the page's closing ask and the `#info` slot that
+  // "interest form" links open, so no closing band follows it.
   const closing = page.closing ?? home.cta;
   return (
-    <StaticPageView
-      page={page}
-      locale={locale}
-      closing={
-        <CtaBand
-          title={closing?.title ?? t("Contact.committeeFirst")}
-          lead={closing?.lead ?? t("Contact.committeeFirstBody")}
-          image={closing?.image}
-          primary={
-            closing?.primary ?? {
-              label: t("Contact.findCommittee"),
-              href: "/committees",
-            }
-          }
-          secondary={closing?.secondary}
-        />
-      }
-    >
+    <StaticPageView page={page} locale={locale} closing={null}>
       <FaqSection
         title={
           page.faq?.title ??
@@ -61,9 +43,9 @@ export default async function StudentsPage({ params }: PageProps) {
         items={faqs}
       />
       <LeadSection
-        title={home.cta?.title ?? t("Finder.formTitle")}
-        lead={home.cta?.lead ?? t("Finder.formLead")}
-        image={home.cta?.image}
+        title={closing?.title ?? t("Finder.formTitle")}
+        lead={closing?.lead ?? t("Finder.formLead")}
+        image={closing?.image}
         committees={committees}
         locale={locale}
       />

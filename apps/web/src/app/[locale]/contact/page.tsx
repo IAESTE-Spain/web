@@ -6,6 +6,7 @@ import type { Locale } from "@iaeste/validators/locale";
 import { Button } from "@iaeste/ui/components/button";
 import { Card, CardDescription, CardTitle } from "@iaeste/ui/components/card";
 
+import { SocialIcon } from "@/components/brand/social-icon";
 import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { Link } from "@/i18n/navigation";
@@ -128,6 +129,7 @@ export default async function ContactPage({ params }: PageProps) {
               <li key={social.network}>
                 <Button asChild variant="outline" size="sm">
                   <a href={social.url} rel="me noopener">
+                    <SocialIcon network={social.network} />
                     {social.handle}
                   </a>
                 </Button>

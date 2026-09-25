@@ -16,7 +16,8 @@ import { PageSections } from "./page-sections";
 /**
  * The template for fixed pages: hero, the page's own sections and figures,
  * then whatever the route adds (lists, FAQs), then the closing band. Pass
- * `closing` to replace the page's own closing band.
+ * `closing` to replace the page's own closing band, or `null` for none,
+ * as on pages that end with the lead form.
  */
 export async function StaticPageView({
   page,
@@ -71,16 +72,17 @@ export async function StaticPageView({
         <FactList facts={page.facts} locale={locale} title={t("sources")} />
       ) : null}
       {children}
-      {closing ??
-        (page.closing ? (
-          <CtaBand
-            title={page.closing.title}
-            lead={page.closing.lead}
-            image={page.closing.image}
-            primary={page.closing.primary}
-            secondary={page.closing.secondary}
-          />
-        ) : null)}
+      {closing !== undefined ? (
+        closing
+      ) : page.closing ? (
+        <CtaBand
+          title={page.closing.title}
+          lead={page.closing.lead}
+          image={page.closing.image}
+          primary={page.closing.primary}
+          secondary={page.closing.secondary}
+        />
+      ) : null}
     </>
   );
 }

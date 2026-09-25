@@ -3,21 +3,12 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@iaeste/validators/locale";
 import { Button } from "@iaeste/ui/components/button";
 
-import type { SocialLink } from "@/lib/content";
 import { Link } from "@/i18n/navigation";
 import { loadSiteSettings } from "@/lib/content";
 import { Lockup } from "../brand/logo";
+import { SOCIAL_NETWORKS, SocialIcon } from "../brand/social-icon";
 import { Container } from "../sections/container";
 import { footerNav } from "./nav";
-
-const NETWORK_NAMES: Record<SocialLink["network"], string> = {
-  instagram: "Instagram",
-  linkedin: "LinkedIn",
-  facebook: "Facebook",
-  x: "X",
-  tiktok: "TikTok",
-  youtube: "YouTube",
-};
 
 export async function Footer({ locale }: { locale: Locale }) {
   const [t, settings] = await Promise.all([
@@ -82,7 +73,8 @@ export async function Footer({ locale }: { locale: Locale }) {
                 <li key={social.network}>
                   <Button asChild variant="outline" size="sm">
                     <a href={social.url} rel="me noopener">
-                      {NETWORK_NAMES[social.network]}
+                      <SocialIcon network={social.network} />
+                      {SOCIAL_NETWORKS[social.network].name}
                       <span className="sr-only">: {social.handle}</span>
                     </a>
                   </Button>
