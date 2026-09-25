@@ -9,7 +9,7 @@ import type { Locale } from "@iaeste/validators/locale";
 import type { Result } from "../api/result";
 import type { AudienceState } from "./useAudience";
 import { Notice } from "../components/Notice";
-import { people } from "../labels";
+import { confirmedPeople, people } from "../labels";
 import { sendBroadcastAction, sendTestAction } from "./actions";
 
 const modalSlug = "send-broadcast";
@@ -150,8 +150,9 @@ export function SendPanel({
         body={
           <>
             <p>
-              «{subject}» se enviará a <strong>{people(confirmCount)}</strong>{" "}
-              confirmadas que cumplen los filtros.
+              «{subject}» se enviará a{" "}
+              <strong>{confirmedPeople(confirmCount)}</strong> que cumplen los
+              filtros.
             </p>
             <p>Una vez enviado no se puede deshacer ni editar.</p>
           </>

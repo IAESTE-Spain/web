@@ -25,10 +25,21 @@ export interface RenderedEmail {
   text: string;
 }
 
+/**
+ * The plain-text part keeps headings as written. By default the converter
+ * upper-cases them, and the brand writes everything in sentence case.
+ */
+const plainTextOptions = {
+  selectors: ["h1", "h2", "h3", "h4", "h5", "h6"].map((selector) => ({
+    selector,
+    options: { uppercase: false },
+  })),
+};
+
 async function renderElement(element: ReactElement) {
   const [html, text] = await Promise.all([
     render(element),
-    render(element, { plainText: true }),
+    render(element, { plainText: true, htmlToTextOptions: plainTextOptions }),
   ]);
   return { html, text };
 }

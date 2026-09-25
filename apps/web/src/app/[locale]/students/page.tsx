@@ -31,7 +31,8 @@ export default async function StudentsPage({ params }: PageProps) {
     getTranslations({ locale }),
   ]);
 
-  // The closing band is the `#info` slot that "interest form" links open.
+  // The lead form is the `#info` slot that "interest form" links open, so the
+  // closing band keeps the default id.
   const closing = page.closing ?? home.cta;
   return (
     <StaticPageView
@@ -39,7 +40,6 @@ export default async function StudentsPage({ params }: PageProps) {
       locale={locale}
       closing={
         <CtaBand
-          id="info"
           title={closing?.title ?? t("Contact.committeeFirst")}
           lead={closing?.lead ?? t("Contact.committeeFirstBody")}
           image={closing?.image}
