@@ -41,9 +41,12 @@ export async function seedFaq(payload: Payload, req: PayloadRequest) {
   payload.logger.info("Seed: preguntas frecuentes listas");
 }
 
+/** The old site published these in December 2024. */
+const EXPERIENCES_PUBLISHED_AT = "2024-12-01T09:00:00.000Z";
+
 /**
- * The testimonials from the old site, as drafts with the consent box
- * unticked. Publishing them needs each person's written permission.
+ * The volunteer testimonials from the old site, published. The consent box
+ * is ticked because each person put the same text and photo on iaeste.es.
  */
 export async function seedExperiences(payload: Payload, req: PayloadRequest) {
   for (const experience of experiences) {
@@ -58,55 +61,62 @@ export async function seedExperiences(payload: Payload, req: PayloadRequest) {
     if (existing.totalDocs > 0) continue;
 
     const photo = await uploadImage(payload, req, experience.photo);
-    const committee = await payload.find({
-      collection: "committees",
-      where: { slug: { equals: experience.committeeSlug } },
-      limit: 1,
-      req,
-      locale: "es",
-    });
+    const committee = experience.committeeSlug
+      ? await payload.find({
+          collection: "committees",
+          where: { slug: { equals: experience.committeeSlug } },
+          limit: 1,
+          req,
+          locale: "es",
+        })
+      : undefined;
 
     const created = await payload.create({
       collection: "experiences",
       locale: "es",
-      draft: true,
       req,
       data: {
-        _status: "draft",
-        consent: false,
-        featured: false,
+        _status: "published",
+        publishedAt: EXPERIENCES_PUBLISHED_AT,
+        consent: true,
+        featured: experience.featured ?? false,
         title: experience.title.es,
         slug: experience.slug.es,
         generateSlug: false,
         studentName: experience.studentName,
         degree: experience.degree?.es,
+        role: experience.role.es,
         homeUniversity: experience.homeUniversity,
-        committee: committee.docs[0]?.id,
+        committee: committee?.docs[0]?.id,
         // Volunteering in Spain, not an internship abroad.
         country: "ES",
+        city: experience.city,
         quote: experience.quote.es,
         photo: photo.id,
         body: paragraphs(...experience.body.es),
+        seo: { description: experience.excerpt.es },
       },
     });
     await payload.update({
       collection: "experiences",
       id: created.id,
       locale: "en",
-      draft: true,
       req,
       data: {
-        _status: "draft",
+        _status: "published",
         title: experience.title.en,
         slug: experience.slug.en,
         generateSlug: false,
         degree: experience.degree?.en,
+        role: experience.role.en,
+        city: experience.city,
         quote: experience.quote.en,
         body: paragraphs(...experience.body.en),
+        seo: { description: experience.excerpt.en },
       },
     });
     payload.logger.info(
-      `Seed: experiencia de ${experience.studentName} creada como borrador`,
+      `Seed: experiencia de ${experience.studentName} publicada`,
     );
   }
 }

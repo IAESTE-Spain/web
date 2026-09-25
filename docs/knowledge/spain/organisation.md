@@ -20,7 +20,7 @@
 
 - Asamblea General. Sovereign body. One vote per member centre; delegation of vote by a signed and stamped form received a day before. Ordinary session in November. Approves and amends the Reglamento by two thirds of votes present or represented. Personal offices elected by secret ballot.
 - Comisión Permanente. Executive committee with the regional delegations represented. Interprets the Reglamento, sets deadlines, fees and deposits, admits centres, resolves conflicts between centres, proposes the exchange team.
-- Presidencia and Secretaría General. Together the Secretaría General team; the only recognised interlocutor with IAESTE international. Runs the campaign, the international exchange and the auction. In 2024 the president was Blanca Marquina and the national secretary Irene Delgado.
+- Presidencia and Secretaría General. Together the Secretaría General team; the only recognised interlocutor with IAESTE international. Runs the campaign, the international exchange and the auction. In late 2024 the president was Blanca Marquina and the national secretary Irene Delgado; the presidency has since changed hands, so the site does not name a current president.
 - Comisión de Intercambio. The team that exchanges offers at the Annual Conference, mixing specialties, regions, experienced and new members; composition approved by the Asamblea.
 - Delegaciones Regionales. Group centres of one region; see [delegations.md](delegations.md).
 - Centros. The members. See below.

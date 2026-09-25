@@ -9,7 +9,7 @@ Production reads the CMS. Development and tests read fixtures. The seed data is 
 | Figures per page                   | `page-parts.ts`                                                                            | `site.ts` (home strip)                                                           |
 | FAQ                                | `faq.ts` (index, companies, universities, general), `faq-students.ts`                      | `faq-data.ts`, `faq-students.ts`, byte-identical copies; `faqs.ts` converts      |
 | Blog posts                         | `post-seed.ts` (types, tags), `posts-programme.ts`, `posts-network.ts`, `posts.ts` (index) | Same three data files copied; `posts.ts` converts                                |
-| Experiences                        | `experiences.ts`                                                                           | `experiences.ts`                                                                 |
+| Experiences                        | `experiences.ts`                                                                           | `experience-seed.ts` (copy) via `experiences.ts` |
 | Site settings, office              | `settings.ts`; office block in `apps/cms/src/seed/globals.ts`                              | `site.ts`                                                                        |
 | Committees                         | `committees.ts` with evidence in `committees.md`                                           | `committees.ts`                                                                  |
 | Legal texts                        | `legal.ts` (draft only)                                                                    | `pages-es.ts` privacy stub                                                       |

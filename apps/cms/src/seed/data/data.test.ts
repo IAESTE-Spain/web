@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 
 import { slugify } from "../../lib/slugify";
 import { committees } from "./committees";
+import { experiences } from "./experiences";
 import { faqs } from "./faq";
 import { pagesEn } from "./pages-en";
 import { pagesEs } from "./pages-es";
@@ -55,5 +56,25 @@ describe("page seed data", () => {
     for (const faq of faqs) {
       assert.ok(faq.question.en && faq.answer.en.length > 0, faq.question.es);
     }
+  });
+});
+
+describe("experience seed data", () => {
+  it("has an English text, quote and role for every story", () => {
+    for (const experience of experiences) {
+      assert.ok(experience.role.en, experience.studentName);
+      assert.ok(experience.quote.en.length <= 240, experience.studentName);
+      assert.equal(
+        experience.body.en.length,
+        experience.body.es.length,
+        experience.studentName,
+      );
+    }
+  });
+
+  it("names no current office holder", () => {
+    const text = JSON.stringify(experiences).toLowerCase();
+    assert.ok(!text.includes("presidenta"));
+    assert.ok(!text.includes("president "));
   });
 });

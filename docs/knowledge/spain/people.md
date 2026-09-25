@@ -2,19 +2,29 @@
 
 ## Office holders known from public material
 
-| Person          | Role                                            | As of     | Committee of origin                                       |
-| --------------- | ----------------------------------------------- | --------- | --------------------------------------------------------- |
-| Blanca Marquina | President of IAESTE España, industrial engineer | late 2024 | Valencia (UPV)                                            |
-| Irene Delgado   | National Secretary, seven years in IAESTE       | late 2024 | Zaragoza                                                  |
-| Unnamed         | IAESTE delegate for the Comunitat Valenciana    | late 2024 | Valencia (UPV), started as school delegate in second year |
+| Person          | Role                                              | As of     | Committee of origin                                       |
+| --------------- | ------------------------------------------------- | --------- | --------------------------------------------------------- |
+| Blanca Marquina | President of IAESTE España, industrial engineer   | late 2024 | Valencia (UPV)                                            |
+| Irene Delgado   | National Secretary, seven years in IAESTE         | late 2024 | Zaragoza                                                  |
+| Poyatos         | National Marketing Coordinator                    | late 2024 | not stated                                                |
+| Xosep           | IAESTE delegate for the Comunitat Valenciana      | late 2024 | Valencia (UPV), started as school delegate in second year |
 
-The president and the national secretary together form the Secretaría General and represent Spain internationally.
+The president and the national secretary together form the Secretaría General and represent Spain internationally. The presidency has changed since late 2024 and the current president is not among the people above, so the site names no current president. Offices are yearly, so treat every title here as dated.
 
 ## Testimonials we hold
 
-Three first-person texts and photos from the old site's Experiencias page (Irene, Blanca, the Valencian delegate), rewritten in `apps/cms/src/seed/data/experiences.ts` and mirrored in the web fixtures. Photos are in `apps/web/public/images/experience-*.jpg` (see `SOURCES.md` there). They are seeded as drafts with consent unticked; the Experiences collection refuses to publish without the consent box, so each person must agree in writing first.
+Six first-person texts and photos from the old site's Experiencias page, rewritten in `apps/cms/src/seed/data/experiences.ts` and copied to `apps/web/src/lib/content/fixtures/experience-seed.ts`. Photos are in `apps/web/public/images/experience-*.jpg` (see `SOURCES.md` there). The seed publishes them with consent ticked, since the same text and photo were public on iaeste.es.
 
-Two further quotes on the old page were unsigned (a national marketing coordinator; a member describing CoCon, the committee conference) and are not used.
+| Name            | What the text is about                                                  | Named on the old page |
+| --------------- | ----------------------------------------------------------------------- | --------------------- |
+| Irene Delgado   | Volunteer in Zaragoza, then National Secretary                          | yes, in the text      |
+| Poyatos         | Marketing coordinator, social media, paperwork, an internship           | no, photo file name   |
+| Javi            | Debating, carrying the group's opinion, CoCon, the international side   | no, photo file name   |
+| Naty            | Working groups, contact with companies, leading in the faculty, events  | no, photo file name   |
+| Blanca Marquina | Industrial engineer, volunteer at UPV, Secretaría General               | yes, in the text      |
+| Xosep           | School delegate in second year, now delegate for the Comunitat Valenciana | no, photo file name |
+
+The four first names taken from file names should be confirmed with the office. Committee is only set where the person names it (Irene: Zaragoza; Blanca and Xosep: Valencia).
 
 ## No intern stories yet
 
