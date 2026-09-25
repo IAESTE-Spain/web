@@ -83,7 +83,7 @@ export function NativeSelect({
       <select
         className={cn(
           fieldClassName,
-          "invalid:text-ink-soft/80 h-12 cursor-pointer appearance-none py-2 pr-10",
+          "invalid:text-ink-soft h-12 cursor-pointer appearance-none py-2 pr-10",
           className,
         )}
         {...props}
