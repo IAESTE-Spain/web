@@ -73,13 +73,12 @@ export interface CallToAction {
   href: string;
 }
 
-/** A figure with its source and date, so every claim can be checked. */
-export interface SourcedFact {
+/** A figure shown as a large number with a short label. */
+export interface Fact {
   value: string;
   label: string;
   /** Whether the figure is about IAESTE worldwide or IAESTE Spain. */
   scope?: "worldwide" | "spain";
-  source: { name: string; url?: string; checkedAt: string };
 }
 
 export interface BaseDocument {
@@ -114,8 +113,6 @@ export interface Experience extends BaseDocument {
   publishedAt: string;
   /** Shown on the home page. */
   featured?: boolean;
-  /** Where the story was first published, when it came from elsewhere. */
-  source?: { name: string; url: string };
 }
 
 export interface Post extends BaseDocument {
@@ -270,8 +267,8 @@ export interface StaticPage {
   cta?: CallToAction;
   secondaryCta?: CallToAction;
   sections: PageSection[];
-  /** Figures for the page, each with its source. */
-  facts?: SourcedFact[];
+  /** Figures for the page. */
+  facts?: Fact[];
   /** Heading for the questions the page lists from the FAQ collection. */
   faq?: SectionIntro;
   /** Heading for the team, listed from the team collection. */
@@ -307,7 +304,7 @@ export interface HeroContent {
 
 export interface HomePage {
   hero: HeroContent;
-  facts: SourcedFact[];
+  facts: Fact[];
   audiences: {
     title?: string;
     lead?: string;

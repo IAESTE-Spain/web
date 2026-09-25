@@ -1,9 +1,10 @@
+import { studentFaqs } from "./faq-students";
+
 /**
- * Frequently asked questions, adapted from the old iaeste.es FAQ page
- * (https://iaeste.es/faq/ and /en/faq/, checked 2026-09-25). Wording is
- * tightened and typos fixed. Figures that change from year to year (fees,
- * minimum pay) are kept but framed as the last published value, and the
- * country count points to iaeste.org instead of repeating an old number.
+ * Frequently asked questions, in Spanish and English. Student questions
+ * live in `faq-students.ts`. Each answer is one or
+ * more paragraphs. Figures that the association revises from year to year
+ * (the student fee, the minimum pay in Spain) are the ones in force.
  */
 export interface FaqSeed {
   category: "students" | "companies" | "universities" | "general";
@@ -12,135 +13,20 @@ export interface FaqSeed {
 }
 
 export const faqs: FaqSeed[] = [
-  // Students
-  {
-    category: "students",
-    question: {
-      es: "¿Cuánto duran las prácticas?",
-      en: "How long do the internships last?",
-    },
-    answer: {
-      es: ["Depende de la oferta: desde 6 semanas hasta un año."],
-      en: ["It depends on the offer: from 6 weeks to a year."],
-    },
-  },
-  {
-    category: "students",
-    question: {
-      es: "¿A qué países puedo ir?",
-      en: "Which countries can I go to?",
-    },
-    answer: {
-      es: [
-        "IAESTE no es solo Europa: hay países miembros en todos los continentes. La lista actualizada está en iaeste.org/countries.",
-      ],
-      en: [
-        "IAESTE is not just Europe: there are member countries on every continent. The current list is at iaeste.org/countries.",
-      ],
-    },
-  },
-  {
-    category: "students",
-    question: {
-      es: "¿Las prácticas están pagadas?",
-      en: "Are the internships paid?",
-    },
-    answer: {
-      es: [
-        "Sí, todas. La remuneración depende del nivel de vida del país y cubre como mínimo el alojamiento, la manutención y el transporte local.",
-      ],
-      en: [
-        "Yes, all of them. The pay depends on the cost of living in the country and covers at least accommodation, food and local transport.",
-      ],
-    },
-  },
-  {
-    category: "students",
-    question: {
-      es: "¿Qué pasa cuando llego?",
-      en: "What happens when I arrive?",
-    },
-    answer: {
-      es: [
-        "No vas a estar solo. Normalmente, miembros de IAESTE del país de destino te recogen en el aeropuerto o la estación, te ayudan con el alojamiento si lo pides y te acompañan el primer día al trabajo.",
-        "Una vez aceptado, puedes escribir al comité local de destino para resolver cualquier duda.",
-      ],
-      en: [
-        "You will not be on your own. Usually IAESTE members in the host country pick you up at the airport or station, help with accommodation if you ask, and take you to work on your first day.",
-        "Once you are accepted, you can write to the host local committee with any questions.",
-      ],
-    },
-  },
-  {
-    category: "students",
-    question: {
-      es: "¿Cuánto cuesta participar?",
-      en: "How much does it cost?",
-    },
-    answer: {
-      es: [
-        "Si te aceptan en una práctica, la gestión de la documentación tiene un coste para el estudiante. La última cifra publicada era de 220 € (320 € para centros no asociados al programa). Tu comité local te confirma el importe vigente.",
-      ],
-      en: [
-        "If you are accepted for an internship, processing the paperwork has a fee for the student. The last published figure was €220 (€320 for schools that are not members of the programme). Your local committee will confirm the current amount.",
-      ],
-    },
-  },
-  {
-    category: "students",
-    question: {
-      es: "¿Qué tengo que hacer para conseguir una práctica?",
-      en: "What do I need to do to get an internship?",
-    },
-    answer: {
-      es: [
-        "El programa es un intercambio: tu comité local consigue prácticas en empresas de tu ciudad para estudiantes extranjeros, y esas plazas se intercambian por prácticas en otros países. Cuantas más empresas se consigan en tu ciudad, más estudiantes de allí pueden irse.",
-        "Cada comité fija sus propios criterios para decidir el orden en que sus socios eligen práctica, normalmente según el trabajo hecho para la asociación. Pregunta en el tuyo.",
-      ],
-      en: [
-        "The programme is an exchange: your local committee finds internships in companies in your city for foreign students, and those places are traded for internships abroad. The more companies your city secures, the more of its students can go.",
-        "Each committee sets its own criteria for the order in which members choose an internship, usually based on the work they have done for the association. Ask yours.",
-      ],
-    },
-  },
-  {
-    category: "students",
-    question: { es: "¿Cómo me apunto?", en: "How do I sign up?" },
-    answer: {
-      es: [
-        "Escribe a tu comité local o a la delegación IAESTE de tu centro y te explicarán los pasos. Si tu universidad no tiene comité, déjanos tus datos y te avisamos.",
-      ],
-      en: [
-        "Write to your local committee or to the IAESTE delegation at your school and they will explain the steps. If your university has no committee, leave your details and we will get in touch.",
-      ],
-    },
-  },
-  {
-    category: "students",
-    question: {
-      es: "¿Cómo contacto con mi comité?",
-      en: "How do I contact my committee?",
-    },
-    answer: {
-      es: [
-        "En la página de comités locales tienes el mapa con el correo y las redes de cada uno. Para cualquier otra consulta, escribe a office@iaeste.es.",
-      ],
-      en: [
-        "The local committees page has a map with each committee's email and social profiles. For anything else, write to office@iaeste.es.",
-      ],
-    },
-  },
+  ...studentFaqs,
   // Companies
   {
     category: "companies",
     question: {
-      es: "¿Cuánto duran las prácticas?",
-      en: "How long do the internships last?",
+      es: "¿Cuánto dura una práctica?",
+      en: "How long does an internship last?",
     },
     answer: {
-      es: ["Lo decide la empresa. Suelen durar entre tres y dieciocho meses."],
+      es: [
+        "De 6 semanas a 12 meses. La empresa fija la duración en la oferta. Los estudiantes de fuera del Espacio Económico Europeo suelen quedarse hasta 12 semanas. Lo más habitual son dos o tres meses en verano.",
+      ],
       en: [
-        "The company decides. They usually last between three and eighteen months.",
+        "From 6 weeks to 12 months. The company sets the length in the offer. Students from outside the European Economic Area usually stay up to 12 weeks. Two or three months in summer is the most common.",
       ],
     },
   },
@@ -152,10 +38,10 @@ export const faqs: FaqSeed[] = [
     },
     answer: {
       es: [
-        "Solo tenéis que definir el perfil que necesitáis. IAESTE hace la selección y os presenta a la persona que mejor encaja.",
+        "Definís el perfil y IAESTE os presenta al candidato que mejor encaja, ya filtrado por su comité de origen. Vosotros decidís. Si no encaja, pedimos una segunda candidatura al mismo país. Podéis hacer una entrevista si queréis.",
       ],
       en: [
-        "You only need to define the profile you need. IAESTE does the selection and presents the candidate who fits best.",
+        "You define the profile and IAESTE presents the candidate who fits best, already screened by their home committee. You decide. If they do not fit, we ask the same country for a second application. You can interview them if you wish.",
       ],
     },
   },
@@ -167,10 +53,10 @@ export const faqs: FaqSeed[] = [
     },
     answer: {
       es: [
-        "El campo y el nivel de estudios, requisitos concretos (lenguajes de programación, herramientas, competencias) y el nivel de idiomas. Hay casi 20 disciplinas generales y muchos campos de estudio.",
+        "Campo y nivel de estudios, idiomas y su nivel, duración y fechas, remuneración, tareas y requisitos técnicos como programas, lenguajes o técnicas de laboratorio. Hay casi 50 especialidades reconocidas.",
       ],
       en: [
-        "Field and level of study, specific requirements (programming languages, tools, skills) and language level. There are almost 20 general disciplines and many fields of study.",
+        "Field and level of study, languages and their level, duration and dates, pay, tasks and technical requirements such as software, programming languages or lab techniques. There are almost 50 recognised fields.",
       ],
     },
   },
@@ -182,12 +68,12 @@ export const faqs: FaqSeed[] = [
     },
     answer: {
       es: [
-        "IAESTE actúa como intermediario y la gestión no tiene coste para la empresa.",
-        "La empresa paga al estudiante una remuneración que cubra su estancia en España (la última cifra mínima publicada era de 800 € netos al mes) y se hace cargo de la Seguridad Social y el IRPF correspondientes.",
+        "No. IAESTE no cobra a la empresa por la gestión.",
+        "La empresa paga al estudiante al menos 800 € netos al mes y se hace cargo de la Seguridad Social y el IRPF.",
       ],
       en: [
-        "IAESTE acts as an intermediary and charges the company nothing for its work.",
-        "The company pays the student enough to cover their stay in Spain (the last published minimum was €800 net a month) and covers the corresponding social security and income tax.",
+        "No. IAESTE charges the company nothing for its work.",
+        "The company pays the student at least 800 € net a month and covers social security and income tax.",
       ],
     },
   },
@@ -199,10 +85,25 @@ export const faqs: FaqSeed[] = [
     },
     answer: {
       es: [
-        "Cuando os convenga. Hay más estudiantes disponibles en verano y a principios de año.",
+        "En cualquier momento. Las ofertas entregadas antes de mediados de diciembre entran en el intercambio de enero, y los candidatos llegan entre marzo y abril. Las prácticas pueden empezar entre el 1 de junio y el 31 de mayo del año siguiente.",
       ],
       en: [
-        "Whenever suits you. More students are available in summer and at the start of the year.",
+        "At any time. Offers handed in before mid-December go into the January exchange, and candidates arrive between March and April. Internships can start between 1 June and 31 May of the following year.",
+      ],
+    },
+  },
+  {
+    category: "companies",
+    question: {
+      es: "¿Qué compromisos asume la empresa?",
+      en: "What does the company commit to?",
+    },
+    answer: {
+      es: [
+        "Aceptar a un estudiante que cumpla la oferta, asignarle un supervisor y tareas acordes con su formación, pagarle lo indicado en la oferta y rellenar un breve informe al terminar.",
+      ],
+      en: [
+        "To accept a student who meets the offer, assign them a supervisor and tasks that match their training, pay what the offer states and fill in a short report at the end.",
       ],
     },
   },
@@ -214,10 +115,25 @@ export const faqs: FaqSeed[] = [
     },
     answer: {
       es: [
-        "Sí. Es un acuerdo entre la empresa y el estudiante y sigue el proceso de contratación habitual, fuera del programa de IAESTE.",
+        "Sí. Es un acuerdo entre la empresa y el estudiante, con el proceso de contratación habitual, fuera del programa de IAESTE.",
       ],
       en: [
-        "Yes. It is an agreement between the company and the student and follows your usual hiring process, outside the IAESTE programme.",
+        "Yes. It is an agreement between the company and the student, through your usual hiring process, outside the IAESTE programme.",
+      ],
+    },
+  },
+  {
+    category: "companies",
+    question: {
+      es: "¿Y si ya conocemos a un estudiante extranjero?",
+      en: "What if we already know a foreign student?",
+    },
+    answer: {
+      es: [
+        "Podéis tramitar una oferta reservada a su nombre. Funciona fuera del calendario del intercambio, con un mes de antelación como mínimo y una cuota propia. El estudiante tiene que ser de un país con comité de IAESTE.",
+      ],
+      en: [
+        "You can process a reserved offer in their name. It works outside the exchange calendar, with at least a month's notice and its own fee. The student must be from a country with an IAESTE committee.",
       ],
     },
   },
@@ -225,30 +141,45 @@ export const faqs: FaqSeed[] = [
   {
     category: "universities",
     question: {
-      es: "¿Cómo se hace una universidad centro miembro?",
-      en: "How does a university become a member school?",
+      es: "¿Cómo se hace una escuela o facultad centro miembro?",
+      en: "How does a school or faculty become a member centre?",
     },
     answer: {
       es: [
-        "Se solicita al Secretariado Nacional. Hay que completar unos datos básicos de registro y pagar una cuota anual de centro, y nombrar a un profesor responsable y a un delegado de centro, el estudiante que coordina la actividad de IAESTE en el centro.",
+        "Con una carta a la Secretaría General de IAESTE España avalada por la secretaría académica del centro, con las especialidades que imparte, el profesor responsable y el delegado de centro. La Comisión Permanente aprueba el alta y se comunica en la siguiente Asamblea General.",
       ],
       en: [
-        "Apply to the National Secretariat. The school fills in basic registration details, pays an annual membership fee and names a responsible lecturer and a school delegate, the student who coordinates IAESTE activity there.",
+        "With a letter to the IAESTE Spain General Secretariat backed by the centre's academic office, naming the degrees it teaches, the responsible lecturer and the centre delegate. The Standing Committee approves the membership and it is announced at the next General Assembly.",
       ],
     },
   },
   {
     category: "universities",
     question: {
-      es: "¿A qué países suelen ir los estudiantes?",
-      en: "Which countries do students usually go to?",
+      es: "¿Qué cuesta ser centro miembro?",
+      en: "What does membership cost?",
     },
     answer: {
       es: [
-        "Destinos habituales son Alemania, Suiza o Polonia, pero también hay prácticas en India, Brasil, Tailandia y muchos otros países. Pueden ser en empresas, centros de investigación o universidades.",
+        "Una cuota anual de centro, independiente del número de prácticas que consiga. Hay que pagarla antes de la fecha límite de entrega de ofertas para que las prácticas del centro cuenten en esa campaña.",
       ],
       en: [
-        "Common destinations include Germany, Switzerland and Poland, but there are also internships in India, Brazil, Thailand and many other countries, in companies, research centres or universities.",
+        "An annual centre fee, regardless of how many internships the centre secures. It has to be paid before the offer deadline for the centre's internships to count in that campaign.",
+      ],
+    },
+  },
+  {
+    category: "universities",
+    question: {
+      es: "¿Quién tiene que participar?",
+      en: "Who needs to be involved?",
+    },
+    answer: {
+      es: [
+        "Un profesor responsable, que representa al centro ante la universidad, y un delegado de centro, el estudiante que coordina el comité. El centro tiene un voto en la Asamblea General, que se reúne cada noviembre.",
+      ],
+      en: [
+        "A responsible lecturer, who represents the centre within the university, and a centre delegate, the student who coordinates the committee. The centre has one vote at the General Assembly, which meets every November.",
       ],
     },
   },
@@ -256,29 +187,14 @@ export const faqs: FaqSeed[] = [
     category: "universities",
     question: {
       es: "¿Mi centro tiene que acoger estudiantes de intercambio?",
-      en: "Does my school have to host exchange students?",
+      en: "Does my centre have to host exchange students?",
     },
     answer: {
       es: [
-        "No. Las plazas para estudiantes que vienen a España las ofrecen empresas y otras entidades. Aun así, la universidad puede apoyar el programa ofreciendo alguna práctica ella misma.",
+        "No. Las prácticas para quienes vienen a España las ofrecen empresas y otras entidades. Un departamento también puede ofrecer una práctica si quiere.",
       ],
       en: [
-        "No. Places for students coming to Spain are offered by companies and other organisations. The university can still support the programme by offering an internship itself.",
-      ],
-    },
-  },
-  {
-    category: "universities",
-    question: {
-      es: "¿Los estudiantes necesitan un seguro?",
-      en: "Do students need insurance?",
-    },
-    answer: {
-      es: [
-        "Sí. Toda práctica con IAESTE exige que el estudiante contrate un seguro que cubra la estancia completa.",
-      ],
-      en: [
-        "Yes. Every IAESTE internship requires the student to take out insurance covering the whole stay.",
+        "No. Internships for those coming to Spain are offered by companies and other organisations. A department can also offer an internship if it wishes.",
       ],
     },
   },
@@ -290,10 +206,71 @@ export const faqs: FaqSeed[] = [
     },
     answer: {
       es: [
-        "El procedimiento está en el reglamento interno de IAESTE España. Cualquier estudiante del centro que cumpla los requisitos puede optar a una práctica.",
+        "En la subasta nacional de febrero, por especialidades, según las ofertas que cada centro aporta. Dentro del centro, cualquier estudiante que cumpla los requisitos puede optar a una, en el orden que fija el comité según el trabajo hecho.",
       ],
       en: [
-        "The procedure is set out in IAESTE Spain's internal rules. Any student at the school who meets the requirements can apply.",
+        "At the national auction in February, by field, according to the offers each centre brings. Within the centre, any student who meets the requirements can apply for one, in the order the committee sets based on the work done.",
+      ],
+    },
+  },
+  {
+    category: "universities",
+    question: {
+      es: "¿Se reconoce como créditos?",
+      en: "Is it recognised as credits?",
+    },
+    answer: {
+      es: [
+        "La Universitat Politècnica de València y la Universidad Miguel Hernández reconocen el trabajo en IAESTE como créditos optativos, y varias escuelas convalidan la práctica en sí. Depende de cada centro.",
+      ],
+      en: [
+        "The Universitat Politècnica de València and the Universidad Miguel Hernández recognise IAESTE work as elective credits, and several schools recognise the internship itself. It depends on each centre.",
+      ],
+    },
+  },
+  // General
+  {
+    category: "general",
+    question: {
+      es: "¿Qué es IAESTE?",
+      en: "What is IAESTE?",
+    },
+    answer: {
+      es: [
+        "Una asociación internacional sin ánimo de lucro fundada en 1948 que organiza prácticas remuneradas en más de 100 países. Tiene sede en Luxemburgo y estatus consultivo ante Naciones Unidas y la UNESCO. En España la forman escuelas y facultades organizadas en comités de estudiantes desde 1951.",
+      ],
+      en: [
+        "An international non-profit association founded in 1948 that arranges paid internships in more than 100 countries. It is based in Luxembourg and has consultative status at the United Nations and UNESCO. In Spain it is made up of schools and faculties organised in student committees since 1951.",
+      ],
+    },
+  },
+  {
+    category: "general",
+    question: {
+      es: "¿A quién acudo si tengo un problema durante la práctica?",
+      en: "Who do I turn to if I have a problem during the internship?",
+    },
+    answer: {
+      es: [
+        "Primero al comité de IAESTE del país de destino y a tu comité en España. Si no lo resuelven, IAESTE tiene una figura de defensoría a la que puedes escribir en iaeste.org/complaints.",
+      ],
+      en: [
+        "First to the IAESTE committee in the host country and to your committee in Spain. If they cannot resolve it, IAESTE has an ombudsperson you can write to at iaeste.org/complaints.",
+      ],
+    },
+  },
+  {
+    category: "general",
+    question: {
+      es: "¿Qué pasa después de la práctica?",
+      en: "What happens after the internship?",
+    },
+    answer: {
+      es: [
+        "Rellenas un informe y recibes un certificado de tu comité. Pasas a formar parte de la red de antiguos alumnos de IAESTE, con más de 300 000 personas, y puedes contar tu experiencia en esta web.",
+      ],
+      en: [
+        "You fill in a report and receive a certificate from your committee. You join the IAESTE alumni network, with more than 300,000 people, and you can tell your story on this site.",
       ],
     },
   },

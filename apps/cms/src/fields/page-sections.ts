@@ -151,11 +151,7 @@ export function stepsField(name = "steps"): ArrayField {
   return itemsField({ name, label: "Pasos", singular: "Paso", maxRows: 8 });
 }
 
-/**
- * Figures shown as large numbers. Every claim carries its source and the
- * date it refers to, and the site prints both, so no figure goes out
- * unattributed or undated.
- */
+/** Figures the site shows as large numbers, each with a short label. */
 export function statsField(name = "stats"): ArrayField {
   return {
     name,
@@ -165,8 +161,7 @@ export function statsField(name = "stats"): ArrayField {
     maxRows: 4,
     admin: {
       initCollapsed: true,
-      description:
-        "Cada cifra necesita una fuente y una fecha. Si no puedes citarla, no la publiques.",
+      description: "Hasta cuatro cifras que la web muestra en grande.",
     },
     fields: [
       {
@@ -177,7 +172,7 @@ export function statsField(name = "stats"): ArrayField {
             type: "text",
             label: "Valor",
             required: true,
-            admin: { width: "30%", placeholder: "80+" },
+            admin: { width: "30%", placeholder: "100+" },
           },
           {
             name: "label",
@@ -185,36 +180,7 @@ export function statsField(name = "stats"): ArrayField {
             label: "Qué mide",
             localized: true,
             required: true,
-            admin: { width: "70%", placeholder: "países miembros" },
-          },
-        ],
-      },
-      {
-        type: "row",
-        fields: [
-          {
-            name: "source",
-            type: "text",
-            label: "Fuente",
-            localized: true,
-            required: true,
-            admin: { width: "40%", placeholder: "IAESTE, informe anual" },
-          },
-          {
-            name: "sourceUrl",
-            type: "text",
-            label: "Enlace a la fuente",
-            admin: { width: "35%", placeholder: "https://" },
-          },
-          {
-            name: "asOf",
-            type: "date",
-            label: "Fecha del dato",
-            required: true,
-            admin: {
-              width: "25%",
-              date: { pickerAppearance: "monthOnly", displayFormat: "MM/yyyy" },
-            },
+            admin: { width: "70%", placeholder: "países con prácticas" },
           },
         ],
       },

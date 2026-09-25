@@ -7,9 +7,9 @@ import { locales } from "@iaeste/validators/locale";
 
 import type {
   CallToAction,
+  Fact,
   PageSection,
   RichText,
-  SourcedFact,
   StaticPageKey,
 } from "@/lib/content";
 import type { ResolvedPage } from "@/lib/pages";
@@ -26,7 +26,6 @@ const LABELS = {
     date: "Fecha",
     place: "Lugar",
     register: "Inscripción",
-    source: "Publicado originalmente en",
     whoFor: "Para quién",
     universities: "Universidades",
     website: "Web",
@@ -46,7 +45,6 @@ const LABELS = {
     date: "Date",
     place: "Place",
     register: "Registration",
-    source: "Originally published on",
     whoFor: "Who it is for",
     universities: "Universities",
     website: "Website",
@@ -236,15 +234,8 @@ function sectionMarkdown(section: PageSection, w: Writer): string {
     .join("\n\n");
 }
 
-function factsMarkdown(facts: SourcedFact[]): string {
-  return list(
-    facts.map((fact) => {
-      const source = fact.source.url
-        ? `[${fact.source.name}](${fact.source.url})`
-        : fact.source.name;
-      return `**${fact.value}**: ${fact.label} (${source})`;
-    }),
-  );
+function factsMarkdown(facts: Fact[]): string {
+  return list(facts.map((fact) => `**${fact.value}** ${fact.label}`));
 }
 
 const linkMarkdown = (cta: CallToAction | undefined, w: Writer) =>
@@ -326,13 +317,9 @@ async function bodyFor(page: ResolvedPage, w: Writer): Promise<string[]> {
     case "experience": {
       const doc = await content.getExperience(locale, slug);
       if (!doc) return [];
-      const source = doc.source
-        ? `${t.source} [${doc.source.name}](${doc.source.url}).`
-        : "";
       return [
         `> ${doc.quote}\n>\n> ${[doc.person, doc.role ?? doc.degree].filter(Boolean).join(", ")}`,
         w.rich(doc.body),
-        source,
       ];
     }
     case "post": {

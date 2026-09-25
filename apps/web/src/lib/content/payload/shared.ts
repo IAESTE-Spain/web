@@ -1,10 +1,4 @@
-import type {
-  Closing,
-  Locale,
-  SectionIntro,
-  SeoFields,
-  SourcedFact,
-} from "../types";
+import type { Closing, Fact, Locale, SectionIntro, SeoFields } from "../types";
 import type { Maybe, WireCta, WireSection, WireSeo, WireStat } from "./wire";
 import { mapLink } from "./links";
 import { mapMedia } from "./media";
@@ -46,22 +40,12 @@ export function mapIntro(
   return lead ? { title, lead } : { title };
 }
 
-/** Figures need a value, a label, a source and a date to be shown. */
-export function mapStats(stats: Maybe<WireStat[]>): SourcedFact[] {
+/** Figures need both a value and a label to be shown. */
+export function mapStats(stats: Maybe<WireStat[]>): Fact[] {
   return (stats ?? []).flatMap((stat) => {
     const value = str(stat.value);
     const label = str(stat.label);
-    const source = str(stat.source);
-    const checkedAt = str(stat.asOf);
-    if (!value || !label || !source || !checkedAt) return [];
-    const url = str(stat.sourceUrl);
-    return [
-      {
-        value,
-        label,
-        source: { name: source, ...(url ? { url } : {}), checkedAt },
-      },
-    ];
+    return value && label ? [{ value, label }] : [];
   });
 }
 

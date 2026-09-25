@@ -69,7 +69,7 @@ export async function StaticPageView({
       </PageHero>
       <PageSections sections={page.sections} />
       {page.facts?.length ? (
-        <FactList facts={page.facts} locale={locale} title={t("sources")} />
+        <FactList facts={page.facts} locale={locale} title={t("figures")} />
       ) : null}
       {children}
       {closing !== undefined ? (

@@ -22,7 +22,7 @@ Payload 3 running inside Next.js 16. Read the root `AGENTS.md` first. This file 
   - Anonymous: published, untrashed documents and published page globals. Drafts are never public, even with `?draft=true`.
 - Rich text uses only `richTextEditor` from `src/lib/lexical.ts`: paragraphs, h2–h4, bold, italic, lists, links, blockquotes, uploaded images and horizontal rules. Adding a feature there means adding its renderer to `apps/web` in the same change.
 - Pages are fixed slots, not a block builder. Add a named field to the page's global rather than a free-form area.
-- Every figure (`stats` arrays) carries a source and a date. The site prints both.
+- Figures (`stats` arrays) are a value and a label, at most four per page. The site states them as its own.
 - Everything under `src/app/(payload)` comes from the Payload installer, apart from `custom.css` and its import in `layout.tsx`. `importMap.js` and `payload-types.ts` are generated.
 - After changing a collection, global or field, run `pnpm generate:types` and `pnpm generate:importmap` and commit the output. If the database schema changed, also run `pnpm migrate:create <name>` against a database that has every existing migration applied, and commit the migration.
 - Every environment, development included, changes the schema only through migrations: run `pnpm migrate` after pulling and before `pnpm dev`. Dev-mode schema push is disabled. Uploads go to `CMS_MEDIA_DIR`, a persistent volume in production.
@@ -37,7 +37,7 @@ pnpm --filter @iaeste/cms seed         # development data (see below)
 pnpm --filter @iaeste/cms test         # unit tests for the pure helpers
 ```
 
-`seed` refuses to run with `NODE_ENV=production` and only creates what is missing. It creates the administrator from `CMS_SEED_ADMIN_EMAIL` / `CMS_SEED_ADMIN_PASSWORD`, then real content from public sources, all under `src/seed/data/`: the local committees (evidence in `committees.md`; those without activity since 2024 are `active: false`), the page copy in Spanish and English adapted from the old iaeste.es, its FAQ, the site settings, and its three volunteer testimonials as drafts with the consent box unticked. The old privacy policy and legal notice are saved as a draft of `legal` that needs legal review before it is published. News, events and the team have no real content yet and get one entry titled «Ejemplo» each. A page is only written while it holds nothing but the first seed's starter heading, so editors' changes are never overwritten.
+`seed` refuses to run with `NODE_ENV=production` and only creates what is missing. It creates the administrator from `CMS_SEED_ADMIN_EMAIL` / `CMS_SEED_ADMIN_PASSWORD`, then the site's content, all under `src/seed/data/`: the local committees (evidence in `committees.md`; those without activity since 2024 are `active: false`), the page copy in Spanish and English, the FAQ, the blog posts, the site settings, and three volunteer testimonials as drafts with the consent box unticked. The old privacy policy and legal notice are saved as a draft of `legal` that needs legal review before it is published. Events and the team have no real content yet and get one entry titled «Ejemplo» each. A page is only written while it holds nothing but the first seed's starter heading, so editors' changes are never overwritten.
 
 ## Layout
 
@@ -55,7 +55,7 @@ pnpm --filter @iaeste/cms test         # unit tests for the pure helpers
 
 ## Content model
 
-All text is localised unless marked _(not localised)_. Uploads are `media` documents. Links (`primaryCta`, `button`, …) are `{ label, type: "internal" | "external", page, url }`: for `internal`, `page` is one of `home`, `about`, `students`, `companies`, `universities`, `join`, `contact`, `experiences`, `posts`, `events`, `committees`, `faq`, `interest-form`, and the site maps it to its localised URL. Sections are `{ heading, intro, …extra }`. Stats are `{ value (not localised), label, source, sourceUrl, asOf (date) }[]`, at most four. SEO is `seo: { title, description, image }`, all optional.
+All text is localised unless marked _(not localised)_. Uploads are `media` documents. Links (`primaryCta`, `button`, …) are `{ label, type: "internal" | "external", page, url }`: for `internal`, `page` is one of `home`, `about`, `students`, `companies`, `universities`, `join`, `contact`, `experiences`, `posts`, `events`, `committees`, `faq`, `interest-form`, and the site maps it to its localised URL. Sections are `{ heading, intro, …extra }`. Stats are `{ value (not localised), label }[]`, at most four. SEO is `seo: { title, description, image }`, all optional.
 
 ### Collections
 

@@ -1502,15 +1502,12 @@ export interface Home {
     linkLabel?: string | null;
   };
   /**
-   * Cada cifra necesita una fuente y una fecha. Si no puedes citarla, no la publiques.
+   * Hasta cuatro cifras que la web muestra en grande.
    */
   stats?:
     | {
         value: string;
         label: string;
-        source: string;
-        sourceUrl?: string | null;
-        asOf: string;
         id?: string | null;
       }[]
     | null;
@@ -1634,15 +1631,12 @@ export interface About {
       }[]
     | null;
   /**
-   * Cada cifra necesita una fuente y una fecha. Si no puedes citarla, no la publiques.
+   * Hasta cuatro cifras que la web muestra en grande.
    */
   stats?:
     | {
         value: string;
         label: string;
-        source: string;
-        sourceUrl?: string | null;
-        asOf: string;
         id?: string | null;
       }[]
     | null;
@@ -1798,15 +1792,12 @@ export interface Student {
     } | null;
   };
   /**
-   * Cada cifra necesita una fuente y una fecha. Si no puedes citarla, no la publiques.
+   * Hasta cuatro cifras que la web muestra en grande.
    */
   stats?:
     | {
         value: string;
         label: string;
-        source: string;
-        sourceUrl?: string | null;
-        asOf: string;
         id?: string | null;
       }[]
     | null;
@@ -1981,15 +1972,12 @@ export interface Company {
     logos?: (number | Media)[] | null;
   };
   /**
-   * Cada cifra necesita una fuente y una fecha. Si no puedes citarla, no la publiques.
+   * Hasta cuatro cifras que la web muestra en grande.
    */
   stats?:
     | {
         value: string;
         label: string;
-        source: string;
-        sourceUrl?: string | null;
-        asOf: string;
         id?: string | null;
       }[]
     | null;
@@ -2153,15 +2141,12 @@ export interface University {
     } | null;
   };
   /**
-   * Cada cifra necesita una fuente y una fecha. Si no puedes citarla, no la publiques.
+   * Hasta cuatro cifras que la web muestra en grande.
    */
   stats?:
     | {
         value: string;
         label: string;
-        source: string;
-        sourceUrl?: string | null;
-        asOf: string;
         id?: string | null;
       }[]
     | null;
@@ -2614,9 +2599,6 @@ export interface HomeSelect<T extends boolean = true> {
     | {
         value?: T;
         label?: T;
-        source?: T;
-        sourceUrl?: T;
-        asOf?: T;
         id?: T;
       };
   experiences?:
@@ -2697,9 +2679,6 @@ export interface AboutSelect<T extends boolean = true> {
     | {
         value?: T;
         label?: T;
-        source?: T;
-        sourceUrl?: T;
-        asOf?: T;
         id?: T;
       };
   mission?:
@@ -2811,9 +2790,6 @@ export interface StudentsSelect<T extends boolean = true> {
     | {
         value?: T;
         label?: T;
-        source?: T;
-        sourceUrl?: T;
-        asOf?: T;
         id?: T;
       };
   faq?:
@@ -2922,9 +2898,6 @@ export interface CompaniesSelect<T extends boolean = true> {
     | {
         value?: T;
         label?: T;
-        source?: T;
-        sourceUrl?: T;
-        asOf?: T;
         id?: T;
       };
   faq?:
@@ -3026,9 +2999,6 @@ export interface UniversitiesSelect<T extends boolean = true> {
     | {
         value?: T;
         label?: T;
-        source?: T;
-        sourceUrl?: T;
-        asOf?: T;
         id?: T;
       };
   faq?:

@@ -1,7 +1,9 @@
 import type { Payload, PayloadRequest } from "payload";
 
+import type { PostBlock, PostSeed } from "./data/post-seed";
+import { posts } from "./data/posts";
 import { seedMedia } from "./media";
-import { paragraphs } from "./rich-text";
+import { h, p, paragraphs, richText, ul } from "./rich-text";
 
 const EXAMPLE_NOTE =
   "Contenido de ejemplo para desarrollo. No describe hechos reales.";
@@ -24,29 +26,107 @@ async function exists(
   return result.totalDocs > 0;
 }
 
+function postBody(blocks: PostBlock[]) {
+  return richText(
+    ...blocks.map((block) =>
+      typeof block === "string"
+        ? p(block)
+        : "h2" in block
+          ? h("h2", block.h2)
+          : ul(block.ul),
+    ),
+  );
+}
+
+/** Finds a tag by its Spanish name, or creates it in both languages. */
+async function tagId(
+  payload: Payload,
+  req: PayloadRequest,
+  name: { es: string; en: string },
+): Promise<number> {
+  const existing = await payload.find({
+    collection: "tags",
+    where: { name: { equals: name.es } },
+    limit: 1,
+    req,
+    locale: "es",
+  });
+  const found = existing.docs[0];
+  if (found) return found.id;
+  const created = await payload.create({
+    collection: "tags",
+    req,
+    locale: "es",
+    data: { name: name.es },
+  });
+  await payload.update({
+    collection: "tags",
+    id: created.id,
+    req,
+    locale: "en",
+    data: { name: name.en },
+  });
+  return created.id;
+}
+
+async function seedPost(
+  payload: Payload,
+  req: PayloadRequest,
+  post: PostSeed,
+  cover: number,
+) {
+  if (await exists(payload, req, "posts", "title", post.title.es)) return;
+  const tags: number[] = [];
+  for (const tag of post.tags) tags.push(await tagId(payload, req, tag));
+  const created = await payload.create({
+    collection: "posts",
+    req,
+    locale: "es",
+    data: {
+      _status: "published",
+      title: post.title.es,
+      slug: post.slug.es,
+      generateSlug: false,
+      publishedAt: post.publishedAt,
+      excerpt: post.excerpt.es,
+      cover,
+      body: postBody(post.body.es),
+      tags,
+    },
+  });
+  await payload.update({
+    collection: "posts",
+    id: created.id,
+    req,
+    locale: "en",
+    data: {
+      _status: "published",
+      title: post.title.en,
+      slug: post.slug.en,
+      generateSlug: false,
+      excerpt: post.excerpt.en,
+      body: postBody(post.body.en),
+    },
+  });
+  payload.logger.info(`Seed: artículo «${post.title.es}» creado`);
+}
+
 /**
- * Entries titled «Ejemplo» for the parts of the site that have no real
- * content yet (news, events and the team), so each has something to render
- * in development. Questions and experiences come from the old site instead;
- * see `content.ts`.
+ * The blog posts, in both languages, plus one entry titled «Ejemplo» for
+ * events and the team, which have no real content yet. Questions and
+ * experiences are seeded from `content.ts`.
  */
 export async function seedExamples(payload: Payload, req: PayloadRequest) {
   const media = await seedMedia(payload, req);
+  const covers = {
+    cardPost: media.cardPost.id,
+    cardEvent: media.cardEvent.id,
+    cardExample: media.cardExample.id,
+    cardOnline: media.cardPost.id,
+  };
 
-  const postTitle = "Ejemplo: noticia de prueba";
-  if (!(await exists(payload, req, "posts", "title", postTitle))) {
-    await payload.create({
-      collection: "posts",
-      req,
-      locale: "es",
-      data: {
-        _status: "published",
-        title: postTitle,
-        excerpt: EXAMPLE_NOTE,
-        cover: media.cardPost.id,
-        body: paragraphs(EXAMPLE_NOTE, "Segundo párrafo de ejemplo."),
-      },
-    });
+  for (const post of posts) {
+    await seedPost(payload, req, post, covers[post.cover]);
   }
 
   const eventTitle = "Ejemplo: evento de prueba";
@@ -84,5 +164,5 @@ export async function seedExamples(payload: Payload, req: PayloadRequest) {
     });
   }
 
-  payload.logger.info("Seed: contenido de ejemplo listo");
+  payload.logger.info("Seed: blog y contenido de ejemplo listos");
 }

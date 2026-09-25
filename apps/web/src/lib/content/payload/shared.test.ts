@@ -18,35 +18,17 @@ const image: WireMedia = {
 };
 
 describe("mapStats", () => {
-  it("keeps only figures with a value, label, source and date", () => {
+  it("keeps only figures with a value and a label", () => {
     assert.deepEqual(
       mapStats([
-        {
-          value: " 3.000+ ",
-          label: "Prácticas al año",
-          source: "IAESTE",
-          sourceUrl: "https://iaeste.org",
-          asOf: "2026-01-01",
-        },
-        { value: "80", label: "Países", source: "IAESTE", asOf: "2026-01-01" },
-        { value: "70", label: "Años", source: "IAESTE" },
-        { value: "12", label: "Comités", source: "  ", asOf: "2026-01-01" },
+        { value: " 3.000+ ", label: "Prácticas al año" },
+        { value: "80", label: "Países" },
+        { value: "70", label: "  " },
+        { value: "", label: "Comités" },
       ]),
       [
-        {
-          value: "3.000+",
-          label: "Prácticas al año",
-          source: {
-            name: "IAESTE",
-            url: "https://iaeste.org",
-            checkedAt: "2026-01-01",
-          },
-        },
-        {
-          value: "80",
-          label: "Países",
-          source: { name: "IAESTE", checkedAt: "2026-01-01" },
-        },
+        { value: "3.000+", label: "Prácticas al año" },
+        { value: "80", label: "Países" },
       ],
     );
     assert.deepEqual(mapStats(null), []);

@@ -32,7 +32,7 @@ export default async function AboutPage({ params }: PageProps) {
   return (
     <StaticPageView page={page} locale={locale}>
       {page.facts?.length || home.facts.length === 0 ? null : (
-        <FactList facts={home.facts} locale={locale} title={t("sources")} />
+        <FactList facts={home.facts} locale={locale} title={t("figures")} />
       )}
       <TeamSection
         title={page.team?.title ?? t("team")}

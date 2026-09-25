@@ -3,11 +3,11 @@
  * once; it only creates what is missing. Refuses to run in production.
  *
  * Creates the first administrator from `CMS_SEED_ADMIN_EMAIL` and
- * `CMS_SEED_ADMIN_PASSWORD`, then real content from public sources: the
- * local committees (`data/committees.md`), page copy, questions and
- * testimonials adapted from the old iaeste.es, the site settings, and the
- * old legal texts as a draft awaiting legal review. News, events and the
- * team have no real content yet and get one entry titled «Ejemplo» each.
+ * `CMS_SEED_ADMIN_PASSWORD`, then the site's content: the local committees
+ * (`data/committees.md`), the page copy, the questions, the blog posts, the
+ * volunteer testimonials, the site settings, and the old legal texts as a
+ * draft awaiting legal review. Events and the team have no real content
+ * yet and get one entry titled «Ejemplo» each.
  */
 import config from "@payload-config";
 import { createLocalReq, getPayload } from "payload";

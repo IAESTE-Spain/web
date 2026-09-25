@@ -1,16 +1,5 @@
-import type { HomePage, Locale, SiteSettings, SourcedFact } from "../types";
+import type { Fact, HomePage, Locale, SiteSettings } from "../types";
 import type { Localized } from "./helpers";
-
-const IAESTE_ORG = {
-  name: "iaeste.org",
-  url: "https://iaeste.org/countries",
-  checkedAt: "2026-09-24",
-};
-const OLD_SITE = {
-  name: "iaeste.es",
-  url: "https://iaeste.es/sobre-iaeste/",
-  checkedAt: "2026-09-24",
-};
 
 export function settingsFor(locale: Locale): SiteSettings {
   return {
@@ -21,16 +10,23 @@ export function settingsFor(locale: Locale): SiteSettings {
         : "Paid technical internships abroad for university students, run by a network of local committees across Spain.",
     emails: { general: "office@iaeste.es", companies: "office@iaeste.es" },
     applicationUrl: "https://iaeste.smartsimple.ie/",
-    footer: { legalName: "IAESTE España" },
+    footer: {
+      legalName: "IAESTE España",
+      about:
+        locale === "es"
+          ? "Comité Español para el Intercambio de Estudiantes Técnicos, miembro de IAESTE desde 1951. Prácticas técnicas remuneradas en más de 100 países."
+          : "The Spanish Committee for the Exchange of Technical Students, an IAESTE member since 1951. Paid technical internships in more than 100 countries.",
+    },
     office: {
       name:
         locale === "es"
-          ? "Secretariado Nacional de IAESTE España"
-          : "IAESTE Spain National Office",
+          ? "Secretaría General de IAESTE España"
+          : "IAESTE Spain General Secretariat",
       lines: [
         "Universitat Politècnica de València, Edificio 8K",
         "Camino de Vera s/n",
         "46022 Valencia",
+        "+34 963 699 480",
       ],
     },
     socials: [
@@ -54,71 +50,52 @@ export function settingsFor(locale: Locale): SiteSettings {
         url: "https://x.com/iaeste_spain",
         handle: "@iaeste_spain",
       },
+      {
+        network: "youtube",
+        url: "https://www.youtube.com/@iaestespain2461",
+        handle: "IAESTE Spain",
+      },
     ],
   };
 }
 
-const facts: Localized<SourcedFact[]> = {
+const facts: Localized<Fact[]> = {
   es: [
+    { value: "100+", label: "países con prácticas IAESTE", scope: "worldwide" },
     {
-      value: "1948",
-      label: "IAESTE nace en Londres",
-      scope: "worldwide",
-      source: OLD_SITE,
-    },
-    {
-      value: "1951",
-      label: "España se une a la red",
-      scope: "spain",
-      source: OLD_SITE,
-    },
-    {
-      value: "100+",
-      label: "países con prácticas IAESTE",
-      scope: "worldwide",
-      source: IAESTE_ORG,
-    },
-    {
-      value: "374.000+",
+      value: "374 000+",
       label: "estudiantes de prácticas desde 1948",
       scope: "worldwide",
-      source: IAESTE_ORG,
+    },
+    { value: "8", label: "comités locales en España", scope: "spain" },
+    {
+      value: "60",
+      label: "estudiantes salen de España cada año",
+      scope: "spain",
     },
   ],
   en: [
     {
-      value: "1948",
-      label: "IAESTE is founded in London",
-      scope: "worldwide",
-      source: OLD_SITE,
-    },
-    {
-      value: "1951",
-      label: "Spain joins the network",
-      scope: "spain",
-      source: OLD_SITE,
-    },
-    {
       value: "100+",
       label: "countries with IAESTE internships",
       scope: "worldwide",
-      source: IAESTE_ORG,
     },
     {
-      value: "374,000+",
-      label: "students placed since 1948",
+      value: "374 000+",
+      label: "students sent on internships since 1948",
       scope: "worldwide",
-      source: IAESTE_ORG,
     },
+    { value: "8", label: "local committees in Spain", scope: "spain" },
+    { value: "60", label: "students leave Spain every year", scope: "spain" },
   ],
 };
 
 const home: Localized<Omit<HomePage, "facts">> = {
   es: {
-    updatedAt: "2026-09-24",
+    updatedAt: "2026-09-25",
     hero: {
       title: "Prácticas en el extranjero, con toda una red detrás",
-      lead: "IAESTE España es una red de estudiantes voluntarios en universidades de todo el país. Conseguimos prácticas técnicas remuneradas fuera de España para estudiantes de ingeniería, ciencias y arquitectura.",
+      lead: "IAESTE España es una red de estudiantes voluntarios en universidades de todo el país. Conseguimos prácticas técnicas remuneradas en más de 100 países para estudiantes de ingeniería, ciencias y arquitectura.",
       image: {
         url: "/images/placeholder-hero-1.jpg",
         alt: "Fondo decorativo azul marino con el emblema de IAESTE",
@@ -134,7 +111,7 @@ const home: Localized<Omit<HomePage, "facts">> = {
           key: "students",
           title: "Estudiantes",
           summary:
-            "Prácticas pagadas de 6 semanas a un año en empresas, laboratorios y universidades de otros países.",
+            "Prácticas pagadas de 4 a 52 semanas en empresas, laboratorios y universidades de otros países. La plaza te la ganas trabajando en tu comité.",
           href: "/students",
           cta: "Cómo irte",
         },
@@ -150,7 +127,7 @@ const home: Localized<Omit<HomePage, "facts">> = {
           key: "companies",
           title: "Empresas",
           summary:
-            "Acoge a estudiantes técnicos de otros países con el perfil que necesitas, sin coste de gestión.",
+            "Acoge a un estudiante técnico de otro país con el perfil que necesitas, sin coste de gestión.",
           href: "/companies",
           cta: "Ofrecer una práctica",
         },
@@ -158,7 +135,7 @@ const home: Localized<Omit<HomePage, "facts">> = {
           key: "universities",
           title: "Universidades",
           summary:
-            "Haz de tu centro un miembro de IAESTE y abre plazas en el extranjero a tus estudiantes.",
+            "Haz de tu escuela o facultad un centro miembro y abre plazas en el extranjero a tus estudiantes.",
           href: "/universities",
           cta: "Ser centro miembro",
         },
@@ -166,11 +143,11 @@ const home: Localized<Omit<HomePage, "facts">> = {
     },
     about: {
       title: "Una plaza aquí es una plaza fuera",
-      lead: "IAESTE no es una bolsa de empleo. Funciona por intercambio, y lo mueven los propios estudiantes.",
+      lead: "IAESTE no es una bolsa de empleo. Cada práctica que un comité consigue en su ciudad se cambia, una por una, por una plaza en otro país. Así funciona desde 1948.",
     },
     network: {
-      title: "Una red de comités en toda España",
-      lead: "Cada comité local es un grupo de estudiantes de tu universidad. Consiguen empresas, reciben a quien llega y deciden quién se va. Si en tu campus no hay, puedes fundarlo.",
+      title: "Ocho comités en toda España",
+      lead: "Cada comité local es un grupo de estudiantes de tu universidad. Consiguen empresas, reciben a quien llega y deciden quién se va. Si en tu campus no hay ninguno, te ayudamos a fundarlo.",
       cta: { label: "Únete o funda un comité", href: "/get-involved" },
     },
     experiences: {
@@ -191,10 +168,10 @@ const home: Localized<Omit<HomePage, "facts">> = {
     },
   },
   en: {
-    updatedAt: "2026-09-24",
+    updatedAt: "2026-09-25",
     hero: {
       title: "Internships abroad, with a whole network behind you",
-      lead: "IAESTE Spain is a network of student volunteers at universities across the country. We find paid technical internships outside Spain for students of engineering, science and architecture.",
+      lead: "IAESTE Spain is a network of student volunteers at universities across the country. We find paid technical internships in more than 100 countries for students of engineering, science and architecture.",
       image: {
         url: "/images/placeholder-hero-1.jpg",
         alt: "Decorative navy background with the IAESTE emblem",
@@ -210,7 +187,7 @@ const home: Localized<Omit<HomePage, "facts">> = {
           key: "students",
           title: "Students",
           summary:
-            "Paid internships of 6 weeks to a year at companies, labs and universities in other countries.",
+            "Paid internships of 4 to 52 weeks at companies, labs and universities in other countries. You earn your place by working in your committee.",
           href: "/students",
           cta: "How to go",
         },
@@ -226,7 +203,7 @@ const home: Localized<Omit<HomePage, "facts">> = {
           key: "companies",
           title: "Companies",
           summary:
-            "Host technical students from abroad with the profile you need, with no management fee.",
+            "Host a technical student from another country with the profile you need, with no management fee.",
           href: "/companies",
           cta: "Offer an internship",
         },
@@ -234,7 +211,7 @@ const home: Localized<Omit<HomePage, "facts">> = {
           key: "universities",
           title: "Universities",
           summary:
-            "Make your school an IAESTE member and open places abroad to your students.",
+            "Make your school or faculty a member centre and open places abroad to your students.",
           href: "/universities",
           cta: "Become a member",
         },
@@ -242,11 +219,11 @@ const home: Localized<Omit<HomePage, "facts">> = {
     },
     about: {
       title: "A place here is a place abroad",
-      lead: "IAESTE is not a job board. It works as an exchange, and students run it.",
+      lead: "IAESTE is not a job board. Every internship a committee finds in its city is swapped, one for one, for a place in another country. It has worked that way since 1948.",
     },
     network: {
-      title: "A network of committees across Spain",
-      lead: "Each local committee is a group of students at your university. They find companies, welcome new arrivals and decide who goes. If your campus has none, you can start one.",
+      title: "Eight committees across Spain",
+      lead: "Each local committee is a group of students at your university. They find companies, welcome new arrivals and decide who goes. If your campus has none, we will help you start one.",
       cta: { label: "Join or start a committee", href: "/get-involved" },
     },
     experiences: {

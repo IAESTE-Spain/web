@@ -82,7 +82,7 @@ Cada página fija está organizada en pestañas: una por sección de la página,
 
 - **Cabecera**: antetítulo (opcional, un texto corto encima del título), título, subtítulo, la imagen de fondo (real, en horizontal, de al menos 2000 px de ancho) y uno o dos botones.
 - **Secciones con título e introducción**: un título de sección y un párrafo introductorio, seguidos de sus propios campos (tarjetas, pasos, elementos…).
-- **Cifras**: hasta 4 cifras grandes por página (por ejemplo «100+ países»). Cada cifra pide un valor, qué mide, una fuente y la fecha del dato. Si no puedes citar de dónde sale un número, no lo publiques: es la única forma de que las cifras del sitio sean siempre verificables.
+- **Cifras**: hasta 4 cifras grandes por página (por ejemplo «100+ países»). Cada cifra pide un valor y qué mide. El valor es el mismo en los dos idiomas; solo se traduce la etiqueta.
 - **Llamada a la acción**: un bloque final con título, texto, un botón y opcionalmente una imagen de fondo.
 
 ### Inicio

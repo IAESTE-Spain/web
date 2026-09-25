@@ -12,61 +12,61 @@ export const audiencesEs = {
     hero: {
       heading: "Haz tus prácticas en otro país",
       subheading:
-        "Prácticas remuneradas en tu campo, de 6 semanas a un año, en empresas, laboratorios y universidades de otros países.",
+        "Prácticas remuneradas en tu campo, de 4 a 52 semanas, en empresas, laboratorios y universidades de más de 100 países. La plaza te la ganas trabajando en tu comité.",
       primaryCta: interestForm("Quiero irme de prácticas"),
       secondaryCta: committeesLink("Encuentra tu comité"),
     },
     benefits: {
       heading: "Qué te llevas",
       intro:
-        "IAESTE lleva desde 1948 complementando los estudios universitarios con experiencia en el extranjero.",
+        "IAESTE lleva desde 1948 completando los estudios técnicos con trabajo en el extranjero. Más de 374 000 estudiantes ya lo han hecho.",
       items: [
         {
-          title: "Experiencia en lo tuyo",
+          title: "Trabajo real en lo tuyo",
           description:
-            "Trabajo técnico real, relacionado con lo que estudias, en una empresa o centro de otro país.",
+            "Un puesto técnico relacionado con tus estudios, con un supervisor asignado y tareas definidas de antemano en la oferta.",
         },
         {
           title: "Prácticas pagadas",
           description:
-            "La remuneración cubre como mínimo el alojamiento, la manutención y el transporte.",
+            "La empresa te paga una ayuda que cubre al menos alojamiento, comida y transporte local. El primer pago llega como máximo seis semanas después de empezar.",
         },
         {
-          title: "Una red internacional",
+          title: "Alguien te espera",
           description:
-            "Estudiantes de todo el mundo que comparten intereses y trabajan en proyectos comunes.",
+            "El comité de IAESTE del país de destino te busca alojamiento, te recoge a la llegada y te acompaña el primer día.",
         },
         {
-          title: "Contactos para siempre",
+          title: "Una red para siempre",
           description:
-            "Amistades y contactos profesionales en todos los continentes.",
+            "Estudiantes de más de 160 nacionalidades, programa social en destino y una red de antiguos alumnos en todo el mundo.",
         },
       ],
     },
     process: {
       heading: "Cómo funciona",
       intro:
-        "Es un intercambio: las prácticas que consigue tu comité en tu ciudad se cambian por plazas en otros países.",
+        "Es un intercambio. Las prácticas que consigue tu comité en tu ciudad se cambian una por una por plazas en otros países, y el calendario es el mismo cada curso.",
       steps: [
         {
-          title: "Contacta con tu comité local",
+          title: "Entra en tu comité, en septiembre",
           description:
-            "Apúntate y participa en las actividades de IAESTE en tu universidad.",
+            "Apúntate en el comité de tu universidad y participa. Cuanto antes empieces, más puntos tendrás cuando se repartan las plazas.",
         },
         {
-          title: "Tu comité consigue prácticas",
+          title: "Tu comité consigue prácticas, de octubre a diciembre",
           description:
-            "Busca empresas en tu ciudad que acojan a estudiantes extranjeros. Cuantas más, más plazas para irse.",
+            "Buscáis empresas de vuestra ciudad que acojan a un estudiante extranjero. Las ofertas se entregan a mediados de diciembre.",
         },
         {
-          title: "Eliges y te presentas",
+          title: "Intercambio y subasta, en enero y febrero",
           description:
-            "Cada comité fija el orden de elección. La empresa de destino decide con tu candidatura.",
+            "En la conferencia anual de IAESTE, en enero, España cambia sus ofertas con los demás países. En febrero, la subasta nacional reparte las plazas entre los centros y tu comité decide quién elige primero.",
         },
         {
-          title: "Te vas",
+          title: "Candidatura y viaje, de marzo en adelante",
           description:
-            "IAESTE en el país de destino te recibe a la llegada y te acompaña durante la estancia.",
+            "Preparas tu nominación en marzo. La empresa responde en unas semanas y, si te acepta, te vas normalmente entre junio y diciembre.",
         },
       ],
     },
@@ -74,17 +74,18 @@ export const audiencesEs = {
       heading: "Requisitos y condiciones",
       body: richText(
         ul([
-          "Estar matriculado en una universidad o centro con el que IAESTE España tiene acuerdo.",
-          "Las prácticas duran de 6 semanas a un año.",
-          "Tienes que contratar un seguro que cubra toda la estancia.",
-          "Si te aceptan, la gestión tiene un coste para el estudiante; tu comité te confirma el importe vigente.",
+          "Estar matriculado en un grado, máster o doctorado de un centro miembro de IAESTE España, o haber terminado hace menos de un año. La mayoría de las ofertas son de ingeniería, ciencias, arquitectura, informática y otras carreras técnicas.",
+          "Cumplir lo que pide cada oferta. Muchas exigen dos cursos aprobados, un nivel de inglés y a veces otro idioma o una herramienta concreta.",
+          "La cuota de estudiante es de 220 € (320 € si tu centro no es miembro) y se paga al presentar la candidatura. Se devuelve entera si la empresa cancela por motivos ajenos a tu perfil, y la mitad si renuncias con al menos 45 días de antelación.",
+          "Necesitas un seguro de viaje, salud y accidentes para toda la estancia. Recomendamos Swisscare. El viaje, el visado y el seguro los pagas tú.",
+          "No contactes con la empresa hasta que te acepte. La candidatura va siempre a través de tu comité y de la plataforma de intercambio de IAESTE.",
         ]),
         p(
-          "Cada comité tiene sus propios criterios de selección. Consulta los detalles con el tuyo.",
+          "Cada comité fija el orden en que sus miembros eligen plaza según el trabajo hecho durante el curso. Pregunta en el tuyo cómo se cuentan los puntos.",
         ),
       ),
     },
-    stats: figures.es.world,
+    stats: figures.es.students,
     faq: { heading: "Preguntas frecuentes" },
     cta: {
       heading: "¿Te interesa?",
@@ -96,7 +97,7 @@ export const audiencesEs = {
     hero: {
       heading: "Incorpora talento internacional",
       subheading:
-        "Acoge a estudiantes de otros países en prácticas técnicas. Tú defines el perfil; IAESTE busca, preselecciona y acompaña.",
+        "Acoge en tu empresa a un estudiante técnico de otro país. Tú defines el perfil y las fechas. IAESTE preselecciona, gestiona los trámites y se ocupa de la llegada y el alojamiento.",
       primaryCta: contactLink("Ofrecer una práctica"),
       secondaryCta: {
         label: "Escribir a office@iaeste.es",
@@ -106,22 +107,28 @@ export const audiencesEs = {
     },
     benefits: {
       heading: "Por qué IAESTE",
-      intro: "Diversidad y excelencia, sin coste de gestión para la empresa.",
+      intro:
+        "Más de 3000 organizaciones acogen estudiantes IAESTE cada año. Para la empresa no hay coste de gestión.",
       items: [
         {
           title: "Perfil a medida",
           description:
-            "Eliges la especialidad, el nivel de estudios, los idiomas, la duración y otros requisitos.",
+            "Especialidad, nivel de estudios, idiomas, duración, fechas y las herramientas o técnicas que necesitas. Todo va en la oferta.",
         },
         {
-          title: "Ahorro de tiempo",
+          title: "Candidatos ya filtrados",
           description:
-            "IAESTE evalúa y filtra a los candidatos para presentarte al más adecuado.",
+            "Los comités de IAESTE en el país de origen revisan expediente, idiomas y motivación antes de presentarte al candidato. Tú tomas la decisión final.",
         },
         {
-          title: "Integración",
+          title: "Sin trámites de llegada",
           description:
-            "Los voluntarios de IAESTE España están en contacto con el estudiante durante toda la estancia para que se adapte.",
+            "El comité local de tu ciudad recoge al estudiante, le busca alojamiento, le ayuda con el visado si hace falta y organiza su programa social.",
+        },
+        {
+          title: "Puedes contratarle después",
+          description:
+            "Si la práctica va bien, la empresa puede ofrecer un contrato al terminar. Es un acuerdo entre vosotros, fuera del programa.",
         },
       ],
     },
@@ -131,17 +138,22 @@ export const audiencesEs = {
         {
           title: "Escríbenos",
           description:
-            "Manda un correo a office@iaeste.es o a tu comité local y te contactamos.",
+            "Manda un correo a office@iaeste.es o a tu comité local más cercano. Las ofertas para el intercambio de enero se entregan a mediados de diciembre, aunque puedes ofrecer prácticas en cualquier momento del año.",
         },
         {
-          title: "Define el perfil",
+          title: "Rellena la oferta",
           description:
-            "Campo y nivel de estudios, requisitos concretos, idiomas y fechas.",
+            "Campo y nivel de estudios, idiomas, duración, fechas, remuneración y tareas. Es el documento con el que los demás países presentan candidatos.",
         },
         {
-          title: "Recibe al candidato",
+          title: "Elige al candidato",
           description:
-            "IAESTE hace la selección y te presenta a la persona que mejor encaja.",
+            "Recibes la candidatura entre marzo y abril, con currículum, expediente y carta de motivación. Si no encaja, pedimos una segunda.",
+        },
+        {
+          title: "Recibe al estudiante",
+          description:
+            "Nosotros nos encargamos de su llegada. Tú le asignas un supervisor y tareas acordes con su formación.",
         },
       ],
     },
@@ -150,22 +162,24 @@ export const audiencesEs = {
       body: richText(
         ul([
           "La gestión de IAESTE no tiene coste para la empresa.",
-          "La empresa paga al estudiante una remuneración que cubra su estancia en España y se hace cargo de la Seguridad Social y el IRPF.",
-          "La duración la decide la empresa, normalmente entre tres y dieciocho meses.",
-          "Hay más estudiantes disponibles en verano y a principios de año.",
+          "La empresa paga al estudiante al menos 800 € netos al mes, para cubrir su estancia en España, y se hace cargo de la Seguridad Social y el IRPF. El primer pago se hace como máximo seis semanas después de empezar.",
+          "La duración va de 6 semanas a 12 meses y la fija la empresa. Los estudiantes de fuera del Espacio Económico Europeo suelen quedarse hasta 12 semanas.",
+          "Las prácticas pueden empezar entre el 1 de junio y el 31 de mayo del año siguiente. La mayoría se hacen en verano.",
+          "Cada estudiante tiene un supervisor asignado, una jornada de unas 8 horas y tareas acordes con su formación. No se aceptan tareas manuales ni restricciones por sexo.",
+          "Al terminar, la empresa rellena un breve informe sobre la práctica.",
         ]),
       ),
     },
     sponsorship: {
       heading: "Entidades patrocinadoras",
       intro:
-        "¿Quieres apoyar a IAESTE España como entidad patrocinadora? Escríbenos a office@iaeste.es y te contactamos.",
+        "IAESTE España es una asociación sin ánimo de lucro que funciona con voluntarios. Si tu empresa quiere apoyarla como patrocinadora, escríbenos a office@iaeste.es.",
     },
-    stats: figures.es.world,
+    stats: figures.es.companies,
     faq: { heading: "Preguntas frecuentes de empresas" },
     cta: {
       heading: "¿Tienes una práctica que ofrecer?",
-      body: "Escríbenos y te explicamos los siguientes pasos.",
+      body: "Escríbenos y te mandamos el formulario de oferta.",
       button: contactLink("Contactar"),
     },
   },
@@ -173,7 +187,7 @@ export const audiencesEs = {
     hero: {
       heading: "Abre el mundo a tu alumnado",
       subheading:
-        "Hazte centro miembro de IAESTE y ofrece a tus estudiantes prácticas técnicas remuneradas en el extranjero.",
+        "Haz de tu escuela o facultad un centro miembro de IAESTE España. Tus estudiantes podrán optar a prácticas técnicas remuneradas en más de 100 países.",
       primaryCta: contactLink("Hacerse centro miembro"),
       secondaryCta: committeesLink("Ver comités locales"),
     },
@@ -181,24 +195,24 @@ export const audiencesEs = {
       heading: "Por qué ser centro miembro",
       items: [
         {
-          title: "Prácticas profesionales",
+          title: "Prácticas en el extranjero",
           description:
-            "Tus estudiantes aplican lo que aprenden en entornos de trabajo reales de otros países.",
+            "Tus estudiantes trabajan en empresas, laboratorios y universidades de otros países, con supervisor, remuneración y un puesto acorde con lo que estudian.",
         },
         {
-          title: "Internacionalización",
+          title: "Internacionalización en casa",
           description:
-            "Habilidades interculturales, adaptabilidad y apertura de mente en tu comunidad universitaria.",
+            "Estudiantes de otros países hacen prácticas en empresas de tu ciudad y conviven con los tuyos. La UPV y la UMH reconocen el trabajo en IAESTE como créditos.",
         },
         {
-          title: "Una red global",
+          title: "Una red de 1000 universidades",
           description:
-            "Tu universidad entra en una red de instituciones y empresas comprometidas con el intercambio y la cooperación técnica.",
+            "Contacto directo con instituciones y empresas de más de 70 países que llevan desde 1948 intercambiando estudiantes.",
         },
         {
-          title: "Apoyo de principio a fin",
+          title: "Un comité que forma",
           description:
-            "Desde la solicitud hasta el final de la estancia, IAESTE asesora y acompaña a los estudiantes.",
+            "Los estudiantes del comité aprenden a negociar con empresas, gestionar trámites y organizar eventos. Muchos salen con su propia práctica.",
         },
       ],
     },
@@ -207,17 +221,18 @@ export const audiencesEs = {
       steps: [
         {
           title: "Solicitud",
-          description: "Se pide al Secretariado Nacional de IAESTE España.",
+          description:
+            "Una carta a la Secretaría General de IAESTE España avalada por la secretaría académica del centro, con las especialidades que imparte, el profesor responsable y el delegado de centro.",
         },
         {
-          title: "Registro y cuota",
+          title: "Aprobación y cuota",
           description:
-            "El centro completa unos datos básicos y paga una cuota anual.",
+            "La Comisión Permanente aprueba el alta. El centro paga una cuota anual, recibe un código de centro y sus ofertas cuentan desde ese momento.",
         },
         {
-          title: "Responsables",
+          title: "Primera campaña",
           description:
-            "Se nombra a un profesor responsable y a un delegado de centro, el estudiante que coordina la actividad.",
+            "El comité consigue sus primeras ofertas antes de mediados de diciembre y participa en la subasta nacional de febrero.",
         },
       ],
     },
@@ -225,18 +240,18 @@ export const audiencesEs = {
       heading: "Centros miembros",
       body: richText(
         p(
-          "Ser centro miembro no obliga a acoger estudiantes de intercambio: las plazas para quienes vienen a España las ofrecen empresas y otras entidades. La universidad puede, además, ofrecer alguna práctica ella misma.",
+          "Ser centro miembro no obliga a acoger estudiantes de intercambio. Las plazas para quienes vienen a España las ofrecen empresas y otras entidades, aunque un departamento universitario también puede ofrecer una práctica.",
         ),
         p(
-          "La adjudicación de prácticas sigue el reglamento interno de IAESTE España, y cualquier estudiante del centro que cumpla los requisitos puede optar a una.",
+          "El centro tiene voz y voto en la Asamblea General, que se reúne cada noviembre, y elige a su delegado. Las prácticas se reparten entre centros en la subasta nacional según las ofertas que cada uno aporta, y cualquier estudiante del centro que cumpla los requisitos puede optar a una.",
         ),
       ),
     },
-    stats: figures.es.world,
+    stats: figures.es.universities,
     faq: { heading: "Preguntas frecuentes de universidades" },
     cta: {
       heading: "¿Hablamos?",
-      body: "Escríbenos y te explicamos cómo empezar.",
+      body: "Escríbenos y te explicamos los plazos de la campaña en curso.",
       button: contactLink("Contactar"),
     },
   },
