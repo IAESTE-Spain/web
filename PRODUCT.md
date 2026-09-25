@@ -54,7 +54,7 @@ IAESTE Spain is the Spanish member of IAESTE, a student-run exchange network tha
 - IAESTE was founded in January 1948 at Imperial College London by representatives of 10 European countries; Spain joined in 1951 (old iaeste.es "Sobre IAESTE").
 - Internships are paid to cover at least accommodation, food and transport, last from 6 weeks to a year, and are met on arrival by local IAESTE members (old iaeste.es FAQ).
 - Named volunteer testimonials with photos exist on the old iaeste.es "Experiencias" page (Irene Delgado, Blanca Marquina and others). These are about volunteering, not internships abroad.
-- Local committees confirmed by the old site or public sources: Zaragoza, Valencia (UPV) and Lleida (UdL). There is no verified national committee list yet; it will come from the CMS.
+- Local committees with public activity since 2024 (checked September 2026): Zaragoza, Bilbao, Elche, Lleida, Madrid, Málaga and Valencia. iaeste.org counts 8. Evidence and open questions are in `apps/cms/src/seed/data/committees.md`; the national office has not yet confirmed the list.
 - Contact: office@iaeste.es for companies and sponsors; Instagram @iaeste_spain, LinkedIn iaeste-spain, Facebook iaeste.es, X @iaeste_spain.
 - No usable photo library yet. Imagery on the site is placeholder until IAESTE Spain supplies photos with usage rights.
 

@@ -18,7 +18,7 @@ const WEB_IMAGES_DIR = path.resolve(
   "../../../web/public/images",
 );
 
-interface ImageSpec {
+export interface ImageSpec {
   filename: string;
   alt: string;
 }
@@ -71,7 +71,8 @@ const MIME_TYPES: Record<string, string> = {
   ".webp": "image/webp",
 };
 
-async function uploadImage(
+/** Uploads one file from the web app's images unless it is already there. */
+export async function uploadImage(
   payload: Payload,
   req: PayloadRequest,
   spec: ImageSpec,
@@ -81,6 +82,7 @@ async function uploadImage(
     where: { filename: { equals: spec.filename } },
     limit: 1,
     req,
+    locale: "es",
   });
   if (existing.docs[0]) return existing.docs[0];
 
@@ -90,6 +92,7 @@ async function uploadImage(
   return payload.create({
     collection: "media",
     req,
+    locale: "es",
     data: { alt: spec.alt, credit: CREDIT },
     file: {
       data,

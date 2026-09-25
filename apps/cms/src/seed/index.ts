@@ -3,9 +3,11 @@
  * once; it only creates what is missing. Refuses to run in production.
  *
  * Creates the first administrator from `CMS_SEED_ADMIN_EMAIL` and
- * `CMS_SEED_ADMIN_PASSWORD`, starting headings for each page, the site
- * settings, the committees on public record and a few entries titled
- * «Ejemplo».
+ * `CMS_SEED_ADMIN_PASSWORD`, then real content from public sources: the
+ * local committees (`data/committees.md`), page copy, questions and
+ * testimonials adapted from the old iaeste.es, the site settings, and the
+ * old legal texts as a draft awaiting legal review. News, events and the
+ * team have no real content yet and get one entry titled «Ejemplo» each.
  */
 import config from "@payload-config";
 import { createLocalReq, getPayload } from "payload";
@@ -14,6 +16,7 @@ import { env } from "@iaeste/env/cms";
 
 import { seedExamples } from "./collections";
 import { seedCommittees } from "./committees";
+import { seedExperiences, seedFaq } from "./content";
 import { seedGlobals } from "./globals";
 
 if (env.NODE_ENV === "production") {
@@ -21,6 +24,8 @@ if (env.NODE_ENV === "production") {
 }
 
 const payload = await getPayload({ config });
+// Every call below names its locale: operations that share a `req` also
+// share its locale, so a call without one would inherit the last locale used.
 const req = await createLocalReq(
   { context: { skipRevalidation: true } },
   payload,
@@ -52,6 +57,8 @@ if (email && password) {
 
 await seedGlobals(payload, req);
 await seedCommittees(payload, req);
+await seedFaq(payload, req);
+await seedExperiences(payload, req);
 await seedExamples(payload, req);
 
 payload.logger.info("Seed: terminado");

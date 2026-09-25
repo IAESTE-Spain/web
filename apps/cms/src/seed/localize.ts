@@ -1,0 +1,34 @@
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/**
+ * Copies array row ids from the stored Spanish document onto the English
+ * data, row by row. Payload keeps one set of rows for every language and
+ * matches them by id, so writing the English text without the ids would
+ * replace the rows and drop the Spanish text. Rich text is left untouched.
+ */
+export function withRowIds(value: unknown, stored: unknown): unknown {
+  if (Array.isArray(value)) {
+    const rows: unknown[] = Array.isArray(stored) ? stored : [];
+    return value.map((item, index) => {
+      const row = rows[index];
+      const merged = withRowIds(item, row);
+      const id = isPlainObject(row) ? row.id : undefined;
+      return isPlainObject(merged) && id !== undefined
+        ? { ...merged, id }
+        : merged;
+    });
+  }
+  if (isPlainObject(value)) {
+    if ("root" in value) return value;
+    const storedObject = isPlainObject(stored) ? stored : {};
+    return Object.fromEntries(
+      Object.entries(value).map(([key, child]) => [
+        key,
+        withRowIds(child, storedObject[key]),
+      ]),
+    );
+  }
+  return value;
+}

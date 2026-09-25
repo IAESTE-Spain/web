@@ -47,7 +47,7 @@ finished photography. Re-run the script to regenerate all of them.
 ## CMS seed
 
 `apps/cms/src/seed/media.ts` uploads the generated placeholders above as
-`media` documents and attaches them to the seeded page heroes and example
-content, so a freshly seeded CMS shows images too. It does not reuse the
-three real testimonial photographs, since those belong to named people and
-the seed's example entries are explicitly fake.
+`media` documents and attaches them to the seeded pages and example content,
+so a freshly seeded CMS shows images too. The three real photographs are
+uploaded only for the testimonials they came with, which the seed keeps as
+drafts until each person's consent is on file.
