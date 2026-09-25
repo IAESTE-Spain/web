@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@iaeste/ui/components/button";
 
+import { Actions } from "@/components/sections/actions";
 import { PageHero } from "@/components/sections/page-hero";
 import { Link } from "@/i18n/navigation";
 
@@ -27,9 +28,8 @@ export default function PageError({
 
   return (
     <PageHero title={t("title")} lead={t("body")}>
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <Actions>
         <Button
-          variant="sky"
           size="lg"
           onClick={() => {
             retry();
@@ -37,10 +37,10 @@ export default function PageError({
         >
           {t("retry")}
         </Button>
-        <Button asChild variant="outline-light" size="lg">
+        <Button asChild variant="outline" size="lg">
           <Link href="/">{t("home")}</Link>
         </Button>
-      </div>
+      </Actions>
     </PageHero>
   );
 }

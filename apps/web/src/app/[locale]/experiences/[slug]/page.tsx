@@ -8,7 +8,9 @@ import { locales } from "@iaeste/validators/locale";
 import { ExperienceCard } from "@/components/content/experience-card";
 import { RichText } from "@/components/content/rich-text";
 import { initials, Photo } from "@/components/media/photo";
+import { Container } from "@/components/sections/container";
 import { NightBand } from "@/components/sections/night-band";
+import { Section, SectionHeading } from "@/components/sections/section";
 import { Link } from "@/i18n/navigation";
 import { content, prerenderAtBuild } from "@/lib/content";
 import { loadDetail } from "@/lib/detail";
@@ -86,7 +88,7 @@ export default async function ExperiencePage({ params }: PageProps) {
   return (
     <article>
       <NightBand as="header" scrim="bottom">
-        <div className="max-w-page px-gutter mx-auto grid items-end gap-10 pt-[calc(var(--header-height)+3rem)] pb-16 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-14">
+        <Container className="grid items-end gap-10 pt-[calc(var(--header-height)+2rem)] pb-12 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-14 lg:pt-[calc(var(--header-height)+3rem)] lg:pb-16">
           <div>
             <Link
               href="/experiences"
@@ -95,7 +97,7 @@ export default async function ExperiencePage({ params }: PageProps) {
               <ArrowLeftIcon aria-hidden className="size-4" />
               {t("backTo", { section: section.title })}
             </Link>
-            <h1 className="rise type-display text-display-lg mt-6 text-white">
+            <h1 className="rise type-display text-display-md lg:text-display-lg mt-5 text-white lg:mt-6">
               {doc.title}
             </h1>
             <p className="rise text-lead mt-6 text-white/85">
@@ -118,10 +120,10 @@ export default async function ExperiencePage({ params }: PageProps) {
               className="absolute inset-0 ring-1 ring-white/10"
             />
           </div>
-        </div>
+        </Container>
       </NightBand>
 
-      <div className="max-w-page px-gutter py-section mx-auto grid gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-16">
+      <Container className="py-section grid gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-16">
         {facts.length > 0 ? (
           <dl className="border-navy flex flex-col gap-5 border-t-2 pt-6 md:sticky md:top-[calc(var(--header-height)+2rem)] md:self-start">
             {facts.map((fact) => (
@@ -157,31 +159,28 @@ export default async function ExperiencePage({ params }: PageProps) {
             </p>
           ) : null}
         </div>
-      </div>
+      </Container>
 
       {more.length > 0 ? (
-        <section aria-labelledby="more-title" className="bg-paper-deep">
-          <div className="max-w-page px-gutter py-section mx-auto">
-            <h2
-              id="more-title"
-              className="type-display text-display-sm text-navy"
-            >
-              {t("moreExperiences")}
-            </h2>
-            <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {more.map((other) => (
-                <li key={other.id}>
-                  <ExperienceCard
-                    experience={other}
-                    tone="paper"
-                    sizes="(min-width: 1024px) 26rem, (min-width: 640px) 50vw, 100vw"
-                    placeholderLabel={t("photoPlaceholder")}
-                  />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <Section tone="paper-deep" aria-labelledby="more-title">
+          <SectionHeading
+            id="more-title"
+            title={t("moreExperiences")}
+            size="sm"
+          />
+          <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {more.map((other) => (
+              <li key={other.id}>
+                <ExperienceCard
+                  experience={other}
+                  tone="paper"
+                  sizes="(min-width: 1024px) 26rem, (min-width: 640px) 50vw, 100vw"
+                  placeholderLabel={t("photoPlaceholder")}
+                />
+              </li>
+            ))}
+          </ul>
+        </Section>
       ) : null}
 
       <JsonLd

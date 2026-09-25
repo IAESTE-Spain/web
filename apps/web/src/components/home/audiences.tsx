@@ -1,13 +1,14 @@
 import { ArrowUpRightIcon } from "lucide-react";
 
-import { cn } from "@iaeste/ui/lib/utils";
+import { Card, CardDescription, CardTitle } from "@iaeste/ui/components/card";
 
 import type { HomePage } from "@/lib/content";
 import { SmartLink } from "../content/smart-link";
+import { Section, SectionHeading } from "../sections/section";
 
 /**
- * The ways into IAESTE as an index, not a card grid: each audience is a
- * full-width row whose name is set in the display face. Without a visible
+ * The ways into IAESTE, one card each. The whole card is the link. Students
+ * are the default path, so their card is the navy one. Without a visible
  * heading from the content, `heading` labels the section for screen readers.
  */
 export function Audiences({
@@ -21,54 +22,43 @@ export function Audiences({
 }) {
   if (audiences.items.length === 0) return null;
   return (
-    <section
-      aria-labelledby={headingId}
-      className="max-w-page px-gutter py-section mx-auto"
-    >
+    <Section aria-labelledby={headingId}>
       {audiences.title ? (
-        <div className="mb-10 max-w-2xl">
-          <h2 id={headingId} className="type-display text-display-md text-navy">
-            {audiences.title}
-          </h2>
-          {audiences.lead ? (
-            <p className="text-lead text-ink-soft mt-5">{audiences.lead}</p>
-          ) : null}
-        </div>
+        <SectionHeading
+          id={headingId}
+          title={audiences.title}
+          lead={audiences.lead}
+          className="mb-10"
+        />
       ) : (
         <h2 id={headingId} className="sr-only">
           {heading}
         </h2>
       )}
-      <ul className="border-ink/15 border-t">
-        {audiences.items.map((audience, index) => (
-          <li key={audience.key} className="border-ink/15 border-b">
-            <SmartLink
-              href={audience.href}
-              className="group relative grid items-baseline gap-x-10 gap-y-3 py-8 transition-colors md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)_minmax(0,3fr)] md:py-10"
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(15rem,1fr))]">
+        {audiences.items.map((audience) => (
+          <li key={audience.key}>
+            <Card
+              tone={audience.key === "students" ? "night" : "paper"}
+              interactive
+              className="group h-full"
             >
-              <span
-                className={cn(
-                  "type-display text-navy group-hover:text-blue-strong leading-none transition-[color,translate] duration-500 ease-(--ease-out-expo) group-hover:translate-x-2",
-                  index === 0 ? "text-display-lg" : "text-display-md",
-                )}
+              <CardTitle>{audience.title}</CardTitle>
+              <CardDescription>{audience.summary}</CardDescription>
+              <SmartLink
+                href={audience.href}
+                className="text-navy on-night:text-sky mt-auto inline-flex items-center gap-2 pt-4 font-bold after:absolute after:inset-0 after:rounded-xl"
               >
-                {audience.title}
-              </span>
-              <span className="text-ink-soft max-w-md text-lg">
-                {audience.summary}
-              </span>
-              <span className="text-ink inline-flex items-center gap-2 font-bold md:justify-self-end">
-                {audience.cta ?? (
-                  <span className="sr-only">{audience.title}</span>
-                )}
-                <span className="border-ink/20 group-hover:border-navy group-hover:bg-navy grid size-10 place-items-center rounded-full border transition-[background-color,border-color,color,rotate] duration-300 ease-(--ease-out-expo) group-hover:rotate-45 group-hover:text-white">
-                  <ArrowUpRightIcon className="size-4" />
-                </span>
-              </span>
-            </SmartLink>
+                {audience.cta ?? audience.title}
+                <ArrowUpRightIcon
+                  aria-hidden
+                  className="size-4 transition-transform duration-300 ease-(--ease-out-expo) group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </SmartLink>
+            </Card>
           </li>
         ))}
       </ul>
-    </section>
+    </Section>
   );
 }

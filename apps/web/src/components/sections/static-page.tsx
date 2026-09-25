@@ -8,6 +8,7 @@ import { Button } from "@iaeste/ui/components/button";
 import type { StaticPage } from "@/lib/content";
 import { FactList } from "../content/fact-list";
 import { SmartLink } from "../content/smart-link";
+import { Actions } from "./actions";
 import { CtaBand } from "./cta-band";
 import { PageHero } from "./page-hero";
 import { PageSections } from "./page-sections";
@@ -42,17 +43,17 @@ export async function StaticPageView({
         image={page.heroImage}
         before={
           page.eyebrow ? (
-            <p className="text-sky font-semibold">{page.eyebrow}</p>
+            <p className="text-sky text-sm font-semibold">{page.eyebrow}</p>
           ) : undefined
         }
       >
         {actions.length > 0 || heroExtra ? (
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <Actions>
             {actions.map((cta, index) => (
               <Button
                 key={cta.href}
                 asChild
-                variant={index === 0 ? "sky" : "outline-light"}
+                variant={index === 0 ? "default" : "outline"}
                 size="lg"
               >
                 <SmartLink href={cta.href}>
@@ -62,7 +63,7 @@ export async function StaticPageView({
               </Button>
             ))}
             {heroExtra}
-          </div>
+          </Actions>
         ) : null}
       </PageHero>
       <PageSections sections={page.sections} />

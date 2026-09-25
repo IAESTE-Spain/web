@@ -20,6 +20,7 @@ import type { FinderQuery } from "@/lib/finder";
 import { filterCommittees } from "@/lib/finder";
 import { MAP_COLOURS } from "@/lib/geo/map-style";
 import { NativeSelect, TextInput } from "../leads/fields";
+import { SectionHeading } from "../sections/section";
 import { CommitteeCard } from "./committee-card";
 import { MapOverlay } from "./map-overlay";
 import { MissingCity } from "./missing-city";
@@ -125,12 +126,7 @@ export function CommitteeFinder({
   return (
     <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
       <section aria-labelledby="finder-title" className="min-w-0">
-        <h2
-          id="finder-title"
-          className="type-display text-display-sm text-navy"
-        >
-          {t("title")}
-        </h2>
+        <SectionHeading id="finder-title" title={t("title")} size="sm" />
 
         <form
           role="search"

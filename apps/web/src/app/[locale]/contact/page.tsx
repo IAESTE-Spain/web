@@ -4,7 +4,9 @@ import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
 import { Button } from "@iaeste/ui/components/button";
+import { Card, CardDescription, CardTitle } from "@iaeste/ui/components/card";
 
+import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { Link } from "@/i18n/navigation";
 import { content } from "@/lib/content";
@@ -37,41 +39,36 @@ export default async function ContactPage({ params }: PageProps) {
   return (
     <>
       <PageHero title={page.title} lead={page.lead} size="compact" />
-      <div className="max-w-page px-gutter py-section mx-auto grid gap-6 lg:grid-cols-3">
-        <section
+      <Container className="py-section grid gap-4 lg:grid-cols-3 lg:gap-6">
+        <Card
+          as="section"
+          tone="night"
           aria-labelledby="contact-students"
-          className="bg-navy on-night flex flex-col rounded-xl p-8 text-white lg:row-span-2"
+          className="lg:row-span-2"
         >
-          <h2 id="contact-students" className="type-display text-display-sm">
+          <CardTitle id="contact-students" className="text-display-sm">
             {t("Contact.committeeFirst")}
-          </h2>
-          <p className="text-lead mt-4 text-white/80">
+          </CardTitle>
+          <CardDescription className="text-lead">
             {t("Contact.committeeFirstBody")}
-          </p>
-          <Button
-            asChild
-            variant="sky"
-            size="lg"
-            className="mt-auto self-start pt-0"
-          >
+          </CardDescription>
+          <Button asChild size="lg" className="mt-auto self-start">
             <Link href="/committees">
               {t("Contact.findCommittee")}
               <ArrowRightIcon />
             </Link>
           </Button>
-        </section>
+        </Card>
 
-        <section
+        <Card
+          as="section"
           aria-labelledby="contact-office"
-          className="bg-card shadow-soft rounded-xl p-8 lg:col-span-2"
+          className="lg:col-span-2"
         >
-          <h2
-            id="contact-office"
-            className="type-display text-display-xs text-navy"
-          >
+          <CardTitle id="contact-office" className="text-navy">
             {t("Contact.office")}
-          </h2>
-          <dl className="mt-6 grid gap-6 sm:grid-cols-2">
+          </CardTitle>
+          <dl className="mt-3 grid gap-6 sm:grid-cols-2">
             {channels.map((channel) => (
               <div key={`${channel.label}-${channel.email}`}>
                 <dt className="text-ink-soft flex items-center gap-2 text-sm font-bold">
@@ -116,33 +113,29 @@ export default async function ContactPage({ params }: PageProps) {
               </div>
             ) : null}
           </dl>
-        </section>
+        </Card>
 
-        <section
+        <Card
+          as="section"
           aria-labelledby="contact-social"
-          className="bg-card shadow-soft rounded-xl p-8 lg:col-span-2"
+          className="lg:col-span-2"
         >
-          <h2
-            id="contact-social"
-            className="type-display text-display-xs text-navy"
-          >
+          <CardTitle id="contact-social" className="text-navy">
             {t("Footer.follow")}
-          </h2>
-          <ul className="mt-6 flex flex-wrap gap-2">
+          </CardTitle>
+          <ul className="mt-3 flex flex-wrap gap-2">
             {settings.socials.map((social) => (
               <li key={social.network}>
-                <a
-                  href={social.url}
-                  rel="me noopener"
-                  className="border-ink/20 text-ink hover:border-navy hover:bg-navy inline-flex h-11 items-center gap-2 rounded-full border px-5 font-semibold transition-colors hover:text-white"
-                >
-                  {social.handle}
-                </a>
+                <Button asChild variant="outline" size="sm">
+                  <a href={social.url} rel="me noopener">
+                    {social.handle}
+                  </a>
+                </Button>
               </li>
             ))}
           </ul>
-        </section>
-      </div>
+        </Card>
+      </Container>
     </>
   );
 }

@@ -5,7 +5,10 @@ import { Button } from "@iaeste/ui/components/button";
 import type { CallToAction, Media } from "@/lib/content";
 import { Emblem } from "../brand/logo";
 import { SmartLink } from "../content/smart-link";
+import { Actions } from "./actions";
+import { Container } from "./container";
 import { NightBand } from "./night-band";
+import { SectionHeading } from "./section";
 
 /**
  * The closing call to action: a night photo band with the white emblem. The
@@ -29,38 +32,32 @@ export function CtaBand({
   const headingId = `${id ?? "cta"}-title`;
   return (
     <NightBand image={image} scrim="left" aria-labelledby={headingId}>
-      <div
+      <Container
         id={id}
-        className="max-w-page px-gutter py-section mx-auto grid items-end gap-12 lg:grid-cols-[1fr_auto]"
+        className="py-section grid items-end gap-10 lg:grid-cols-[1fr_auto] lg:gap-16"
       >
-        <div className="max-w-3xl">
-          <Emblem className="mb-8 w-16 sm:w-20" />
-          <h2
-            id={headingId}
-            className="type-display text-display-md text-white"
-          >
-            {title}
-          </h2>
-          {lead ? (
-            <p className="text-lead mt-5 max-w-xl text-white/80">{lead}</p>
-          ) : null}
+        <div>
+          <Emblem className="mb-6 w-12 sm:w-16 lg:mb-8" />
+          <SectionHeading id={headingId} title={title} lead={lead} />
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch">
-          {primary ? (
-            <Button asChild variant="sky" size="lg">
-              <SmartLink href={primary.href}>
-                {primary.label}
-                <ArrowRightIcon className="transition-transform duration-300 ease-(--ease-out-expo) group-hover/button:translate-x-1" />
-              </SmartLink>
-            </Button>
-          ) : null}
-          {secondary ? (
-            <Button asChild variant="outline-light" size="lg">
-              <SmartLink href={secondary.href}>{secondary.label}</SmartLink>
-            </Button>
-          ) : null}
-        </div>
-      </div>
+        {primary || secondary ? (
+          <Actions>
+            {primary ? (
+              <Button asChild size="lg">
+                <SmartLink href={primary.href}>
+                  {primary.label}
+                  <ArrowRightIcon />
+                </SmartLink>
+              </Button>
+            ) : null}
+            {secondary ? (
+              <Button asChild variant="outline" size="lg">
+                <SmartLink href={secondary.href}>{secondary.label}</SmartLink>
+              </Button>
+            ) : null}
+          </Actions>
+        ) : null}
+      </Container>
     </NightBand>
   );
 }

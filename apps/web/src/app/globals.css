@@ -67,28 +67,12 @@
     }
   }
 
-  /* Lines that draw themselves as they scroll into view. */
+  /* Map tags that pop in as they scroll into view. */
   @supports (animation-timeline: view()) {
-    .draw-on-view {
-      stroke-dasharray: var(--path-length, 1);
-      animation: draw linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 45%;
-    }
-
     .fade-on-view {
       animation: fade-in linear both;
       animation-timeline: view();
       animation-range: entry 20% cover 40%;
-    }
-  }
-
-  @keyframes draw {
-    from {
-      stroke-dashoffset: var(--path-length, 1);
-    }
-    to {
-      stroke-dashoffset: 0;
     }
   }
 

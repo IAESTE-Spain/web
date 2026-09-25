@@ -313,11 +313,11 @@ export interface HomePage {
     lead?: string;
     items: Audience[];
   };
-  /** What IAESTE is and how the exchange works, with a link to more. */
-  about?: SectionIntro & {
-    steps: { title: string; body: string }[];
-    link?: CallToAction;
-  };
+  /**
+   * What IAESTE is, with a link to more. The three steps of the exchange
+   * are the site's own copy (`Home.steps` in the messages), not content.
+   */
+  about?: SectionIntro & { link?: CallToAction };
   network?: SectionIntro & { cta?: CallToAction };
   experiences?: SectionIntro;
   events?: SectionIntro;

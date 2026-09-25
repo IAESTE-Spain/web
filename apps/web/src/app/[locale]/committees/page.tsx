@@ -9,6 +9,8 @@ import { SmartLink } from "@/components/content/smart-link";
 import { CommitteeFinder } from "@/components/finder/committee-finder";
 import { NetworkMap } from "@/components/home/network-map";
 import { LeadSection } from "@/components/leads/lead-section";
+import { Actions } from "@/components/sections/actions";
+import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { PageSections } from "@/components/sections/page-sections";
 import { content } from "@/lib/content";
@@ -60,15 +62,17 @@ export default async function CommitteesPage({
         size="compact"
       >
         {page.cta ? (
-          <Button asChild variant="sky" size="lg">
-            <SmartLink href={page.cta.href}>
-              {page.cta.label}
-              <ArrowRightIcon />
-            </SmartLink>
-          </Button>
+          <Actions>
+            <Button asChild size="lg">
+              <SmartLink href={page.cta.href}>
+                {page.cta.label}
+                <ArrowRightIcon />
+              </SmartLink>
+            </Button>
+          </Actions>
         ) : null}
       </PageHero>
-      <div className="max-w-page px-gutter py-section mx-auto">
+      <Container className="py-section">
         <CommitteeFinder
           committees={committees}
           regions={committeeRegions(committees, locale)}
@@ -78,15 +82,13 @@ export default async function CommitteesPage({
               committees={committees}
               label={t("Home.networkMapLabel")}
               legend={{
-                committee: t("Home.legendCommittee"),
-                city: t("Home.legendCity"),
                 canaries: t("Home.legendCanaries"),
                 credit: t("Home.mapCredit"),
               }}
             />
           }
         />
-      </div>
+      </Container>
       <PageSections sections={page.sections} />
       <LeadSection
         title={t("Finder.formTitle")}

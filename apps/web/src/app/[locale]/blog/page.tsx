@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@iaeste/validators/locale";
 
 import { PostRow } from "@/components/content/post-row";
+import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { content } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/seo/metadata";
@@ -31,7 +32,7 @@ export default async function BlogPage({ params }: PageProps) {
   return (
     <>
       <PageHero title={page.title} lead={page.lead} size="compact" />
-      <div className="max-w-page px-gutter py-section mx-auto">
+      <Container className="py-section">
         {first ? (
           <>
             <PostRow post={first} locale={locale} featured />
@@ -48,7 +49,7 @@ export default async function BlogPage({ params }: PageProps) {
         ) : (
           <p className="text-lead text-ink-soft">{t("noPosts")}</p>
         )}
-      </div>
+      </Container>
     </>
   );
 }

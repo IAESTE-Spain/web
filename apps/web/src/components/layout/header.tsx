@@ -4,6 +4,7 @@ import { Button } from "@iaeste/ui/components/button";
 
 import { Link } from "@/i18n/navigation";
 import { Signature } from "../brand/logo";
+import { Container } from "../sections/container";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileNav } from "./mobile-nav";
 import { primaryNav } from "./nav";
@@ -12,14 +13,16 @@ import { NavLink } from "./nav-link";
 /**
  * Every page opens on a night band, so the header sits on top of it in white.
  * It sticks to the top; where scroll-driven animations are supported it
- * starts transparent and gains a backdrop once the page scrolls.
+ * starts transparent and gains a backdrop once the page scrolls. The main
+ * action is always in it, at every width; the languages move into the menu
+ * below `lg`.
  */
 export function Header() {
   const t = useTranslations();
 
   return (
     <header className="site-header on-night sticky top-0 z-40 -mb-(--header-height) h-(--header-height) text-white">
-      <div className="max-w-page px-gutter mx-auto flex h-full items-center justify-between gap-6">
+      <Container className="flex h-full items-center justify-between gap-4">
         <Link
           href="/"
           aria-label={t("Layout.homeLabel")}
@@ -38,19 +41,14 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
-          <LocaleSwitcher className="hidden sm:flex" />
-          <Button
-            asChild
-            variant="sky"
-            size="sm"
-            className="hidden sm:inline-flex"
-          >
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <LocaleSwitcher className="hidden lg:flex" />
+          <Button asChild size="sm">
             <Link href="/students">{t("Layout.headerCta")}</Link>
           </Button>
           <MobileNav />
         </div>
-      </div>
+      </Container>
     </header>
   );
 }

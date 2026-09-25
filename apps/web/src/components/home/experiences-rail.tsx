@@ -7,7 +7,9 @@ import { Button } from "@iaeste/ui/components/button";
 import type { Experience, HomePage } from "@/lib/content";
 import { Link } from "@/i18n/navigation";
 import { ExperienceCard } from "../content/experience-card";
+import { Container } from "../sections/container";
 import { NightBand } from "../sections/night-band";
+import { SectionHeading } from "../sections/section";
 
 export async function ExperiencesRail({
   intro,
@@ -23,34 +25,27 @@ export async function ExperiencesRail({
 
   return (
     <NightBand aria-labelledby="experiences-title" scrim="even">
-      <div className="max-w-page px-gutter pt-section mx-auto">
+      <Container className="pt-section">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <h2
-              id="experiences-title"
-              className="type-display text-display-md text-white"
-            >
-              {intro?.title ?? t("Nav.experiences")}
-            </h2>
-            {intro?.lead ? (
-              <p className="text-lead mt-4 max-w-md text-white/75">
-                {intro.lead}
-              </p>
-            ) : null}
-          </div>
-          <Button asChild variant="outline-light">
+          <SectionHeading
+            id="experiences-title"
+            title={intro?.title ?? t("Nav.experiences")}
+            lead={intro?.lead}
+            className="max-w-xl"
+          />
+          <Button asChild variant="outline" className="self-start md:self-auto">
             <Link href="/experiences">
               {t("Common.allExperiences")}
               <ArrowRightIcon />
             </Link>
           </Button>
         </div>
-      </div>
+      </Container>
       <div
         role="region"
         aria-label={t("Home.experiencesRail")}
         tabIndex={0}
-        className="rail px-gutter pb-section lg:max-w-page mt-12 flex snap-x snap-mandatory scroll-px-(--spacing-gutter) gap-5 overflow-x-auto focus-visible:outline-offset-[-3px] lg:mx-auto lg:grid lg:grid-cols-3 lg:overflow-visible"
+        className="rail px-gutter pb-section lg:max-w-page mt-10 flex snap-x snap-mandatory scroll-px-(--spacing-gutter) gap-5 overflow-x-auto focus-visible:outline-offset-[-3px] lg:mx-auto lg:mt-12 lg:grid lg:grid-cols-3 lg:overflow-visible"
       >
         {experiences.map((experience) => (
           <ExperienceCard

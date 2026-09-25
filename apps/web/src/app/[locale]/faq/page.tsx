@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
+import { Button } from "@iaeste/ui/components/button";
 
 import { FaqList } from "@/components/content/faq-list";
+import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
+import { SectionHeading } from "@/components/sections/section";
 import { content } from "@/lib/content";
 import { faqJsonLd, JsonLd } from "@/lib/seo/json-ld";
 import { generatePageMetadata } from "@/lib/seo/metadata";
@@ -46,37 +49,32 @@ export default async function FaqPage({ params }: PageProps) {
           <ul className="flex flex-wrap gap-2">
             {groups.map(({ category }) => (
               <li key={category}>
-                <a
-                  href={`#${category}`}
-                  className="inline-flex h-10 items-center rounded-full border border-white/30 px-4 font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
-                >
-                  {t(category)}
-                </a>
+                <Button asChild variant="outline" size="sm">
+                  <a href={`#${category}`}>{t(category)}</a>
+                </Button>
               </li>
             ))}
           </ul>
         </nav>
       </PageHero>
-      <div className="max-w-page px-gutter py-section mx-auto">
-        <div className="flex flex-col gap-20">
-          {groups.map(({ category, items }) => (
-            <section
-              key={category}
-              id={category}
-              aria-labelledby={`${category}-title`}
-              className="grid gap-8 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-12"
-            >
-              <h2
-                id={`${category}-title`}
-                className="type-display text-display-sm text-navy md:sticky md:top-[calc(var(--header-height)+2rem)] md:self-start"
-              >
-                {t(category)}
-              </h2>
-              <FaqList items={items} />
-            </section>
-          ))}
-        </div>
-      </div>
+      <Container className="py-section flex flex-col gap-16 lg:gap-20">
+        {groups.map(({ category, items }) => (
+          <section
+            key={category}
+            id={category}
+            aria-labelledby={`${category}-title`}
+            className="grid gap-6 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-12"
+          >
+            <SectionHeading
+              id={`${category}-title`}
+              title={t(category)}
+              size="sm"
+              className="md:sticky md:top-[calc(var(--header-height)+2rem)] md:self-start"
+            />
+            <FaqList items={items} />
+          </section>
+        ))}
+      </Container>
       <JsonLd data={faqJsonLd(faqs)} />
     </>
   );

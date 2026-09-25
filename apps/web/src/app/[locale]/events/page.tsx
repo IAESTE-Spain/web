@@ -4,7 +4,9 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@iaeste/validators/locale";
 
 import { EventRow } from "@/components/content/event-row";
+import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
+import { SectionHeading } from "@/components/sections/section";
 import { content } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/seo/metadata";
 
@@ -35,14 +37,9 @@ export default async function EventsPage({ params }: PageProps) {
   return (
     <>
       <PageHero title={page.title} lead={page.lead} size="compact" />
-      <div className="max-w-page px-gutter py-section mx-auto flex flex-col gap-20">
+      <Container className="py-section flex flex-col gap-16 lg:gap-20">
         <section aria-labelledby="upcoming-title">
-          <h2
-            id="upcoming-title"
-            className="type-display text-display-sm text-navy"
-          >
-            {t("upcoming")}
-          </h2>
+          <SectionHeading id="upcoming-title" title={t("upcoming")} size="sm" />
           {upcoming.length > 0 ? (
             <ul className="divide-ink/12 border-ink/12 mt-6 divide-y border-y">
               {upcoming.map((event) => (
@@ -59,12 +56,7 @@ export default async function EventsPage({ params }: PageProps) {
         </section>
         {past.length > 0 ? (
           <section aria-labelledby="past-title">
-            <h2
-              id="past-title"
-              className="type-display text-display-sm text-ink-soft"
-            >
-              {t("past")}
-            </h2>
+            <SectionHeading id="past-title" title={t("past")} size="sm" />
             <ul className="divide-ink/12 border-ink/12 mt-6 divide-y border-y">
               {past.map((event) => (
                 <li key={event.id}>
@@ -74,7 +66,7 @@ export default async function EventsPage({ params }: PageProps) {
             </ul>
           </section>
         ) : null}
-      </div>
+      </Container>
     </>
   );
 }

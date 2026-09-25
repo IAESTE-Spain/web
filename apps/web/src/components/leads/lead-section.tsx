@@ -1,6 +1,10 @@
+import { Card } from "@iaeste/ui/components/card";
+
 import type { Committee, Media } from "@/lib/content";
 import { Emblem } from "../brand/logo";
+import { Container } from "../sections/container";
 import { NightBand } from "../sections/night-band";
+import { SectionHeading } from "../sections/section";
 import { LeadForm } from "./lead-form";
 
 /**
@@ -34,28 +38,22 @@ export function LeadSection({
 
   return (
     <NightBand image={image} scrim="left" aria-labelledby={headingId}>
-      <div
+      <Container
         id={id}
-        className="max-w-page px-gutter py-section mx-auto grid scroll-mt-16 items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16"
+        className="py-section grid scroll-mt-16 items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16"
       >
         <div className="lg:sticky lg:top-[calc(var(--header-height)+3rem)]">
-          <Emblem className="mb-8 w-14 sm:w-16" />
-          <h2
-            id={headingId}
-            className="type-display text-display-md text-white"
-          >
-            {title}
-          </h2>
-          <p className="text-lead mt-5 max-w-md text-white/80">{lead}</p>
+          <Emblem className="mb-6 w-12 sm:w-16 lg:mb-8" />
+          <SectionHeading id={headingId} title={title} lead={lead} />
         </div>
-        <div className="bg-card text-ink shadow-lift rounded-xl p-5 sm:p-8 lg:p-10">
+        <Card className="shadow-lift p-5 sm:p-8 lg:p-10">
           <LeadForm
             cities={cities}
             universities={universities}
             initialCity={initialCity}
           />
-        </div>
-      </div>
+        </Card>
+      </Container>
     </NightBand>
   );
 }

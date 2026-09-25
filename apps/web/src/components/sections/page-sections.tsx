@@ -3,20 +3,22 @@ import Image from "next/image";
 import type { ListSection, LogosSection, PageSection } from "@/lib/content";
 import { RichText } from "../content/rich-text";
 import { Photo } from "../media/photo";
+import { Container } from "./container";
+import { SectionHeading } from "./section";
 
 function ListBody({ section }: { section: ListSection }) {
   if (section.style === "steps") {
     return (
       <ol className="flex flex-col gap-7">
         {section.items.map((item, index) => (
-          <li key={item.title} className="grid grid-cols-[3rem_1fr] gap-4">
+          <li key={item.title} className="flex gap-4">
             <span
               aria-hidden
-              className="type-display border-navy text-navy grid size-12 place-items-center rounded-full border-2 text-2xl"
+              className="type-display bg-navy grid size-10 shrink-0 place-items-center rounded-full text-lg text-white"
             >
               {index + 1}
             </span>
-            <div className="pt-2">
+            <div className="pt-1.5">
               <h3 className="text-ink text-lg font-bold">{item.title}</h3>
               {item.description ? (
                 <p className="text-ink-soft mt-1">{item.description}</p>
@@ -122,28 +124,22 @@ function SectionBody({ section }: { section: PageSection }) {
 export function PageSections({ sections }: { sections: PageSection[] }) {
   if (sections.length === 0) return null;
   return (
-    <div className="max-w-page px-gutter py-section mx-auto">
+    <Container className="py-section">
       <div className="divide-ink/12 border-ink/12 divide-y border-y">
         {sections.map((section) =>
           section.heading ? (
             <section
               key={section.id}
               aria-labelledby={`section-${section.id}`}
-              className="grid gap-6 py-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 md:py-16"
+              className="grid gap-6 py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 md:py-16"
             >
-              <div className="md:sticky md:top-[calc(var(--header-height)+2rem)] md:self-start">
-                <h2
-                  id={`section-${section.id}`}
-                  className="type-display text-display-sm text-navy"
-                >
-                  {section.heading}
-                </h2>
-                {section.intro ? (
-                  <p className="text-ink-soft mt-4 max-w-md text-lg">
-                    {section.intro}
-                  </p>
-                ) : null}
-              </div>
+              <SectionHeading
+                id={`section-${section.id}`}
+                title={section.heading}
+                lead={section.intro}
+                size="sm"
+                className="md:sticky md:top-[calc(var(--header-height)+2rem)] md:max-w-md md:self-start"
+              />
               <div className="flex flex-col gap-8">
                 <SectionBody section={section} />
               </div>
@@ -151,13 +147,13 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
           ) : (
             <div
               key={section.id}
-              className="mx-auto flex max-w-prose flex-col gap-8 py-12 md:py-16"
+              className="mx-auto flex max-w-prose flex-col gap-8 py-10 md:py-16"
             >
               <SectionBody section={section} />
             </div>
           ),
         )}
       </div>
-    </div>
+    </Container>
   );
 }

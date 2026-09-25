@@ -124,7 +124,6 @@ export function mapHome(wire: WireHome, ctx: MapContext): HomePage {
     about: about
       ? {
           ...about,
-          steps: [],
           ...(aboutLabel
             ? { link: { label: aboutLabel, href: "/about" } }
             : {}),
