@@ -59,6 +59,13 @@ To work on one workspace, filter: `pnpm --filter @iaeste/web dev`.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents should also read [AGENTS.md](AGENTS.md).
 
+## Documentation
+
+- [docs/api.md](docs/api.md): the `apps/api` contract used by the web app and the CMS.
+- [docs/deployment.md](docs/deployment.md): images, Coolify resources, DNS and the deploy pipeline.
+- [docs/guia-marketing.md](docs/guia-marketing.md): guide to the CMS panel for the marketing team (Spanish).
+- [docs/launch-checklist.md](docs/launch-checklist.md): what IAESTE Spain must provide and the go-live steps.
+
 ## License
 
 [MIT](LICENSE)
