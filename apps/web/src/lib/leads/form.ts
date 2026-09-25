@@ -1,6 +1,6 @@
 import type { LeadFormInput } from "@iaeste/validators/lead";
 import type { Locale } from "@iaeste/validators/locale";
-import { OTHER_CITY } from "@iaeste/validators/lead";
+import { OTHER_CITY } from "@iaeste/validators/lead-options";
 
 import type { Utm } from "./utm";
 import { normalize } from "../text";
