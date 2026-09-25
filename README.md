@@ -27,13 +27,16 @@ You need Node.js 22 (see `.nvmrc`), pnpm 11 and Docker.
 ```sh
 pnpm install
 cp .env.example .env
-pnpm db:up          # Postgres on localhost:5432 with both databases
-pnpm dev            # web :3000, cms :3001, api :3002
+pnpm db:up                                       # Postgres on localhost:5432 with both databases
+pnpm --filter @iaeste/api db:migrate </dev/null  # API schema
+pnpm --filter @iaeste/cms migrate </dev/null     # CMS schema
+pnpm --filter @iaeste/cms seed                   # CMS administrator and starting content
+pnpm dev                                         # web :3000, cms :3001, api :3002
 ```
 
 If port 5432 is taken, set `POSTGRES_PORT` in `.env` and change the port in `DATABASE_URL` and `CMS_DATABASE_URL` to match.
 
-Open http://localhost:3001/admin to create the first CMS user. In development Payload syncs the CMS schema automatically.
+Sign in at http://localhost:3001/admin with `CMS_SEED_ADMIN_EMAIL` and `CMS_SEED_ADMIN_PASSWORD`. Both databases change only through migrations, so run the two migrate commands again after pulling. [docs/local-development.md](docs/local-development.md) covers the full stack: reading from the CMS, the logged emails, draft preview and production builds.
 
 ## Commands
 
@@ -63,6 +66,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents should also read [AGENTS.m
 
 ## Documentation
 
+- [docs/local-development.md](docs/local-development.md): running the site, the CMS and the API together on one machine.
 - [docs/api.md](docs/api.md): the `apps/api` contract used by the web app and the CMS.
 - [docs/deployment.md](docs/deployment.md): images, Coolify resources, DNS and the deploy pipeline.
 - [docs/guia-marketing.md](docs/guia-marketing.md): guide to the CMS panel for the marketing team (Spanish).
