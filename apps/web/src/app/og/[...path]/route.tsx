@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
 
-import { loadEmblem, loadOgFonts } from "@/lib/og/assets";
+import { loadEmblem, loadOgFonts, loadPhoto } from "@/lib/og/assets";
 import { OgCard } from "@/lib/og/card";
 import { resolvePage } from "@/lib/pages";
 import { matchPath } from "@/lib/routes";
@@ -26,17 +26,19 @@ export async function GET(
   const page = match ? await resolvePage(match) : null;
   if (!page) return new Response("Not found", { status: 404 });
 
-  const [fonts, emblem] = await Promise.all([loadOgFonts(), loadEmblem()]);
+  const [fonts, emblem, photo] = await Promise.all([
+    loadOgFonts(),
+    loadEmblem(),
+    page.image
+      ? loadPhoto(absoluteUrl((page.image.sizes?.wide ?? page.image).url))
+      : undefined,
+  ]);
   const png = new ImageResponse(
     <OgCard
       title={page.title}
       eyebrow={page.eyebrow}
       emblem={emblem}
-      photo={
-        page.image
-          ? absoluteUrl((page.image.sizes?.wide ?? page.image).url)
-          : undefined
-      }
+      photo={photo}
       host={new URL(siteOrigin()).host}
     />,
     { ...OG_IMAGE_SIZE, fonts },
