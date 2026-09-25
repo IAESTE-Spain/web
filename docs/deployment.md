@@ -96,13 +96,16 @@ without any real configuration touching a layer.
 
 ### apps/web
 
-Next.js compiles `NEXT_PUBLIC_API_URL` into the client bundle at build
-time — it is the only value the image needs as a build argument, and
-changing it means building a new image.
+Two values are fixed when the image is built, so changing either means
+building a new image. Next.js compiles `NEXT_PUBLIC_API_URL` into the
+client bundle, and `next.config.ts` turns `CMS_PUBLIC_URL` into the image
+optimiser's allowed remote pattern for CMS uploads (with the placeholder,
+every CMS image on the site fails to load).
 
 | Variable | Build value | Runtime value |
 | --- | --- | --- |
 | `NEXT_PUBLIC_API_URL` | real public API origin | none |
+| `CMS_PUBLIC_URL` | real public CMS origin | the same origin |
 
 Set the rest on the Coolify resource:
 
@@ -110,6 +113,8 @@ Set the rest on the Coolify resource:
 - `CMS_INTERNAL_URL` — internal address of `apps/cms`, e.g. `http://iaeste-cms:3001`
 - `CMS_PUBLIC_URL` — `https://cms.iaeste.es`, for `next/image` media URLs
 - `WEB_REVALIDATE_SECRET`, `CMS_PREVIEW_SECRET` — shared with `apps/cms`
+- `WEB_NOINDEX` — `true` on a provisional or staging deployment: robots.txt
+  disallows everything and every page is sent with `X-Robots-Tag: noindex`
 
 ### apps/cms
 
@@ -252,6 +257,7 @@ Add these repository variables:
 | --- | --- |
 | `DEPLOY_ENABLED` | `true` to build and deploy on every push to `main`; while unset, pushes deploy nothing (manual rollbacks still run) |
 | `NEXT_PUBLIC_API_URL` | public API origin, e.g. `https://api.iaeste.es` |
+| `CMS_PUBLIC_URL` | public CMS origin, e.g. `https://cms.iaeste.es` |
 | `COOLIFY_API_HEALTH_URL` | public API health URL, e.g. `https://api.iaeste.es/health` |
 | `COOLIFY_CMS_HEALTH_URL` | public CMS health URL, e.g. `https://cms.iaeste.es/api/health` |
 | `COOLIFY_WEB_HEALTH_URL` | public web health URL, e.g. `https://iaeste.es/es` |
