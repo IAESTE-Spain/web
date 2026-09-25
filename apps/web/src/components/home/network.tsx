@@ -5,12 +5,17 @@ import type { Locale } from "@iaeste/validators/locale";
 import { Button } from "@iaeste/ui/components/button";
 
 import type { Committee, HomePage } from "@/lib/content";
+import { Link } from "@/i18n/navigation";
 import { SmartLink } from "../content/smart-link";
 import { Actions } from "../sections/actions";
 import { Section, SectionHeading } from "../sections/section";
 import { NetworkMap } from "./network-map";
 
-/** The committees on the map. On a phone the map comes before the button. */
+/**
+ * The committees on the map, with the same committees as a list of links
+ * under the heading: the map shows where, the list is what you tap. On a
+ * phone the order is heading, map, list, button.
+ */
 export async function Network({
   network,
   committees,
@@ -25,9 +30,12 @@ export async function Network({
     label: t("networkCta"),
     href: "/get-involved",
   };
+  const sorted = [...committees].sort((a, b) =>
+    a.city.localeCompare(b.city, locale),
+  );
 
   return (
-    <Section aria-labelledby="network-title" className="overflow-hidden">
+    <Section aria-labelledby="network-title" className="overflow-clip">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-8">
         <SectionHeading
           id="network-title"
@@ -38,22 +46,35 @@ export async function Network({
         <NetworkMap
           committees={committees}
           label={t("networkMapLabel")}
-          legend={{
-            committee: t("legendCommittee"),
-            city: t("legendCity"),
-            canaries: t("legendCanaries"),
-            credit: t("mapCredit"),
-          }}
+          legend={{ canaries: t("legendCanaries"), credit: t("mapCredit") }}
           className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:-mr-8 lg:self-center"
         />
-        <Actions className="lg:col-start-1 lg:row-start-2 lg:self-start">
-          <Button asChild size="lg">
-            <SmartLink href={cta.href}>
-              {cta.label}
-              <ArrowRightIcon />
-            </SmartLink>
-          </Button>
-        </Actions>
+        <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
+          <p className="text-ink-soft text-sm font-semibold">
+            {t("committeeCount", { count: committees.length })}
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {sorted.map((committee) => (
+              <li key={committee.id}>
+                <Button asChild variant="outline" size="sm">
+                  <Link
+                    href={{ pathname: "/committees", hash: committee.slug }}
+                  >
+                    {committee.city}
+                  </Link>
+                </Button>
+              </li>
+            ))}
+          </ul>
+          <Actions className="mt-8">
+            <Button asChild size="lg">
+              <SmartLink href={cta.href}>
+                {cta.label}
+                <ArrowRightIcon />
+              </SmartLink>
+            </Button>
+          </Actions>
+        </div>
       </div>
     </Section>
   );

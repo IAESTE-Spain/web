@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ArrowRightIcon } from "lucide-react";
 
 import { Button } from "@iaeste/ui/components/button";
@@ -18,11 +19,21 @@ const rise = (index: number) =>
  * already in the header. From `lg` it grows to most of the viewport and the
  * lockup joins on the right.
  */
-export function HomeHero({ hero }: { hero: HomePage["hero"] }) {
+export function HomeHero({
+  hero,
+  notice,
+}: {
+  hero: HomePage["hero"];
+  /**
+   * Something short and dated, such as the next event. It renders its own
+   * spacing, so nothing is left behind when there is nothing to say.
+   */
+  notice?: ReactNode;
+}) {
   return (
     <NightBand image={hero.image} priority as="header" scrim="bottom">
       <Container className="flex flex-col pt-[calc(var(--header-height)+2.5rem)] pb-12 lg:min-h-[min(88svh,50rem)] lg:pb-16">
-        <div className="grid flex-1 items-end gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
+        <div className="grid flex-1 grid-cols-[minmax(0,1fr)] items-end gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
           <div>
             {hero.eyebrow ? (
               <p className="rise text-sky mb-4 text-sm font-semibold">
@@ -62,6 +73,7 @@ export function HomeHero({ hero }: { hero: HomePage["hero"] }) {
                 ) : null}
               </Actions>
             ) : null}
+            {notice}
           </div>
           <Lockup
             priority

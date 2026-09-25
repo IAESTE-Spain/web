@@ -82,8 +82,6 @@ export default async function CommitteesPage({
               committees={committees}
               label={t("Home.networkMapLabel")}
               legend={{
-                committee: t("Home.legendCommittee"),
-                city: t("Home.legendCity"),
                 canaries: t("Home.legendCanaries"),
                 credit: t("Home.mapCredit"),
               }}

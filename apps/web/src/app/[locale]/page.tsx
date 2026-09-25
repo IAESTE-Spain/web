@@ -52,14 +52,22 @@ export default async function HomePage({ params }: HomeProps) {
 
   return (
     <>
-      <HomeHero hero={home.hero} />
+      <HomeHero
+        hero={home.hero}
+        notice={
+          <NextEvent
+            event={events[0]}
+            locale={locale}
+            className="rise mt-8 [--rise-index:4] lg:mt-10"
+          />
+        }
+      />
       <FactList
         variant="strip"
         facts={home.facts}
         locale={locale}
         title={t("factsLabel")}
       />
-      <NextEvent event={events[0]} locale={locale} />
       {home.about ? <Exchange exchange={home.about} locale={locale} /> : null}
       <Audiences
         audiences={home.audiences}

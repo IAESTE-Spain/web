@@ -94,9 +94,8 @@
         "body": "A place abroad goes to your committee. When you land, IAESTE in the host country meets you."
       }
     },
-    "legendCommittee": "Local committee",
-    "legendCity": "Other university cities",
-    "networkMapLabel": "Map of Spain showing IAESTE local committees and other university cities",
+    "committeeCount": "{count, plural, one {# local committee} other {# local committees}}",
+    "networkMapLabel": "Map of Spain with the IAESTE local committees",
     "experiencesRail": "Experiences, scroll sideways",
     "networkCta": "Join or start a committee",
     "legendCanaries": "Canary Islands",

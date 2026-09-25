@@ -94,9 +94,8 @@
         "body": "Una plaza en el extranjero queda para tu comité. Al llegar, te recibe IAESTE del país de destino."
       }
     },
-    "legendCommittee": "Comité local",
-    "legendCity": "Otras ciudades universitarias",
-    "networkMapLabel": "Mapa de España con los comités locales de IAESTE y otras ciudades universitarias",
+    "committeeCount": "{count, plural, one {# comité local} other {# comités locales}}",
+    "networkMapLabel": "Mapa de España con los comités locales de IAESTE",
     "experiencesRail": "Experiencias, desplázate en horizontal",
     "networkCta": "Únete o funda un comité",
     "legendCanaries": "Islas Canarias",
