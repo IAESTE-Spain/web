@@ -31,6 +31,12 @@ export const env = createEnv({
      * `NEXT_PUBLIC_API_URL` when unset.
      */
     API_INTERNAL_URL: z.url().optional(),
+    /**
+     * `true` keeps search engines out: robots.txt disallows everything and
+     * every page carries `X-Robots-Tag: noindex`. For provisional or staging
+     * deployments that must not compete with the canonical site.
+     */
+    WEB_NOINDEX: z.stringbool().default(false),
   },
   client: {
     /** Public API origin the browser posts forms to. */

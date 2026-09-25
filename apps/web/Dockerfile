@@ -50,12 +50,16 @@ WORKDIR /app
 # build needs a complete, schema-valid set of values or it fails before it
 # gets anywhere near a real environment. `.env.example` is the same
 # non-secret placeholder set CI builds with (see .github/workflows/ci.yml).
-# Only NEXT_PUBLIC_API_URL needs a real value at build time: Next.js inlines
-# it into the client bundle, so changing it means a new image. Never pass
-# real secrets as build args; they end up readable in the image's history.
+# Two values need a real value at build time, so changing either means a new
+# image: NEXT_PUBLIC_API_URL, which Next.js inlines into the client bundle,
+# and CMS_PUBLIC_URL, which next.config.ts turns into the image optimiser's
+# allowed remote pattern for CMS uploads. Never pass real secrets as build
+# args; they end up readable in the image's history.
 ARG NEXT_PUBLIC_API_URL=http://localhost:3002
+ARG CMS_PUBLIC_URL=http://localhost:3001
 COPY --from=pruner /app/.env.example ./.env
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL \
+    CMS_PUBLIC_URL=$CMS_PUBLIC_URL \
     TURBO_TELEMETRY_DISABLED=1 \
     NEXT_TELEMETRY_DISABLED=1
 
