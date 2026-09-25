@@ -3,10 +3,16 @@ import { z } from "zod";
 
 import { env } from "@iaeste/env/web";
 
+import { revalidationProfile } from "@/lib/revalidation";
 import { bearerToken, secretMatches } from "@/lib/secret";
 
 const bodySchema = z.object({
   tags: z.array(z.string().min(1).max(256)).min(1).max(100),
+  source: z
+    .object({
+      operation: z.string().optional(),
+    })
+    .optional(),
 });
 
 /**
@@ -18,9 +24,9 @@ const bodySchema = z.object({
  *
  *     { "tags": ["posts", "posts:42", "posts:es:hola-mundo"], "source": { … } }
  *
- * Every tag is marked stale with the `max` profile: the next visitor gets the
- * cached page while it regenerates. Tag names are defined in
- * `@/lib/content/tags`.
+ * Tags are marked stale with the `max` profile, so the next visitor gets the
+ * cached page while it regenerates, except for unpublish and delete, which
+ * expire immediately. Tag names are defined in `@/lib/content/tags`.
  */
 export async function POST(request: Request) {
   const token = bearerToken(request.headers.get("authorization"));
@@ -44,7 +50,8 @@ export async function POST(request: Request) {
   }
 
   const tags = [...new Set(parsed.data.tags)];
-  for (const tag of tags) revalidateTag(tag, "max");
+  const profile = revalidationProfile(parsed.data.source?.operation);
+  for (const tag of tags) revalidateTag(tag, profile);
 
   return Response.json({ revalidated: tags, now: Date.now() });
 }

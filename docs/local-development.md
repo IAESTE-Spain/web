@@ -36,7 +36,7 @@ The seed creates the administrator from `CMS_SEED_ADMIN_EMAIL` and `CMS_SEED_ADM
 
 `CONTENT_SOURCE` picks where the site reads content. Unset, development uses `fixtures` (sample content built into the site, no CMS needed) and production uses `cms`. To work against the CMS, set `CONTENT_SOURCE=cms` in `.env`.
 
-With `cms`, publishing in the admin calls the site's `/api/revalidate`. Tags are marked stale, so the first request after a change can still show the old version while the page regenerates; the next one shows the new one. Nothing needs a restart.
+With `cms`, publishing in the admin calls the site's `/api/revalidate`. Unpublished and deleted content disappears on the next request. Other changes are marked stale, so the first request after an edit can still show the old version while the page regenerates; the next one shows the new one. Nothing needs a restart.
 
 ## Email
 
