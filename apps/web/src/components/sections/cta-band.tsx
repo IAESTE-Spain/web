@@ -9,8 +9,7 @@ import { NightBand } from "./night-band";
 
 /**
  * The closing call to action: a night photo band with the white emblem. The
- * lead form will sit in the right-hand column (`#info`) in a later release.
- * The lead sentence and the buttons are optional.
+ * lead sentence and the buttons are optional.
  */
 export function CtaBand({
   id,
