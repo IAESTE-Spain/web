@@ -18,7 +18,7 @@ import type { FilterValues } from "../filters";
 import type { ContentErrors } from "./validation";
 import { FilterFields } from "../components/FilterFields";
 import { Notice } from "../components/Notice";
-import { localeLabels, people } from "../labels";
+import { confirmedPeople, localeLabels } from "../labels";
 import { paths } from "../paths";
 import { deleteDraftAction, saveDraftAction } from "./actions";
 import { SendPanel } from "./SendPanel";
@@ -190,8 +190,7 @@ export function BroadcastEditor({ initial, userEmail }: BroadcastEditorProps) {
                 "Contando…"
               ) : (
                 <>
-                  Llegará a <strong>{people(audience.count)}</strong>{" "}
-                  confirmadas
+                  Llegará a <strong>{confirmedPeople(audience.count)}</strong>
                   {audience.status === "loading" ? " (actualizando…)" : ""}.
                 </>
               )}

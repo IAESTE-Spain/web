@@ -102,3 +102,8 @@ export const formatNumber = (value: number): string => number.format(value);
 export function people(count: number): string {
   return `${formatNumber(count)} ${count === 1 ? "persona" : "personas"}`;
 }
+
+/** "1 persona confirmada", "12 personas confirmadas". */
+export function confirmedPeople(count: number): string {
+  return `${people(count)} ${count === 1 ? "confirmada" : "confirmadas"}`;
+}
