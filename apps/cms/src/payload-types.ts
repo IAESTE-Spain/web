@@ -310,7 +310,7 @@ export interface Tag {
   deletedAt?: string | null;
 }
 /**
- * Prácticas contadas en primera persona por quien las ha hecho. Solo historias reales y con permiso.
+ * Prácticas y voluntariado contados en primera persona por quien los ha vivido. Solo historias reales y con permiso.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "experiences".
@@ -339,7 +339,11 @@ export interface Experience {
    * Nombre y, si quiere, inicial del apellido.
    */
   studentName: string;
-  degree: string;
+  degree?: string | null;
+  /**
+   * Lo que hizo, en pocas palabras. Se muestra bajo el nombre; si está vacío se muestran los estudios.
+   */
+  role?: string | null;
   homeUniversity?: string | null;
   committee?: (number | null) | Committee;
   country:
@@ -1100,6 +1104,7 @@ export interface ExperiencesSelect<T extends boolean = true> {
   consent?: T;
   studentName?: T;
   degree?: T;
+  role?: T;
   homeUniversity?: T;
   committee?: T;
   country?: T;

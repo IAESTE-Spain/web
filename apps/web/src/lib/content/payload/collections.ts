@@ -124,6 +124,7 @@ export function mapExperience(
     city: str(wire.city),
     hostOrganisation: str(wire.hostCompany),
     degree: str(wire.degree),
+    role: str(wire.role),
     homeUniversity: str(wire.homeUniversity),
     committeeSlug: isPopulated(wire.committee)
       ? str(wire.committee.slug)

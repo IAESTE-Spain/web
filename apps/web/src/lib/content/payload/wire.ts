@@ -269,6 +269,7 @@ export interface WireExperience extends WireDocument {
   featured?: Maybe<boolean>;
   studentName?: Maybe<string>;
   degree?: Maybe<string>;
+  role?: Maybe<string>;
   homeUniversity?: Maybe<string>;
   committee?: Maybe<Relation<WireCommittee>>;
   country?: Maybe<string>;

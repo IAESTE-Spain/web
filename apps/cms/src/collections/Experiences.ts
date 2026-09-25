@@ -46,7 +46,7 @@ export const Experiences: CollectionConfig = {
     useAsTitle: "title",
     defaultColumns: ["title", "studentName", "country", "_status", "featured"],
     description:
-      "Prácticas contadas en primera persona por quien las ha hecho. Solo historias reales y con permiso.",
+      "Prácticas y voluntariado contados en primera persona por quien los ha vivido. Solo historias reales y con permiso.",
     ...collectionPreview("experiences"),
   },
   defaultSort: "-publishedAt",
@@ -82,7 +82,7 @@ export const Experiences: CollectionConfig = {
     completenessField([
       { path: "title", label: "título" },
       { path: "quote", label: "cita" },
-      { path: "degree", label: "estudios" },
+      { path: "role", label: "papel en IAESTE" },
       { path: "body", label: "texto" },
     ]),
     {
@@ -109,10 +109,20 @@ export const Experiences: CollectionConfig = {
                   type: "text",
                   label: "Estudios",
                   localized: true,
-                  required: true,
                   admin: { width: "50%", placeholder: "Ingeniería Química" },
                 },
               ],
+            },
+            {
+              name: "role",
+              type: "text",
+              label: "Papel en IAESTE",
+              localized: true,
+              admin: {
+                placeholder: "Prácticas de seis meses en Múnich",
+                description:
+                  "Lo que hizo, en pocas palabras. Se muestra bajo el nombre; si está vacío se muestran los estudios.",
+              },
             },
             {
               type: "row",

@@ -7,13 +7,18 @@ embedded metadata (stripped on export); this file is the record instead.
 
 Downloaded from the previous iaeste.es site, resized to at most 600px on the
 long side, re-encoded as JPEG and stripped of EXIF data. These are the same
-testimonial photos the previous site published for these three people.
+testimonial photos the previous site published next to each person's text on
+its `experiencias` page. The page printed no names for four of them; the
+first names the site uses come from these file names.
 
-| File                               | Source                                                                                       |
-| ---------------------------------- | -------------------------------------------------------------------------------------------- |
-| `experience-irene.jpg`             | https://iaeste.es/wp-content/uploads/2024/12/Irene.jpg (via `experiencias` page)             |
-| `experience-blanca.jpg`            | https://iaeste.es/wp-content/uploads/2024/12/Blanca-933x1024.jpg (via `experiencias`)        |
-| `experience-valencia-delegate.jpg` | https://iaeste.es/wp-content/uploads/2024/12/Xosep-edited-1024x1024.png (via `experiencias`) |
+| File                     | Source                                                                     |
+| ------------------------ | -------------------------------------------------------------------------- |
+| `experience-irene.jpg`   | https://iaeste.es/wp-content/uploads/2024/12/Irene.jpg                     |
+| `experience-poyatos.jpg` | https://iaeste.es/wp-content/uploads/2024/12/Poyatos-edited-2.jpg          |
+| `experience-javi.jpg`    | https://iaeste.es/wp-content/uploads/2024/12/Javi_2.0-edited-1024x1024.jpg |
+| `experience-naty.jpg`    | https://iaeste.es/wp-content/uploads/2024/12/Naty-edited-640x1024.jpg      |
+| `experience-blanca.jpg`  | https://iaeste.es/wp-content/uploads/2024/12/Blanca-933x1024.jpg           |
+| `experience-xosep.jpg`   | https://iaeste.es/wp-content/uploads/2024/12/Xosep-edited-1024x1024.png    |
 
 Other images referenced in the old site's markup were either decorative
 icons, the IAESTE Spain logo (already available as vector art under
@@ -48,6 +53,5 @@ finished photography. Re-run the script to regenerate all of them.
 
 `apps/cms/src/seed/media.ts` uploads the generated placeholders above as
 `media` documents and attaches them to the seeded pages and example content,
-so a freshly seeded CMS shows images too. The three real photographs are
-uploaded only for the testimonials they came with, which the seed keeps as
-drafts until each person's consent is on file.
+so a freshly seeded CMS shows images too. The six portraits are uploaded
+only for the testimonials they came with.

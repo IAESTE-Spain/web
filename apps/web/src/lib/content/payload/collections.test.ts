@@ -74,6 +74,11 @@ describe("mapExperience", () => {
     assert.equal(spanish.committeeSlug, "valencia");
     assert.equal(spanish.excerpt, "Increíble");
     assert.equal(spanish.role, undefined);
+    assert.equal(
+      mapExperience({ ...wire, role: "Prácticas en Berlín" }, undefined, es)
+        .role,
+      "Prácticas en Berlín",
+    );
     assert.equal(mapExperience(wire, undefined, en).country, "Germany");
   });
 
