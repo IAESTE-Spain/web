@@ -1,8 +1,6 @@
 import path from "node:path";
 import type { CollectionConfig } from "payload";
 
-import { env } from "@iaeste/env/cms";
-
 import {
   committeeBaseFilter,
   committeeScopedCreate,
@@ -19,7 +17,8 @@ import {
 const webp = (quality: number) =>
   ({ format: "webp", options: { quality } }) as const;
 
-export const Media: CollectionConfig = {
+/** Images for the whole site, stored under `staticDir`. */
+export const createMedia = (staticDir: string): CollectionConfig => ({
   slug: "media",
   labels: { singular: "Imagen", plural: "Imágenes" },
   trash: true,
@@ -41,7 +40,7 @@ export const Media: CollectionConfig = {
   },
   upload: {
     // A persistent volume in production, backed up with the database.
-    staticDir: path.resolve(env.CMS_MEDIA_DIR),
+    staticDir: path.resolve(staticDir),
     mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/avif"],
     pasteURL: false,
     focalPoint: true,
@@ -105,4 +104,4 @@ export const Media: CollectionConfig = {
       description: "Déjalo vacío si es de la oficina nacional.",
     }),
   ],
-};
+});

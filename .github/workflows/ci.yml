@@ -37,8 +37,9 @@ jobs:
   verify:
     name: Lint, types, tests, build
     runs-on: ubuntu-latest
-    # The API's repository tests run against a real Postgres when
-    # TEST_DATABASE_URL is set. Everything else runs without a database.
+    # The API's repository tests (TEST_DATABASE_URL) and the CMS's access
+    # tests (CMS_TEST_DATABASE_URL) run against this Postgres, each in its
+    # own database. Everything else runs without one.
     services:
       postgres:
         image: postgres:18-alpine
@@ -77,9 +78,13 @@ jobs:
             turbo-${{ runner.os }}-
 
       # The example values are complete and non-secret, which is all the
-      # builds need. Only the API tests talk to a database (the service above).
+      # builds need. Only the tests talk to a database (the service above).
       - name: Create .env
         run: cp .env.example .env
+
+      # The service creates the API's test database; the CMS needs its own.
+      - name: Create the CMS test database
+        run: docker exec ${{ job.services.postgres.id }} createdb -U iaeste iaeste_cms_test
 
       # Pull requests check only what the change can affect. Pushes to main
       # check everything, so main is always verified as a whole.
@@ -99,6 +104,7 @@ jobs:
         env:
           TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha }}
           TEST_DATABASE_URL: postgres://iaeste:iaeste@localhost:5432/iaeste_app_test
+          CMS_TEST_DATABASE_URL: postgres://iaeste:iaeste@localhost:5432/iaeste_cms_test
 
       # Payload's types and admin import map are generated from the config and
       # committed. A diff here means someone changed the config without

@@ -40,6 +40,12 @@ export const env = createEnv({
     CMS_SEED_ADMIN_EMAIL: z.email().optional(),
     /** Password for the seeded administrator. Development only. */
     CMS_SEED_ADMIN_PASSWORD: z.string().min(12).optional(),
+    /**
+     * A throwaway database for the access integration tests, which skip
+     * without it. Every run drops and recreates its tables, so never point it
+     * at real data.
+     */
+    CMS_TEST_DATABASE_URL: z.url().optional(),
   },
   experimental__runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,

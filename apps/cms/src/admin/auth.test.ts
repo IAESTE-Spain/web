@@ -2,7 +2,11 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { authorize, canDeleteLeads } from "./auth";
-import { administrator, editor } from "./test-support/fake-api";
+import {
+  administrator,
+  committeeEditor,
+  editor,
+} from "./test-support/fake-api";
 
 describe("authorize", () => {
   it("rejects a missing session", () => {
@@ -14,6 +18,12 @@ describe("authorize", () => {
   it("lets editors and administrators read", () => {
     assert.equal(authorize(editor, "staff").ok, true);
     assert.equal(authorize(administrator, "staff").ok, true);
+  });
+
+  it("keeps leads and broadcasts from committee editors", () => {
+    const result = authorize(committeeEditor, "staff");
+    assert.equal(!result.ok && result.error.code, "forbidden");
+    assert.equal(canDeleteLeads(committeeEditor), false);
   });
 
   it("keeps administrator actions from editors", () => {

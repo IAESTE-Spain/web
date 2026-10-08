@@ -1,0 +1,34 @@
+import { after, before, describe } from "node:test";
+
+import { env } from "@iaeste/env/cms";
+
+import { TestCms } from "./cms";
+import { editorialCases } from "./editorial";
+import { mediaCases } from "./media";
+import { settingsCases } from "./settings";
+
+/**
+ * Committee scoping through Payload's Local API with access control on, as
+ * the admin panel and the REST API apply it, against Postgres. Runs when
+ * `CMS_TEST_DATABASE_URL` is set (CI sets it).
+ */
+const databaseUrl = env.CMS_TEST_DATABASE_URL;
+
+describe(
+  "committee scoping (postgres)",
+  { skip: databaseUrl ? false : "CMS_TEST_DATABASE_URL is not set" },
+  () => {
+    const cms = new TestCms();
+
+    before(async () => {
+      if (databaseUrl) await cms.start(databaseUrl);
+    });
+    after(() => cms.stop());
+
+    editorialCases(cms);
+    describe("media", () => {
+      mediaCases(cms);
+    });
+    settingsCases(cms);
+  },
+);
