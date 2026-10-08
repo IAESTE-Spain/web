@@ -1,3 +1,5 @@
+import { isLocale } from "./locale";
+
 /**
  * Which site a request is for. The national site lives on the root host
  * (`iaeste.es`, also `www.`); each local committee with a site of its own
@@ -44,7 +46,10 @@ export function siteKeyFromHost(
   if (!name.endsWith(`.${root}`)) return NATIONAL_SITE;
 
   const label = name.slice(0, -(root.length + 1));
-  if (label === "www" || label === NATIONAL_SITE) return NATIONAL_SITE;
+  // A site segment named like a locale would be read as the locale.
+  if (label === "www" || label === NATIONAL_SITE || isLocale(label)) {
+    return NATIONAL_SITE;
+  }
   return COMMITTEE_LABEL.test(label) ? label : NATIONAL_SITE;
 }
 

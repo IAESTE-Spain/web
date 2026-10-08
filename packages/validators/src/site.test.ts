@@ -33,6 +33,8 @@ describe("siteKeyFromHost", () => {
       "a.b.iaeste.es",
       "-bad.iaeste.es",
       "national.iaeste.es",
+      "es.iaeste.es",
+      "en.iaeste.es",
     ]) {
       assert.equal(siteKeyFromHost(host, national), NATIONAL_SITE, `${host}`);
     }
