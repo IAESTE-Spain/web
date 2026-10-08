@@ -1,7 +1,9 @@
-import type { CollectionConfig, GlobalConfig } from "payload";
+import type { CollectionConfig, GlobalConfig, PayloadRequest } from "payload";
 
 import { env } from "@iaeste/env/cms";
 
+import type { CommitteeSiteState } from "./preview-origin";
+import { committeeIdOf, previewOrigin } from "./preview-origin";
 import { createPreviewSearchParams } from "./preview-token";
 
 type Locale = string | { code: string } | undefined;
@@ -11,8 +13,8 @@ function localeCode(locale: Locale): string {
   return typeof locale === "string" ? locale : locale.code;
 }
 
-function previewUrl(search: URLSearchParams): string {
-  const url = new URL("/api/preview", env.WEB_PUBLIC_URL);
+function previewUrl(origin: string, search: URLSearchParams): string {
+  const url = new URL("/api/preview", origin);
   url.search = search.toString();
   return url.toString();
 }
@@ -21,14 +23,49 @@ function slugOf(doc: Record<string, unknown>): string | undefined {
   return typeof doc.slug === "string" ? doc.slug : undefined;
 }
 
-export function collectionPreviewUrl(
+/**
+ * The site of the document's committee, as last saved, so a site the
+ * national office has just switched on previews on its own host before it is
+ * published. Null for national documents and committees without a site.
+ */
+async function committeeSiteOf(
+  req: PayloadRequest,
+  doc: Record<string, unknown>,
+): Promise<CommitteeSiteState | null> {
+  const committee = committeeIdOf(doc);
+  if (committee === null) return null;
+
+  const { docs } = await req.payload.find({
+    collection: "committee-sites",
+    where: { committee: { equals: committee } },
+    select: { committee: true, enabled: true },
+    depth: 1,
+    limit: 1,
+    pagination: false,
+    draft: true,
+    overrideAccess: true,
+    req,
+  });
+  const site = docs[0];
+  const owner = site?.committee;
+  if (!site || !owner || typeof owner !== "object") return null;
+  return { slug: owner.slug, enabled: site.enabled === true };
+}
+
+export async function collectionPreviewUrl(
   collection: string,
   doc: Record<string, unknown>,
   locale: Locale,
-): string | null {
+  req: PayloadRequest,
+): Promise<string | null> {
   const id = doc.id;
   if (typeof id !== "string" && typeof id !== "number") return null;
+  const origin = previewOrigin(
+    await committeeSiteOf(req, doc),
+    env.WEB_PUBLIC_URL,
+  );
   return previewUrl(
+    origin,
     createPreviewSearchParams(env.CMS_PREVIEW_SECRET, {
       collection,
       id,
@@ -40,6 +77,7 @@ export function collectionPreviewUrl(
 
 export function globalPreviewUrl(global: string, locale: Locale): string {
   return previewUrl(
+    env.WEB_PUBLIC_URL,
     createPreviewSearchParams(env.CMS_PREVIEW_SECRET, {
       global,
       locale: localeCode(locale),
@@ -49,15 +87,18 @@ export function globalPreviewUrl(global: string, locale: Locale): string {
 
 /**
  * The "Vista previa" button and the side-by-side live preview for a
- * collection. Both open the signed link on the public site.
+ * collection. Both open the signed link on the public site, on the host of
+ * the committee the document belongs to when that committee has a site.
  */
 export function collectionPreview(
   slug: string,
 ): Pick<NonNullable<CollectionConfig["admin"]>, "preview" | "livePreview"> {
   return {
-    preview: (doc, { locale }) => collectionPreviewUrl(slug, doc, locale),
+    preview: (doc, { locale, req }) =>
+      collectionPreviewUrl(slug, doc, locale, req),
     livePreview: {
-      url: ({ data, locale }) => collectionPreviewUrl(slug, data, locale),
+      url: ({ data, locale, req }) =>
+        collectionPreviewUrl(slug, data, locale, req),
     },
   };
 }

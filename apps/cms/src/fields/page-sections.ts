@@ -1,5 +1,6 @@
 import type { ArrayField, Field, GroupField } from "payload";
 
+import { richTextEditor } from "../lib/lexical";
 import { linkField } from "./link";
 
 /**
@@ -103,6 +104,44 @@ export function sectionField({
         localized: true,
       },
       ...fields,
+    ],
+  };
+}
+
+interface TextSectionOptions {
+  name: string;
+  label: string;
+}
+
+/** A section of running text with a heading and an optional image. */
+export function textSectionField({
+  name,
+  label,
+}: TextSectionOptions): GroupField {
+  return {
+    name,
+    type: "group",
+    label,
+    fields: [
+      {
+        name: "heading",
+        type: "text",
+        label: "Título de la sección",
+        localized: true,
+      },
+      {
+        name: "body",
+        type: "richText",
+        label: "Texto",
+        localized: true,
+        editor: richTextEditor,
+      },
+      {
+        name: "image",
+        type: "upload",
+        relationTo: "media",
+        label: "Imagen",
+      },
     ],
   };
 }

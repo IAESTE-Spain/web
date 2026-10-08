@@ -1,4 +1,4 @@
-import type { Field, GlobalConfig } from "payload";
+import type { GlobalConfig, Tab } from "payload";
 
 import type { TrackedField } from "../lib/completeness";
 import { hiddenFromCommitteeEditors } from "../access/committee";
@@ -6,8 +6,7 @@ import {
   editorsAndAdministrators,
   publishedGlobalOrEditors,
 } from "../access/roles";
-import { completenessField } from "../fields/completeness";
-import { seoField } from "../fields/seo";
+import { pageFields } from "../fields/page";
 import { revalidateGlobalChange } from "../hooks/revalidate";
 import { globalPreview } from "../lib/preview";
 
@@ -16,7 +15,7 @@ interface PageGlobalOptions {
   label: string;
   description: string;
   /** Tabs of slots, in page order. */
-  tabs: { label: string; fields: Field[] }[];
+  tabs: Tab[];
   /** Localised texts shown in the per-language completeness panel. */
   tracked: TrackedField[];
 }
@@ -52,12 +51,6 @@ export function pageGlobal({
       drafts: { autosave: { interval: 2000 } },
     },
     hooks: { afterChange: [revalidateGlobalChange] },
-    fields: [
-      completenessField(tracked),
-      {
-        type: "tabs",
-        tabs: [...tabs, { label: "SEO", fields: [seoField()] }],
-      },
-    ],
+    fields: pageFields({ tabs, tracked }),
   };
 }

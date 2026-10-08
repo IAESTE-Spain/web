@@ -30,6 +30,8 @@ export interface Fixtures {
   users: Record<Actor, SessionUser>;
   media: Record<Owner, number>;
   docs: Record<ScopedSlug, Record<Owner, OwnedDocs>>;
+  /** Each committee's site: A's is an unpublished draft, B's is live. */
+  sites: { a: number; b: number };
   tag: number;
 }
 
@@ -112,7 +114,7 @@ export async function createDocument(
   }
 }
 
-async function createCommittee(
+export async function createCommittee(
   payload: Payload,
   city: string,
   options: RequestOptions,
@@ -159,10 +161,45 @@ async function createUser(
   return { ...user, collection: "users" };
 }
 
+/** The headings a site needs before it can be published. */
+export const siteHeadings = {
+  home: { hero: { heading: "Inicio" } },
+  about: { hero: { heading: "Quiénes somos" } },
+  join: { hero: { heading: "Únete" } },
+};
+
+interface NewSite {
+  /** Saved as a draft, never published. */
+  draft?: boolean;
+  enabled?: boolean;
+}
+
+/** Creates the committee's site, published unless `draft`, off unless `enabled`. */
+export async function createSite(
+  payload: Payload,
+  committee: number,
+  { draft = false, enabled = false }: NewSite,
+  options: RequestOptions,
+): Promise<number> {
+  const site = await payload.create({
+    collection: "committee-sites",
+    draft,
+    data: {
+      ...siteHeadings,
+      committee,
+      enabled,
+      _status: draft ? "draft" : "published",
+    },
+    depth: 0,
+    ...options,
+  });
+  return site.id;
+}
+
 /**
  * Two committees, a user for every role, and for each owner an image, a team
  * member and, in each editorial collection, a published document and a
- * draft.
+ * draft, and a site for each committee.
  */
 export async function seedFixtures(
   payload: Payload,
@@ -246,5 +283,10 @@ export async function seedFixtures(
     ...options,
   });
 
-  return { committees, users, media, docs, tag: tag.id };
+  const sites = {
+    a: await createSite(payload, committees.a, { draft: true }, options),
+    b: await createSite(payload, committees.b, { enabled: true }, options),
+  };
+
+  return { committees, users, media, docs, sites, tag: tag.id };
 }

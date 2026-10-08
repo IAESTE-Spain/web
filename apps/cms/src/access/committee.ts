@@ -84,6 +84,23 @@ export const ownCommitteeDocument: Access = ({ req }) => {
   return committee === null ? false : { id: { equals: committee } };
 };
 
+/**
+ * Committee sites: national editors read every one, the public only those
+ * published, switched on and not in the trash. Pass to `committeeScopedRead`
+ * so committee editors read their own.
+ */
+export const liveCommitteeSitesOrEditors: Access = ({ req }) => {
+  if (isEditor(req.user)) return true;
+  const live: Where = {
+    and: [
+      { _status: { equals: "published" } },
+      { enabled: { equals: true } },
+      { deletedAt: { exists: false } },
+    ],
+  };
+  return live;
+};
+
 /** Hides admin entries committee editors cannot use. */
 export const hiddenFromCommitteeEditors = ({
   user,

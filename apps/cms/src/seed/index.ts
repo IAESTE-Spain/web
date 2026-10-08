@@ -7,7 +7,8 @@
  * (`data/committees.md`), the page copy, the questions, the blog posts, the
  * volunteer testimonials, the site settings, and the old legal texts as a
  * draft awaiting legal review. Events and the team have no real content
- * yet and get one entry titled «Ejemplo» each.
+ * yet and get one entry titled «Ejemplo» each. Lleida gets a committee site
+ * and an editor account, `lleida@example.com`, with the same password.
  */
 import config from "@payload-config";
 import { createLocalReq, getPayload } from "payload";
@@ -15,6 +16,7 @@ import { createLocalReq, getPayload } from "payload";
 import { env } from "@iaeste/env/cms";
 
 import { seedExamples } from "./collections";
+import { seedCommitteeEditors, seedCommitteeSites } from "./committee-sites";
 import { seedCommittees } from "./committees";
 import { seedExperiences, seedFaq } from "./content";
 import { seedGlobals } from "./globals";
@@ -60,6 +62,8 @@ await seedCommittees(payload, req);
 await seedFaq(payload, req);
 await seedExperiences(payload, req);
 await seedExamples(payload, req);
+await seedCommitteeSites(payload, req);
+if (password) await seedCommitteeEditors(payload, req, password);
 
 payload.logger.info("Seed: terminado");
 process.exit(0);
