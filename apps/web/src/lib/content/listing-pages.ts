@@ -64,6 +64,45 @@ const pages: Record<Locale, Record<ListingPageKey, ListingCopy>> = {
   },
 };
 
+/**
+ * A committee's site lists only that committee's documents, so its leads
+ * name the committee instead of the national network. Indexes a committee
+ * site does not have keep the national copy.
+ */
+const committeePages: Record<
+  Locale,
+  Partial<Record<ListingPageKey, (name: string) => ListingCopy>>
+> = {
+  es: {
+    experiences: (name) => ({
+      title: "Experiencias",
+      lead: `Personas de ${name}, en primera persona.`,
+    }),
+    blog: (name) => ({
+      title: "Blog",
+      lead: `Noticias y artículos de ${name}.`,
+    }),
+    events: (name) => ({
+      title: "Eventos",
+      lead: `Sesiones informativas, encuentros y actividades de ${name}.`,
+    }),
+  },
+  en: {
+    experiences: (name) => ({
+      title: "Experiences",
+      lead: `People from ${name}, in their own words.`,
+    }),
+    blog: (name) => ({
+      title: "Blog",
+      lead: `News and articles from ${name}.`,
+    }),
+    events: (name) => ({
+      title: "Events",
+      lead: `Information sessions, meetups and activities run by ${name}.`,
+    }),
+  },
+};
+
 const LISTING_KEYS = new Set<StaticPageKey>(
   Object.keys(pages.es) as ListingPageKey[],
 );
@@ -72,6 +111,17 @@ export function isListingPage(key: StaticPageKey): key is ListingPageKey {
   return LISTING_KEYS.has(key);
 }
 
-export function listingPage(key: ListingPageKey, locale: Locale): StaticPage {
-  return { key, sections: [], updatedAt: UPDATED_AT, ...pages[locale][key] };
+/**
+ * The heading of a collection index. Pass the committee on a committee's
+ * site.
+ */
+export function listingPage(
+  key: ListingPageKey,
+  locale: Locale,
+  committee?: { name: string },
+): StaticPage {
+  const copy =
+    (committee && committeePages[locale][key]?.(committee.name)) ??
+    pages[locale][key];
+  return { key, sections: [], updatedAt: UPDATED_AT, ...copy };
 }

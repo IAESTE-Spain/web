@@ -7,8 +7,14 @@ import type {
   SiteScope,
   StaticPageKey,
 } from "../types";
+import type { FixturePost } from "./committee-examples";
 import { isListingPage, listingPage } from "../listing-pages";
 import { byPublishedDesc, sortEvents } from "../sort";
+import {
+  committeeEventsFor,
+  committeePostsFor,
+  teamFor,
+} from "./committee-examples";
 import { committeeSitesFor } from "./committee-sites";
 import { committees } from "./committees";
 import { eventsFor } from "./events";
@@ -62,10 +68,19 @@ export function fixtureSource(scope: SiteScope): ContentSource {
 
   const experiences = (locale: Locale) =>
     experiencesFor(locale).filter(shownOn(scope, "experiences"));
-  const posts = (locale: Locale) =>
-    postsFor(locale).filter(shownOn(scope, "posts"));
+  const posts = (locale: Locale) => {
+    const all: FixturePost[] = [
+      ...postsFor(locale),
+      ...committeePostsFor(locale),
+    ];
+    return all
+      .filter(shownOn(scope, "posts"))
+      .map(({ alsoOnNational: _, ...post }) => post);
+  };
   const events = (locale: Locale) =>
-    eventsFor(locale).filter(shownOn(scope, "events"));
+    [...eventsFor(locale), ...committeeEventsFor(locale)].filter(
+      shownOn(scope, "events"),
+    );
 
   return {
     getCommitteeSite: (locale) => Promise.resolve(site(locale)),
@@ -96,7 +111,11 @@ export function fixtureSource(scope: SiteScope): ContentSource {
         scope.kind === "committee" ? requireSite(locale).home : homeFor(locale),
       ),
     getStaticPage: (key: StaticPageKey, locale: Locale) => {
-      if (isListingPage(key)) return Promise.resolve(listingPage(key, locale));
+      if (isListingPage(key)) {
+        return Promise.resolve(
+          listingPage(key, locale, site(locale)?.committee),
+        );
+      }
       if (scope.kind === "committee" && key === "about") {
         return Promise.resolve(requireSite(locale).about);
       }
@@ -144,6 +163,11 @@ export function fixtureSource(scope: SiteScope): ContentSource {
           (faq) => category === undefined || faq.category === category,
         ),
       ),
-    listTeam: () => Promise.resolve([]),
+    listTeam: (locale) =>
+      Promise.resolve(
+        teamFor(locale)
+          .filter(shownOn(scope, "team"))
+          .map(({ committee: _, ...member }) => member),
+      ),
   };
 }

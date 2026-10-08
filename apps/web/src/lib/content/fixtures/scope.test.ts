@@ -19,8 +19,28 @@ describe("fixture content scoping", () => {
     assert.ok(own.length > 0);
     assert.ok(own.every((doc) => doc.committee?.slug === "valencia"));
     assert.deepEqual(await lleida.listExperiences("es"), []);
-    assert.deepEqual(await lleida.listPosts("es"), []);
-    assert.deepEqual(await lleida.listEvents("es"), []);
+    assert.deepEqual(await valencia.listPosts("es"), []);
+    for (const docs of [
+      await lleida.listPosts("es"),
+      await lleida.listEvents("es"),
+    ]) {
+      assert.ok(docs.length > 0);
+      assert.ok(docs.every((doc) => doc.committee?.slug === "lleida"));
+    }
+  });
+
+  it("lists a committee's team only on its own site", async () => {
+    const team = await lleida.listTeam("es");
+    assert.equal(team.length, 2);
+    assert.deepEqual(await national.listTeam("es"), []);
+    assert.deepEqual(await valencia.listTeam("es"), []);
+  });
+
+  it("names the committee in a committee site's listing copy", async () => {
+    const blog = await lleida.getStaticPage("blog", "es");
+    assert.match(blog.lead, /IAESTE LC Lleida/);
+    const nationalBlog = await national.getStaticPage("blog", "es");
+    assert.doesNotMatch(nationalBlog.lead, /Lleida/);
   });
 
   it("does not find another site's document by slug", async () => {
@@ -33,10 +53,13 @@ describe("fixture content scoping", () => {
     assert.equal(await lleida.getExperience("es", doc.slug), null);
   });
 
-  it("keeps committee-owned posts off the national list", async () => {
+  it("lists only the committee posts ticked for the national blog", async () => {
     const posts = await national.listPosts("es");
-    assert.ok(posts.length > 0);
-    assert.ok(posts.every((doc) => !doc.committee));
+    assert.ok(posts.some((doc) => !doc.committee));
+    assert.deepEqual(
+      posts.flatMap((doc) => (doc.committee ? [doc.slug] : [])),
+      ["ejemplo-noticia-del-comite"],
+    );
   });
 
   it("serves a committee site only for a committee scope", async () => {
