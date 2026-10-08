@@ -3,6 +3,7 @@ import { after, before, describe } from "node:test";
 import { env } from "@iaeste/env/test";
 
 import { TestCms } from "./cms";
+import { committeeSiteCases } from "./committee-sites";
 import { editorialCases } from "./editorial";
 import { mediaCases } from "./media";
 import { settingsCases } from "./settings";
@@ -28,6 +29,9 @@ describe(
     editorialCases(cms);
     describe("media", () => {
       mediaCases(cms);
+    });
+    describe("committee sites", () => {
+      committeeSiteCases(cms);
     });
     settingsCases(cms);
   },
