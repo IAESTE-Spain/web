@@ -5,7 +5,8 @@ import type { ReactNode } from "react";
 import { cn } from "@iaeste/ui/lib/utils";
 
 import type { StaticPathname } from "@/i18n/routing";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
+import { usePathname } from "@/i18n/pathname";
 
 /** A header link that marks itself as the current page or section. */
 export function NavLink({

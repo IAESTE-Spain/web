@@ -3,7 +3,7 @@ import { defineRouting } from "next-intl/routing";
 import { defaultLocale, locales } from "@iaeste/validators/locale";
 
 /**
- * Internal route names (the folder names under `src/app/[locale]`) mapped to
+ * Internal route names (the folder names under `src/app/[site]/[locale]`) mapped to
  * the public, translated path in each locale. Add a route here and a folder
  * with the internal name; links always use the internal name.
  */

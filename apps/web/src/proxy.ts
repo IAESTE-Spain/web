@@ -2,20 +2,32 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 
+import type { SiteKey } from "@iaeste/validators/site";
 import { env } from "@iaeste/env/web";
+import { isCommitteeSite } from "@iaeste/validators/site";
 
 import { routing } from "./i18n/routing";
 import { serializeUtm, UTM_COOKIE, utmFromSearchParams } from "./lib/leads/utm";
 import { markdownRewrite } from "./lib/markdown/negotiate";
+import { matchPath } from "./lib/routes";
+import { siteOrigin } from "./lib/site";
+import { siteFromHost } from "./lib/sites/host";
+import { isNationalOnly } from "./lib/sites/routes";
 
 const handleI18nRouting = createMiddleware(routing);
 
 /**
- * 1. Markdown: `/es/foo.md`, or `/es/foo` requested with
- *    `Accept: text/markdown`, is rewritten to the markdown route handler.
- * 2. Everything else goes through next-intl, which negotiates `/` and keeps
- *    the locale prefix.
- * 3. The first page of a session that carries `utm_*` parameters stores them
+ * 1. The host picks the site: the national one, or a local committee's on
+ *    its subdomain. A committee host sends pages only the national site has
+ *    to the national origin.
+ * 2. Markdown: `/es/foo.md`, or `/es/foo` requested with
+ *    `Accept: text/markdown`, is rewritten to the markdown route handler,
+ *    which reads the host itself.
+ * 3. Everything else goes through next-intl, which negotiates `/` and keeps
+ *    the locale prefix. Its result is then rewritten under `/<site>`, the
+ *    first segment of every page route, so each site is rendered and cached
+ *    on its own.
+ * 4. The first page of a session that carries `utm_*` parameters stores them
  *    in a session cookie, so a lead sent later credits the campaign that
  *    brought the visitor.
  *
@@ -31,7 +43,18 @@ export default function proxy(request: NextRequest) {
 }
 
 function route(request: NextRequest): NextResponse {
-  const { pathname } = request.nextUrl;
+  const { pathname, search } = request.nextUrl;
+  const site = siteFromHost(request.headers.get("host"));
+
+  if (isCommitteeSite(site)) {
+    const match = matchPath(pathname.replace(/\.md$/, ""));
+    if (match && isNationalOnly(match.route)) {
+      return NextResponse.redirect(
+        new URL(`${pathname}${search}`, siteOrigin()),
+      );
+    }
+  }
+
   const target = markdownRewrite(pathname, request.headers.get("accept"));
 
   if (target) {
@@ -45,7 +68,7 @@ function route(request: NextRequest): NextResponse {
   // A `.md` URL that is not a page: let it 404 rather than add a locale.
   if (pathname.endsWith(".md")) return NextResponse.next();
 
-  const response = handleI18nRouting(request);
+  const response = underSite(handleI18nRouting(request), request, site);
   response.headers.append("Vary", "Accept");
 
   const utm = utmFromSearchParams(request.nextUrl.searchParams);
@@ -59,6 +82,31 @@ function route(request: NextRequest): NextResponse {
     });
   }
   return response;
+}
+
+/**
+ * Moves next-intl's answer under the `[site]` segment. Redirects pass
+ * through. A rewrite or a pass-through keeps every header next-intl set (the
+ * locale it resolved, its cookie, the `Link` alternates) and gets a new
+ * rewrite target; the pass-through marker is dropped, because one response
+ * cannot both continue and rewrite.
+ */
+function underSite(
+  response: NextResponse,
+  request: NextRequest,
+  site: SiteKey,
+): NextResponse {
+  if (response.headers.has("location")) return response;
+
+  const target = new URL(
+    response.headers.get("x-middleware-rewrite") ?? request.url,
+  );
+  target.pathname = `/${site}${target.pathname}`;
+
+  const headers = new Headers(response.headers);
+  headers.delete("x-middleware-next");
+  headers.delete("x-middleware-rewrite");
+  return NextResponse.rewrite(target, { headers });
 }
 
 export const config = {

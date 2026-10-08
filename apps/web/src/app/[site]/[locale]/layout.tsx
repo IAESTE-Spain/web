@@ -1,25 +1,28 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { draftMode } from "next/headers";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
 import { fontVariables } from "@iaeste/ui/lib/fonts";
+import { NATIONAL_SITE } from "@iaeste/validators/site";
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { PreviewBar } from "@/components/preview/preview-bar";
 import { routing } from "@/i18n/routing";
 import { loadSiteSettings, prerenderAtBuild } from "@/lib/content";
+import { localizedPath } from "@/lib/routes";
 import { JsonLd, organizationJsonLd } from "@/lib/seo/json-ld";
-import { SITE_NAME, siteOrigin } from "@/lib/site";
+import { absoluteUrl, SITE_NAME, siteOrigin } from "@/lib/site";
+import { resolveSite } from "@/lib/sites/registry";
 
-import "../globals.css";
+import "../../globals.css";
 
 interface LocaleLayoutProps {
   children: ReactNode;
-  params: Promise<{ locale: string }>;
+  params: Promise<{ site: string; locale: string }>;
 }
 
 /**
@@ -29,7 +32,7 @@ interface LocaleLayoutProps {
  */
 export function generateStaticParams() {
   if (!prerenderAtBuild()) return [];
-  return routing.locales.map((locale) => ({ locale }));
+  return routing.locales.map((locale) => ({ site: NATIONAL_SITE, locale }));
 }
 
 export const viewport: Viewport = {
@@ -40,13 +43,13 @@ export const viewport: Viewport = {
 export async function generateMetadata({
   params,
 }: Omit<LocaleLayoutProps, "children">): Promise<Metadata> {
-  const { locale } = await params;
+  const { site, locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
 
   const t = await getTranslations({ locale, namespace: "Metadata" });
 
   return {
-    metadataBase: new URL(siteOrigin()),
+    metadataBase: new URL(siteOrigin(site)),
     title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
     description: t("description"),
     applicationName: SITE_NAME,
@@ -58,8 +61,14 @@ export default async function LocaleLayout({
   children,
   params,
 }: LocaleLayoutProps) {
-  const { locale } = await params;
+  const { site: siteKey, locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
+
+  // A root layout cannot render its own not-found page, and a committee host
+  // without a published site is better served by the committee finder.
+  if (!(await resolveSite(siteKey))) {
+    redirect(absoluteUrl(localizedPath(locale, "/committees")));
+  }
 
   const [t, settings, draft] = await Promise.all([
     getTranslations({ locale, namespace: "Layout" }),
