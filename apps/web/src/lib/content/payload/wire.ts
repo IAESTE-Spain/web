@@ -174,6 +174,8 @@ export interface WireJoin extends WireGlobalBase {
   volunteer?: Maybe<WireSection & { items?: Maybe<WireItem[]> }>;
   startCommittee?: Maybe<WireSection & { steps?: Maybe<WireItem[]> }>;
   network?: Maybe<WireSection>;
+  /** Committee sites only: the heading above the sign-up form. */
+  form?: Maybe<WireSection>;
   cta?: Maybe<WireCta>;
 }
 

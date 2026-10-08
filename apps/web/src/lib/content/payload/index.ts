@@ -339,7 +339,13 @@ export function payloadSource(scope: SiteScope): ContentSource {
     },
 
     async getStaticPage(key, locale) {
-      if (isListingPage(key)) return listingPage(key, locale);
+      if (isListingPage(key)) {
+        const site =
+          scope.kind === "committee"
+            ? await readCommitteeSite(scope.slug, locale)
+            : null;
+        return listingPage(key, locale, site?.committee);
+      }
       if (scope.kind === "committee") {
         if (key === "about") return (await committeeSite(locale)).about;
         if (key === "get-involved") return (await committeeSite(locale)).join;

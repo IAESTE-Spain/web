@@ -321,6 +321,7 @@ function mapJoin(wire: WireJoin, ctx: MapContext): StaticPage {
       ),
     ],
     network: mapIntro(wire.network),
+    form: mapIntro(wire.form),
     closing: mapClosing(wire.cta, ctx),
   });
 }
