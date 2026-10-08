@@ -73,11 +73,22 @@ const GLOBAL_ROUTES: Record<string, AppPathname> = {
 };
 
 /**
+ * Documents that are a whole site's copy rather than one page. A committee
+ * site opens on its home page, on the committee's own host, where the CMS
+ * sends the preview link.
+ */
+const SITE_DOCUMENTS: Record<string, AppPathname> = {
+  "committee-sites": "/",
+};
+
+/**
  * The site URL that shows a previewed document. An untitled draft has no slug
  * yet, so it opens the collection index. Returns null for unknown documents.
  */
 export function previewPath(request: PreviewRequest): string | null {
   const { locale } = request;
+  const site = SITE_DOCUMENTS[request.collection];
+  if (site) return localizedPath(locale, site);
   if (request.global) {
     const route = GLOBAL_ROUTES[request.global];
     return route ? localizedPath(locale, route) : null;

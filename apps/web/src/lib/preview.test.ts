@@ -81,6 +81,18 @@ describe("verifyPreviewParams", () => {
 describe("previewPath", () => {
   const base = { collection: "", global: "", id: "", slug: "", exp: 0 };
 
+  it("opens a committee site on its home page", () => {
+    assert.equal(
+      previewPath({
+        ...base,
+        collection: "committee-sites",
+        id: "1",
+        locale: "en",
+      }),
+      "/en",
+    );
+  });
+
   it("maps documents to their localised URL", () => {
     assert.equal(
       previewPath({
