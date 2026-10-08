@@ -96,7 +96,7 @@ export function fixtureSource(scope: SiteScope): ContentSource {
       const { committee } = found;
       return Promise.resolve({
         name: committee.name,
-        description: committee.description ?? national.description,
+        description: committee.description ?? "",
         emails: { general: committee.email ?? national.emails.general },
         socials: committee.socials,
         applicationUrl: national.applicationUrl,

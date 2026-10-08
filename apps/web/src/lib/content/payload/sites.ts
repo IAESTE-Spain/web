@@ -86,7 +86,8 @@ export function committeeSettings(
   const { committee } = site;
   return compact({
     name: committee.name,
-    description: committee.description ?? national.description,
+    // The national description speaks for the whole network, not one committee.
+    description: committee.description ?? "",
     emails: { general: committee.email ?? national.emails.general },
     socials: committee.socials,
     applicationUrl: national.applicationUrl,
