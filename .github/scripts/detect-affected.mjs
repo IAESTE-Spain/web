@@ -24,12 +24,14 @@
 // Turbo's own dependency graph answers "which packages does this range of
 // commits affect", including every package that imports a changed one — a
 // change to packages/validators correctly marks both apps/web and
-// apps/api, and a change confined to apps/cms/src marks only cms. Two
+// apps/api, and a change confined to apps/cms/src marks only cms. Three
 // things sit outside that graph and are checked separately:
 //
 //   - a Dockerfile is not a build input to any turbo task, so editing
 //     apps/web/Dockerfile does not make turbo consider apps/web affected,
 //     even though the image plainly needs rebuilding;
+//   - docker/healthcheck.mjs is copied into every image and read by no
+//     turbo task, so it marks all three apps;
 //   - pnpm-lock.yaml can change without the package.json that caused it
 //     (a transitive dependency re-resolving within its existing range),
 //     which turbo's graph has no way to see at all.
@@ -167,6 +169,12 @@ function main() {
   // ends up in every layer, so it is treated the same as a lockfile change.
   if (files.includes(".dockerignore")) {
     reasons.push(".dockerignore changed (every image's build context)");
+    APPS.forEach((app) => affected.add(app));
+  }
+
+  // Every Dockerfile copies this into its image, and no turbo task reads it.
+  if (files.includes("docker/healthcheck.mjs")) {
+    reasons.push("docker/healthcheck.mjs changed (copied into every image)");
     APPS.forEach((app) => affected.add(app));
   }
 

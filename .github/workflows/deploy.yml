@@ -27,8 +27,56 @@ concurrency:
 env:
   REGISTRY: ghcr.io
   IMAGE_PREFIX: iaeste-spain
+  # build-push-action otherwise uploads a build record artifact for every
+  # image, which nothing reads.
+  DOCKER_BUILD_RECORD_UPLOAD: false
 
 jobs:
+  # Whether a pull request already passed ci.yml on this exact tree. A merge of
+  # an up-to-date branch always has, and then `ci` is skipped and the builds
+  # start at once. A direct push, or a merge onto a main that moved after the
+  # pull request's last run, has a tree nothing checked, so `ci` runs the
+  # whole suite before anything is built.
+  tree:
+    name: Look for a verified tree
+    if: github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      verified: ${{ steps.lookup.outputs.verified }}
+    steps:
+      - id: lookup
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const { data: commit } = await github.rest.git.getCommit({ owner, repo, commit_sha: context.sha });
+            const { data } = await github.rest.actions.listArtifactsForRepo({
+              owner, repo, name: `ci-passed-${commit.tree.sha}`, per_page: 100,
+            });
+            // Only a run from this repository counts. A pull request from a
+            // fork runs its own copy of ci.yml and could upload any name.
+            const repositoryId = Number(process.env.GITHUB_REPOSITORY_ID);
+            const passed = data.artifacts.find(
+              (artifact) => !artifact.expired && artifact.workflow_run?.head_repository_id === repositoryId,
+            );
+            core.setOutput('verified', String(Boolean(passed)));
+            await core.summary
+              .addRaw(passed
+                ? `Tree ${commit.tree.sha} passed CI in run ${passed.workflow_run.id}; CI is skipped.`
+                : `No CI run passed on tree ${commit.tree.sha}; CI runs before the builds.`)
+              .write();
+
+  ci:
+    name: CI
+    needs: tree
+    if: needs.tree.outputs.verified != 'true'
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
   # Which of the three images this push actually needs to rebuild and
   # redeploy, diffed against the last commit that deployed successfully
   # (the `deployed` tag — see .github/scripts/detect-affected.mjs and the
@@ -83,8 +131,10 @@ jobs:
   # never blocks apps/api's image from being ready to deploy.
   build:
     name: Build ${{ matrix.app }} image
-    if: github.event_name == 'push' && needs.detect-affected.outputs.matrix != '[]'
-    needs: detect-affected
+    if: >-
+      !cancelled() && github.event_name == 'push' && needs.detect-affected.outputs.matrix != '[]' &&
+      needs.tree.result == 'success' && contains(fromJSON('["success","skipped"]'), needs.ci.result)
+    needs: [detect-affected, tree, ci]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -158,7 +208,7 @@ jobs:
       ((github.event_name == 'push' && needs.detect-affected.outputs.api == 'true' &&
       !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')) ||
       (github.event_name == 'workflow_dispatch' && (inputs.target == 'all' || inputs.target == 'api')))
-    needs: [detect-affected, build]
+    needs: [tree, ci, detect-affected, build]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -181,7 +231,7 @@ jobs:
       !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')) ||
       (github.event_name == 'workflow_dispatch' && (inputs.target == 'cms' ||
       (inputs.target == 'all' && needs.deploy-api.result == 'success'))))
-    needs: [detect-affected, build, deploy-api]
+    needs: [tree, ci, detect-affected, build, deploy-api]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -206,7 +256,7 @@ jobs:
       !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')) ||
       (github.event_name == 'workflow_dispatch' && (inputs.target == 'web' ||
       (inputs.target == 'all' && needs.deploy-cms.result == 'success'))))
-    needs: [detect-affected, build, deploy-api, deploy-cms]
+    needs: [tree, ci, detect-affected, build, deploy-api, deploy-cms]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -226,6 +276,11 @@ jobs:
   # detect-affected job diffs against what is actually running rather than
   # against the previous push regardless of whether it succeeded.
   #
+  # `tree`, `ci` and `build` are in its needs so that a failed CI or image
+  # build counts as a failure here. Without them the deploys would be
+  # skipped, not failed, and the tag would move past a commit that never
+  # reached production.
+  #
   # Only runs for a push. A rollback deliberately does not move this tag:
   # it is a stopgap for one resource, not a statement that production as a
   # whole now matches an older commit. The fix belongs in a new forward
@@ -235,7 +290,8 @@ jobs:
     if: >-
       github.event_name == 'push' && always() && !cancelled() &&
       !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
-    needs: [detect-affected, deploy-api, deploy-cms, deploy-web]
+    needs:
+      [tree, ci, detect-affected, build, deploy-api, deploy-cms, deploy-web]
     runs-on: ubuntu-latest
     permissions:
       contents: write

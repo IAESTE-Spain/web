@@ -71,7 +71,7 @@ This feeds the `Committees` collection in the CMS (`apps/cms/src/collections/Com
 - [ ] Create three **Docker Image** resources (not source-build): `web`, `cms`, `api`, per [docs/deployment.md § Coolify resources](deployment.md#coolify-resources)
 - [ ] Set each resource's image to `ghcr.io/jtayped/iaeste-spain-<app>:main`, port and health path from the table there
 - [ ] Set hostnames (`iaeste.es` + `www.iaeste.es` on web, `cms.iaeste.es` on cms, `api.iaeste.es` on api), enable automatic TLS and HTTP-to-HTTPS redirects
-- [ ] Disable each resource's built-in Coolify healthcheck (the images ship their own `HEALTHCHECK`; see deployment.md's intro for why)
+- [ ] Turn on each resource's Coolify health check as a command, `node /app/healthcheck.mjs http://127.0.0.1:<port><health path>`, and add the retry labels (see deployment.md's intro). Leave port mappings, a custom container name and consistent container names unset, since any of them makes a deploy stop the old container before the new one starts
 - [ ] Give the CMS resource a `/data/media` persistent volume and a stable `iaeste-cms` network alias
 - [ ] Give the API resource a stable `iaeste-api` network alias
 - [ ] Keep both databases (`iaeste_cms`, `iaeste_app`) on Coolify's managed network, not exposed publicly
