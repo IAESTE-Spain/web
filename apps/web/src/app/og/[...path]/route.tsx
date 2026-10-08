@@ -7,6 +7,7 @@ import { resolvePage } from "@/lib/pages";
 import { matchPath } from "@/lib/routes";
 import { OG_IMAGE_SIZE } from "@/lib/seo/metadata";
 import { absoluteUrl, siteOrigin } from "@/lib/site";
+import { publishedSiteForRequest } from "@/lib/sites/request";
 
 /**
  * Social card for a page: `/og/es/experiencias/ana` renders the card for
@@ -21,6 +22,9 @@ export async function GET(
   request: Request,
   { params }: { params: Promise<{ path: string[] }> },
 ) {
+  const site = await publishedSiteForRequest(request);
+  if (!site) return new Response("Not found", { status: 404 });
+
   const { path } = await params;
   const match = matchPath(`/${path.join("/")}`);
   const page = match ? await resolvePage(match) : null;
@@ -30,7 +34,9 @@ export async function GET(
     loadOgFonts(),
     loadEmblem(),
     page.image
-      ? loadPhoto(absoluteUrl((page.image.sizes?.wide ?? page.image).url))
+      ? loadPhoto(
+          absoluteUrl((page.image.sizes?.wide ?? page.image).url, site.key),
+        )
       : undefined,
   ]);
   const png = new ImageResponse(
@@ -39,7 +45,7 @@ export async function GET(
       eyebrow={page.eyebrow}
       emblem={emblem}
       photo={photo}
-      host={new URL(siteOrigin()).host}
+      host={new URL(siteOrigin(site.key)).host}
     />,
     { ...OG_IMAGE_SIZE, fonts },
   );

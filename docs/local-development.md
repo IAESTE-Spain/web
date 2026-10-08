@@ -50,6 +50,8 @@ The "Vista previa" button and the side-by-side live preview open the draft on th
 
 Keep the site on a different host from the admin, as `.env.example` does (`site.localhost` against `localhost`). Browsers share cookies between ports of the same host, and the CMS, which is also a Next.js app, deletes the site's Draft Mode cookie on its next request. On the same host the preview shows the published page, or "this page does not exist" for a document that was never published. Any `*.localhost` name resolves to your machine in current browsers.
 
+The site is chosen from the host. `site.localhost:3000` is the national site; a committee would be `<slug>.site.localhost:3000` (for example `lleida.site.localhost:3000`). No committee site is published yet, so those hosts send pages that exist only nationally to the national site and answer 404 or an empty `robots.txt` and sitemap for the rest. With curl, pass `--resolve lleida.site.localhost:3000:127.0.0.1` so the URL and the `Host` header match.
+
 Under `next dev` only the button works. The side-by-side panel embeds the site from another host, and in development Next.js sets the Draft Mode cookie with `SameSite=Lax`, which the browser does not send inside that frame. To try the live panel, run the site as a production build (see below). In production the site and the CMS are on separate hosts and the cookie is `SameSite=None`, so both work.
 
 ## Running a production build

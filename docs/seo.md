@@ -8,6 +8,8 @@
 - a markdown version at `<page>.md`, also served for `Accept: text/markdown`, linked from the page with `<link rel="alternate" type="text/markdown">` and listed in `/llms.txt`;
 - JSON-LD: `NGO` on every page, `Article` on posts and experiences, `Event` on events, `FAQPage` where questions are listed.
 
+These files are per host: the national site serves them as described here, and a host that names a committee without a published site gets a `robots.txt` that disallows everything, an empty sitemap and 404s from `/llms.txt`, `/md/...` and `/og/...`.
+
 `/sitemap.xml` lists every fixed page and every published CMS document with its alternates. `/robots.txt` points at it and keeps `/api/` and `/md/` out of the index. Old iaeste.es URLs redirect permanently (`apps/web/src/lib/seo/legacy-redirects.ts`).
 
 ## Checking a running site

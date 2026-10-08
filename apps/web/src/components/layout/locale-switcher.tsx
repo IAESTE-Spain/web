@@ -8,7 +8,8 @@ import { buttonVariants } from "@iaeste/ui/components/button";
 import { cn } from "@iaeste/ui/lib/utils";
 import { locales } from "@iaeste/validators/locale";
 
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
+import { usePathname } from "@/i18n/pathname";
 
 const NAMES: Record<Locale, string> = { es: "Español", en: "English" };
 

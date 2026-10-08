@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { localizedPath, matchPath, publicHref, staticRoutes } from "./routes";
+import {
+  localizedPath,
+  matchPath,
+  publicHref,
+  routeOfPath,
+  staticRoutes,
+} from "./routes";
 
 describe("localizedPath", () => {
   it("translates paths per locale", () => {
@@ -60,5 +66,25 @@ describe("publicHref", () => {
       "mailto:office@iaeste.es",
     );
     assert.equal(publicHref("es", "/unknown"), "/unknown");
+  });
+});
+
+describe("routeOfPath", () => {
+  it("reads the route from a public path", () => {
+    assert.equal(routeOfPath("/es/comites"), "/committees");
+    assert.equal(routeOfPath("/en/blog/hello"), "/blog/[slug]");
+    assert.equal(routeOfPath("/es"), "/");
+  });
+
+  it("reads the route from a rendered path with the site segment", () => {
+    assert.equal(routeOfPath("/national/es/committees"), "/committees");
+    assert.equal(routeOfPath("/lleida/en/blog/hello"), "/blog/[slug]");
+    assert.equal(routeOfPath("/national/es"), "/");
+  });
+
+  it("returns null for unknown paths", () => {
+    assert.equal(routeOfPath("/es/no-existe"), null);
+    assert.equal(routeOfPath("/national/es/no-existe"), null);
+    assert.equal(routeOfPath("/"), null);
   });
 });

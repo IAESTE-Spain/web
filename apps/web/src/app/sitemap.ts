@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import type { Locale } from "@iaeste/validators/locale";
+import type { SiteKey } from "@iaeste/validators/site";
 import { defaultLocale, locales } from "@iaeste/validators/locale";
 
 import type { ResolvedPage } from "@/lib/pages";
@@ -8,17 +9,21 @@ import { content, renderAtRequestTime } from "@/lib/content";
 import { resolvePage } from "@/lib/pages";
 import { localizedPath, matchPath, staticRoutes } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/site";
+import { publishedSiteForHeaders } from "@/lib/sites/request";
 
-function toEntry(page: ResolvedPage): MetadataRoute.Sitemap[number] {
+function toEntry(
+  page: ResolvedPage,
+  site: SiteKey,
+): MetadataRoute.Sitemap[number] {
   const languages: Record<string, string> = {};
   for (const [locale, path] of Object.entries(page.alternates)) {
-    languages[locale] = absoluteUrl(path);
+    languages[locale] = absoluteUrl(path, site);
   }
   const fallback = page.alternates[defaultLocale];
-  if (fallback) languages["x-default"] = absoluteUrl(fallback);
+  if (fallback) languages["x-default"] = absoluteUrl(fallback, site);
 
   return {
-    url: absoluteUrl(page.path),
+    url: absoluteUrl(page.path, site),
     lastModified: page.updatedAt,
     alternates: { languages },
   };
@@ -47,6 +52,8 @@ async function pathsFor(locale: Locale): Promise<string[]> {
 /** Every page in every locale, each with its hreflang alternates. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await renderAtRequestTime();
+  const site = await publishedSiteForHeaders();
+  if (!site) return [];
   const paths = (await Promise.all(locales.map(pathsFor))).flat();
   const pages = await Promise.all(
     paths.map((path) => {
@@ -54,5 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       return match ? resolvePage(match) : Promise.resolve(null);
     }),
   );
-  return pages.filter((page) => page !== null).map(toEntry);
+  return pages
+    .filter((page) => page !== null)
+    .map((page) => toEntry(page, site.key));
 }

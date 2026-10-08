@@ -49,22 +49,49 @@ export function matchPath(pathname: string): RouteMatch | null {
   if (!first || !isLocale(first)) return null;
 
   for (const route of Object.keys(pathnames) as AppPathname[]) {
-    const parts = template(route, first).split("/").filter(Boolean);
-    if (parts.length !== rest.length) continue;
-
-    const params: RouteParams = {};
-    const matches = parts.every((part, index) => {
-      const segment = rest[index] ?? "";
-      const param = /^\[(\w+)\]$/.exec(part);
-      if (param?.[1]) {
-        params[param[1]] = decodeURIComponent(segment);
-        return true;
-      }
-      return part === segment;
-    });
-    if (matches) return { locale: first, route, params };
+    const params = matchTemplate(template(route, first), rest);
+    if (params) return { locale: first, route, params };
   }
   return null;
+}
+
+function matchTemplate(
+  template: string,
+  segments: string[],
+): RouteParams | null {
+  const parts = template.split("/").filter(Boolean);
+  if (parts.length !== segments.length) return null;
+  const params: RouteParams = {};
+  const matches = parts.every((part, index) => {
+    const segment = segments[index] ?? "";
+    const param = /^\[(\w+)\]$/.exec(part);
+    if (param?.[1]) {
+      params[param[1]] = decodeURIComponent(segment);
+      return true;
+    }
+    return part === segment;
+  });
+  return matches ? params : null;
+}
+
+/**
+ * The route a browser path or a rendered path belongs to. The browser sees
+ * the public path (`/es/comites`); a page rendered on the server sees the
+ * path after the proxy's rewrite (`/national/es/committees`), with the site
+ * segment and the internal route name. Returns null for unknown paths.
+ */
+export function routeOfPath(pathname: string): AppPathname | null {
+  const segments = pathname.split("/").filter(Boolean);
+  if (segments.length >= 2 && !isLocale(segments[0]) && isLocale(segments[1])) {
+    segments.shift();
+  }
+  const [first, ...rest] = segments;
+  if (!first || !isLocale(first)) return null;
+
+  const public_ = matchPath(`/${segments.join("/")}`);
+  if (public_) return public_.route;
+  const routes = Object.keys(pathnames) as AppPathname[];
+  return routes.find((route) => matchTemplate(route, rest)) ?? null;
 }
 
 /** Internal routes without params: the fixed pages and collection indexes. */

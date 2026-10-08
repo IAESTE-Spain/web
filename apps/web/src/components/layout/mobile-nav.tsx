@@ -14,7 +14,8 @@ import {
 } from "@iaeste/ui/components/sheet";
 import { cn } from "@iaeste/ui/lib/utils";
 
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
+import { usePathname } from "@/i18n/pathname";
 import { Signature } from "../brand/logo";
 import { LocaleSwitcher } from "./locale-switcher";
 import { primaryNav, secondaryNav } from "./nav";
