@@ -1,6 +1,11 @@
-import type { FieldHook, RelationshipField } from "payload";
+import type { CheckboxField, FieldHook, RelationshipField } from "payload";
 
-import { committeeOf, isCommitteeEditor } from "../access/roles";
+import {
+  committeeOf,
+  editorsOnlyField,
+  isCommitteeEditor,
+  isEditor,
+} from "../access/roles";
 
 interface CommitteeFieldOptions {
   label: string;
@@ -38,6 +43,28 @@ export function committeeField({
       description,
       ...(width ? { width } : { position: "sidebar" }),
       condition: (_data, _siblingData, { user }) => !isCommitteeEditor(user),
+    },
+  };
+}
+
+/**
+ * Whether a committee's document also shows on iaeste.es. A committee's
+ * documents stay on its own site until a national editor ticks this, so
+ * committee editors never see it and cannot set it.
+ */
+export function alsoOnNationalField(): CheckboxField {
+  return {
+    name: "alsoOnNational",
+    type: "checkbox",
+    label: "Mostrar también en iaeste.es",
+    defaultValue: false,
+    access: { create: editorsOnlyField, update: editorsOnlyField },
+    admin: {
+      position: "sidebar",
+      description:
+        "Sin marcar, solo sale en la web del comité. Si el comité aún no tiene web, no sale en ningún sitio.",
+      condition: (data, _siblingData, { user }) =>
+        Boolean(data.committee) && isEditor(user),
     },
   };
 }

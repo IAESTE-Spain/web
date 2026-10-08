@@ -88,6 +88,8 @@ export async function seedExperiences(payload: Payload, req: PayloadRequest) {
         role: experience.role.es,
         homeUniversity: experience.homeUniversity,
         committee: committee?.docs[0]?.id,
+        // The national office's stories, so they stay on iaeste.es.
+        alsoOnNational: true,
         // Volunteering in Spain, not an internship abroad.
         country: "ES",
         city: experience.city,
