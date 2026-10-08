@@ -76,7 +76,8 @@
     "address": "Address",
     "sampleContent": "Sample content",
     "hostOrganisation": "Host organisation",
-    "team": "Team"
+    "team": "Team",
+    "organisedBy": "Run by {name}"
   },
   "Home": {
     "factsLabel": "IAESTE in numbers",
@@ -114,6 +115,18 @@
     "companies": "Companies and sponsorship",
     "write": "Write to us",
     "channels": "Who to write to"
+  },
+  "Committee": {
+    "upcomingEvents": "Upcoming events",
+    "latestPosts": "Latest news",
+    "figures": "{name} in figures",
+    "contactTitle": "Where to find us",
+    "universities": "{count, plural, one {University} other {Universities}}",
+    "socials": "Social media",
+    "joinCta": "See how to join",
+    "formTitle": "Sign up",
+    "formLead": "Leave your details and someone from {name} will write to you.",
+    "networkExperiences": "Stories from the whole network"
   },
   "Faq": {
     "students": "Students",

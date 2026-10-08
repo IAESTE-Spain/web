@@ -5,18 +5,28 @@ import { Badge } from "@iaeste/ui/components/badge";
 import { cn } from "@iaeste/ui/lib/utils";
 
 import type { Post } from "@/lib/content";
-import { Link } from "@/i18n/navigation";
 import { Photo } from "../media/photo";
+import { DocLink } from "./doc-link";
 
-/** A post in a list. `featured` gives the first one a large cover. */
+/**
+ * A post in a list. `featured` gives the first one a large cover. `committee`
+ * names the committee that wrote it, for lists that mix several; `away` is
+ * its URL when it belongs to another site.
+ */
 export async function PostRow({
   post,
   locale,
   featured = false,
+  committee,
+  away,
+  headingLevel: Heading = "h2",
 }: {
   post: Post;
   locale: Locale;
   featured?: boolean;
+  committee?: string;
+  away?: string | null;
+  headingLevel?: "h2" | "h3";
 }) {
   const format = await getFormatter({ locale });
   return (
@@ -46,25 +56,28 @@ export async function PostRow({
           <time dateTime={post.publishedAt} className="tabular">
             {format.dateTime(new Date(post.publishedAt), { dateStyle: "long" })}
           </time>
+          {committee ? <Badge>{committee}</Badge> : null}
           {post.tags.map((tag) => (
             <Badge key={tag} variant="outline">
               {tag}
             </Badge>
           ))}
         </div>
-        <h2
+        <Heading
           className={cn(
             "text-ink mt-3 font-bold",
             featured ? "type-display text-display-sm" : "text-xl leading-snug",
           )}
         >
-          <Link
-            href={{ pathname: "/blog/[slug]", params: { slug: post.slug } }}
+          <DocLink
+            route="/blog/[slug]"
+            slug={post.slug}
+            away={away}
             className="group-hover:text-blue-strong after:absolute after:inset-0"
           >
             {post.title}
-          </Link>
-        </h2>
+          </DocLink>
+        </Heading>
         <p className="text-ink-soft mt-3 max-w-xl">{post.excerpt}</p>
       </div>
     </article>

@@ -1,3 +1,4 @@
+import type { LeadInterest } from "@iaeste/validators/lead-options";
 import { Card } from "@iaeste/ui/components/card";
 
 import type { Committee, Media } from "@/lib/content";
@@ -18,6 +19,7 @@ export function LeadSection({
   image,
   committees,
   initialCity,
+  initialInterest,
   locale,
 }: {
   id?: string;
@@ -26,6 +28,7 @@ export function LeadSection({
   image?: Media;
   committees: Committee[];
   initialCity?: string;
+  initialInterest?: LeadInterest;
   locale: string;
 }) {
   const cities = [...new Set(committees.map((c) => c.city))].sort((a, b) =>
@@ -51,6 +54,7 @@ export function LeadSection({
             cities={cities}
             universities={universities}
             initialCity={initialCity}
+            initialInterest={initialInterest}
           />
         </Card>
       </Container>

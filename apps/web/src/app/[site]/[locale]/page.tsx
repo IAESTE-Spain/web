@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@iaeste/validators/locale";
 import { isLocale } from "@iaeste/validators/locale";
 
+import { CommitteeHome } from "@/components/committee/home";
 import { FactList } from "@/components/content/fact-list";
 import { Audiences } from "@/components/home/audiences";
 import { Exchange } from "@/components/home/exchange";
@@ -30,13 +31,21 @@ export async function generateMetadata({
 /**
  * The order tells the story a first-time visitor needs: the offer and its
  * proof, how the exchange works, which way in is theirs, the network that
- * makes it real, people who did it, and the ask.
+ * makes it real, people who did it, and the ask. A committee's site has
+ * its own home page.
  */
 export default async function HomePage({ params }: HomeProps) {
   const content = await siteContent();
   const { locale } = await params;
   // `/favicon.ico` and other root files that do not exist land here.
   if (!isLocale(locale)) notFound();
+
+  const committeeSite = await content.getCommitteeSite(locale);
+  if (committeeSite) {
+    return (
+      <CommitteeHome site={committeeSite} content={content} locale={locale} />
+    );
+  }
 
   const [t, home, featured, committees, events] = await Promise.all([
     getTranslations({ locale, namespace: "Home" }),

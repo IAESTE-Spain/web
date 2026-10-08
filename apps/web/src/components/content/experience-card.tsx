@@ -1,12 +1,14 @@
 import { cn } from "@iaeste/ui/lib/utils";
 
 import type { Experience } from "@/lib/content";
-import { Link } from "@/i18n/navigation";
 import { initials, Photo } from "../media/photo";
+import { DocLink } from "./doc-link";
 
 /**
  * A first-person story: portrait, the quote over it, and who said it.
- * Works on paper and on night bands.
+ * Works on paper and on night bands. `committee` names the person's
+ * committee, for lists that mix several; `away` is the story's URL when it
+ * belongs to another site.
  */
 export function ExperienceCard({
   experience,
@@ -14,12 +16,16 @@ export function ExperienceCard({
   sizes,
   className,
   placeholderLabel,
+  committee,
+  away,
 }: {
   experience: Experience;
   tone?: "night" | "paper";
   sizes: string;
   className?: string;
   placeholderLabel: string;
+  committee?: string;
+  away?: string | null;
 }) {
   return (
     <article className={cn("group relative flex flex-col", className)}>
@@ -40,18 +46,17 @@ export function ExperienceCard({
         </blockquote>
       </div>
       <h3 className="mt-4 text-lg leading-snug font-bold">
-        <Link
-          href={{
-            pathname: "/experiences/[slug]",
-            params: { slug: experience.slug },
-          }}
+        <DocLink
+          route="/experiences/[slug]"
+          slug={experience.slug}
+          away={away}
           className={cn(
             "after:absolute after:inset-0 after:rounded-lg",
             tone === "night" ? "text-white" : "text-ink",
           )}
         >
           {experience.person}
-        </Link>
+        </DocLink>
       </h3>
       <p
         className={cn(
@@ -61,6 +66,16 @@ export function ExperienceCard({
       >
         {experience.role ?? experience.degree}
       </p>
+      {committee ? (
+        <p
+          className={cn(
+            "mt-1 text-sm font-semibold",
+            tone === "night" ? "text-sky" : "text-blue-strong",
+          )}
+        >
+          {committee}
+        </p>
+      ) : null}
     </article>
   );
 }

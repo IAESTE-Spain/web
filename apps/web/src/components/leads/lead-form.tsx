@@ -5,7 +5,10 @@ import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { ArrowRightIcon, LoaderCircleIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
-import type { LeadFormTranslator } from "@iaeste/validators/lead-options";
+import type {
+  LeadFormTranslator,
+  LeadInterest,
+} from "@iaeste/validators/lead-options";
 import { Button } from "@iaeste/ui/components/button";
 import {
   leadInterests,
@@ -55,6 +58,8 @@ export interface LeadFormProps {
   universities: string[];
   /** City to preselect, e.g. from the finder's "no committee" link. */
   initialCity?: string;
+  /** Interest to preselect; going abroad unless the page is about something else. */
+  initialInterest?: LeadInterest;
 }
 
 /**
@@ -62,7 +67,12 @@ export interface LeadFormProps {
  * types, submits through a server action, and still works as a plain HTML
  * form when JavaScript has not loaded.
  */
-export function LeadForm({ cities, universities, initialCity }: LeadFormProps) {
+export function LeadForm({
+  cities,
+  universities,
+  initialCity,
+  initialInterest = "go_abroad",
+}: LeadFormProps) {
   const t = useTranslations("LeadForm");
   const tErrors = useTranslations("LeadForm.errors");
   const locale = useLocale();
@@ -363,7 +373,9 @@ export function LeadForm({ cities, universities, initialCity }: LeadFormProps) {
                 name="interest"
                 value={interest}
                 id={index === 0 ? fieldId("interest") : undefined}
-                defaultChecked={(values.interest ?? "go_abroad") === interest}
+                defaultChecked={
+                  (values.interest ?? initialInterest) === interest
+                }
                 className="accent-navy mt-0.5 size-4 shrink-0"
               />
               {t(`interests.${interest}`)}

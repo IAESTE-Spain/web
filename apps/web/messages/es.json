@@ -76,7 +76,8 @@
     "address": "Dirección",
     "sampleContent": "Contenido de ejemplo",
     "hostOrganisation": "Organización de acogida",
-    "team": "Equipo"
+    "team": "Equipo",
+    "organisedBy": "Organiza {name}"
   },
   "Home": {
     "factsLabel": "IAESTE en cifras",
@@ -114,6 +115,18 @@
     "companies": "Empresas y patrocinio",
     "write": "Escríbenos",
     "channels": "A quién escribir"
+  },
+  "Committee": {
+    "upcomingEvents": "Próximos eventos",
+    "latestPosts": "Últimas noticias",
+    "figures": "{name} en cifras",
+    "contactTitle": "Dónde encontrarnos",
+    "universities": "{count, plural, one {Universidad} other {Universidades}}",
+    "socials": "Redes",
+    "joinCta": "Ver cómo unirte",
+    "formTitle": "Apúntate",
+    "formLead": "Déjanos tus datos y alguien de {name} te escribirá.",
+    "networkExperiences": "Experiencias de toda la red"
   },
   "Faq": {
     "students": "Estudiantes",
