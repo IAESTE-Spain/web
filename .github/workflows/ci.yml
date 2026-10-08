@@ -1,12 +1,17 @@
 name: CI
 
+# Pull requests, and nothing on main. deploy.yml calls this workflow for a
+# push only when no pull request already passed on that exact tree, which a
+# merge of an up-to-date branch always has. `passed` below is what records it.
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_call:
+  workflow_dispatch:
 
+# A new push to a pull request cancels its older run. A call from deploy.yml
+# gets a group of its own, so it never waits behind or cancels anything.
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
@@ -81,8 +86,9 @@ jobs:
       - name: Create .env
         run: cp .env.example .env
 
-      # Pull requests check only what the change can affect. Pushes to main
-      # check everything, so main is always verified as a whole.
+      # Pull requests check only what the change can affect. Anything else is
+      # deploy.yml calling this for a main tree no pull request verified, or a
+      # manual run, and checks everything.
       - name: Select scope
         id: scope
         run: |
@@ -195,3 +201,33 @@ jobs:
           build-args: ${{ steps.build-args.outputs.value }}
           cache-from: type=gha,scope=${{ matrix.app }}
           cache-to: type=gha,mode=max,scope=${{ matrix.app }}
+
+  # Records the tree this run verified, as an artifact named after it. On a
+  # push to main, deploy.yml looks that name up and skips straight to the
+  # image builds when it finds one, so a merge does not run the whole suite a
+  # second time over files it has already checked. The tree is the pull
+  # request's merge commit, which is byte for byte what a merge of an
+  # up-to-date branch puts on main.
+  passed:
+    name: Record verified tree
+    needs: [format, verify, detect-affected, docker-build]
+    # docker-build is skipped when no image is affected, and a skipped need
+    # would otherwise skip this job as well.
+    if: >-
+      always() && github.event_name == 'pull_request' &&
+      !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
+    runs-on: ubuntu-latest
+    steps:
+      - id: tree
+        uses: actions/github-script@v7
+        with:
+          result-encoding: string
+          script: |
+            const { data } = await github.rest.git.getCommit({ ...context.repo, commit_sha: context.sha });
+            return data.tree.sha;
+      - run: echo "$GITHUB_SHA" > "$RUNNER_TEMP/verified-commit"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-passed-${{ steps.tree.outputs.result }}
+          path: ${{ runner.temp }}/verified-commit
+          retention-days: 30
