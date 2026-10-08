@@ -19,6 +19,7 @@ Payload 3 running inside Next.js 16. Read the root `AGENTS.md` first. This file 
 - Access control is server-side, in `src/access/roles.ts`, and every collection and global sets `access` explicitly. Hiding a field in the admin is not access control.
   - `administrator`: everything, including user accounts and emptying the trash.
   - `editor`: all content, pages and media; can move documents to the trash but not delete them for good; sees only their own user.
+  - Committee editor (an `editor` with `committee` set on their user): only that committee's posts, events, experiences, team members and images (`src/access/committee.ts`), and the contact details of their own committee. Their documents always belong to their committee (`committeeField()` in `src/fields/committee.ts`). Page globals, site settings, the FAQ, tags and the leads and broadcasts views are national only. Only administrators set a user's role or committee.
   - Anonymous: published, untrashed documents and published page globals. Drafts are never public, even with `?draft=true`.
 - Rich text uses only `richTextEditor` from `src/lib/lexical.ts`: paragraphs, h2–h4, bold, italic, lists, links, blockquotes, uploaded images and horizontal rules. Adding a feature there means adding its renderer to `apps/web` in the same change.
 - Pages are fixed slots, not a block builder. Add a named field to the page's global rather than a free-form area.

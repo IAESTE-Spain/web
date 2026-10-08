@@ -1,6 +1,6 @@
 import { after, before, describe } from "node:test";
 
-import { env } from "@iaeste/env/cms";
+import { env } from "@iaeste/env/test";
 
 import { TestCms } from "./cms";
 import { editorialCases } from "./editorial";
