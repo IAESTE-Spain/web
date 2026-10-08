@@ -3,8 +3,8 @@ import {
   itemsField,
   sectionField,
   statsField,
+  textSectionField,
 } from "../fields/page-sections";
-import { richTextEditor } from "../lib/lexical";
 import { pageGlobal } from "./page-global";
 
 export const About = pageGlobal({
@@ -26,32 +26,7 @@ export const About = pageGlobal({
     {
       label: "Quiénes somos",
       fields: [
-        {
-          name: "whoWeAre",
-          type: "group",
-          label: "Quiénes somos",
-          fields: [
-            {
-              name: "heading",
-              type: "text",
-              label: "Título de la sección",
-              localized: true,
-            },
-            {
-              name: "body",
-              type: "richText",
-              label: "Texto",
-              localized: true,
-              editor: richTextEditor,
-            },
-            {
-              name: "image",
-              type: "upload",
-              relationTo: "media",
-              label: "Imagen",
-            },
-          ],
-        },
+        textSectionField({ name: "whoWeAre", label: "Quiénes somos" }),
         {
           name: "milestones",
           type: "array",
