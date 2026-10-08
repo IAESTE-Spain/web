@@ -30,6 +30,7 @@ Esta guía es para el equipo de marketing de IAESTE Spain. Explica cómo editar 
 11. [Envíos](#11-envíos)
 12. [SEO y la imagen al compartir](#12-seo-y-la-imagen-al-compartir)
 13. [Dudas frecuentes y a quién escribir](#13-dudas-frecuentes-y-a-quién-escribir)
+14. [Webs de los comités locales](#14-webs-de-los-comités-locales)
 
 ---
 
@@ -41,12 +42,13 @@ Si olvidas la contraseña, usa el enlace de recuperación en la pantalla de acce
 
 ## 2. Roles: editor y administrador
 
-Cada cuenta tiene uno de estos dos roles:
+Cada cuenta tiene uno de estos dos roles. Un editor puede estar además ligado a un comité local:
 
-| Rol               | Puede                                                                                                                                                                                             |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Editor**        | Crear y editar todo el contenido (páginas, noticias, eventos, experiencias, comités, FAQ, equipo, imágenes), preparar y enviar correos a los contactos, y ver la lista de contactos y exportarla. |
-| **Administrador** | Todo lo anterior, y además gestionar cuentas de usuario y borrar contactos por una solicitud de protección de datos.                                                                              |
+| Rol                     | Puede                                                                                                                                                                                             |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Editor**              | Crear y editar todo el contenido (páginas, noticias, eventos, experiencias, comités, FAQ, equipo, imágenes), preparar y enviar correos a los contactos, y ver la lista de contactos y exportarla. |
+| **Editor de un comité** | Editar la web de su comité y crear noticias, eventos, experiencias, miembros del equipo e imágenes de su comité. No ve el resto del panel (sección 14).                                           |
+| **Administrador**       | Todo lo que puede un editor, y además gestionar cuentas de usuario y borrar contactos por una solicitud de protección de datos.                                                                   |
 
 Nadie fuera de estos dos roles puede entrar al panel. Si necesitas borrar los datos de una persona (por ejemplo, porque lo pide ella misma) y no eres administrador, pide a uno que lo haga.
 
@@ -56,7 +58,7 @@ El menú de la izquierda agrupa las secciones:
 
 - **Páginas.** Las páginas fijas de la web (Inicio, Quiénes somos, Estudiantes, Empresas, Universidades, Participa, Contacto, Textos legales). Cada una es un documento único: no se crean páginas nuevas de este tipo, se edita la que ya existe.
 - **Contenido.** Lo que sí se crea y se borra libremente: noticias del blog, eventos, experiencias, preguntas frecuentes, equipo, etiquetas del blog e imágenes.
-- **Red de comités.** Los comités locales.
+- **Red de comités.** Los comités locales y sus webs (sección 14).
 - **Contactos** y **Envíos.** Dos vistas especiales, no son colecciones normales; se explican en las secciones 10 y 11.
 - **Ajustes.** Ajustes del sitio (correos, redes sociales, pie de página, SEO por defecto) y usuarios.
 
@@ -171,7 +173,7 @@ Para ver cómo queda la versión en inglés en la web real, visita la misma dire
 
 No todo el contenido funciona igual: depende de qué se edita.
 
-**Con borrador** (páginas fijas, noticias, eventos, experiencias): al guardar, el cambio queda como borrador hasta que pulsas **publicar**. Mientras tanto la web sigue mostrando la última versión publicada. El panel guarda tu progreso automáticamente cada pocos segundos mientras escribes, así que no se pierde nada si cierras sin publicar.
+**Con borrador** (páginas fijas, webs de comités, noticias, eventos, experiencias): al guardar, el cambio queda como borrador hasta que pulsas **publicar**. Mientras tanto la web sigue mostrando la última versión publicada. El panel guarda tu progreso automáticamente cada pocos segundos mientras escribes, así que no se pierde nada si cierras sin publicar.
 
 **Publicación programada** (solo noticias, eventos y experiencias, no en las páginas fijas): en vez de publicar ya, puedes programar la publicación para una fecha y hora futuras. El sistema la publica sola cuando llega el momento, sin que tengas que volver a entrar.
 
@@ -239,3 +241,27 @@ Si dejas estos campos vacíos, la web usa automáticamente el título, el resume
 **El número de destinatarios de un envío ha cambiado justo antes de mandarlo.** Es normal: alguien puede haberse dado de baja entre que abriste el envío y que lo confirmaste. El sistema siempre manda al número real en el momento de enviar, nunca a uno desactualizado.
 
 **Algo no encaja con lo que dice esta guía.** El panel puede cambiar con el tiempo; si una pantalla no se parece a lo descrito aquí, o si necesitas algo que el panel no permite hacer (una sección nueva, un tipo de contenido nuevo, cambiar cómo funciona un envío), contacta con el equipo técnico en vez de buscar un atajo dentro del panel.
+
+## 14. Webs de los comités locales
+
+Cada comité local puede tener su propia web, por ejemplo **lleida.iaeste.es**. Tiene su portada, su página de quiénes somos, su página para unirse y sus propias noticias, eventos, experiencias y equipo. Las páginas de estudiantes, empresas, universidades, contacto y preguntas frecuentes son las de la web nacional.
+
+### Para la oficina nacional
+
+1. En **Red de comités → Webs de comités**, crea una web y elige el comité en la barra lateral. Cada comité tiene una sola web.
+2. Pide a un administrador la cuenta del comité en **Ajustes → Usuarios**, con el rol **Editor** y el comité en **Comité local**.
+3. Cuando los textos estén listos, marca **Web activada** y publica. Desde ese momento la web se ve en la dirección del comité. Para retirarla sin borrarla, desmarca la casilla y vuelve a publicar.
+
+### Para los editores de un comité
+
+**Entrar.** El panel es el mismo, **cms.iaeste.es/admin**. Entra con la cuenta que te ha dado la oficina nacional.
+
+**Qué ves.** Solo lo de tu comité. En **Red de comités** están tu web y la ficha de tu comité, donde puedes cambiar la presentación, las universidades, el correo, la web y las redes. En **Contenido** están las noticias, eventos, experiencias, miembros del equipo e imágenes de tu comité. Todo lo que crees queda a nombre de tu comité sin que tengas que elegirlo. Las páginas nacionales, los ajustes, las preguntas frecuentes, los contactos y los envíos no aparecen.
+
+**Editar tu web.** Abre tu web en **Webs de comités**. Tiene una pestaña por página, más la de **SEO** (sección 12):
+
+- **Inicio.** La cabecera con un botón, una presentación corta del comité, hasta cuatro cifras y la llamada a la acción final.
+- **Quiénes somos.** La cabecera, un texto con imagen sobre el comité y el título de la sección del equipo. Las personas se añaden en **Contenido → Equipo**.
+- **Únete.** La cabecera, qué hace un voluntario en el comité y el texto sobre el formulario para apuntarse.
+
+**Publicar.** Funciona como en el resto del panel (sección 8). El panel guarda tus cambios como borrador y la web cambia cuando pulsas **Publicar**. Antes de publicar, revisa los cambios con **Vista previa**, que se abre en la dirección de tu comité, igual que la de tus noticias, eventos y experiencias. Activar la web, desactivarla o moverla a la papelera es cosa de la oficina nacional.

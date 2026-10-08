@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { slugify } from "../../lib/slugify";
+import { committeeSites } from "./committee-sites";
 import { committees } from "./committees";
 import { experiences } from "./experiences";
 import { faqs } from "./faq";
@@ -76,5 +77,29 @@ describe("experience seed data", () => {
     const text = JSON.stringify(experiences).toLowerCase();
     assert.ok(!text.includes("presidenta"));
     assert.ok(!text.includes("president "));
+  });
+});
+
+describe("committee site seed data", () => {
+  it("belongs to a seeded, active committee", () => {
+    for (const site of committeeSites) {
+      const committee = committees.find((c) => c.slug === site.committeeSlug);
+      assert.ok(committee?.active, site.committeeSlug);
+    }
+  });
+
+  it("has the same rows and paragraphs in both languages", () => {
+    for (const { committeeSlug, es, en } of committeeSites) {
+      assert.equal(
+        en.join.volunteer.items.length,
+        es.join.volunteer.items.length,
+        committeeSlug,
+      );
+      assert.equal(
+        en.about.whoWeAre.body.length,
+        es.about.whoWeAre.body.length,
+        committeeSlug,
+      );
+    }
   });
 });

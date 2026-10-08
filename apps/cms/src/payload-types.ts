@@ -75,6 +75,7 @@ export interface Config {
     tags: Tag;
     media: Media;
     committees: Committee;
+    'committee-sites': CommitteeSite;
     users: User;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
@@ -92,6 +93,7 @@ export interface Config {
     tags: TagsSelect<false> | TagsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     committees: CommitteesSelect<false> | CommitteesSelect<true>;
+    'committee-sites': CommitteeSitesSelect<false> | CommitteeSitesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
@@ -858,6 +860,204 @@ export interface Team {
   deletedAt?: string | null;
 }
 /**
+ * La web propia de cada comité local. La oficina nacional la crea y la activa; el comité escribe sus textos.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "committee-sites".
+ */
+export interface CommitteeSite {
+  id: number;
+  /**
+   * Cada comité tiene una sola web.
+   */
+  committee?: (number | null) | Committee;
+  /**
+   * El nombre del comité. Se rellena solo.
+   */
+  name?: string | null;
+  /**
+   * Con la casilla marcada y la web publicada, la web se ve en la dirección del comité, por ejemplo lleida.iaeste.es.
+   */
+  enabled?: boolean | null;
+  home: {
+    hero: {
+      /**
+       * Texto corto sobre el título. Opcional.
+       */
+      eyebrow?: string | null;
+      heading: string;
+      subheading?: string | null;
+      /**
+       * Foto real del grupo o de prácticas, en horizontal y de al menos 2000 px de ancho.
+       */
+      image?: (number | null) | Media;
+      primaryCta?: {
+        label?: string | null;
+        type?: ('internal' | 'external') | null;
+        page?:
+          | (
+              | 'home'
+              | 'about'
+              | 'students'
+              | 'companies'
+              | 'universities'
+              | 'join'
+              | 'contact'
+              | 'experiences'
+              | 'posts'
+              | 'events'
+              | 'committees'
+              | 'faq'
+              | 'interest-form'
+            )
+          | null;
+        url?: string | null;
+      };
+    };
+    /**
+     * Quiénes sois, en dos o tres frases.
+     */
+    about?: {
+      heading?: string | null;
+      intro?: string | null;
+      linkLabel?: string | null;
+    };
+    /**
+     * Hasta cuatro cifras que la web muestra en grande.
+     */
+    stats?:
+      | {
+          value: string;
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    cta?: {
+      heading?: string | null;
+      body?: string | null;
+      button?: {
+        label?: string | null;
+        type?: ('internal' | 'external') | null;
+        page?:
+          | (
+              | 'home'
+              | 'about'
+              | 'students'
+              | 'companies'
+              | 'universities'
+              | 'join'
+              | 'contact'
+              | 'experiences'
+              | 'posts'
+              | 'events'
+              | 'committees'
+              | 'faq'
+              | 'interest-form'
+            )
+          | null;
+        url?: string | null;
+      };
+      image?: (number | null) | Media;
+    };
+  };
+  about: {
+    hero: {
+      /**
+       * Texto corto sobre el título. Opcional.
+       */
+      eyebrow?: string | null;
+      heading: string;
+      subheading?: string | null;
+      /**
+       * Foto real del grupo o de prácticas, en horizontal y de al menos 2000 px de ancho.
+       */
+      image?: (number | null) | Media;
+    };
+    whoWeAre?: {
+      heading?: string | null;
+      body?: {
+        root: {
+          type: string;
+          children: {
+            type: any;
+            version: number;
+            [k: string]: unknown;
+          }[];
+          direction: ('ltr' | 'rtl') | null;
+          format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+          indent: number;
+          version: number;
+        };
+        [k: string]: unknown;
+      } | null;
+      image?: (number | null) | Media;
+    };
+    /**
+     * Las personas se gestionan en Contenido › Equipo. Aquí salen las de tu comité.
+     */
+    team?: {
+      heading?: string | null;
+      intro?: string | null;
+    };
+  };
+  join: {
+    hero: {
+      /**
+       * Texto corto sobre el título. Opcional.
+       */
+      eyebrow?: string | null;
+      heading: string;
+      subheading?: string | null;
+      /**
+       * Foto real del grupo o de prácticas, en horizontal y de al menos 2000 px de ancho.
+       */
+      image?: (number | null) | Media;
+    };
+    /**
+     * Qué hace un voluntario en el comité.
+     */
+    volunteer?: {
+      heading?: string | null;
+      intro?: string | null;
+      items?:
+        | {
+            title: string;
+            description?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Título y texto sobre el formulario para apuntarse al comité.
+     */
+    form?: {
+      heading?: string | null;
+      intro?: string | null;
+    };
+  };
+  /**
+   * Opcional. Cómo aparece esta página en Google y al compartirla. Si lo dejas vacío se usan el título, el resumen y la imagen de la página.
+   */
+  seo?: {
+    /**
+     * Hasta 60 caracteres se muestran completos.
+     */
+    title?: string | null;
+    /**
+     * Entre 120 y 160 caracteres es lo ideal.
+     */
+    description?: string | null;
+    /**
+     * Sustituye la imagen generada automáticamente al compartir en WhatsApp, LinkedIn, etc.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * Cuentas con acceso a este panel.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1041,6 +1241,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'committees';
         value: number | Committee;
+      } | null)
+    | ({
+        relationTo: 'committee-sites';
+        value: number | CommitteeSite;
       } | null)
     | ({
         relationTo: 'users';
@@ -1333,6 +1537,131 @@ export interface CommitteesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   deletedAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "committee-sites_select".
+ */
+export interface CommitteeSitesSelect<T extends boolean = true> {
+  committee?: T;
+  name?: T;
+  enabled?: T;
+  home?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              image?: T;
+              primaryCta?:
+                | T
+                | {
+                    label?: T;
+                    type?: T;
+                    page?: T;
+                    url?: T;
+                  };
+            };
+        about?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+              linkLabel?: T;
+            };
+        stats?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              id?: T;
+            };
+        cta?:
+          | T
+          | {
+              heading?: T;
+              body?: T;
+              button?:
+                | T
+                | {
+                    label?: T;
+                    type?: T;
+                    page?: T;
+                    url?: T;
+                  };
+              image?: T;
+            };
+      };
+  about?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              image?: T;
+            };
+        whoWeAre?:
+          | T
+          | {
+              heading?: T;
+              body?: T;
+              image?: T;
+            };
+        team?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+            };
+      };
+  join?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              subheading?: T;
+              image?: T;
+            };
+        volunteer?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+            };
+        form?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+            };
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -9,10 +9,15 @@ import type { Config } from "../../../payload-types";
 export const dynamic = "force-dynamic";
 
 type Locale = Config["locale"];
-type CollectionSlug = "posts" | "experiences" | "events";
+type CollectionSlug = "posts" | "experiences" | "events" | "committee-sites";
 type GlobalSlug = Exclude<keyof Config["globals"], "site-settings">;
 
-const collections = new Set<string>(["posts", "experiences", "events"]);
+const collections = new Set<string>([
+  "posts",
+  "experiences",
+  "events",
+  "committee-sites",
+]);
 const globals = new Set<string>([
   "home",
   "about",

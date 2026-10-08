@@ -9,6 +9,7 @@ import { env } from "@iaeste/env/cms";
 
 import { customViews, navLinks } from "./admin/views";
 import { Committees } from "./collections/Committees";
+import { CommitteeSites } from "./collections/CommitteeSites";
 import { Events } from "./collections/Events";
 import { Experiences } from "./collections/Experiences";
 import { Faq } from "./collections/Faq";
@@ -80,6 +81,7 @@ export const createConfig = (options: ConfigOptions) =>
       Tags,
       createMedia(options.mediaDir),
       Committees,
+      CommitteeSites,
       Users,
     ],
     globals: [
