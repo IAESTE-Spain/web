@@ -4,18 +4,35 @@ import type { Locale } from "@iaeste/validators/locale";
 import { Button } from "@iaeste/ui/components/button";
 
 import { Link } from "@/i18n/navigation";
-import { loadSiteSettings } from "@/lib/content";
+import { contentFor, loadSiteSettings } from "@/lib/content";
 import { currentSiteKey } from "@/lib/sites/current";
 import { Lockup } from "../brand/logo";
 import { SOCIAL_NETWORKS, SocialIcon } from "../brand/social-icon";
 import { Container } from "../sections/container";
+import { CommitteeFooter } from "./committee-footer";
 import { footerNav } from "./nav";
 
 export async function Footer({ locale }: { locale: Locale }) {
-  const [t, settings] = await Promise.all([
+  const site = await currentSiteKey();
+  const [t, settings, committeeSite] = await Promise.all([
     getTranslations({ locale }),
-    currentSiteKey().then((site) => loadSiteSettings(site, locale)),
+    loadSiteSettings(site, locale),
+    contentFor(site)
+      .getCommitteeSite(locale)
+      .catch((error: unknown) => {
+        console.error("Committee site unavailable", error);
+        return null;
+      }),
   ]);
+  if (committeeSite) {
+    return (
+      <CommitteeFooter
+        site={committeeSite}
+        settings={settings}
+        locale={locale}
+      />
+    );
+  }
 
   return (
     <footer className="on-night bg-night relative overflow-hidden">

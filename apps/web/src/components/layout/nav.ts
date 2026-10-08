@@ -1,4 +1,5 @@
 import type { StaticPathname } from "@/i18n/routing";
+import { isNationalOnly } from "@/lib/sites/routes";
 
 type NavKey =
   | "students"
@@ -72,3 +73,49 @@ export const footerNav: {
     ],
   },
 ];
+
+/** The pages a committee's site has, in the order its header lists them. */
+export const committeeNav: NavItem[] = (
+  [
+    { key: "about", href: "/about" },
+    { key: "events", href: "/events" },
+    { key: "experiences", href: "/experiences" },
+    { key: "blog", href: "/blog" },
+    { key: "getInvolved", href: "/get-involved" },
+  ] satisfies NavItem[]
+).filter((item) => !isNationalOnly(item.href));
+
+/**
+ * National pages a committee's site links to on the national origin: the
+ * programme, as the national footer groups it.
+ */
+export const programmeNav: NavItem[] =
+  footerNav.find((group) => group.title === "programme")?.items ?? [];
+
+/** The look of a header link; the current page keeps its underline. */
+export const navLinkClass = [
+  "relative block rounded-full px-3 py-2 text-[0.9375rem] font-semibold transition-colors",
+  "after:bg-sky after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:transition-transform after:duration-300 after:ease-(--ease-out-expo)",
+  "hover:after:scale-x-100 aria-[current=page]:after:scale-x-100",
+].join(" ");
+
+/**
+ * A link in the header or the menu, with its label already translated: a
+ * page of the current site, or an absolute URL on another one.
+ */
+export type MenuLink =
+  | { key: string; label: string; route: StaticPathname }
+  | { key: string; label: string; url: string };
+
+/** A titled group of links in the menu; the title may link somewhere too. */
+export interface MenuGroup {
+  title: string;
+  href?: string;
+  links: MenuLink[];
+}
+
+/** The header's main action, on the current site. */
+export interface MenuAction {
+  label: string;
+  href: { pathname: StaticPathname; hash?: string };
+}

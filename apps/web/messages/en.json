@@ -14,7 +14,10 @@
     "moreLinks": "More",
     "headerCta": "Go abroad",
     "languageLabel": "Language",
-    "switchTo": "View in {language}"
+    "switchTo": "View in {language}",
+    "siteHomeLabel": "{name}, home",
+    "committeeCta": "Sign up",
+    "nationalSite": "IAESTE Spain"
   },
   "Nav": {
     "students": "Students",
@@ -37,7 +40,8 @@
     "organisation": "IAESTE Spain",
     "follow": "Follow us",
     "partOf": "A member of IAESTE, the international technical internship network since 1948.",
-    "rights": "© {year} IAESTE Spain"
+    "rights": "© {year} IAESTE Spain",
+    "committeePartOf": "{name} is a local committee of <link>IAESTE Spain</link>."
   },
   "Common": {
     "readMore": "Read more",

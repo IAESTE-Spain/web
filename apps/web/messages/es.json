@@ -14,7 +14,10 @@
     "moreLinks": "Más",
     "headerCta": "Quiero irme",
     "languageLabel": "Idioma",
-    "switchTo": "Ver en {language}"
+    "switchTo": "Ver en {language}",
+    "siteHomeLabel": "{name}, inicio",
+    "committeeCta": "Apúntate",
+    "nationalSite": "IAESTE España"
   },
   "Nav": {
     "students": "Estudiantes",
@@ -37,7 +40,8 @@
     "organisation": "IAESTE España",
     "follow": "Síguenos",
     "partOf": "Miembro de IAESTE, la red internacional de prácticas técnicas desde 1948.",
-    "rights": "© {year} IAESTE España"
+    "rights": "© {year} IAESTE España",
+    "committeePartOf": "{name} es un comité local de <link>IAESTE España</link>."
   },
   "Common": {
     "readMore": "Leer más",
