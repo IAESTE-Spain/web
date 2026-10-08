@@ -1,6 +1,13 @@
 import type { CollectionConfig, DateField } from "payload";
 
 import {
+  committeeScopedCreate,
+  committeeScopedRead,
+  committeeScopedReadVersions,
+  committeeScopedTrash,
+  committeeScopedUpdate,
+} from "../access/committee";
+import {
   editorsAndAdministrators,
   publishedOrEditors,
   trashOrAdministrators,
@@ -51,6 +58,26 @@ export const referenceDefaults = {
     afterDelete: [revalidateCollectionDelete],
   },
 } satisfies Partial<CollectionConfig>;
+
+/**
+ * Access for editorial collections local committees write to. The collection
+ * must also have `committeeField()`.
+ */
+export const committeeEditorialAccess = {
+  read: committeeScopedRead(publishedOrEditors),
+  create: committeeScopedCreate,
+  update: committeeScopedUpdate,
+  delete: committeeScopedTrash,
+  readVersions: committeeScopedReadVersions,
+} satisfies CollectionConfig["access"];
+
+/** The same for collections without drafts. */
+export const committeeReferenceAccess = {
+  read: committeeScopedRead(untrashedOrEditors),
+  create: committeeScopedCreate,
+  update: committeeScopedUpdate,
+  delete: committeeScopedTrash,
+} satisfies CollectionConfig["access"];
 
 /**
  * Publication date shown to readers and used for ordering. Filled with the

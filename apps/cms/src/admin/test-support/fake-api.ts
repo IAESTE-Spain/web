@@ -64,3 +64,10 @@ export const administrator = {
   email: "admin@example.com",
   role: "administrator" as const,
 };
+/** An editor who works for a local committee. */
+export const committeeEditor = {
+  id: 4,
+  email: "valencia@example.com",
+  role: "editor" as const,
+  committee: 7,
+};

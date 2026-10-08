@@ -4,21 +4,43 @@ import type { Access, FieldAccess, Where } from "payload";
  * Two roles, enforced on the server for every REST, GraphQL and Local API
  * call. Hiding a control in the admin UI is not authorisation.
  *
- *   administrator  everything, including user accounts
- *   editor         content and media; their own profile only
+ *   administrator     everything, including user accounts
+ *   editor            content and media; their own profile only
+ *
+ * An editor linked to a local committee is a committee editor. They are not
+ * an editor for any helper in this file: they only get what a collection
+ * grants them through `./committee.ts`, on their committee's documents.
  */
 export const roles = ["administrator", "editor"] as const;
 export type Role = (typeof roles)[number];
 
+type Id = number | string;
+
 interface MaybeUser {
+  id?: Id;
   role?: Role | null;
+  committee?: Id | { id: Id } | null;
 }
+
+/** The committee a user works for, or null for the national office. */
+export const committeeOf = (user: MaybeUser | null | undefined): Id | null => {
+  const committee = user?.committee;
+  if (committee === null || committee === undefined) return null;
+  return typeof committee === "object" ? committee.id : committee;
+};
 
 export const isAdministrator = (user: MaybeUser | null | undefined): boolean =>
   user?.role === "administrator";
 
+/** Administrators, and editors of the national office. */
 export const isEditor = (user: MaybeUser | null | undefined): boolean =>
-  user?.role === "editor" || user?.role === "administrator";
+  isAdministrator(user) ||
+  (user?.role === "editor" && committeeOf(user) === null);
+
+/** An editor who works for a local committee. */
+export const isCommitteeEditor = (
+  user: MaybeUser | null | undefined,
+): boolean => user?.role === "editor" && committeeOf(user) !== null;
 
 /** Anyone, including anonymous visitors. */
 export const anyone: Access = () => true;
@@ -40,6 +62,9 @@ export const administratorsOrSelf: Access = ({ req }) => {
 
 export const administratorsOnlyField: FieldAccess = ({ req }) =>
   isAdministrator(req.user);
+
+/** Fields only the national office may set, such as a committee's city. */
+export const editorsOnlyField: FieldAccess = ({ req }) => isEditor(req.user);
 
 /**
  * Collections with drafts: the public reads published, untrashed documents;

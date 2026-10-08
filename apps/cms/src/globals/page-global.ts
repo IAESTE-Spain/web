@@ -1,6 +1,7 @@
 import type { Field, GlobalConfig } from "payload";
 
 import type { TrackedField } from "../lib/completeness";
+import { hiddenFromCommitteeEditors } from "../access/committee";
 import {
   editorsAndAdministrators,
   publishedGlobalOrEditors,
@@ -38,6 +39,7 @@ export function pageGlobal({
     admin: {
       group: "Páginas",
       description,
+      hidden: hiddenFromCommitteeEditors,
       ...globalPreview(slug),
     },
     access: {

@@ -1,12 +1,13 @@
 import type { CollectionConfig } from "payload";
 
+import { committeeField } from "../fields/committee";
 import { completenessField } from "../fields/completeness";
 import { seoField } from "../fields/seo";
 import { localizedSlugField } from "../fields/slug";
 import { httpsUrl } from "../fields/validators";
 import { richTextEditor } from "../lib/lexical";
 import { collectionPreview } from "../lib/preview";
-import { editorialDefaults } from "./shared";
+import { committeeEditorialAccess, editorialDefaults } from "./shared";
 
 const dateTime = {
   date: { pickerAppearance: "dayAndTime", timeFormat: "HH:mm" },
@@ -16,6 +17,7 @@ export const Events: CollectionConfig = {
   slug: "events",
   labels: { singular: "Evento", plural: "Eventos" },
   ...editorialDefaults,
+  access: committeeEditorialAccess,
   admin: {
     group: "Contenido",
     useAsTitle: "title",
@@ -116,16 +118,11 @@ export const Events: CollectionConfig = {
           validate: httpsUrl,
           admin: { width: "50%", placeholder: "https://" },
         },
-        {
-          name: "committee",
-          type: "relationship",
-          relationTo: "committees",
+        committeeField({
           label: "Organiza",
-          admin: {
-            width: "50%",
-            description: "Déjalo vacío si lo organiza la oficina nacional.",
-          },
-        },
+          description: "Déjalo vacío si lo organiza la oficina nacional.",
+          width: "50%",
+        }),
       ],
     },
     {

@@ -1,19 +1,21 @@
 import type { CollectionConfig } from "payload";
 
+import { committeeField } from "../fields/committee";
 import { httpsUrl } from "../fields/validators";
-import { referenceDefaults } from "./shared";
+import { committeeReferenceAccess, referenceDefaults } from "./shared";
 
 export const Team: CollectionConfig = {
   slug: "team",
   labels: { singular: "Miembro del equipo", plural: "Equipo" },
   ...referenceDefaults,
+  access: committeeReferenceAccess,
   orderable: true,
   admin: {
     group: "Contenido",
     useAsTitle: "name",
     defaultColumns: ["name", "role"],
     description:
-      "Equipo nacional, en la página Quiénes somos. Arrastra las filas para ordenarlo.",
+      "El equipo nacional sale en Quiénes somos y el de cada comité en su web. Arrastra las filas para ordenarlo.",
   },
   fields: [
     {
@@ -36,6 +38,10 @@ export const Team: CollectionConfig = {
         },
       ],
     },
+    committeeField({
+      label: "Comité local",
+      description: "Déjalo vacío si es del equipo nacional.",
+    }),
     {
       name: "photo",
       type: "upload",

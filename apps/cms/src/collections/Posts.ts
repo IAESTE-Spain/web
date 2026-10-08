@@ -1,16 +1,23 @@
 import type { CollectionConfig } from "payload";
 
+import { editorsOnlyField, isEditor } from "../access/roles";
+import { committeeField } from "../fields/committee";
 import { completenessField } from "../fields/completeness";
 import { seoField } from "../fields/seo";
 import { localizedSlugField } from "../fields/slug";
 import { richTextEditor } from "../lib/lexical";
 import { collectionPreview } from "../lib/preview";
-import { editorialDefaults, publishedAtField } from "./shared";
+import {
+  committeeEditorialAccess,
+  editorialDefaults,
+  publishedAtField,
+} from "./shared";
 
 export const Posts: CollectionConfig = {
   slug: "posts",
   labels: { singular: "Noticia", plural: "Blog" },
   ...editorialDefaults,
+  access: committeeEditorialAccess,
   admin: {
     group: "Contenido",
     useAsTitle: "title",
@@ -29,6 +36,24 @@ export const Posts: CollectionConfig = {
     },
     localizedSlugField(),
     publishedAtField(),
+    committeeField({
+      label: "Comité local",
+      description:
+        "Déjalo vacío si es del blog nacional. Si es de un comité, sale en la web de ese comité.",
+    }),
+    {
+      name: "alsoOnNational",
+      type: "checkbox",
+      label: "Mostrar también en iaeste.es",
+      defaultValue: false,
+      access: { create: editorsOnlyField, update: editorsOnlyField },
+      admin: {
+        position: "sidebar",
+        description: "La noticia sale también en el blog nacional.",
+        condition: (data, _siblingData, { user }) =>
+          Boolean(data.committee) && isEditor(user),
+      },
+    },
     completenessField([
       { path: "title", label: "título" },
       { path: "excerpt", label: "resumen" },

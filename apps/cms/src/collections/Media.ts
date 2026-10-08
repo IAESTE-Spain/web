@@ -1,13 +1,14 @@
 import path from "node:path";
 import type { CollectionConfig } from "payload";
 
-import { env } from "@iaeste/env/cms";
-
 import {
-  anyone,
-  editorsAndAdministrators,
-  trashOrAdministrators,
-} from "../access/roles";
+  committeeBaseFilter,
+  committeeScopedCreate,
+  committeeScopedTrash,
+  committeeScopedUpdate,
+} from "../access/committee";
+import { anyone } from "../access/roles";
+import { committeeField } from "../fields/committee";
 import {
   revalidateCollectionChange,
   revalidateCollectionDelete,
@@ -16,7 +17,8 @@ import {
 const webp = (quality: number) =>
   ({ format: "webp", options: { quality } }) as const;
 
-export const Media: CollectionConfig = {
+/** Images for the whole site, stored under `staticDir`. */
+export const createMedia = (staticDir: string): CollectionConfig => ({
   slug: "media",
   labels: { singular: "Imagen", plural: "Imágenes" },
   trash: true,
@@ -24,12 +26,13 @@ export const Media: CollectionConfig = {
     group: "Contenido",
     description:
       "Fotos para toda la web. Usa fotos propias o con permiso de uso, y describe cada una.",
+    baseFilter: committeeBaseFilter,
   },
   access: {
     read: anyone,
-    create: editorsAndAdministrators,
-    update: editorsAndAdministrators,
-    delete: trashOrAdministrators,
+    create: committeeScopedCreate,
+    update: committeeScopedUpdate,
+    delete: committeeScopedTrash,
   },
   hooks: {
     afterChange: [revalidateCollectionChange],
@@ -37,7 +40,7 @@ export const Media: CollectionConfig = {
   },
   upload: {
     // A persistent volume in production, backed up with the database.
-    staticDir: path.resolve(env.CMS_MEDIA_DIR),
+    staticDir: path.resolve(staticDir),
     mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/avif"],
     pasteURL: false,
     focalPoint: true,
@@ -96,5 +99,9 @@ export const Media: CollectionConfig = {
       label: "Autoría o licencia",
       admin: { description: "Quién hizo la foto o con qué permiso se usa." },
     },
+    committeeField({
+      label: "Comité local",
+      description: "Déjalo vacío si es de la oficina nacional.",
+    }),
   ],
-};
+});

@@ -1,8 +1,9 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Link, NavGroup } from "@payloadcms/ui";
+import { Link, NavGroup, useAuth } from "@payloadcms/ui";
 
+import { isEditor } from "../../access/roles";
 import { paths } from "../paths";
 
 const links = [
@@ -16,6 +17,10 @@ const links = [
  */
 export function AdminNavLinks() {
   const pathname = usePathname();
+  const { user } = useAuth();
+
+  // The views themselves refuse anyone else; this only keeps the menu honest.
+  if (!isEditor(user)) return null;
 
   return (
     <NavGroup label="Comunicación">
