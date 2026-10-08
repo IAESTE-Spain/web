@@ -41,6 +41,8 @@ const base = (
 const REQUIRED_JSON_LD = committee
   ? ["NGO"]
   : ["NGO", "Article", "Event", "FAQPage"];
+/** Every committee's name starts with IAESTE («IAESTE LC Lleida»). */
+const SITE_NAME = committee ? "IAESTE" : "IAESTE Spain";
 const errors: string[] = [];
 const warnings: string[] = [];
 
@@ -149,7 +151,7 @@ function checkHead(url: string, head: Head): PageResult {
   if (head.lang !== locale)
     fail(where, `<html lang="${head.lang}">, expected ${locale}`);
   if (!head.title) fail(where, "no <title>");
-  else if (!head.title.includes("IAESTE Spain")) {
+  else if (!head.title.includes(SITE_NAME)) {
     fail(where, `title "${head.title}" does not carry the site name`);
   } else if (head.title.length > 70) {
     warn(where, `title is ${head.title.length} characters`);
