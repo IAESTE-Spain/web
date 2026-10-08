@@ -1,7 +1,6 @@
 import type { CollectionConfig } from "payload";
 
-import { editorsOnlyField, isEditor } from "../access/roles";
-import { committeeField } from "../fields/committee";
+import { alsoOnNationalField, committeeField } from "../fields/committee";
 import { completenessField } from "../fields/completeness";
 import { seoField } from "../fields/seo";
 import { localizedSlugField } from "../fields/slug";
@@ -41,19 +40,7 @@ export const Posts: CollectionConfig = {
       description:
         "Déjalo vacío si es del blog nacional. Si es de un comité, sale en la web de ese comité.",
     }),
-    {
-      name: "alsoOnNational",
-      type: "checkbox",
-      label: "Mostrar también en iaeste.es",
-      defaultValue: false,
-      access: { create: editorsOnlyField, update: editorsOnlyField },
-      admin: {
-        position: "sidebar",
-        description: "La noticia sale también en el blog nacional.",
-        condition: (data, _siblingData, { user }) =>
-          Boolean(data.committee) && isEditor(user),
-      },
-    },
+    alsoOnNationalField(),
     completenessField([
       { path: "title", label: "título" },
       { path: "excerpt", label: "resumen" },

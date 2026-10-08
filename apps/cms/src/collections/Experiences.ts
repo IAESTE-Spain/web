@@ -1,7 +1,7 @@
 import type { CollectionBeforeChangeHook, CollectionConfig } from "payload";
 import { APIError } from "payload";
 
-import { committeeField } from "../fields/committee";
+import { alsoOnNationalField, committeeField } from "../fields/committee";
 import { completenessField } from "../fields/completeness";
 import { countryField } from "../fields/country";
 import { seoField } from "../fields/seo";
@@ -85,6 +85,7 @@ export const Experiences: CollectionConfig = {
           "Obligatorio para publicar: la persona ha aceptado que se publiquen su nombre, su foto y su texto.",
       },
     },
+    alsoOnNationalField(),
     completenessField([
       { path: "title", label: "título" },
       { path: "quote", label: "cita" },
@@ -142,7 +143,7 @@ export const Experiences: CollectionConfig = {
                 committeeField({
                   label: "Comité local",
                   description:
-                    "El comité de la persona. La experiencia sale también en la web de ese comité.",
+                    "El comité de la persona. Si lo eliges, la experiencia sale en la web de ese comité.",
                   width: "50%",
                 }),
               ],

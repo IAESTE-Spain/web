@@ -125,13 +125,13 @@ Título, resumen (hasta 280 caracteres, aparece en el listado y al compartir), i
 
 ### Eventos
 
-Título, resumen, fecha y hora de inicio y de fin, lugar (marca «es en línea» si no hay dirección física), enlace de inscripción, qué comité lo organiza (déjalo vacío si es de la oficina nacional), imagen y texto. Los próximos eventos publicados aparecen en Inicio automáticamente.
+Título, resumen, fecha y hora de inicio y de fin, lugar (marca «es en línea» si no hay dirección física), enlace de inscripción, qué comité lo organiza (déjalo vacío si es de la oficina nacional), imagen y texto. Los próximos eventos publicados aparecen en Inicio automáticamente. Un evento de un comité sale en la web del comité, y en iaeste.es solo si marcas **Mostrar también en iaeste.es** (sección 14).
 
 ### Experiencias
 
 Historias en primera persona de quien ha hecho las prácticas. Antes de publicar una, revisa la casilla **«Tenemos su permiso por escrito»**: el sistema no deja publicar una experiencia sin marcarla. Es obligatoria porque se publican el nombre, la foto y el texto de una persona real, y necesitamos su consentimiento explícito antes de que salga en la web.
 
-Además de esa casilla, cada experiencia tiene: nombre, estudios, universidad de origen, comité local, país y ciudad de destino, empresa o institución, fechas de inicio y fin, una cita destacada (aparece en el carrusel y en las tarjetas), una foto principal, una galería opcional y el texto completo. Marca **«Destacar en la página de inicio»** si quieres que salga en el carrusel de Inicio.
+Además de esa casilla, cada experiencia tiene: nombre, estudios, universidad de origen, comité local, país y ciudad de destino, empresa o institución, fechas de inicio y fin, una cita destacada (aparece en el carrusel y en las tarjetas), una foto principal, una galería opcional y el texto completo. Marca **«Destacar en la página de inicio»** si quieres que salga en el carrusel de Inicio. Si eliges un comité local, la experiencia sale en la web de ese comité, y en iaeste.es solo si marcas **Mostrar también en iaeste.es** (sección 14).
 
 ### Comités locales
 
@@ -252,6 +252,8 @@ Cada comité local puede tener su propia web, por ejemplo **lleida.iaeste.es**. 
 2. Pide a un administrador la cuenta del comité en **Ajustes → Usuarios**, con el rol **Editor** y el comité en **Comité local**.
 3. Cuando los textos estén listos, marca **Web activada** y publica. Desde ese momento la web se ve en la dirección del comité. Para retirarla sin borrarla, desmarca la casilla y vuelve a publicar.
 
+**Qué sale también en iaeste.es.** Las noticias, eventos y experiencias de un comité salen solo en su web. Para que uno salga también en iaeste.es, ábrelo y marca **Mostrar también en iaeste.es** en la barra lateral, que aparece cuando el documento tiene comité. Si el comité aún no tiene web, lo que no tenga la casilla marcada no sale en ningún sitio. El equipo de un comité sale solo en su web.
+
 ### Para los editores de un comité
 
 **Entrar.** El panel es el mismo, **cms.iaeste.es/admin**. Entra con la cuenta que te ha dado la oficina nacional.
@@ -264,4 +266,4 @@ Cada comité local puede tener su propia web, por ejemplo **lleida.iaeste.es**. 
 - **Quiénes somos.** La cabecera, un texto con imagen sobre el comité y el título de la sección del equipo. Las personas se añaden en **Contenido → Equipo**.
 - **Únete.** La cabecera, qué hace un voluntario en el comité y el texto sobre el formulario para apuntarse.
 
-**Publicar.** Funciona como en el resto del panel (sección 8). El panel guarda tus cambios como borrador y la web cambia cuando pulsas **Publicar**. Antes de publicar, revisa los cambios con **Vista previa**, que se abre en la dirección de tu comité, igual que la de tus noticias, eventos y experiencias. Activar la web, desactivarla o moverla a la papelera es cosa de la oficina nacional.
+**Publicar.** Funciona como en el resto del panel (sección 8). El panel guarda tus cambios como borrador y la web cambia cuando pulsas **Publicar**. Antes de publicar, revisa los cambios con **Vista previa**, que se abre en la dirección de tu comité, igual que la de tus noticias, eventos y experiencias. Lo que publicas sale en la web de tu comité; si algo sale también en iaeste.es lo decide la oficina nacional. Activar la web, desactivarla o moverla a la papelera también es cosa suya.

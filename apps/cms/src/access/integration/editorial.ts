@@ -2,7 +2,12 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { TestCms } from "./cms";
-import type { Owner, RequestOptions, ScopedSlug } from "./fixtures";
+import type {
+  EditorialSlug,
+  Owner,
+  RequestOptions,
+  ScopedSlug,
+} from "./fixtures";
 import { assertForbidden, assertNotFound, committeeOfDoc, idsOf } from "./cms";
 import { createDocument, editorialSlugs, owners } from "./fixtures";
 
@@ -16,9 +21,11 @@ export function editorialCases(cms: TestCms): void {
       scopedCollectionCases(cms, slug);
     });
   }
-  describe("posts on the national blog", () => {
-    alsoOnNationalCases(cms);
-  });
+  for (const slug of editorialSlugs) {
+    describe(`${slug} on iaeste.es`, () => {
+      alsoOnNationalCases(cms, slug);
+    });
+  }
 }
 
 function scopedCollectionCases(cms: TestCms, slug: ScopedSlug): void {
@@ -312,40 +319,46 @@ function scopedCollectionCases(cms: TestCms, slug: ScopedSlug): void {
   }
 }
 
-function alsoOnNationalCases(cms: TestCms): void {
+function alsoOnNationalCases(cms: TestCms, slug: EditorialSlug): void {
   const stored = async (id: number) =>
     (
       await cms.payload.findByID({
-        collection: "posts",
+        collection: slug,
         id,
         draft: true,
         ...cms.system,
       })
     ).alsoOnNational ?? false;
 
-  it("a committee editor cannot put a post on the national blog", async () => {
-    const post = await cms.payload.create({
-      collection: "posts",
-      draft: true,
-      data: { title: "Noticia del comité", alsoOnNational: true },
-      ...cms.as("editorA"),
-    });
-    assert.equal(await stored(post.id), false);
+  it("a committee editor cannot list their document on iaeste.es", async () => {
+    const doc = await createDocument(
+      cms.payload,
+      slug,
+      {
+        title: `${slug} del comité`,
+        committee: null,
+        media: cms.fixtures.media.a,
+        draft: true,
+        alsoOnNational: true,
+      },
+      cms.as("editorA"),
+    );
+    assert.equal(await stored(doc.id), false);
 
     await cms.payload.update({
-      collection: "posts",
-      id: post.id,
+      collection: slug,
+      id: doc.id,
       draft: true,
       data: { alsoOnNational: true },
       ...cms.as("editorA"),
     });
-    assert.equal(await stored(post.id), false);
+    assert.equal(await stored(doc.id), false);
   });
 
   it("a national editor can", async () => {
-    const id = cms.fixtures.docs.posts.a.published;
+    const id = cms.fixtures.docs[slug].a.published;
     await cms.payload.update({
-      collection: "posts",
+      collection: slug,
       id,
       data: { alsoOnNational: true },
       ...cms.as("national"),

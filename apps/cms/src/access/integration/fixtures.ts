@@ -51,13 +51,15 @@ interface NewDocument {
   /** Used for the cover or photo that some collections require. */
   media: number;
   draft?: boolean;
+  /** Ignored for team members, which have no such field. */
+  alsoOnNational?: boolean;
 }
 
 /** Creates a complete document in `slug`, published unless `draft`. */
 export async function createDocument(
   payload: Payload,
   slug: ScopedSlug,
-  { title, committee, media, draft = false }: NewDocument,
+  { title, committee, media, draft = false, alsoOnNational }: NewDocument,
   options: RequestOptions,
 ): Promise<{ id: number; committee?: unknown }> {
   const _status = draft ? "draft" : "published";
@@ -69,6 +71,7 @@ export async function createDocument(
         data: {
           title,
           committee,
+          alsoOnNational,
           _status,
           excerpt: "Resumen.",
           cover: media,
@@ -83,6 +86,7 @@ export async function createDocument(
         data: {
           title,
           committee,
+          alsoOnNational,
           _status,
           excerpt: "Resumen.",
           startsAt: "2026-11-05T17:00:00.000Z",
@@ -96,6 +100,7 @@ export async function createDocument(
         data: {
           title,
           committee,
+          alsoOnNational,
           _status,
           consent: true,
           studentName: "Ana G.",
