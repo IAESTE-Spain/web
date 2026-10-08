@@ -340,6 +340,32 @@ Point these records at the Coolify server (or its load balancer):
 | `cms.iaeste.es` | A or CNAME | Coolify server |
 | `api.iaeste.es` | A or CNAME | Coolify server |
 
+### Committee sites
+
+A local committee's site is served by the same web resource on
+`<slug>.iaeste.es`, where `<slug>` is the committee's identifier in the CMS
+(`lleida`). The proxy reads the host; nothing is deployed per committee.
+To publish one:
+
+1. In the CMS, under «Red de comités» → «Webs de comités», create the
+   committee's site, write its pages and publish them. Tick «Web
+   activada» once it is ready.
+2. Under «Usuarios», create the committee's accounts with the role
+   «Editor» and their «Comité local» set. They see and edit only that
+   committee's content and site.
+3. Add an A record for `<slug>.iaeste.es` pointing at the Coolify server,
+   like `iaeste.es`.
+4. Add `https://<slug>.iaeste.es` to the web resource's domains in Coolify
+   and redeploy it, so Traefik routes the host and requests its
+   certificate.
+5. Check it: `pnpm --filter @iaeste/web check:seo https://<slug>.iaeste.es
+   --committee`.
+
+A committee host without an active, published site redirects to the
+national committee finder. Turning «Web activada» off has the same effect,
+and the committee's events, experiences and ticked posts are then served
+from the national site again.
+
 ## Rollback
 
 Open the **Deploy** workflow in GitHub Actions and choose **Run workflow**.
