@@ -8,10 +8,19 @@ const lleida = fixtureSource({ kind: "committee", slug: "lleida" });
 const valencia = fixtureSource({ kind: "committee", slug: "valencia" });
 
 describe("fixture content scoping", () => {
-  it("shows every experience on the national site", async () => {
+  it("shows national experiences and ticked committee ones nationally", async () => {
     const all = await national.listExperiences("es");
     assert.ok(all.some((doc) => doc.committee?.slug === "valencia"));
     assert.ok(all.some((doc) => doc.committee === undefined));
+  });
+
+  it("keeps an unticked committee event on its own site", async () => {
+    const [event] = await lleida.listEvents("es");
+    assert.ok(event);
+    const nationalEvents = await national.listEvents("es");
+    assert.ok(nationalEvents.length > 0);
+    assert.ok(nationalEvents.every((doc) => !doc.committee));
+    assert.equal(await national.getEvent("es", event.slug), null);
   });
 
   it("shows a committee site only its own documents", async () => {

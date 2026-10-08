@@ -18,9 +18,9 @@ export type ScopedCollection = "posts" | "experiences" | "events" | "team";
 
 /**
  * Query parameters that keep a read to what a site shows. A committee site
- * shows its own documents. The national site shows its own posts and team,
- * the committee posts the national office ticked, and every event and
- * experience, which carry their committee's name.
+ * shows its own documents. The national site shows its own documents and
+ * the committee posts, events and experiences the national office ticked
+ * for iaeste.es; a committee's team stays on its own site.
  */
 export function scopeQuery(
   scope: SiteScope,
@@ -29,18 +29,11 @@ export function scopeQuery(
   if (scope.kind === "committee") {
     return { "where[committee.slug][equals]": scope.slug };
   }
-  switch (collection) {
-    case "posts":
-      return {
-        "where[or][0][committee][exists]": false,
-        "where[or][1][alsoOnNational][equals]": true,
-      };
-    case "team":
-      return { "where[committee][exists]": false };
-    case "experiences":
-    case "events":
-      return {};
-  }
+  if (collection === "team") return { "where[committee][exists]": false };
+  return {
+    "where[or][0][committee][exists]": false,
+    "where[or][1][alsoOnNational][equals]": true,
+  };
 }
 
 /** The site's pages carry the site's date, not the empty one of a tab. */

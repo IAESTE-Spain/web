@@ -43,10 +43,20 @@ function shownOn(
 ) {
   return (doc: Owned): boolean => {
     if (scope.kind === "committee") return doc.committee?.slug === scope.slug;
-    if (kind === "posts") return !doc.committee || Boolean(doc.alsoOnNational);
     if (kind === "team") return !doc.committee;
-    return true;
+    return !doc.committee || Boolean(doc.alsoOnNational);
   };
+}
+
+/** What `scope` shows of `docs`, without the flag the CMS keeps to itself. */
+function scoped<T extends Owned>(
+  docs: T[],
+  scope: SiteScope,
+  kind: "posts" | "experiences" | "events",
+): Omit<T, "alsoOnNational">[] {
+  return docs
+    .filter(shownOn(scope, kind))
+    .map(({ alsoOnNational: _, ...doc }) => doc);
 }
 
 /**
@@ -67,19 +77,19 @@ export function fixtureSource(scope: SiteScope): ContentSource {
   };
 
   const experiences = (locale: Locale) =>
-    experiencesFor(locale).filter(shownOn(scope, "experiences"));
+    scoped(experiencesFor(locale), scope, "experiences");
   const posts = (locale: Locale) => {
     const all: FixturePost[] = [
       ...postsFor(locale),
       ...committeePostsFor(locale),
     ];
-    return all
-      .filter(shownOn(scope, "posts"))
-      .map(({ alsoOnNational: _, ...post }) => post);
+    return scoped(all, scope, "posts");
   };
   const events = (locale: Locale) =>
-    [...eventsFor(locale), ...committeeEventsFor(locale)].filter(
-      shownOn(scope, "events"),
+    scoped(
+      [...eventsFor(locale), ...committeeEventsFor(locale)],
+      scope,
+      "events",
     );
 
   return {

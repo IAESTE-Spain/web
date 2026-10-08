@@ -30,8 +30,15 @@ function committeeRef(slug: string | undefined): CommitteeRef | undefined {
   return committee ? { slug: committee.slug, name: committee.name } : undefined;
 }
 
-export function experiencesFor(locale: Locale): Experience[] {
+/**
+ * The national office's stories, ticked for iaeste.es like the CMS seed
+ * ticks them, so the ones that name a committee show on both sites.
+ */
+export function experiencesFor(
+  locale: Locale,
+): (Experience & { alsoOnNational: boolean })[] {
   return experiences.map((experience, index) => ({
+    alsoOnNational: true,
     id: `exp-${String(index + 1)}`,
     slug: experience.slug[locale],
     slugs: experience.slug,

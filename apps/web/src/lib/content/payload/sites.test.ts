@@ -54,17 +54,17 @@ describe("scopeQuery", () => {
     }
   });
 
-  it("shows national posts and team plus ticked committee posts nationally", () => {
+  it("shows national documents plus ticked committee ones nationally", () => {
     const national = { kind: "national" } as const;
-    assert.deepEqual(scopeQuery(national, "posts"), {
-      "where[or][0][committee][exists]": false,
-      "where[or][1][alsoOnNational][equals]": true,
-    });
+    for (const collection of ["posts", "events", "experiences"] as const) {
+      assert.deepEqual(scopeQuery(national, collection), {
+        "where[or][0][committee][exists]": false,
+        "where[or][1][alsoOnNational][equals]": true,
+      });
+    }
     assert.deepEqual(scopeQuery(national, "team"), {
       "where[committee][exists]": false,
     });
-    assert.deepEqual(scopeQuery(national, "events"), {});
-    assert.deepEqual(scopeQuery(national, "experiences"), {});
   });
 });
 

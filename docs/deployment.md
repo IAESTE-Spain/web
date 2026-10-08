@@ -362,9 +362,10 @@ To publish one:
    --committee`.
 
 A committee host without an active, published site redirects to the
-national committee finder. Turning «Web activada» off has the same effect,
-and the committee's events, experiences and ticked posts are then served
-from the national site again.
+national committee finder. Turning «Web activada» off has the same effect.
+The committee's posts, events and experiences ticked for iaeste.es are then
+served from the national site; the unticked ones are not shown anywhere
+until the site is back on.
 
 ## Rollback
 

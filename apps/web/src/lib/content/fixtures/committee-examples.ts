@@ -10,9 +10,10 @@ import { localizeDoc, p, rich } from "./helpers";
 import { tags } from "./post-seed";
 
 /**
- * Development fixtures owned by the Lleida committee, so its site and the
- * national listings that include committee documents have something to
- * render. Every one is titled «Ejemplo» and describes nothing real.
+ * Development fixtures owned by the Lleida committee, so its site has
+ * something to render. The post is ticked for iaeste.es and the event is
+ * not, so the post shows on both sites and the event only on Lleida's.
+ * Every one is titled «Ejemplo» and describes nothing real.
  */
 const lleida: CommitteeRef = { slug: "lleida", name: "IAESTE LC Lleida" };
 
@@ -62,12 +63,12 @@ const events: LocalizedDoc<Omit<EventItem, "slug">>[] = [
     body: {
       es: rich(
         p(
-          "Este es un evento de ejemplo de un comité local. Sirve para comprobar cómo se ve en la web del comité y en la lista de eventos nacional.",
+          "Este es un evento de ejemplo de un comité local. Sale solo en la web del comité, porque la oficina nacional no lo ha marcado para iaeste.es.",
         ),
       ),
       en: rich(
         p(
-          "This is a sample local committee event. It shows how one looks on the committee's site and in the national list of events.",
+          "This is a sample local committee event. It shows only on the committee's site, because the national office has not ticked it for iaeste.es.",
         ),
       ),
     },
