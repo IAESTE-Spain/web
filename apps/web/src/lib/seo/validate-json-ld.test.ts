@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 import { NATIONAL_SITE } from "@iaeste/validators/site";
 
 import { contentFor } from "@/lib/content";
+import { nationalSite } from "@/lib/sites/registry";
 import {
   articleJsonLd,
   eventJsonLd,
@@ -23,19 +24,19 @@ describe("the site's JSON-LD", () => {
       content.listEvents("es"),
       content.listFaqs("es"),
     ]);
-    const organization = organizationJsonLd(settings);
+    const organization = organizationJsonLd(settings, nationalSite);
     assert.ok(experiences.length > 0 && posts.length > 0 && events.length > 0);
 
     for (const doc of [...experiences, ...posts]) {
       const blocks = [
-        articleJsonLd(doc, `/es/x/${doc.slug}`, "es"),
+        articleJsonLd(doc, `/es/x/${doc.slug}`, "es", NATIONAL_SITE),
         organization,
       ];
       assert.deepEqual(validateJsonLd(blocks), [], doc.slug);
     }
     for (const event of events) {
       const blocks = [
-        eventJsonLd(event, `/es/eventos/${event.slug}`, "es"),
+        eventJsonLd(event, `/es/eventos/${event.slug}`, "es", NATIONAL_SITE),
         organization,
       ];
       assert.deepEqual(validateJsonLd(blocks), [], event.slug);
@@ -102,5 +103,21 @@ describe("validateJsonLd", () => {
       },
     ]);
     assert.deepEqual(errors, ["Event: location.address is missing"]);
+  });
+});
+
+describe("a committee site's JSON-LD", () => {
+  it("is its own NGO, part of IAESTE Spain, on its own host", async () => {
+    const settings = await contentFor("lleida").getSiteSettings("es");
+    const organization = organizationJsonLd(settings, {
+      kind: "committee",
+      key: "lleida",
+      name: "IAESTE LC Lleida",
+    });
+    assert.deepEqual(validateJsonLd([organization]), []);
+    assert.equal(organization.name, "IAESTE LC Lleida");
+    assert.match(String(organization.url), /\/\/lleida\./);
+    const parent = organization.parentOrganization as { name: string };
+    assert.equal(parent.name, "IAESTE Spain");
   });
 });

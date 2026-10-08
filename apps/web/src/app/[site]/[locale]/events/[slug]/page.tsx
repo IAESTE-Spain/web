@@ -15,6 +15,7 @@ import { loadDetail } from "@/lib/detail";
 import { localizedPath } from "@/lib/routes";
 import { eventJsonLd, JsonLd } from "@/lib/seo/json-ld";
 import { generatePageMetadata } from "@/lib/seo/metadata";
+import { currentSiteKey } from "@/lib/sites/current";
 
 interface PageProps {
   params: Promise<{ locale: Locale; slug: string }>;
@@ -122,6 +123,7 @@ export default async function EventPage({ params }: PageProps) {
           doc,
           localizedPath(locale, "/events/[slug]", { slug: doc.slug }),
           locale,
+          await currentSiteKey(),
         )}
       />
     </article>

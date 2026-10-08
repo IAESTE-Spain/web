@@ -46,16 +46,20 @@ export const viewport: Viewport = {
 export async function generateMetadata({
   params,
 }: Omit<LocaleLayoutProps, "children">): Promise<Metadata> {
-  const { site, locale } = await params;
+  const { site: siteKey, locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
 
-  const t = await getTranslations({ locale, namespace: "Metadata" });
+  const [t, site] = await Promise.all([
+    getTranslations({ locale, namespace: "Metadata" }),
+    resolveSite(siteKey),
+  ]);
+  const name = site?.kind === "committee" ? site.name : SITE_NAME;
 
   return {
-    metadataBase: new URL(siteOrigin(site)),
-    title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
+    metadataBase: new URL(siteOrigin(siteKey)),
+    title: { default: name, template: `%s · ${name}` },
     description: t("description"),
-    applicationName: SITE_NAME,
+    applicationName: name,
     formatDetection: { telephone: false, address: false, email: false },
   };
 }
@@ -69,9 +73,8 @@ export default async function LocaleLayout({
 
   // A root layout cannot render its own not-found page, and a committee host
   // without a published site is better served by the committee finder.
-  if (!(await resolveSite(siteKey))) {
-    redirect(absoluteUrl(localizedPath(locale, "/committees")));
-  }
+  const site = await resolveSite(siteKey);
+  if (!site) redirect(absoluteUrl(localizedPath(locale, "/committees")));
 
   const [t, settings, draft] = await Promise.all([
     getTranslations({ locale, namespace: "Layout" }),
@@ -98,7 +101,7 @@ export default async function LocaleLayout({
           <Footer locale={locale} />
           {draft.isEnabled ? <PreviewBar locale={locale} /> : null}
         </NextIntlClientProvider>
-        <JsonLd data={organizationJsonLd(settings)} />
+        <JsonLd data={organizationJsonLd(settings, site)} />
       </body>
     </html>
   );

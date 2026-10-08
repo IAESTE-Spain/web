@@ -1,10 +1,12 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 import type { Locale } from "@iaeste/validators/locale";
 
-import type { DetailCollection } from "@/lib/content";
+import type { CommitteeRef, DetailCollection } from "@/lib/content";
 import { permanentRedirect } from "@/i18n/navigation";
-import { findTranslatedSlug } from "@/lib/content";
+import { findTranslatedSlug, siteContent } from "@/lib/content";
+import { currentSiteKey } from "@/lib/sites/current";
+import { crossSiteUrl } from "@/lib/sites/links";
 
 const ROUTES = {
   experiences: "/experiences/[slug]",
@@ -13,18 +15,31 @@ const ROUTES = {
 } as const;
 
 /**
- * Loads a detail document. When the slug belongs to another locale (the
- * language switcher keeps the slug), redirects to the translated URL; when
- * nothing matches, renders the 404 page.
+ * Loads a detail document. A document whose home is another site (a
+ * committee's event listed nationally) redirects there; the redirect is
+ * temporary because the national office can switch a committee's site off.
+ * When the slug belongs to another locale (the language switcher keeps the
+ * slug), redirects to the translated URL; when nothing matches, renders the
+ * 404 page.
  */
-export async function loadDetail<T>(
+export async function loadDetail<
+  T extends { slug: string; committee?: CommitteeRef },
+>(
   collection: DetailCollection,
   locale: Locale,
   slug: string,
   load: (locale: Locale, slug: string) => Promise<T | null>,
 ): Promise<T> {
   const doc = await load(locale, slug);
-  if (doc) return doc;
+  if (doc) {
+    const [site, liveSites] = await Promise.all([
+      currentSiteKey(),
+      siteContent().then((content) => content.listCommitteeSites()),
+    ]);
+    const home = crossSiteUrl(doc, ROUTES[collection], locale, site, liveSites);
+    if (home) redirect(home);
+    return doc;
+  }
 
   const translated = await findTranslatedSlug(collection, locale, slug);
   if (translated && translated !== slug) {

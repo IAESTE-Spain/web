@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import type { Locale } from "@iaeste/validators/locale";
 import type { SiteKey } from "@iaeste/validators/site";
 import { defaultLocale, locales } from "@iaeste/validators/locale";
+import { isCommitteeSite } from "@iaeste/validators/site";
 
 import type { ResolvedPage } from "@/lib/pages";
 import { contentFor, renderAtRequestTime } from "@/lib/content";
@@ -10,6 +11,7 @@ import { resolvePage } from "@/lib/pages";
 import { localizedPath, matchPath, staticRoutes } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/site";
 import { publishedSiteForHeaders } from "@/lib/sites/request";
+import { isNationalOnly } from "@/lib/sites/routes";
 
 function toEntry(
   page: ResolvedPage,
@@ -36,8 +38,11 @@ async function pathsFor(site: SiteKey, locale: Locale): Promise<string[]> {
     content.listPosts(locale),
     content.listEvents(locale),
   ]);
+  const committee = isCommitteeSite(site);
   return [
-    ...staticRoutes.map((route) => localizedPath(locale, route)),
+    ...staticRoutes
+      .filter((route) => !committee || !isNationalOnly(route))
+      .map((route) => localizedPath(locale, route)),
     ...experiences.map((doc) =>
       localizedPath(locale, "/experiences/[slug]", { slug: doc.slug }),
     ),
@@ -50,7 +55,11 @@ async function pathsFor(site: SiteKey, locale: Locale): Promise<string[]> {
   ];
 }
 
-/** Every page in every locale, each with its hreflang alternates. */
+/**
+ * Every page of the requesting site in every locale, each with its hreflang
+ * alternates. Documents whose home is another site are left to that site's
+ * sitemap.
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await renderAtRequestTime();
   const site = await publishedSiteForHeaders();
@@ -66,5 +75,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
   return pages
     .filter((page) => page !== null)
+    .filter((page) => page.home === site.key)
     .map((page) => toEntry(page, site.key));
 }
