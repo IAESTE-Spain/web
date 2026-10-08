@@ -187,7 +187,7 @@ export interface Post {
    */
   committee?: (number | null) | Committee;
   /**
-   * La noticia sale también en el blog nacional.
+   * Sin marcar, solo sale en la web del comité. Si el comité aún no tiene web, no sale en ningún sitio.
    */
   alsoOnNational?: boolean | null;
   /**
@@ -425,6 +425,10 @@ export interface Experience {
    */
   consent?: boolean | null;
   /**
+   * Sin marcar, solo sale en la web del comité. Si el comité aún no tiene web, no sale en ningún sitio.
+   */
+  alsoOnNational?: boolean | null;
+  /**
    * Nombre y, si quiere, inicial del apellido.
    */
   studentName: string;
@@ -435,7 +439,7 @@ export interface Experience {
   role?: string | null;
   homeUniversity?: string | null;
   /**
-   * El comité de la persona. La experiencia sale también en la web de ese comité.
+   * El comité de la persona. Si lo eliges, la experiencia sale en la web de ese comité.
    */
   committee?: (number | null) | Committee;
   country:
@@ -767,6 +771,10 @@ export interface Event {
    * Déjalo vacío si lo organiza la oficina nacional.
    */
   committee?: (number | null) | Committee;
+  /**
+   * Sin marcar, solo sale en la web del comité. Si el comité aún no tiene web, no sale en ningún sitio.
+   */
+  alsoOnNational?: boolean | null;
   cover?: (number | null) | Media;
   body?: {
     root: {
@@ -1331,6 +1339,7 @@ export interface ExperiencesSelect<T extends boolean = true> {
   publishedAt?: T;
   featured?: T;
   consent?: T;
+  alsoOnNational?: T;
   studentName?: T;
   degree?: T;
   role?: T;
@@ -1378,6 +1387,7 @@ export interface EventsSelect<T extends boolean = true> {
       };
   registrationUrl?: T;
   committee?: T;
+  alsoOnNational?: T;
   cover?: T;
   body?: T;
   seo?:

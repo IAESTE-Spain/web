@@ -1,6 +1,6 @@
 import type { CollectionConfig } from "payload";
 
-import { committeeField } from "../fields/committee";
+import { alsoOnNationalField, committeeField } from "../fields/committee";
 import { completenessField } from "../fields/completeness";
 import { seoField } from "../fields/seo";
 import { localizedSlugField } from "../fields/slug";
@@ -125,6 +125,7 @@ export const Events: CollectionConfig = {
         }),
       ],
     },
+    alsoOnNationalField(),
     {
       name: "cover",
       type: "upload",
