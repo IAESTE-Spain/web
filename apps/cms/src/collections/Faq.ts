@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 
+import { hiddenFromCommitteeEditors } from "../access/committee";
 import { completenessField } from "../fields/completeness";
 import { richTextEditor } from "../lib/lexical";
 import { referenceDefaults } from "./shared";
@@ -19,6 +20,7 @@ export const Faq: CollectionConfig = {
   orderable: true,
   admin: {
     group: "Contenido",
+    hidden: hiddenFromCommitteeEditors,
     useAsTitle: "question",
     defaultColumns: ["question", "category"],
     description:

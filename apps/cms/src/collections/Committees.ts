@@ -1,6 +1,8 @@
-import type { CollectionConfig } from "payload";
-import { slugField } from "payload";
+import type { CollectionBeforeDeleteHook, CollectionConfig } from "payload";
+import { APIError, slugField } from "payload";
 
+import { ownCommitteeDocument } from "../access/committee";
+import { editorsOnlyField } from "../access/roles";
 import { normaliseSlug } from "../fields/slug";
 import { socialsField } from "../fields/socials";
 import { httpsUrl } from "../fields/validators";
@@ -30,13 +32,43 @@ export const regions = [
 ];
 
 /**
+ * Deleting a committee empties `committee` on its users, which would make its
+ * editors national editors. Their accounts have to be moved or removed first.
+ */
+const keepEditorsScoped: CollectionBeforeDeleteHook = async ({ id, req }) => {
+  const { totalDocs } = await req.payload.count({
+    collection: "users",
+    where: { committee: { equals: id } },
+    overrideAccess: true,
+    req,
+  });
+  if (totalDocs > 0) {
+    throw new APIError(
+      "Este comité tiene cuentas de editor. Cámbialas de comité o bórralas antes de borrar el comité.",
+      400,
+      undefined,
+      true,
+    );
+  }
+};
+
+/** Where and who a committee is: only the national office changes these. */
+const directoryField = { update: editorsOnlyField };
+
+/**
  * Local committees. They feed the committee map and finder, and the city and
- * university options of the interest form.
+ * university options of the interest form. A committee's own editors may
+ * update its description, universities and contact details.
  */
 export const Committees: CollectionConfig = {
   slug: "committees",
   labels: { singular: "Comité local", plural: "Comités locales" },
   ...referenceDefaults,
+  access: { ...referenceDefaults.access, update: ownCommitteeDocument },
+  hooks: {
+    ...referenceDefaults.hooks,
+    beforeDelete: [keepEditorsScoped],
+  },
   admin: {
     group: "Red de comités",
     useAsTitle: "name",
@@ -52,6 +84,7 @@ export const Committees: CollectionConfig = {
       type: "text",
       label: "Nombre",
       required: true,
+      access: directoryField,
       admin: { placeholder: "IAESTE LC Valencia" },
     },
     slugField({
@@ -69,6 +102,7 @@ export const Committees: CollectionConfig = {
               description: "Se genera a partir de la ciudad.",
             };
             if (field.type === "text") {
+              field.access = directoryField;
               field.hooks = {
                 ...field.hooks,
                 beforeValidate: [normaliseSlug("city")],
@@ -84,6 +118,7 @@ export const Committees: CollectionConfig = {
       type: "checkbox",
       label: "Activo",
       defaultValue: true,
+      access: directoryField,
       admin: {
         position: "sidebar",
         description: "Desmárcalo para ocultarlo del mapa sin borrarlo.",
@@ -93,6 +128,7 @@ export const Committees: CollectionConfig = {
       name: "foundedYear",
       type: "number",
       label: "Año de fundación",
+      access: directoryField,
       min: 1948,
       max: 2100,
       admin: { position: "sidebar" },
@@ -105,6 +141,7 @@ export const Committees: CollectionConfig = {
           type: "text",
           label: "Ciudad",
           required: true,
+          access: directoryField,
           index: true,
           admin: { width: "50%" },
         },
@@ -113,6 +150,7 @@ export const Committees: CollectionConfig = {
           type: "select",
           label: "Comunidad autónoma",
           required: true,
+          access: directoryField,
           options: regions,
           admin: { width: "50%" },
         },
@@ -124,6 +162,7 @@ export const Committees: CollectionConfig = {
       name: "location",
       type: "group",
       label: "Ubicación en el mapa",
+      access: directoryField,
       admin: {
         description:
           "Coordenadas del campus principal. En Google Maps, haz clic derecho sobre el punto y pulsa las coordenadas para copiarlas: la primera es la latitud.",

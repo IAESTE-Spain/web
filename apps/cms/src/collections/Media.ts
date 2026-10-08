@@ -4,10 +4,13 @@ import type { CollectionConfig } from "payload";
 import { env } from "@iaeste/env/cms";
 
 import {
-  anyone,
-  editorsAndAdministrators,
-  trashOrAdministrators,
-} from "../access/roles";
+  committeeBaseFilter,
+  committeeScopedCreate,
+  committeeScopedTrash,
+  committeeScopedUpdate,
+} from "../access/committee";
+import { anyone } from "../access/roles";
+import { committeeField } from "../fields/committee";
 import {
   revalidateCollectionChange,
   revalidateCollectionDelete,
@@ -24,12 +27,13 @@ export const Media: CollectionConfig = {
     group: "Contenido",
     description:
       "Fotos para toda la web. Usa fotos propias o con permiso de uso, y describe cada una.",
+    baseFilter: committeeBaseFilter,
   },
   access: {
     read: anyone,
-    create: editorsAndAdministrators,
-    update: editorsAndAdministrators,
-    delete: trashOrAdministrators,
+    create: committeeScopedCreate,
+    update: committeeScopedUpdate,
+    delete: committeeScopedTrash,
   },
   hooks: {
     afterChange: [revalidateCollectionChange],
@@ -96,5 +100,9 @@ export const Media: CollectionConfig = {
       label: "Autoría o licencia",
       admin: { description: "Quién hizo la foto o con qué permiso se usa." },
     },
+    committeeField({
+      label: "Comité local",
+      description: "Déjalo vacío si es de la oficina nacional.",
+    }),
   ],
 };

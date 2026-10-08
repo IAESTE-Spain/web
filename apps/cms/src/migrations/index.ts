@@ -1,6 +1,7 @@
 import * as migration_20260924_173222_initial from './20260924_173222_initial';
 import * as migration_20260925_165257_drop_stat_sources from './20260925_165257_drop_stat_sources';
 import * as migration_20260925_184115_add_experience_role from './20260925_184115_add_experience_role';
+import * as migration_20261008_210149_committee_scoping from './20261008_210149_committee_scoping';
 
 export const migrations = [
   {
@@ -16,6 +17,11 @@ export const migrations = [
   {
     up: migration_20260925_184115_add_experience_role.up,
     down: migration_20260925_184115_add_experience_role.down,
-    name: '20260925_184115_add_experience_role'
+    name: '20260925_184115_add_experience_role',
+  },
+  {
+    up: migration_20261008_210149_committee_scoping.up,
+    down: migration_20261008_210149_committee_scoping.down,
+    name: '20261008_210149_committee_scoping'
   },
 ];

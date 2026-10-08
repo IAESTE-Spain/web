@@ -1,13 +1,18 @@
 import type { CollectionBeforeChangeHook, CollectionConfig } from "payload";
 import { APIError } from "payload";
 
+import { committeeField } from "../fields/committee";
 import { completenessField } from "../fields/completeness";
 import { countryField } from "../fields/country";
 import { seoField } from "../fields/seo";
 import { localizedSlugField } from "../fields/slug";
 import { richTextEditor } from "../lib/lexical";
 import { collectionPreview } from "../lib/preview";
-import { editorialDefaults, publishedAtField } from "./shared";
+import {
+  committeeEditorialAccess,
+  editorialDefaults,
+  publishedAtField,
+} from "./shared";
 
 /** A testimonial is only published with the person's permission on file. */
 const requireConsentToPublish: CollectionBeforeChangeHook = ({
@@ -37,6 +42,7 @@ export const Experiences: CollectionConfig = {
   slug: "experiences",
   labels: { singular: "Experiencia", plural: "Experiencias" },
   ...editorialDefaults,
+  access: committeeEditorialAccess,
   hooks: {
     ...editorialDefaults.hooks,
     beforeChange: [requireConsentToPublish],
@@ -133,13 +139,12 @@ export const Experiences: CollectionConfig = {
                   label: "Universidad de origen",
                   admin: { width: "50%" },
                 },
-                {
-                  name: "committee",
-                  type: "relationship",
-                  relationTo: "committees",
+                committeeField({
                   label: "Comité local",
-                  admin: { width: "50%" },
-                },
+                  description:
+                    "El comité de la persona. La experiencia sale también en la web de ese comité.",
+                  width: "50%",
+                }),
               ],
             },
             {

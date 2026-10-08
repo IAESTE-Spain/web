@@ -181,6 +181,14 @@ export interface Post {
    */
   publishedAt?: string | null;
   /**
+   * Déjalo vacío si es del blog nacional. Si es de un comité, sale en la web de ese comité.
+   */
+  committee?: (number | null) | Committee;
+  /**
+   * La noticia sale también en el blog nacional.
+   */
+  alsoOnNational?: boolean | null;
+  /**
    * Una o dos frases. Se muestra en el listado del blog y al compartir.
    */
   excerpt: string;
@@ -225,6 +233,81 @@ export interface Post {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Cada comité aparece en el mapa y en las opciones del formulario de interés mientras esté activo.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "committees".
+ */
+export interface Committee {
+  id: number;
+  name: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  /**
+   * Se genera a partir de la ciudad.
+   */
+  slug: string;
+  /**
+   * Desmárcalo para ocultarlo del mapa sin borrarlo.
+   */
+  active?: boolean | null;
+  foundedYear?: number | null;
+  city: string;
+  region:
+    | 'andalucia'
+    | 'aragon'
+    | 'asturias'
+    | 'baleares'
+    | 'canarias'
+    | 'cantabria'
+    | 'castilla-la-mancha'
+    | 'castilla-y-leon'
+    | 'cataluna'
+    | 'comunidad-valenciana'
+    | 'extremadura'
+    | 'galicia'
+    | 'madrid'
+    | 'murcia'
+    | 'navarra'
+    | 'pais-vasco'
+    | 'la-rioja'
+    | 'ceuta'
+    | 'melilla';
+  /**
+   * Coordenadas del campus principal. En Google Maps, haz clic derecho sobre el punto y pulsa las coordenadas para copiarlas: la primera es la latitud.
+   */
+  location: {
+    latitude: number;
+    longitude: number;
+  };
+  universities?:
+    | {
+        name: string;
+        shortName?: string | null;
+        website?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Opcional. Dos o tres frases sobre el comité.
+   */
+  description?: string | null;
+  email?: string | null;
+  website?: string | null;
+  socials?:
+    | {
+        platform: 'instagram' | 'linkedin' | 'tiktok' | 'facebook' | 'x' | 'youtube';
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+}
+/**
  * Fotos para toda la web. Usa fotos propias o con permiso de uso, y describe cada una.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -241,6 +324,10 @@ export interface Media {
    * Quién hizo la foto o con qué permiso se usa.
    */
   credit?: string | null;
+  /**
+   * Déjalo vacío si es de la oficina nacional.
+   */
+  committee?: (number | null) | Committee;
   updatedAt: string;
   createdAt: string;
   deletedAt?: string | null;
@@ -345,6 +432,9 @@ export interface Experience {
    */
   role?: string | null;
   homeUniversity?: string | null;
+  /**
+   * El comité de la persona. La experiencia sale también en la web de ese comité.
+   */
   committee?: (number | null) | Committee;
   country:
     | 'AD'
@@ -645,81 +735,6 @@ export interface Experience {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Cada comité aparece en el mapa y en las opciones del formulario de interés mientras esté activo.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "committees".
- */
-export interface Committee {
-  id: number;
-  name: string;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  /**
-   * Se genera a partir de la ciudad.
-   */
-  slug: string;
-  /**
-   * Desmárcalo para ocultarlo del mapa sin borrarlo.
-   */
-  active?: boolean | null;
-  foundedYear?: number | null;
-  city: string;
-  region:
-    | 'andalucia'
-    | 'aragon'
-    | 'asturias'
-    | 'baleares'
-    | 'canarias'
-    | 'cantabria'
-    | 'castilla-la-mancha'
-    | 'castilla-y-leon'
-    | 'cataluna'
-    | 'comunidad-valenciana'
-    | 'extremadura'
-    | 'galicia'
-    | 'madrid'
-    | 'murcia'
-    | 'navarra'
-    | 'pais-vasco'
-    | 'la-rioja'
-    | 'ceuta'
-    | 'melilla';
-  /**
-   * Coordenadas del campus principal. En Google Maps, haz clic derecho sobre el punto y pulsa las coordenadas para copiarlas: la primera es la latitud.
-   */
-  location: {
-    latitude: number;
-    longitude: number;
-  };
-  universities?:
-    | {
-        name: string;
-        shortName?: string | null;
-        website?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Opcional. Dos o tres frases sobre el comité.
-   */
-  description?: string | null;
-  email?: string | null;
-  website?: string | null;
-  socials?:
-    | {
-        platform: 'instagram' | 'linkedin' | 'tiktok' | 'facebook' | 'x' | 'youtube';
-        url: string;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt: string;
-  createdAt: string;
-  deletedAt?: string | null;
-}
-/**
  * Charlas, jornadas y encuentros. Los próximos aparecen en la página de inicio.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -822,7 +837,7 @@ export interface Faq {
   deletedAt?: string | null;
 }
 /**
- * Equipo nacional, en la página Quiénes somos. Arrastra las filas para ordenarlo.
+ * El equipo nacional sale en Quiénes somos y el de cada comité en su web. Arrastra las filas para ordenarlo.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "team".
@@ -832,6 +847,10 @@ export interface Team {
   _order?: string | null;
   name: string;
   role: string;
+  /**
+   * Déjalo vacío si es del equipo nacional.
+   */
+  committee?: (number | null) | Committee;
   photo?: (number | null) | Media;
   linkedin?: string | null;
   updatedAt: string;
@@ -851,6 +870,10 @@ export interface User {
    * Los administradores gestionan cuentas. Los editores gestionan contenido.
    */
   role: 'administrator' | 'editor';
+  /**
+   * Vacío: edita toda la web. Con un comité: solo ve y edita el contenido de ese comité.
+   */
+  committee?: (number | null) | Committee;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -1074,6 +1097,8 @@ export interface PostsSelect<T extends boolean = true> {
   generateSlug?: T;
   slug?: T;
   publishedAt?: T;
+  committee?: T;
+  alsoOnNational?: T;
   excerpt?: T;
   cover?: T;
   body?: T;
@@ -1184,6 +1209,7 @@ export interface TeamSelect<T extends boolean = true> {
   _order?: T;
   name?: T;
   role?: T;
+  committee?: T;
   photo?: T;
   linkedin?: T;
   updatedAt?: T;
@@ -1210,6 +1236,7 @@ export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
   credit?: T;
+  committee?: T;
   updatedAt?: T;
   createdAt?: T;
   deletedAt?: T;
@@ -1314,6 +1341,7 @@ export interface CommitteesSelect<T extends boolean = true> {
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
   role?: T;
+  committee?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;

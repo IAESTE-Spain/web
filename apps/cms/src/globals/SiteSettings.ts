@@ -1,5 +1,6 @@
 import type { GlobalConfig } from "payload";
 
+import { hiddenFromCommitteeEditors } from "../access/committee";
 import { anyone, editorsAndAdministrators } from "../access/roles";
 import { socialsField } from "../fields/socials";
 import { httpsUrl } from "../fields/validators";
@@ -15,6 +16,7 @@ export const SiteSettings: GlobalConfig = {
   label: "Ajustes del sitio",
   admin: {
     group: "Ajustes",
+    hidden: hiddenFromCommitteeEditors,
     description:
       "Correos, redes sociales, pie de página y textos por defecto para buscadores. Los cambios se publican al guardar.",
   },

@@ -16,7 +16,7 @@ export const Users: CollectionConfig = {
   },
   admin: {
     useAsTitle: "name",
-    defaultColumns: ["name", "email", "role"],
+    defaultColumns: ["name", "email", "role", "committee"],
     group: "Ajustes",
     description: "Cuentas con acceso a este panel.",
   },
@@ -53,6 +53,24 @@ export const Users: CollectionConfig = {
       admin: {
         description:
           "Los administradores gestionan cuentas. Los editores gestionan contenido.",
+      },
+    },
+    {
+      name: "committee",
+      type: "relationship",
+      relationTo: "committees",
+      label: "Comité local",
+      saveToJWT: true,
+      access: {
+        // Clearing it would turn a committee editor into a national one.
+        create: administratorsOnlyField,
+        update: administratorsOnlyField,
+      },
+      admin: {
+        description:
+          "Vacío: edita toda la web. Con un comité: solo ve y edita el contenido de ese comité.",
+        condition: (_data, siblingData: { role?: string }) =>
+          siblingData.role === "editor",
       },
     },
   ],
