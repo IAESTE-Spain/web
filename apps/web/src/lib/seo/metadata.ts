@@ -9,6 +9,7 @@ import type { ResolvedPage } from "@/lib/pages";
 import type { RouteParams } from "@/lib/routes";
 import { resolvePage } from "@/lib/pages";
 import { SITE_NAME } from "@/lib/site";
+import { currentSiteKey } from "@/lib/sites/current";
 
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 
@@ -99,7 +100,10 @@ export async function generatePageMetadata(
   params: RouteParams = {},
 ): Promise<Metadata> {
   if (!isLocale(locale)) notFound();
-  const page = await resolvePage({ locale, route, params });
+  const page = await resolvePage(
+    { locale, route, params },
+    await currentSiteKey(),
+  );
   if (!page) notFound();
   return metadataFor(page);
 }

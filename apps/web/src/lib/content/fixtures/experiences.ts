@@ -1,4 +1,5 @@
-import type { Experience, Locale } from "../types";
+import type { CommitteeRef, Experience, Locale } from "../types";
+import { committees } from "./committees";
 import { experiences } from "./experience-seed";
 import { p, rich } from "./helpers";
 
@@ -24,6 +25,11 @@ const ALT_PREFIX: Record<Locale, string> = {
   en: "Portrait of",
 };
 
+function committeeRef(slug: string | undefined): CommitteeRef | undefined {
+  const committee = committees.find((entry) => entry.slug === slug);
+  return committee ? { slug: committee.slug, name: committee.name } : undefined;
+}
+
 export function experiencesFor(locale: Locale): Experience[] {
   return experiences.map((experience, index) => ({
     id: `exp-${String(index + 1)}`,
@@ -35,6 +41,7 @@ export function experiencesFor(locale: Locale): Experience[] {
     degree: experience.degree?.[locale],
     homeUniversity: experience.homeUniversity,
     committeeSlug: experience.committeeSlug,
+    committee: committeeRef(experience.committeeSlug),
     city: experience.city,
     featured: experience.featured ?? false,
     photo: {

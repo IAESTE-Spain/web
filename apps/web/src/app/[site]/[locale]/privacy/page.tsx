@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import type { Locale } from "@iaeste/validators/locale";
 
 import { StaticPageView } from "@/components/sections/static-page";
-import { content } from "@/lib/content";
+import { siteContent } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/seo/metadata";
 
 interface PageProps {
@@ -18,6 +18,7 @@ export async function generateMetadata({
 }
 
 export default async function PrivacyPage({ params }: PageProps) {
+  const content = await siteContent();
   const { locale } = await params;
   const page = await content.getStaticPage("privacy", locale);
   return <StaticPageView page={page} locale={locale} />;

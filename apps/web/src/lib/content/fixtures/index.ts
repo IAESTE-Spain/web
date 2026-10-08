@@ -1,12 +1,15 @@
 import type {
+  CommitteeRef,
   ContentSource,
   FaqCategory,
   ListOptions,
   Locale,
+  SiteScope,
   StaticPageKey,
 } from "../types";
 import { isListingPage, listingPage } from "../listing-pages";
 import { byPublishedDesc, sortEvents } from "../sort";
+import { committeeSitesFor } from "./committee-sites";
 import { committees } from "./committees";
 import { eventsFor } from "./events";
 import { experiencesFor } from "./experiences";
@@ -22,55 +25,125 @@ function limit<T>(items: T[], options?: ListOptions): T[] {
 
 const pages = { es: pagesEs, en: pagesEn };
 
+interface Owned {
+  committee?: CommitteeRef;
+  alsoOnNational?: boolean;
+}
+
+/** The same rule as the CMS reads (`../payload/sites.ts`). */
+function shownOn(
+  scope: SiteScope,
+  kind: "posts" | "experiences" | "events" | "team",
+) {
+  return (doc: Owned): boolean => {
+    if (scope.kind === "committee") return doc.committee?.slug === scope.slug;
+    if (kind === "posts") return !doc.committee || Boolean(doc.alsoOnNational);
+    if (kind === "team") return !doc.committee;
+    return true;
+  };
+}
+
 /**
  * In-memory content for tests and for working on the site without a running
- * CMS (`CONTENT_SOURCE=fixtures`).
+ * CMS (`CONTENT_SOURCE=fixtures`), for one site.
  */
-export const fixtureSource: ContentSource = {
-  getSiteSettings: (locale) => Promise.resolve(settingsFor(locale)),
-  getHomePage: (locale) => Promise.resolve(homeFor(locale)),
-  getStaticPage: (key: StaticPageKey, locale: Locale) =>
-    Promise.resolve(
-      isListingPage(key)
-        ? listingPage(key, locale)
-        : { key, updatedAt: "2026-09-24", ...pages[locale][key] },
-    ),
+export function fixtureSource(scope: SiteScope): ContentSource {
+  const site = (locale: Locale) =>
+    scope.kind === "committee"
+      ? (committeeSitesFor(locale).find(
+          (entry) => entry.committee.slug === scope.slug,
+        ) ?? null)
+      : null;
+  const requireSite = (locale: Locale) => {
+    const found = site(locale);
+    if (!found) throw new Error(`No committee site: ${JSON.stringify(scope)}`);
+    return found;
+  };
 
-  listExperiences: (locale, options) =>
-    Promise.resolve(
-      limit(
-        experiencesFor(locale)
-          .filter((doc) => !options?.featured || doc.featured)
-          .sort(byPublishedDesc),
-        options,
+  const experiences = (locale: Locale) =>
+    experiencesFor(locale).filter(shownOn(scope, "experiences"));
+  const posts = (locale: Locale) =>
+    postsFor(locale).filter(shownOn(scope, "posts"));
+  const events = (locale: Locale) =>
+    eventsFor(locale).filter(shownOn(scope, "events"));
+
+  return {
+    getCommitteeSite: (locale) => Promise.resolve(site(locale)),
+    listCommitteeSites: () =>
+      Promise.resolve(
+        committeeSitesFor("es").map((entry) => entry.committee.slug),
       ),
-    ),
-  getExperience: (locale, slug) =>
-    Promise.resolve(
-      experiencesFor(locale).find((e) => e.slug === slug) ?? null,
-    ),
 
-  listPosts: (locale, options) =>
-    Promise.resolve(limit(postsFor(locale).sort(byPublishedDesc), options)),
-  getPost: (locale, slug) =>
-    Promise.resolve(postsFor(locale).find((p) => p.slug === slug) ?? null),
-
-  listEvents: (locale, options) =>
-    Promise.resolve(limit(sortEvents(eventsFor(locale)), options)),
-  getEvent: (locale, slug) =>
-    Promise.resolve(eventsFor(locale).find((e) => e.slug === slug) ?? null),
-
-  listCommittees: () =>
-    Promise.resolve(
-      committees
-        .filter((committee) => committee.active)
-        .sort((a, b) => a.city.localeCompare(b.city, "es")),
-    ),
-  listFaqs: (locale, category?: FaqCategory) =>
-    Promise.resolve(
-      faqsFor(locale).filter(
-        (faq) => category === undefined || faq.category === category,
+    getSiteSettings: (locale) => {
+      const national = settingsFor(locale);
+      const found = site(locale);
+      if (!found) return Promise.resolve(national);
+      const { committee } = found;
+      return Promise.resolve({
+        name: committee.name,
+        description: committee.description ?? national.description,
+        emails: { general: committee.email ?? national.emails.general },
+        socials: committee.socials,
+        applicationUrl: national.applicationUrl,
+        footer: {
+          about: committee.description,
+          legalName: national.footer.legalName,
+        },
+      });
+    },
+    getHomePage: (locale) =>
+      Promise.resolve(
+        scope.kind === "committee" ? requireSite(locale).home : homeFor(locale),
       ),
-    ),
-  listTeam: () => Promise.resolve([]),
-};
+    getStaticPage: (key: StaticPageKey, locale: Locale) => {
+      if (isListingPage(key)) return Promise.resolve(listingPage(key, locale));
+      if (scope.kind === "committee" && key === "about") {
+        return Promise.resolve(requireSite(locale).about);
+      }
+      if (scope.kind === "committee" && key === "get-involved") {
+        return Promise.resolve(requireSite(locale).join);
+      }
+      return Promise.resolve({
+        key,
+        updatedAt: "2026-09-24",
+        ...pages[locale][key],
+      });
+    },
+
+    listExperiences: (locale, options) =>
+      Promise.resolve(
+        limit(
+          experiences(locale)
+            .filter((doc) => !options?.featured || doc.featured)
+            .sort(byPublishedDesc),
+          options,
+        ),
+      ),
+    getExperience: (locale, slug) =>
+      Promise.resolve(experiences(locale).find((e) => e.slug === slug) ?? null),
+
+    listPosts: (locale, options) =>
+      Promise.resolve(limit(posts(locale).sort(byPublishedDesc), options)),
+    getPost: (locale, slug) =>
+      Promise.resolve(posts(locale).find((p) => p.slug === slug) ?? null),
+
+    listEvents: (locale, options) =>
+      Promise.resolve(limit(sortEvents(events(locale)), options)),
+    getEvent: (locale, slug) =>
+      Promise.resolve(events(locale).find((e) => e.slug === slug) ?? null),
+
+    listCommittees: () =>
+      Promise.resolve(
+        committees
+          .filter((committee) => committee.active)
+          .sort((a, b) => a.city.localeCompare(b.city, "es")),
+      ),
+    listFaqs: (locale, category?: FaqCategory) =>
+      Promise.resolve(
+        faqsFor(locale).filter(
+          (faq) => category === undefined || faq.category === category,
+        ),
+      ),
+    listTeam: () => Promise.resolve([]),
+  };
+}

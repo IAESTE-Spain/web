@@ -6,7 +6,7 @@ import type { Locale } from "@iaeste/validators/locale";
 import { FactList } from "@/components/content/fact-list";
 import { StaticPageView } from "@/components/sections/static-page";
 import { TeamSection } from "@/components/sections/team-section";
-import { content } from "@/lib/content";
+import { siteContent } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/seo/metadata";
 
 interface PageProps {
@@ -21,6 +21,7 @@ export async function generateMetadata({
 }
 
 export default async function AboutPage({ params }: PageProps) {
+  const content = await siteContent();
   const { locale } = await params;
   const [page, home, team, t] = await Promise.all([
     content.getStaticPage("about", locale),

@@ -2,6 +2,7 @@ import { defaultLocale, locales } from "@iaeste/validators/locale";
 
 import type {
   Committee,
+  CommitteeRef,
   EventItem,
   Experience,
   FaqCategory,
@@ -14,6 +15,7 @@ import type {
 import type { MapContext } from "./shared";
 import type {
   Maybe,
+  Relation,
   WireCommittee,
   WireEvent,
   WireExperience,
@@ -82,6 +84,7 @@ export function mapPost(
     body: lexicalToBlocks(wire.body, ctx.mediaOrigin),
     tags,
     author: str(wire.author),
+    committee: committeeRef(wire.committee),
     seo: mapSeo(wire.seo, ctx),
     ...dates(wire),
   });
@@ -101,6 +104,15 @@ export function countryName(code: string, locale: Locale): string {
   } catch {
     return code;
   }
+}
+
+/** The owning committee, when the relationship came back populated. */
+function committeeRef(
+  wire: Maybe<Relation<WireCommittee>>,
+): CommitteeRef | undefined {
+  if (!isPopulated(wire)) return undefined;
+  const slug = str(wire.slug);
+  return slug ? { slug, name: str(wire.name) ?? slug } : undefined;
 }
 
 export function mapExperience(
@@ -129,6 +141,7 @@ export function mapExperience(
     committeeSlug: isPopulated(wire.committee)
       ? str(wire.committee.slug)
       : undefined,
+    committee: committeeRef(wire.committee),
     startDate: str(wire.startDate),
     endDate: str(wire.endDate),
     quote,
@@ -172,6 +185,7 @@ export function mapEvent(
     registrationUrl: str(wire.registrationUrl),
     cover: mapMedia(wire.cover, ctx.mediaOrigin),
     body: lexicalToBlocks(wire.body, ctx.mediaOrigin),
+    committee: committeeRef(wire.committee),
     seo: mapSeo(wire.seo, ctx),
     updatedAt: wire.updatedAt ?? wire.createdAt ?? "",
   });

@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { MapContext } from "./shared";
-import { handleFromUrl, mapHome, mapSettings, mapStaticPage } from "./globals";
+import { mapHome, mapSettings, mapStaticPage } from "./globals";
 import { linkHref, mapLink } from "./links";
 import { mapMedia } from "./media";
+import { handleFromUrl } from "./socials";
 
 const es: MapContext = { locale: "es", mediaOrigin: "https://cms.test" };
 const paragraph = (text: string) => ({

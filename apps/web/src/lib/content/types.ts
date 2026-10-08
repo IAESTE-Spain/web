@@ -105,6 +105,8 @@ export interface Experience extends BaseDocument {
   degree?: string;
   homeUniversity?: string;
   committeeSlug?: string;
+  /** The person's committee, which also owns the story. */
+  committee?: CommitteeRef;
   startDate?: string;
   endDate?: string;
   quote: string;
@@ -123,6 +125,14 @@ export interface Post extends BaseDocument {
   tags: string[];
   author?: string;
   publishedAt: string;
+  /** The committee that wrote it; none for the national blog. */
+  committee?: CommitteeRef;
+}
+
+/** The committee a document belongs to. */
+export interface CommitteeRef {
+  slug: string;
+  name: string;
 }
 
 export interface EventItem extends BaseDocument {
@@ -136,6 +146,8 @@ export interface EventItem extends BaseDocument {
   registrationUrl?: string;
   cover?: Media;
   body: RichText;
+  /** The committee organising it; none for the national office. */
+  committee?: CommitteeRef;
 }
 
 export interface Committee {
@@ -348,14 +360,48 @@ export interface SiteSettings {
   image?: Media;
 }
 
+/**
+ * Whose content a read returns. The national site shows national documents
+ * plus committee events, experiences and the posts the national office
+ * picks; a committee site shows only that committee's documents.
+ */
+export type SiteScope =
+  { kind: "national" } | { kind: "committee"; slug: string };
+
+/** A committee as its own site presents it. */
+export interface CommitteeProfile extends Committee {
+  description?: string;
+  socials: SocialLink[];
+}
+
+/** A committee's site: who it is, and the copy of its fixed pages. */
+export interface CommitteeSite {
+  id: string;
+  committee: CommitteeProfile;
+  home: HomePage;
+  about: StaticPage;
+  join: StaticPage;
+  seo?: SeoFields;
+  updatedAt: string;
+}
+
 export interface ListOptions {
   limit?: number;
   /** Only documents marked as featured (experiences on the home page). */
   featured?: boolean;
 }
 
-/** Everything the site can ask the content backend for. */
+/**
+ * Everything a site can ask the content backend for. A source is bound to
+ * one `SiteScope`: lists, detail lookups, pages and settings answer for that
+ * site.
+ */
 export interface ContentSource {
+  /** The committee site in scope; null on the national site or when unpublished. */
+  getCommitteeSite: (locale: Locale) => Promise<CommitteeSite | null>;
+  /** Slugs of the committees whose site is published. */
+  listCommitteeSites: () => Promise<string[]>;
+
   getSiteSettings: (locale: Locale) => Promise<SiteSettings>;
   getHomePage: (locale: Locale) => Promise<HomePage>;
   getStaticPage: (key: StaticPageKey, locale: Locale) => Promise<StaticPage>;

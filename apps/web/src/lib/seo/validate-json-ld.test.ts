@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { content } from "@/lib/content";
+import { NATIONAL_SITE } from "@iaeste/validators/site";
+
+import { contentFor } from "@/lib/content";
 import {
   articleJsonLd,
   eventJsonLd,
@@ -9,6 +11,8 @@ import {
   organizationJsonLd,
 } from "./json-ld";
 import { jsonLdTypes, validateJsonLd } from "./validate-json-ld";
+
+const content = contentFor(NATIONAL_SITE);
 
 describe("the site's JSON-LD", () => {
   it("is valid for every fixture document", async () => {

@@ -5,12 +5,13 @@
  * `llms.txt` all read from here, so they never disagree.
  */
 import type { Locale } from "@iaeste/validators/locale";
+import type { SiteKey } from "@iaeste/validators/site";
 import { locales } from "@iaeste/validators/locale";
 
 import type { AppPathname } from "@/i18n/routing";
 import type { Media, StaticPageKey } from "@/lib/content";
 import type { RouteMatch, RouteParams } from "@/lib/routes";
-import { content } from "@/lib/content";
+import { contentFor } from "@/lib/content";
 import { localizedPath } from "@/lib/routes";
 
 export type PageKind = "home" | "page" | "experience" | "post" | "event";
@@ -85,7 +86,9 @@ function slugAlternates(
 
 export async function resolvePage(
   match: RouteMatch,
+  site: SiteKey,
 ): Promise<ResolvedPage | null> {
+  const content = contentFor(site);
   const { locale, route, params } = match;
   const base = { match, path: localizedPath(locale, route, params) };
 

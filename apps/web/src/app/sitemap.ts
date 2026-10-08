@@ -5,7 +5,7 @@ import type { SiteKey } from "@iaeste/validators/site";
 import { defaultLocale, locales } from "@iaeste/validators/locale";
 
 import type { ResolvedPage } from "@/lib/pages";
-import { content, renderAtRequestTime } from "@/lib/content";
+import { contentFor, renderAtRequestTime } from "@/lib/content";
 import { resolvePage } from "@/lib/pages";
 import { localizedPath, matchPath, staticRoutes } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/site";
@@ -29,7 +29,8 @@ function toEntry(
   };
 }
 
-async function pathsFor(locale: Locale): Promise<string[]> {
+async function pathsFor(site: SiteKey, locale: Locale): Promise<string[]> {
+  const content = contentFor(site);
   const [experiences, posts, events] = await Promise.all([
     content.listExperiences(locale),
     content.listPosts(locale),
@@ -54,11 +55,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await renderAtRequestTime();
   const site = await publishedSiteForHeaders();
   if (!site) return [];
-  const paths = (await Promise.all(locales.map(pathsFor))).flat();
+  const paths = (
+    await Promise.all(locales.map((locale) => pathsFor(site.key, locale)))
+  ).flat();
   const pages = await Promise.all(
     paths.map((path) => {
       const match = matchPath(path);
-      return match ? resolvePage(match) : Promise.resolve(null);
+      return match ? resolvePage(match, site.key) : Promise.resolve(null);
     }),
   );
   return pages

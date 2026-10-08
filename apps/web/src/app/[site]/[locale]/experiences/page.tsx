@@ -6,7 +6,7 @@ import type { Locale } from "@iaeste/validators/locale";
 import { ExperienceCard } from "@/components/content/experience-card";
 import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
-import { content } from "@/lib/content";
+import { siteContent } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/seo/metadata";
 
 interface PageProps {
@@ -21,6 +21,7 @@ export async function generateMetadata({
 }
 
 export default async function ExperiencesPage({ params }: PageProps) {
+  const content = await siteContent();
   const { locale } = await params;
   const [page, experiences, t] = await Promise.all([
     content.getStaticPage("experiences", locale),

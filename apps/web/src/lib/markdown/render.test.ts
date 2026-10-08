@@ -1,18 +1,21 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { content } from "@/lib/content";
+import { NATIONAL_SITE } from "@iaeste/validators/site";
+
+import { contentFor } from "@/lib/content";
 import { localizedPath, matchPath } from "@/lib/routes";
 import { renderLlmsTxt } from "./llms";
 import { renderMarkdown } from "./render";
 import { richTextToMarkdown } from "./rich-text";
 
+const content = contentFor(NATIONAL_SITE);
 const absolute = (path: string) => `https://iaeste.test${path}`;
 
 async function render(path: string) {
   const match = matchPath(path);
   assert.ok(match, `no route for ${path}`);
-  return renderMarkdown(match, absolute);
+  return renderMarkdown(match, absolute, NATIONAL_SITE);
 }
 
 async function renderPage(path: string): Promise<string> {
@@ -111,7 +114,7 @@ describe("renderMarkdown", () => {
   });
 
   it("lists every page in llms.txt", async () => {
-    const llms = await renderLlmsTxt(absolute);
+    const llms = await renderLlmsTxt(absolute, NATIONAL_SITE);
     assert.ok(llms.startsWith("# IAESTE Spain\n"));
     assert.ok(llms.includes("https://iaeste.test/es/estudiantes.md"));
     assert.ok(llms.includes("https://iaeste.test/en/students.md"));

@@ -5,6 +5,7 @@ import { Button } from "@iaeste/ui/components/button";
 
 import { Link } from "@/i18n/navigation";
 import { loadSiteSettings } from "@/lib/content";
+import { currentSiteKey } from "@/lib/sites/current";
 import { Lockup } from "../brand/logo";
 import { SOCIAL_NETWORKS, SocialIcon } from "../brand/social-icon";
 import { Container } from "../sections/container";
@@ -13,7 +14,7 @@ import { footerNav } from "./nav";
 export async function Footer({ locale }: { locale: Locale }) {
   const [t, settings] = await Promise.all([
     getTranslations({ locale }),
-    loadSiteSettings(locale),
+    currentSiteKey().then((site) => loadSiteSettings(site, locale)),
   ]);
 
   return (

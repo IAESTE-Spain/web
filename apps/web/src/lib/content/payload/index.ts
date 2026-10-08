@@ -4,6 +4,7 @@ import { env } from "@iaeste/env/web";
 import { defaultLocale } from "@iaeste/validators/locale";
 
 import type {
+  CommitteeSite,
   ContentSource,
   EventItem,
   Experience,
@@ -11,11 +12,15 @@ import type {
   ListOptions,
   Locale,
   Post,
+  SiteScope,
+  SiteSettings,
 } from "../types";
 import type { Query } from "./client";
 import type { MapContext } from "./shared";
+import type { ScopedCollection } from "./sites";
 import type {
   WireCommittee,
+  WireCommitteeSite,
   WireContact,
   WireEvent,
   WireExperience,
@@ -40,6 +45,7 @@ import {
   mapTeamMember,
 } from "./collections";
 import { mapHome, mapSettings, mapStaticPage, PAGE_GLOBALS } from "./globals";
+import { committeeSettings, mapCommitteeSite, scopeQuery } from "./sites";
 
 /** Upper bound for "all documents" reads (indexes, sitemaps). */
 const ALL = 200;
@@ -146,6 +152,7 @@ async function idForSlug(
   collection: DetailCollection,
   locale: Locale,
   slug: string,
+  scope: Query,
 ): Promise<string | null> {
   const result = await cmsGet<WireList<{ id: number | string }>>(
     `/api/${collection}`,
@@ -154,6 +161,7 @@ async function idForSlug(
       depth: 0,
       limit: 1,
       "where[slug][equals]": slug,
+      ...scope,
       ...select(["slug"]),
     },
     [slugTag(collection, locale, slug), collectionTag(collection)],
@@ -163,16 +171,18 @@ async function idForSlug(
 }
 
 /**
- * A detail document. In Draft Mode the previewed document comes from the
- * draft endpoint when its slug matches. Otherwise the slug is looked up in
- * the page's locale, then in Spanish (an untranslated document keeps its
- * Spanish slug), and the document is read by id in the page's locale.
+ * A detail document of the site in `scope`. In Draft Mode the previewed
+ * document comes from the draft endpoint when its slug matches. Otherwise
+ * the slug is looked up in the page's locale, then in Spanish (an
+ * untranslated document keeps its Spanish slug), and the document is read
+ * by id in the page's locale.
  */
 async function readDetail<C extends DetailCollection, R>(
   collection: C,
   locale: Locale,
   slug: string,
   map: Mapper<C, R>,
+  scope: Query,
 ): Promise<R | null> {
   const ctx = context(locale);
   const target = await previewTarget();
@@ -191,7 +201,7 @@ async function readDetail<C extends DetailCollection, R>(
   const lookups = [...new Set<Locale>([locale, defaultLocale])];
   let id: string | null = null;
   for (const lookup of lookups) {
-    id = await idForSlug(collection, lookup, slug);
+    id = await idForSlug(collection, lookup, slug, scope);
     if (id) break;
   }
   if (!id) return null;
@@ -216,6 +226,7 @@ const POST_LIST_FIELDS = [
   "publishedAt",
   "tags",
   "author",
+  "committee",
   "seo",
   "updatedAt",
   "createdAt",
@@ -229,107 +240,202 @@ const EVENT_LIST_FIELDS = [
   "excerpt",
   "location",
   "registrationUrl",
+  "committee",
   "cover",
   "seo",
   "updatedAt",
 ];
 
-/** Content from Payload's REST API on `CMS_INTERNAL_URL`. */
-export const payloadSource: ContentSource = {
-  async getSiteSettings(locale) {
-    const [settings, contact] = await Promise.all([
-      cmsGet<WireSiteSettings>(
-        "/api/globals/site-settings",
-        localized(locale),
-        [globalTag("site-settings")],
+async function nationalSettings(locale: Locale): Promise<SiteSettings> {
+  const [settings, contact] = await Promise.all([
+    cmsGet<WireSiteSettings>("/api/globals/site-settings", localized(locale), [
+      globalTag("site-settings"),
+    ]),
+    cmsGet<WireContact>("/api/globals/contact", localized(locale), [
+      globalTag("contact"),
+    ]),
+  ]);
+  return mapSettings(settings ?? {}, contact, context(locale));
+}
+
+const SITES = "committee-sites";
+
+/**
+ * A committee's published site; in Draft Mode, the draft being previewed
+ * when it is this committee's, so a site can be checked before it goes live.
+ */
+async function readCommitteeSite(
+  slug: string,
+  locale: Locale,
+): Promise<CommitteeSite | null> {
+  const ctx = context(locale);
+  const target = await previewTarget();
+  if (target?.collection === SITES && target.id) {
+    const draft = await draftGet<WireCommitteeSite>({
+      collection: SITES,
+      id: target.id,
+      locale,
+      depth: 1,
+    });
+    const site = draft ? mapCommitteeSite(draft, ctx) : null;
+    if (site?.committee.slug === slug) return site;
+  }
+  const result = await cmsGet<WireList<WireCommitteeSite>>(
+    `/api/${SITES}`,
+    { ...localized(locale), limit: 1, "where[committee.slug][equals]": slug },
+    [collectionTag(SITES), collectionTag("committees")],
+  );
+  const doc = result?.docs[0];
+  return doc ? mapCommitteeSite(doc, ctx) : null;
+}
+
+/** Content from Payload's REST API on `CMS_INTERNAL_URL`, for one site. */
+export function payloadSource(scope: SiteScope): ContentSource {
+  const where = (collection: ScopedCollection) => scopeQuery(scope, collection);
+
+  async function committeeSite(locale: Locale): Promise<CommitteeSite> {
+    const site =
+      scope.kind === "committee"
+        ? await readCommitteeSite(scope.slug, locale)
+        : null;
+    if (!site) throw new CmsUnavailableError("Committee site not found");
+    return site;
+  }
+
+  return {
+    getCommitteeSite: (locale) =>
+      scope.kind === "committee"
+        ? readCommitteeSite(scope.slug, locale)
+        : Promise.resolve(null),
+
+    async listCommitteeSites() {
+      const result = await cmsGet<WireList<WireCommitteeSite>>(
+        `/api/${SITES}`,
+        { depth: 1, limit: ALL, ...select(["committee"]) },
+        [collectionTag(SITES), collectionTag("committees")],
+      );
+      return (result?.docs ?? []).flatMap((doc) =>
+        typeof doc.committee === "object" && doc.committee?.slug
+          ? [doc.committee.slug]
+          : [],
+      );
+    },
+
+    async getSiteSettings(locale) {
+      const national = await nationalSettings(locale);
+      if (scope.kind === "national") return national;
+      const site = await readCommitteeSite(scope.slug, locale);
+      return site ? committeeSettings(national, site) : national;
+    },
+
+    async getHomePage(locale) {
+      if (scope.kind === "committee") {
+        return (await committeeSite(locale)).home;
+      }
+      return mapHome(
+        await readGlobal<WireHome>("home", locale),
+        context(locale),
+      );
+    },
+
+    async getStaticPage(key, locale) {
+      if (isListingPage(key)) return listingPage(key, locale);
+      if (scope.kind === "committee") {
+        if (key === "about") return (await committeeSite(locale)).about;
+        if (key === "get-involved") return (await committeeSite(locale)).join;
+      }
+      const wire = await readGlobal<object>(PAGE_GLOBALS[key], locale);
+      return mapStaticPage(key, wire, context(locale));
+    },
+
+    listExperiences(locale, options?: ListOptions): Promise<Experience[]> {
+      return listWithSlugs(
+        "experiences",
+        locale,
+        {
+          sort: "-publishedAt",
+          limit: options?.limit ?? ALL,
+          ...(options?.featured ? { "where[featured][equals]": true } : {}),
+          ...where("experiences"),
+        },
+        mapExperience,
+      );
+    },
+    getExperience: (locale, slug) =>
+      readDetail(
+        "experiences",
+        locale,
+        slug,
+        mapExperience,
+        where("experiences"),
       ),
-      cmsGet<WireContact>("/api/globals/contact", localized(locale), [
-        globalTag("contact"),
-      ]),
-    ]);
-    return mapSettings(settings ?? {}, contact, context(locale));
-  },
 
-  async getHomePage(locale) {
-    return mapHome(await readGlobal<WireHome>("home", locale), context(locale));
-  },
+    listPosts(locale, options?: ListOptions): Promise<Post[]> {
+      return listWithSlugs(
+        "posts",
+        locale,
+        {
+          sort: "-publishedAt",
+          limit: options?.limit ?? ALL,
+          ...where("posts"),
+          ...select(POST_LIST_FIELDS),
+        },
+        mapPost,
+      );
+    },
+    getPost: (locale, slug) =>
+      readDetail("posts", locale, slug, mapPost, where("posts")),
 
-  async getStaticPage(key, locale) {
-    if (isListingPage(key)) return listingPage(key, locale);
-    const wire = await readGlobal<object>(PAGE_GLOBALS[key], locale);
-    return mapStaticPage(key, wire, context(locale));
-  },
+    async listEvents(locale, options?: ListOptions): Promise<EventItem[]> {
+      // Upcoming-first ordering depends on the current time, so it happens
+      // here rather than in a cached query.
+      const events = await listWithSlugs(
+        "events",
+        locale,
+        {
+          sort: "-startsAt",
+          ...where("events"),
+          ...select(EVENT_LIST_FIELDS),
+        },
+        mapEvent,
+      );
+      const sorted = sortEvents(events);
+      return options?.limit === undefined
+        ? sorted
+        : sorted.slice(0, options.limit);
+    },
+    getEvent: (locale, slug) =>
+      readDetail("events", locale, slug, mapEvent, where("events")),
 
-  listExperiences(locale, options?: ListOptions): Promise<Experience[]> {
-    return listWithSlugs(
-      "experiences",
-      locale,
-      {
-        sort: "-publishedAt",
-        limit: options?.limit ?? ALL,
-        ...(options?.featured ? { "where[featured][equals]": true } : {}),
-      },
-      mapExperience,
-    );
-  },
-  getExperience: (locale, slug) =>
-    readDetail("experiences", locale, slug, mapExperience),
+    async listCommittees(locale) {
+      const docs = await list<WireCommittee>("committees", locale, {
+        depth: 0,
+        sort: "city",
+        "where[active][equals]": true,
+      });
+      const ctx = context(locale);
+      return docs.flatMap((doc) => {
+        const committee = mapCommittee(doc, ctx);
+        return committee?.active ? [committee] : [];
+      });
+    },
 
-  listPosts(locale, options?: ListOptions): Promise<Post[]> {
-    return listWithSlugs(
-      "posts",
-      locale,
-      {
-        sort: "-publishedAt",
-        limit: options?.limit ?? ALL,
-        ...select(POST_LIST_FIELDS),
-      },
-      mapPost,
-    );
-  },
-  getPost: (locale, slug) => readDetail("posts", locale, slug, mapPost),
+    async listFaqs(locale, category?: FaqCategory) {
+      const docs = await list<WireFaq>("faq", locale, {
+        sort: "_order",
+        ...(category ? { "where[category][equals]": category } : {}),
+      });
+      const ctx = context(locale);
+      return docs.flatMap((doc) => mapFaq(doc, ctx) ?? []);
+    },
 
-  async listEvents(locale, options?: ListOptions): Promise<EventItem[]> {
-    // Upcoming-first ordering depends on the current time, so it happens
-    // here rather than in a cached query.
-    const events = await listWithSlugs(
-      "events",
-      locale,
-      { sort: "-startsAt", ...select(EVENT_LIST_FIELDS) },
-      mapEvent,
-    );
-    const sorted = sortEvents(events);
-    return options?.limit === undefined
-      ? sorted
-      : sorted.slice(0, options.limit);
-  },
-  getEvent: (locale, slug) => readDetail("events", locale, slug, mapEvent),
-
-  async listCommittees(locale) {
-    const docs = await list<WireCommittee>("committees", locale, {
-      depth: 0,
-      sort: "city",
-      "where[active][equals]": true,
-    });
-    const ctx = context(locale);
-    return docs.flatMap((doc) => {
-      const committee = mapCommittee(doc, ctx);
-      return committee?.active ? [committee] : [];
-    });
-  },
-
-  async listFaqs(locale, category?: FaqCategory) {
-    const docs = await list<WireFaq>("faq", locale, {
-      sort: "_order",
-      ...(category ? { "where[category][equals]": category } : {}),
-    });
-    const ctx = context(locale);
-    return docs.flatMap((doc) => mapFaq(doc, ctx) ?? []);
-  },
-
-  async listTeam(locale) {
-    const docs = await list<WireTeamMember>("team", locale, { sort: "_order" });
-    const ctx = context(locale);
-    return docs.flatMap((doc) => mapTeamMember(doc, ctx) ?? []);
-  },
-};
+    async listTeam(locale) {
+      const docs = await list<WireTeamMember>("team", locale, {
+        sort: "_order",
+        ...where("team"),
+      });
+      const ctx = context(locale);
+      return docs.flatMap((doc) => mapTeamMember(doc, ctx) ?? []);
+    },
+  };
+}

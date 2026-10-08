@@ -6,7 +6,7 @@ import type { Locale } from "@iaeste/validators/locale";
 import { Network } from "@/components/home/network";
 import { CtaBand } from "@/components/sections/cta-band";
 import { StaticPageView } from "@/components/sections/static-page";
-import { content } from "@/lib/content";
+import { siteContent } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/seo/metadata";
 
 interface PageProps {
@@ -21,6 +21,7 @@ export async function generateMetadata({
 }
 
 export default async function GetInvolvedPage({ params }: PageProps) {
+  const content = await siteContent();
   const { locale } = await params;
   const [page, committees, t] = await Promise.all([
     content.getStaticPage("get-involved", locale),

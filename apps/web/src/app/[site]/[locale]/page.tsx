@@ -13,7 +13,7 @@ import { HomeHero } from "@/components/home/hero";
 import { Network } from "@/components/home/network";
 import { NextEvent } from "@/components/home/next-event";
 import { CtaBand } from "@/components/sections/cta-band";
-import { content } from "@/lib/content";
+import { siteContent } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/seo/metadata";
 
 interface HomeProps {
@@ -33,6 +33,7 @@ export async function generateMetadata({
  * makes it real, people who did it, and the ask.
  */
 export default async function HomePage({ params }: HomeProps) {
+  const content = await siteContent();
   const { locale } = await params;
   // `/favicon.ico` and other root files that do not exist land here.
   if (!isLocale(locale)) notFound();

@@ -27,7 +27,7 @@ export async function GET(
 
   const { path } = await params;
   const match = matchPath(`/${path.join("/")}`);
-  const page = match ? await resolvePage(match) : null;
+  const page = match ? await resolvePage(match, site.key) : null;
   if (!page) return new Response("Not found", { status: 404 });
 
   const [fonts, emblem, photo] = await Promise.all([

@@ -242,6 +242,7 @@ export interface WirePost extends WireDocument {
   body?: Maybe<WireRichText>;
   tags?: Maybe<Relation<WireTag>[]>;
   author?: Maybe<string>;
+  committee?: Maybe<Relation<WireCommittee>>;
 }
 
 export interface WireCommittee {
@@ -259,6 +260,7 @@ export interface WireCommittee {
       website?: Maybe<string>;
     }[]
   >;
+  description?: Maybe<string>;
   email?: Maybe<string>;
   website?: Maybe<string>;
   socials?: Maybe<{ platform?: Maybe<string>; url?: Maybe<string> }[]>;
@@ -294,8 +296,22 @@ export interface WireEvent extends WireDocument {
     address?: Maybe<string>;
   }>;
   registrationUrl?: Maybe<string>;
+  committee?: Maybe<Relation<WireCommittee>>;
   cover?: Maybe<Relation<WireMedia>>;
   body?: Maybe<WireRichText>;
+}
+
+/** `committee-sites`: a committee's own site, one per committee. */
+export interface WireCommitteeSite {
+  id: number | string;
+  committee?: Maybe<Relation<WireCommittee>>;
+  enabled?: Maybe<boolean>;
+  home?: Maybe<WireHome>;
+  about?: Maybe<WireAbout>;
+  join?: Maybe<WireJoin>;
+  seo?: Maybe<WireSeo>;
+  updatedAt?: Maybe<string>;
+  createdAt?: Maybe<string>;
 }
 
 export interface WireFaq {

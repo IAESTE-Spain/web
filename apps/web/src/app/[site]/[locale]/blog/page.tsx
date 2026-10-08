@@ -6,7 +6,7 @@ import type { Locale } from "@iaeste/validators/locale";
 import { PostRow } from "@/components/content/post-row";
 import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
-import { content } from "@/lib/content";
+import { siteContent } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/seo/metadata";
 
 interface PageProps {
@@ -21,6 +21,7 @@ export async function generateMetadata({
 }
 
 export default async function BlogPage({ params }: PageProps) {
+  const content = await siteContent();
   const { locale } = await params;
   const [page, posts, t] = await Promise.all([
     content.getStaticPage("blog", locale),

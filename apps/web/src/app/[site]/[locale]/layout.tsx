@@ -12,7 +12,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { PreviewBar } from "@/components/preview/preview-bar";
 import { routing } from "@/i18n/routing";
-import { loadSiteSettings, prerenderAtBuild } from "@/lib/content";
+import { contentFor, loadSiteSettings, prerenderAtBuild } from "@/lib/content";
 import { localizedPath } from "@/lib/routes";
 import { JsonLd, organizationJsonLd } from "@/lib/seo/json-ld";
 import { absoluteUrl, SITE_NAME, siteOrigin } from "@/lib/site";
@@ -30,9 +30,12 @@ interface LocaleLayoutProps {
  * which the build cannot rely on, pages render on their first request and
  * are then served from the cache until the CMS revalidates their tags.
  */
-export function generateStaticParams() {
+export async function generateStaticParams() {
   if (!prerenderAtBuild()) return [];
-  return routing.locales.map((locale) => ({ site: NATIONAL_SITE, locale }));
+  const committees = await contentFor(NATIONAL_SITE).listCommitteeSites();
+  return [NATIONAL_SITE, ...committees].flatMap((site) =>
+    routing.locales.map((locale) => ({ site, locale })),
+  );
 }
 
 export const viewport: Viewport = {
@@ -72,7 +75,7 @@ export default async function LocaleLayout({
 
   const [t, settings, draft] = await Promise.all([
     getTranslations({ locale, namespace: "Layout" }),
-    loadSiteSettings(locale),
+    loadSiteSettings(siteKey, locale),
     draftMode(),
   ]);
 

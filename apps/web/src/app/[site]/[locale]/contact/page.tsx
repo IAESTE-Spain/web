@@ -10,7 +10,7 @@ import { SocialIcon } from "@/components/brand/social-icon";
 import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { Link } from "@/i18n/navigation";
-import { content } from "@/lib/content";
+import { siteContent } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/seo/metadata";
 
 interface PageProps {
@@ -25,6 +25,7 @@ export async function generateMetadata({
 }
 
 export default async function ContactPage({ params }: PageProps) {
+  const content = await siteContent();
   const { locale } = await params;
   const [page, settings, t] = await Promise.all([
     content.getStaticPage("contact", locale),

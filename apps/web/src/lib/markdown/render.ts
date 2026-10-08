@@ -3,10 +3,12 @@
  * the HTML page renders. Nothing here scrapes HTML.
  */
 import type { Locale } from "@iaeste/validators/locale";
+import type { SiteKey } from "@iaeste/validators/site";
 import { locales } from "@iaeste/validators/locale";
 
 import type {
   CallToAction,
+  ContentSource,
   Fact,
   PageSection,
   RichText,
@@ -14,7 +16,7 @@ import type {
 } from "@/lib/content";
 import type { ResolvedPage } from "@/lib/pages";
 import type { RouteMatch } from "@/lib/routes";
-import { content } from "@/lib/content";
+import { contentFor } from "@/lib/content";
 import { exchangeSteps } from "@/lib/home-steps";
 import { resolvePage } from "@/lib/pages";
 import { localizedPath, publicHref } from "@/lib/routes";
@@ -68,6 +70,7 @@ const list = (items: string[]) => items.map((item) => `- ${item}`).join("\n");
 
 interface Writer {
   locale: Locale;
+  content: ContentSource;
   t: (typeof LABELS)[Locale];
   absolute: Absolute;
   href: (value: string) => string;
@@ -75,13 +78,18 @@ interface Writer {
   link: (label: string, path: string) => string;
 }
 
-function writer(locale: Locale, absolute: Absolute): Writer {
+function writer(
+  locale: Locale,
+  absolute: Absolute,
+  content: ContentSource,
+): Writer {
   const href = (value: string) => {
     const resolved = publicHref(locale, value);
     return resolved.startsWith("/") ? absolute(resolved) : resolved;
   };
   return {
     locale,
+    content,
     t: LABELS[locale],
     absolute,
     href,
@@ -97,7 +105,7 @@ async function collectionIndex(
   const { locale } = w;
   switch (key) {
     case "experiences": {
-      const docs = await content.listExperiences(locale);
+      const docs = await w.content.listExperiences(locale);
       return list(
         docs.map((doc) => {
           const path = localizedPath(locale, "/experiences/[slug]", {
@@ -108,7 +116,7 @@ async function collectionIndex(
       );
     }
     case "blog": {
-      const docs = await content.listPosts(locale);
+      const docs = await w.content.listPosts(locale);
       return list(
         docs.map((doc) => {
           const path = localizedPath(locale, "/blog/[slug]", {
@@ -119,7 +127,7 @@ async function collectionIndex(
       );
     }
     case "events": {
-      const docs = await content.listEvents(locale);
+      const docs = await w.content.listEvents(locale);
       return list(
         docs.map((doc) => {
           const path = localizedPath(locale, "/events/[slug]", {
@@ -130,7 +138,7 @@ async function collectionIndex(
       );
     }
     case "committees": {
-      const committees = await content.listCommittees(locale);
+      const committees = await w.content.listCommittees(locale);
       return committees
         .map((committee) => {
           const facts = [
@@ -157,7 +165,7 @@ async function pageAppendix(
 ): Promise<string | null> {
   const { locale, t } = w;
   if (key === "faq") {
-    const faqs = await content.listFaqs(locale);
+    const faqs = await w.content.listFaqs(locale);
     const categories = [
       "students",
       "companies",
@@ -178,8 +186,8 @@ async function pageAppendix(
   }
   if (key === "contact") {
     const [settings, page] = await Promise.all([
-      content.getSiteSettings(locale),
-      content.getStaticPage("contact", locale),
+      w.content.getSiteSettings(locale),
+      w.content.getStaticPage("contact", locale),
     ]);
     const socials = settings.socials
       .map((social) => `[${social.handle}](${social.url})`)
@@ -242,7 +250,7 @@ const linkMarkdown = (cta: CallToAction | undefined, w: Writer) =>
   cta ? `[${cta.label}](${w.href(cta.href)})` : "";
 
 async function staticBody(key: StaticPageKey, w: Writer): Promise<string[]> {
-  const page = await content.getStaticPage(key, w.locale);
+  const page = await w.content.getStaticPage(key, w.locale);
   const sections = page.sections.map((section) => sectionMarkdown(section, w));
   const cta = linkMarkdown(page.cta, w);
   const facts = page.facts?.length ? factsMarkdown(page.facts) : "";
@@ -263,7 +271,7 @@ async function staticBody(key: StaticPageKey, w: Writer): Promise<string[]> {
 }
 
 async function homeBody(w: Writer): Promise<string[]> {
-  const home = await content.getHomePage(w.locale);
+  const home = await w.content.getHomePage(w.locale);
   const audiences = list(
     home.audiences.items.map(
       (audience) =>
@@ -315,7 +323,7 @@ async function bodyFor(page: ResolvedPage, w: Writer): Promise<string[]> {
     case "page":
       return staticBody(page.match.route.slice(1) as StaticPageKey, w);
     case "experience": {
-      const doc = await content.getExperience(locale, slug);
+      const doc = await w.content.getExperience(locale, slug);
       if (!doc) return [];
       return [
         `> ${doc.quote}\n>\n> ${[doc.person, doc.role ?? doc.degree].filter(Boolean).join(", ")}`,
@@ -323,12 +331,12 @@ async function bodyFor(page: ResolvedPage, w: Writer): Promise<string[]> {
       ];
     }
     case "post": {
-      const doc = await content.getPost(locale, slug);
+      const doc = await w.content.getPost(locale, slug);
       if (!doc) return [];
       return [`_${doc.publishedAt.slice(0, 10)}_`, w.rich(doc.body)];
     }
     case "event": {
-      const doc = await content.getEvent(locale, slug);
+      const doc = await w.content.getEvent(locale, slug);
       if (!doc) return [];
       const facts = [
         `**${t.date}:** ${doc.startsAt}${doc.endsAt ? ` / ${doc.endsAt}` : ""}`,
@@ -350,11 +358,12 @@ async function bodyFor(page: ResolvedPage, w: Writer): Promise<string[]> {
 export async function renderMarkdown(
   match: RouteMatch,
   absolute: Absolute,
+  site: SiteKey,
 ): Promise<string | null> {
-  const page = await resolvePage(match);
+  const page = await resolvePage(match, site);
   if (!page) return null;
 
-  const w = writer(match.locale, absolute);
+  const w = writer(match.locale, absolute, contentFor(site));
   const parts = [
     `# ${page.title}`,
     page.description,

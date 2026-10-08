@@ -8,7 +8,6 @@ import type {
   PageSection,
   RichText,
   SiteSettings,
-  SocialLink,
   StaticPage,
 } from "../types";
 import type { MapContext } from "./shared";
@@ -32,6 +31,7 @@ import { lexicalToBlocks, textToBlocks } from "./lexical";
 import { mapLink } from "./links";
 import { mapMedia } from "./media";
 import { compact, mapClosing, mapIntro, mapSeo, mapStats, str } from "./shared";
+import { mapSocials } from "./socials";
 
 /** Which CMS global holds each fixed page. */
 export const PAGE_GLOBALS: Record<GlobalPageKey, string> = {
@@ -397,57 +397,12 @@ export function mapStaticPage(
   }
 }
 
-const NETWORKS = new Set<SocialLink["network"]>([
-  "instagram",
-  "linkedin",
-  "facebook",
-  "x",
-  "tiktok",
-  "youtube",
-]);
-
-const isNetwork = (value: Maybe<string>): value is SocialLink["network"] =>
-  NETWORKS.has(value as SocialLink["network"]);
-
-/**
- * A readable handle from a profile URL: `@iaeste_spain` for Instagram, X
- * and TikTok, the last path segment for the rest.
- */
-export function handleFromUrl(
-  network: SocialLink["network"],
-  url: string,
-): string {
-  let segments: string[];
-  try {
-    segments = new URL(url).pathname.split("/").filter(Boolean);
-  } catch {
-    return url;
-  }
-  const last = segments.at(-1);
-  if (!last) return url;
-  const bare = last.replace(/^@/, "");
-  return ["instagram", "x", "tiktok", "youtube"].includes(network) &&
-    (network !== "youtube" || last.startsWith("@"))
-    ? `@${bare}`
-    : bare;
-}
-
 export function mapSettings(
   settings: WireSiteSettings,
   contact: WireContact | null,
   ctx: MapContext,
 ): SiteSettings {
-  const socials: SocialLink[] = (settings.socials ?? []).flatMap((social) => {
-    const url = str(social.url);
-    if (!url || !isNetwork(social.platform)) return [];
-    return [
-      {
-        network: social.platform,
-        url,
-        handle: handleFromUrl(social.platform, url),
-      },
-    ];
-  });
+  const socials = mapSocials(settings.socials);
   const lines = (contact?.office?.address ?? "")
     .split("\n")
     .map((line) => line.trim())

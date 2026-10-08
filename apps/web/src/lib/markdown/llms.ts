@@ -3,10 +3,11 @@
  * https://llmstxt.org. Every entry links to the page's markdown version.
  */
 import type { Locale } from "@iaeste/validators/locale";
+import type { SiteKey } from "@iaeste/validators/site";
 import { locales } from "@iaeste/validators/locale";
 
 import type { Absolute } from "./render";
-import { content } from "@/lib/content";
+import { contentFor } from "@/lib/content";
 import { resolvePage } from "@/lib/pages";
 import { localizedPath, matchPath, staticRoutes } from "@/lib/routes";
 
@@ -15,14 +16,22 @@ const HEADINGS: Record<Locale, { pages: string; detail: string }> = {
   en: { pages: "Pages in English", detail: "Articles and experiences" },
 };
 
-async function entry(path: string, absolute: Absolute): Promise<string> {
+async function entry(
+  path: string,
+  absolute: Absolute,
+  site: SiteKey,
+): Promise<string> {
   const match = matchPath(path);
-  const page = match ? await resolvePage(match) : null;
+  const page = match ? await resolvePage(match, site) : null;
   if (!page) return "";
   return `- [${page.title}](${absolute(`${path}.md`)}): ${page.description}`;
 }
 
-export async function renderLlmsTxt(absolute: Absolute): Promise<string> {
+export async function renderLlmsTxt(
+  absolute: Absolute,
+  site: SiteKey,
+): Promise<string> {
+  const content = contentFor(site);
   const settings = await content.getSiteSettings("en");
   const sections: string[] = [
     `# IAESTE Spain`,
@@ -33,7 +42,7 @@ export async function renderLlmsTxt(absolute: Absolute): Promise<string> {
   for (const locale of locales) {
     const pages = await Promise.all(
       staticRoutes.map((route) =>
-        entry(localizedPath(locale, route), absolute),
+        entry(localizedPath(locale, route), absolute, site),
       ),
     );
     const [experiences, posts, events] = await Promise.all([
@@ -46,18 +55,21 @@ export async function renderLlmsTxt(absolute: Absolute): Promise<string> {
         entry(
           localizedPath(locale, "/experiences/[slug]", { slug: doc.slug }),
           absolute,
+          site,
         ),
       ),
       ...posts.map((doc) =>
         entry(
           localizedPath(locale, "/blog/[slug]", { slug: doc.slug }),
           absolute,
+          site,
         ),
       ),
       ...events.map((doc) =>
         entry(
           localizedPath(locale, "/events/[slug]", { slug: doc.slug }),
           absolute,
+          site,
         ),
       ),
     ]);

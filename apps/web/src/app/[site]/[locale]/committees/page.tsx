@@ -13,7 +13,7 @@ import { Actions } from "@/components/sections/actions";
 import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { PageSections } from "@/components/sections/page-sections";
-import { content } from "@/lib/content";
+import { siteContent } from "@/lib/content";
 import { committeeRegions, finderQuery } from "@/lib/finder";
 import { generatePageMetadata } from "@/lib/seo/metadata";
 
@@ -43,6 +43,7 @@ export default async function CommitteesPage({
   params,
   searchParams,
 }: PageProps) {
+  const content = await siteContent();
   const { locale } = await params;
   const query = await searchParams;
   const [page, home, committees, t] = await Promise.all([

@@ -1,14 +1,18 @@
 import { connection } from "next/server";
 
+import type { SiteKey } from "@iaeste/validators/site";
 import { env } from "@iaeste/env/web";
 import { locales } from "@iaeste/validators/locale";
+import { isCommitteeSite } from "@iaeste/validators/site";
 
 import type {
   ContentSource,
   DetailCollection,
   Locale,
+  SiteScope,
   SiteSettings,
 } from "./types";
+import { currentSiteKey } from "../sites/current";
 import { fixtureSource } from "./fixtures";
 
 export type * from "./types";
@@ -38,30 +42,55 @@ export async function renderAtRequestTime(): Promise<void> {
   if (!prerenderAtBuild()) await connection();
 }
 
-let payload: Promise<ContentSource> | undefined;
+type SourceFactory = (scope: SiteScope) => ContentSource;
+
+let payload: Promise<SourceFactory> | undefined;
 
 /** The Payload source is loaded on demand: it is server-only. */
-function source(): Promise<ContentSource> {
+function factory(): Promise<SourceFactory> {
   if (contentSourceName() === "fixtures") return Promise.resolve(fixtureSource);
   payload ??= import("./payload").then((module) => module.payloadSource);
   return payload;
 }
 
-/** The content backend the site reads from. Pages only ever use this. */
-export const content: ContentSource = {
-  getSiteSettings: async (...args) => (await source()).getSiteSettings(...args),
-  getHomePage: async (...args) => (await source()).getHomePage(...args),
-  getStaticPage: async (...args) => (await source()).getStaticPage(...args),
-  listExperiences: async (...args) => (await source()).listExperiences(...args),
-  getExperience: async (...args) => (await source()).getExperience(...args),
-  listPosts: async (...args) => (await source()).listPosts(...args),
-  getPost: async (...args) => (await source()).getPost(...args),
-  listEvents: async (...args) => (await source()).listEvents(...args),
-  getEvent: async (...args) => (await source()).getEvent(...args),
-  listCommittees: async (...args) => (await source()).listCommittees(...args),
-  listFaqs: async (...args) => (await source()).listFaqs(...args),
-  listTeam: async (...args) => (await source()).listTeam(...args),
-};
+export function scopeOf(site: SiteKey): SiteScope {
+  return isCommitteeSite(site)
+    ? { kind: "committee", slug: site }
+    : { kind: "national" };
+}
+
+/**
+ * The content of one site. Route handlers and server actions pass the site
+ * they read from the host; pages use `siteContent()`.
+ */
+export function contentFor(site: SiteKey): ContentSource {
+  const scope = scopeOf(site);
+  const source = async () => (await factory())(scope);
+  return {
+    getCommitteeSite: async (...args) =>
+      (await source()).getCommitteeSite(...args),
+    listCommitteeSites: async () => (await source()).listCommitteeSites(),
+    getSiteSettings: async (...args) =>
+      (await source()).getSiteSettings(...args),
+    getHomePage: async (...args) => (await source()).getHomePage(...args),
+    getStaticPage: async (...args) => (await source()).getStaticPage(...args),
+    listExperiences: async (...args) =>
+      (await source()).listExperiences(...args),
+    getExperience: async (...args) => (await source()).getExperience(...args),
+    listPosts: async (...args) => (await source()).listPosts(...args),
+    getPost: async (...args) => (await source()).getPost(...args),
+    listEvents: async (...args) => (await source()).listEvents(...args),
+    getEvent: async (...args) => (await source()).getEvent(...args),
+    listCommittees: async (...args) => (await source()).listCommittees(...args),
+    listFaqs: async (...args) => (await source()).listFaqs(...args),
+    listTeam: async (...args) => (await source()).listTeam(...args),
+  };
+}
+
+/** The content of the site whose page is being rendered. */
+export async function siteContent(): Promise<ContentSource> {
+  return contentFor(await currentSiteKey());
+}
 
 interface Localizable {
   slug: string;
@@ -69,6 +98,7 @@ interface Localizable {
 }
 
 async function listFor(
+  content: ContentSource,
   collection: DetailCollection,
   locale: Locale,
 ): Promise<Localizable[]> {
@@ -92,7 +122,7 @@ export async function findTranslatedSlug(
   locale: Locale,
   slug: string,
 ): Promise<string | null> {
-  const docs = await listFor(collection, locale);
+  const docs = await listFor(await siteContent(), collection, locale);
   const match = docs.find((doc) =>
     locales.some((other) => doc.slugs[other] === slug),
   );
@@ -104,9 +134,12 @@ export async function findTranslatedSlug(
  * unreachable the header and footer still render, with the contact details
  * left out, and the page's own error boundary explains the problem.
  */
-export async function loadSiteSettings(locale: Locale): Promise<SiteSettings> {
+export async function loadSiteSettings(
+  site: SiteKey,
+  locale: Locale,
+): Promise<SiteSettings> {
   try {
-    return await content.getSiteSettings(locale);
+    return await contentFor(site).getSiteSettings(locale);
   } catch (error) {
     console.error("Site settings unavailable", error);
     return {
