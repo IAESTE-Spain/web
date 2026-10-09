@@ -11,7 +11,11 @@ import { locales } from "@iaeste/validators/locale";
 import { Link } from "@/i18n/navigation";
 import { usePathname } from "@/i18n/pathname";
 
-const NAMES: Record<Locale, string> = { es: "Español", en: "English" };
+const NAMES: Record<Locale, string> = {
+  es: "Español",
+  en: "English",
+  ca: "Català",
+};
 
 /**
  * Links to the current page in the other languages. Detail pages keep the

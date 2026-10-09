@@ -13,6 +13,7 @@ import {
 } from "@payloadcms/ui";
 
 import type { Locale } from "@iaeste/validators/locale";
+import { locales } from "@iaeste/validators/locale";
 
 import type { FilterValues } from "../filters";
 import type { ContentErrors } from "./validation";
@@ -228,7 +229,7 @@ export function BroadcastEditor({ initial, userEmail }: BroadcastEditorProps) {
               role="group"
               aria-label="Idioma del pie"
             >
-              {(["es", "en"] as const).map((code) => (
+              {locales.map((code) => (
                 <button
                   key={code}
                   type="button"

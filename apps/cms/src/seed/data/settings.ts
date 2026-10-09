@@ -42,4 +42,14 @@ export const settingsCopy = {
         "Paid technical internships abroad for university students, run by a network of local committees across Spain.",
     },
   },
+  ca: {
+    footer: {
+      about:
+        "Comitè Espanyol per a l'Intercanvi d'Estudiants Tècnics, membre d'IAESTE des del 1951. Pràctiques tècniques remunerades en més de 100 països.",
+    },
+    seo: {
+      description:
+        "Pràctiques tècniques remunerades a l'estranger per a estudiants universitaris, gestionades per una xarxa de comitès locals arreu d'Espanya.",
+    },
+  },
 };

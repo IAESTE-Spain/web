@@ -12,6 +12,12 @@ import { Notice } from "../components/Notice";
 import { confirmedPeople, people } from "../labels";
 import { sendBroadcastAction, sendTestAction } from "./actions";
 
+const testSubjectPrefix: Record<Locale, string> = {
+  es: "[Prueba]",
+  en: "[Test]",
+  ca: "[Prova]",
+};
+
 const modalSlug = "send-broadcast";
 
 interface SendPanelProps {
@@ -121,8 +127,8 @@ export function SendPanel({
       </h2>
       <p className="iaeste-panel__intro">
         La prueba llega a tu email ({userEmail}) con «
-        {locale === "en" ? "[Test]" : "[Prueba]"}» en el asunto y datos de
-        ejemplo en lugar de los de cada persona.
+        {testSubjectPrefix[locale]}» en el asunto y datos de ejemplo en lugar de
+        los de cada persona.
       </p>
       {problem ? <Notice type="error">{problem}</Notice> : null}
       <div className="iaeste-actions">

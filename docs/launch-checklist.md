@@ -124,8 +124,8 @@ Set on each Coolify resource, real values only. Never as Docker build args; see 
 
 - [ ] `http://iaeste.es` redirects to `https://iaeste.es`
 - [ ] `https://www.iaeste.es` redirects to `https://iaeste.es`
-- [ ] `https://iaeste.es/` negotiates to `/es` or `/en` based on browser language, and both `/es/...` and `/en/...` load directly
-- [ ] Spot-check a few translated paths resolve correctly, e.g. `/es/estudiantes` and `/en/students` both reach the same page
+- [ ] `https://iaeste.es/` negotiates to `/es`, `/en` or `/ca` based on browser language, and `/es/...`, `/en/...` and `/ca/...` all load directly
+- [ ] Spot-check a few translated paths resolve correctly, e.g. `/es/estudiantes`, `/en/students` and `/ca/estudiants` all reach the same page
 
 ### Social sharing checks
 

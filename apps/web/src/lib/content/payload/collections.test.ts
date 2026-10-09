@@ -21,14 +21,16 @@ describe("mapSlugs", () => {
     assert.deepEqual(mapSlugs({ id: 1, slug: { es: "hola" } }, "x"), {
       es: "hola",
       en: "hola",
+      ca: "hola",
     });
     assert.deepEqual(
       mapSlugs({ id: 1, slug: { es: "hola", en: "hello" } }, "x"),
-      { es: "hola", en: "hello" },
+      { es: "hola", en: "hello", ca: "hola" },
     );
     assert.deepEqual(mapSlugs(undefined, "fallback"), {
       es: "fallback",
       en: "fallback",
+      ca: "fallback",
     });
   });
 });
@@ -49,7 +51,7 @@ describe("mapPost", () => {
       en,
     );
     assert.equal(post.id, "12");
-    assert.deepEqual(post.slugs, { es: "hola", en: "hello" });
+    assert.deepEqual(post.slugs, { es: "hola", en: "hello", ca: "hola" });
     assert.deepEqual(post.tags, ["Guías"]);
     assert.equal(post.publishedAt, "2026-09-01T00:00:00.000Z");
     assert.deepEqual(post.body, []);

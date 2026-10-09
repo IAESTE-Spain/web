@@ -65,7 +65,7 @@ pnpm --filter @iaeste/web start
 
 Pages render on their first request and are cached until the CMS revalidates them or an hour passes. `next dev` renders every request afresh, so check caching and revalidation against `next start`.
 
-If the CMS is down, pages already in the cache keep being served. A page that has never been rendered answers with an error page (in both languages) until the CMS is back. If the API is down, the lead form says it could not send the details and points to the office address.
+If the CMS is down, pages already in the cache keep being served. A page that has never been rendered answers with an error page (in every language) until the CMS is back. If the API is down, the lead form says it could not send the details and points to the office address.
 
 ## Several copies at once
 

@@ -12,11 +12,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 The public site. Read the root `AGENTS.md` first.
 
-- Every page lives under `src/app/[site]/[locale]`. URLs always carry the locale (`/es/...`, `/en/...`) and never the site; `src/proxy.ts` redirects `/`, picks the site from the `Host` header (the root host and `www` are the national site, a subdomain is a committee's) and rewrites the request under `/<site>`. Server components read the site with `currentSiteKey()` from `@/lib/sites/current`.
+- Every page lives under `src/app/[site]/[locale]`. URLs always carry the locale (`/es/...`, `/en/...`, `/ca/...`) and never the site; `src/proxy.ts` redirects `/`, picks the site from the `Host` header (the root host and `www` are the national site, a subdomain is a committee's) and rewrites the request under `/<site>`. Server components read the site with `currentSiteKey()` from `@/lib/sites/current`.
 - Route handlers and metadata routes (`robots.ts`, `sitemap.ts`, `llms.txt`, `md`, `og`) stay at the app root, where root params do not reach them. They read the host (`@/lib/sites/request`), return nothing for a site that is not published (404, an empty sitemap, a robots file that disallows everything) and pass the site key to `absoluteUrl`/`siteOrigin`.
 - Every new page must be added to `routeAvailability` in `src/lib/sites/routes.ts`: `all` pages exist on committee sites, `national` pages are redirected to the national origin from a committee host. No committee site is published yet (`resolveSite` in `src/lib/sites/registry.ts`).
 - Use `Link`, `redirect` and friends from `@/i18n/navigation`, not from `next/link` or `next/navigation`, so the locale is kept.
-- Copy lives in `messages/es.json` and `messages/en.json`. Add a key to both files. `es.json` is the source of the message types.
+- Copy lives in `messages/es.json`, `messages/en.json` and `messages/ca.json`. Add a key to every file. `es.json` is the source of the message types.
 - The locale list comes from `@iaeste/validators/locale`. Do not hard-code `"es"` or `"en"` elsewhere.
 - Server components by default. Add `"use client"` only for interactive pieces such as forms, maps and carousels.
 - Styles come from Tailwind v4 and the tokens in `@iaeste/ui/theme.css`. Use the semantic colours (`bg-primary`, `text-muted-foreground`) rather than raw palette values.

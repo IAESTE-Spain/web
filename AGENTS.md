@@ -4,20 +4,20 @@ Operational rules for coding agents working in this repository. `README.md` expl
 
 ## Layout
 
-| Path                  | What it is                                                                                      |
-| --------------------- | ----------------------------------------------------------------------------------------------- |
-| `apps/web`            | Public site. Next.js 16, next-intl (`es` default, `en`), Tailwind v4. See `apps/web/AGENTS.md`. |
-| `apps/cms`            | Payload 3 on Next.js 16. Own database `iaeste_cms`. See `apps/cms/AGENTS.md`.                   |
-| `apps/api`            | Hono on Node. Own database `iaeste_app`. The only code that touches it.                         |
-| `packages/api-client` | `createApiClient(baseUrl)`: typed Hono RPC client for `apps/api`.                               |
-| `packages/db`         | Drizzle schema, client and migrations for the API database.                                     |
-| `packages/email`      | React Email templates and the Resend sender. Used by `apps/api`.                                |
-| `packages/env`        | t3-env schemas, one per app. The only place that reads `process.env`.                           |
-| `packages/ui`         | shadcn/ui components and `theme.css` (design tokens).                                           |
-| `packages/validators` | Zod v4 schemas shared by web and API, plus the locale list.                                     |
-| `tooling/eslint`      | Flat ESLint config: `base`, `react`, `nextjs`.                                                  |
-| `tooling/prettier`    | Prettier config with import sorting and Tailwind class sorting.                                 |
-| `tooling/typescript`  | `base.json`, `internal-package.json`, `nextjs.json`, `react-library.json`.                      |
+| Path                  | What it is                                                                                            |
+| --------------------- | ----------------------------------------------------------------------------------------------------- |
+| `apps/web`            | Public site. Next.js 16, next-intl (`es` default, `en`, `ca`), Tailwind v4. See `apps/web/AGENTS.md`. |
+| `apps/cms`            | Payload 3 on Next.js 16. Own database `iaeste_cms`. See `apps/cms/AGENTS.md`.                         |
+| `apps/api`            | Hono on Node. Own database `iaeste_app`. The only code that touches it.                               |
+| `packages/api-client` | `createApiClient(baseUrl)`: typed Hono RPC client for `apps/api`.                                     |
+| `packages/db`         | Drizzle schema, client and migrations for the API database.                                           |
+| `packages/email`      | React Email templates and the Resend sender. Used by `apps/api`.                                      |
+| `packages/env`        | t3-env schemas, one per app. The only place that reads `process.env`.                                 |
+| `packages/ui`         | shadcn/ui components and `theme.css` (design tokens).                                                 |
+| `packages/validators` | Zod v4 schemas shared by web and API, plus the locale list.                                           |
+| `tooling/eslint`      | Flat ESLint config: `base`, `react`, `nextjs`.                                                        |
+| `tooling/prettier`    | Prettier config with import sorting and Tailwind class sorting.                                       |
+| `tooling/typescript`  | `base.json`, `internal-package.json`, `nextjs.json`, `react-library.json`.                            |
 
 Workspace packages are consumed as TypeScript source. They have no build step; the apps compile them.
 

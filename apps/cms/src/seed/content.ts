@@ -2,10 +2,11 @@ import type { Payload, PayloadRequest } from "payload";
 
 import { experiences } from "./data/experiences";
 import { faqs } from "./data/faq";
+import { translations } from "./localize";
 import { uploadImage } from "./media";
 import { paragraphs } from "./rich-text";
 
-/** Questions from the old site, in Spanish and English. */
+/** Questions from the old site, in every language. */
 export async function seedFaq(payload: Payload, req: PayloadRequest) {
   for (const faq of faqs) {
     const existing = await payload.find({
@@ -27,16 +28,18 @@ export async function seedFaq(payload: Payload, req: PayloadRequest) {
         answer: paragraphs(...faq.answer.es),
       },
     });
-    await payload.update({
-      collection: "faq",
-      id: created.id,
-      locale: "en",
-      req,
-      data: {
-        question: faq.question.en,
-        answer: paragraphs(...faq.answer.en),
-      },
-    });
+    for (const locale of translations) {
+      await payload.update({
+        collection: "faq",
+        id: created.id,
+        locale,
+        req,
+        data: {
+          question: faq.question[locale],
+          answer: paragraphs(...faq.answer[locale]),
+        },
+      });
+    }
   }
   payload.logger.info("Seed: preguntas frecuentes listas");
 }
@@ -99,24 +102,26 @@ export async function seedExperiences(payload: Payload, req: PayloadRequest) {
         seo: { description: experience.excerpt.es },
       },
     });
-    await payload.update({
-      collection: "experiences",
-      id: created.id,
-      locale: "en",
-      req,
-      data: {
-        _status: "published",
-        title: experience.title.en,
-        slug: experience.slug.en,
-        generateSlug: false,
-        degree: experience.degree?.en,
-        role: experience.role.en,
-        city: experience.city,
-        quote: experience.quote.en,
-        body: paragraphs(...experience.body.en),
-        seo: { description: experience.excerpt.en },
-      },
-    });
+    for (const locale of translations) {
+      await payload.update({
+        collection: "experiences",
+        id: created.id,
+        locale,
+        req,
+        data: {
+          _status: "published",
+          title: experience.title[locale],
+          slug: experience.slug[locale],
+          generateSlug: false,
+          degree: experience.degree?.[locale],
+          role: experience.role[locale],
+          city: experience.city,
+          quote: experience.quote[locale],
+          body: paragraphs(...experience.body[locale]),
+          seo: { description: experience.excerpt[locale] },
+        },
+      });
+    }
     payload.logger.info(
       `Seed: experiencia de ${experience.studentName} publicada`,
     );

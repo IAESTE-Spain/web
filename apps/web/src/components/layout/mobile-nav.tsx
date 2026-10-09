@@ -21,7 +21,7 @@ import { LocaleSwitcher } from "./locale-switcher";
 import { primaryNav, secondaryNav } from "./nav";
 
 /**
- * The menu below `lg`: the six main destinations large, the rest small in
+ * The menu below `xl`: the six main destinations large, the rest small in
  * two columns, and the main action pinned at the bottom with the languages.
  * Everything fits a 667px screen without scrolling.
  */
@@ -41,7 +41,7 @@ export function MobileNav() {
         <Button
           variant="ghost"
           size="icon"
-          className="-mr-2 lg:hidden"
+          className="-mr-2 xl:hidden"
           aria-label={t("Layout.openMenu")}
         >
           <MenuIcon className="size-6" />

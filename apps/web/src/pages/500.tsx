@@ -10,7 +10,7 @@ import { fontVariables } from "@iaeste/ui/lib/fonts";
  * the CMS is down: the page is rendered as a static page, and a failed static
  * render cannot reach `[locale]/error.tsx`. Without this file the visitor
  * gets a bare "Internal Server Error". It is built once, outside the locale
- * layout, so it speaks both languages and uses no stylesheet.
+ * layout, so it speaks every language and uses no stylesheet.
  */
 
 const page: CSSProperties = {
@@ -82,6 +82,16 @@ export default function ServerErrorPage() {
           </p>
           <Link href="/en" style={link}>
             Go to the home page
+          </Link>
+        </section>
+        <section lang="ca">
+          <h2 style={heading}>No hem pogut carregar aquesta pàgina</h2>
+          <p style={lead}>
+            El contingut no està disponible ara mateix. Torna-ho a provar d'aquí
+            a uns minuts.
+          </p>
+          <Link href="/ca" style={link}>
+            Vés a l'inici
           </Link>
         </section>
       </main>

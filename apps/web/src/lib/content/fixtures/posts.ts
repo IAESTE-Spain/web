@@ -21,6 +21,7 @@ const COVERS: Record<PostSeed["cover"], string> = {
 const COVER_ALT: Record<Locale, string> = {
   es: "Fondo decorativo azul marino con el emblema de IAESTE",
   en: "Decorative navy background with the IAESTE emblem",
+  ca: "Fons decoratiu blau marí amb l'emblema d'IAESTE",
 };
 
 function block(value: PostBlock): Block {

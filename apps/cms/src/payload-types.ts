@@ -104,7 +104,7 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('es' | 'en') | ('es' | 'en')[];
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('es' | 'en' | 'ca') | ('es' | 'en' | 'ca')[];
   globals: {
     home: Home;
     about: About;
@@ -127,7 +127,7 @@ export interface Config {
     legal: LegalSelect<false> | LegalSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
   };
-  locale: 'es' | 'en';
+  locale: 'es' | 'en' | 'ca';
   widgets: {
     collections: CollectionsWidget;
   };

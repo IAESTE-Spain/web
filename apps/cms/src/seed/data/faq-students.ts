@@ -7,6 +7,7 @@ export const studentFaqs: FaqSeed[] = [
     question: {
       es: "¿Quién puede irse de prácticas con IAESTE?",
       en: "Who can go on an IAESTE internship?",
+      ca: "Qui pot marxar de pràctiques amb IAESTE?",
     },
     answer: {
       es: [
@@ -17,6 +18,10 @@ export const studentFaqs: FaqSeed[] = [
         "Bachelor's, master's and PhD students enrolled at a member centre of IAESTE Spain, and graduates for up to a year after finishing. Most offers are in engineering, science, architecture, computing and other technical degrees. Some come up in business, marketing and languages.",
         "Many offers ask for two completed years and a level of English. The rest depends on each offer.",
       ],
+      ca: [
+        "Estudiants de grau, màster o doctorat matriculats en un centre membre d'IAESTE Espanya, i titulats recents fins a un any després d'acabar. La majoria de les ofertes són d'enginyeria, ciències, arquitectura, informàtica i altres estudis tècnics. També en surten algunes d'empresa, màrqueting i idiomes.",
+        "Moltes ofertes demanen dos cursos aprovats i un nivell d'anglès. La resta depèn de cada oferta.",
+      ],
     },
   },
   {
@@ -24,6 +29,7 @@ export const studentFaqs: FaqSeed[] = [
     question: {
       es: "¿Cuándo tengo que apuntarme?",
       en: "When should I sign up?",
+      ca: "Quan m'hi he d'apuntar?",
     },
     answer: {
       es: [
@@ -32,6 +38,9 @@ export const studentFaqs: FaqSeed[] = [
       en: [
         "The sooner the better. The campaign starts in September and places are shared out in February according to the work done during the year. If you want to go next summer, join your committee in September or October.",
       ],
+      ca: [
+        "Com més aviat millor. La campanya comença al setembre i les places es reparteixen al febrer segons la feina feta durant el curs. Si vols marxar l'estiu que ve, entra al teu comitè al setembre o a l'octubre.",
+      ],
     },
   },
   {
@@ -39,6 +48,7 @@ export const studentFaqs: FaqSeed[] = [
     question: {
       es: "¿Cuánto duran las prácticas?",
       en: "How long do the internships last?",
+      ca: "Quant duren les pràctiques?",
     },
     answer: {
       es: [
@@ -47,6 +57,9 @@ export const studentFaqs: FaqSeed[] = [
       en: [
         "From 4 to 52 weeks. Most summer internships last between 8 and 12 weeks and start between June and September. Offers come up all year round.",
       ],
+      ca: [
+        "De 4 a 52 setmanes. La majoria de les d'estiu duren entre 8 i 12 setmanes i comencen entre juny i setembre. Hi ha ofertes durant tot l'any.",
+      ],
     },
   },
   {
@@ -54,6 +67,7 @@ export const studentFaqs: FaqSeed[] = [
     question: {
       es: "¿A qué países puedo ir?",
       en: "Which countries can I go to?",
+      ca: "A quins països puc anar?",
     },
     answer: {
       es: [
@@ -62,6 +76,9 @@ export const studentFaqs: FaqSeed[] = [
       en: [
         "More than 100. Germany, Switzerland and Poland are common destinations, and there are also internships in India, Brazil, Thailand, Oman and Japan. Each year it depends on which countries Spain swaps its offers with at the January conference.",
       ],
+      ca: [
+        "A més de 100. Alemanya, Suïssa i Polònia són destinacions habituals, i també hi ha pràctiques a l'Índia, el Brasil, Tailàndia, Oman o el Japó. Cada any depèn dels països amb què s'intercanvien les ofertes espanyoles a la conferència de gener.",
+      ],
     },
   },
   {
@@ -69,6 +86,7 @@ export const studentFaqs: FaqSeed[] = [
     question: {
       es: "¿Las prácticas están pagadas?",
       en: "Are the internships paid?",
+      ca: "Les pràctiques són remunerades?",
     },
     answer: {
       es: [
@@ -79,6 +97,10 @@ export const studentFaqs: FaqSeed[] = [
         "Yes, every on-site internship. The employer pays an allowance based on the country's cost of living that covers at least housing, food and local transport. The first payment arrives within six weeks of starting.",
         "IAESTE does not give scholarships. The money always comes from the employer hosting you.",
       ],
+      ca: [
+        "Sí, totes les presencials. L'empresa paga una ajuda calculada segons el cost de la vida del país que cobreix com a mínim l'allotjament, el menjar i el transport local. El primer pagament arriba com a màxim sis setmanes després de començar.",
+        "IAESTE no dona beques. Els diners surten sempre de l'empresa que t'acull.",
+      ],
     },
   },
   {
@@ -86,6 +108,7 @@ export const studentFaqs: FaqSeed[] = [
     question: {
       es: "¿Cuánto cuesta?",
       en: "How much does it cost?",
+      ca: "Quant costa?",
     },
     answer: {
       es: [
@@ -96,6 +119,10 @@ export const studentFaqs: FaqSeed[] = [
         "The student fee is 220 €, or 320 € if your centre is not a member of IAESTE Spain. You pay it when you apply, in late February or early March.",
         "On top of that you pay your travel, insurance and visa if you need one.",
       ],
+      ca: [
+        "La quota d'estudiant és de 220 €, o 320 € si el teu centre no és membre d'IAESTE Espanya. Es paga en presentar la candidatura, a finals de febrer o principis de març.",
+        "A part, pagues el viatge, l'assegurança i el visat si cal.",
+      ],
     },
   },
   {
@@ -103,6 +130,7 @@ export const studentFaqs: FaqSeed[] = [
     question: {
       es: "¿Me devuelven la cuota si no me aceptan?",
       en: "Do I get the fee back if I am not accepted?",
+      ca: "Em retornen la quota si no m'accepten?",
     },
     answer: {
       es: [
@@ -113,6 +141,10 @@ export const studentFaqs: FaqSeed[] = [
         "It depends on why. If the employer cancels for reasons unrelated to your profile, or has not answered 15 days before the start (25 outside Europe or if you need a visa), you get 100% back. If you withdraw 45 days or more before the start, 50%.",
         "If you are rejected for not meeting the offer's profile, or withdraw with less than 45 days to go, there is no refund. In the first two cases your committee can nominate someone else.",
       ],
+      ca: [
+        "Depèn del motiu. Si l'empresa cancel·la per raons alienes al teu perfil, o si no ha contestat 15 dies abans de l'inici (25 fora d'Europa o si necessites visat), et retornem el 100 %. Si hi renuncies amb 45 dies o més d'antelació, el 50 %.",
+        "Si et rebutgen per no complir el perfil de l'oferta, o hi renuncies amb menys de 45 dies, no hi ha devolució. En els dos primers casos el teu comitè pot presentar una altra persona.",
+      ],
     },
   },
   {
@@ -120,6 +152,7 @@ export const studentFaqs: FaqSeed[] = [
     question: {
       es: "¿Qué tengo que hacer para conseguir una plaza?",
       en: "What do I need to do to get a place?",
+      ca: "Què he de fer per aconseguir una plaça?",
     },
     answer: {
       es: [
@@ -130,6 +163,10 @@ export const studentFaqs: FaqSeed[] = [
         "Work in your committee. Places come from the offers your centre secures in its city for foreign students. The more offers, the more places.",
         "Each committee ranks its members by the work done during the year. The delegate and sub-delegate choose first, then the collaborators by points. In that order you choose among the places in your field after the February auction.",
       ],
+      ca: [
+        "Treballar al teu comitè. Les places surten de les ofertes que el teu centre aconsegueix a la seva ciutat per a estudiants estrangers. Com més ofertes, més places.",
+        "Cada comitè ordena els seus membres segons la feina feta durant el curs. Primer trien el delegat i el subdelegat, després els col·laboradors per punts. Seguint aquest ordre tries entre les places de la teva especialitat després de la subhasta de febrer.",
+      ],
     },
   },
   {
@@ -137,6 +174,7 @@ export const studentFaqs: FaqSeed[] = [
     question: {
       es: "¿Qué es la subasta?",
       en: "What is the auction?",
+      ca: "Què és la subhasta?",
     },
     answer: {
       es: [
@@ -145,6 +183,9 @@ export const studentFaqs: FaqSeed[] = [
       en: [
         "The February meeting where the centres of IAESTE Spain share out, by field, the internships brought back from the January international conference. The order of choice is worked out from the offers each centre contributed and their scores. The blog explains how it works step by step.",
       ],
+      ca: [
+        "La reunió de febrer en què els centres d'IAESTE Espanya es reparteixen, per especialitats, les pràctiques obtingudes a la conferència internacional de gener. L'ordre d'elecció es calcula amb les ofertes que va aportar cada centre i les seves puntuacions. Al blog expliquem com funciona pas a pas.",
+      ],
     },
   },
   {
@@ -152,6 +193,7 @@ export const studentFaqs: FaqSeed[] = [
     question: {
       es: "¿Qué documentos necesito?",
       en: "What documents do I need?",
+      ca: "Quins documents necessito?",
     },
     answer: {
       es: [
@@ -160,6 +202,9 @@ export const studentFaqs: FaqSeed[] = [
       en: [
         "A motivation letter addressed to the employer, a CV, a transcript with courses, grades and credits, a certificate of enrolment, a language certificate, a copy of your passport or ID and the nomination form from the IAESTE exchange platform. Your committee checks everything before sending it.",
       ],
+      ca: [
+        "Carta de motivació adreçada a l'empresa, currículum, expedient amb assignatures, notes i crèdits, certificat de matrícula, certificat d'idiomes, còpia del passaport o el DNI i el formulari de nominació de la plataforma d'intercanvi d'IAESTE. El teu comitè ho revisa tot abans d'enviar-ho.",
+      ],
     },
   },
   {
@@ -167,6 +212,7 @@ export const studentFaqs: FaqSeed[] = [
     question: {
       es: "¿Cuánto tarda la empresa en contestar?",
       en: "How long does the employer take to answer?",
+      ca: "Quant triga l'empresa a contestar?",
     },
     answer: {
       es: [
@@ -175,6 +221,9 @@ export const studentFaqs: FaqSeed[] = [
       en: [
         "The host country confirms it has received your application within two weeks at most, and the employer decides within five. Once accepted, you have two weeks to confirm you are going.",
       ],
+      ca: [
+        "El país de destinació confirma que ha rebut la teva candidatura en dues setmanes com a màxim, i l'empresa decideix en cinc. Si t'accepta, tens dues setmanes per confirmar que hi vas.",
+      ],
     },
   },
   {
@@ -182,6 +231,7 @@ export const studentFaqs: FaqSeed[] = [
     question: {
       es: "¿Necesito seguro?",
       en: "Do I need insurance?",
+      ca: "Necessito una assegurança?",
     },
     answer: {
       es: [
@@ -190,6 +240,9 @@ export const studentFaqs: FaqSeed[] = [
       en: [
         "Yes, for the whole stay, including travel and free time. It must cover health, accidents, liability and travel. We recommend Swisscare, and you have to hand proof of it to your committee before you leave.",
       ],
+      ca: [
+        "Sí, per a tota l'estada, inclosos els viatges i el temps lliure. Ha de cobrir salut, accidents, responsabilitat civil i viatge. Recomanem Swisscare, i n'has de lliurar el justificant al teu comitè abans de marxar.",
+      ],
     },
   },
   {
@@ -197,6 +250,7 @@ export const studentFaqs: FaqSeed[] = [
     question: {
       es: "¿Y el visado?",
       en: "What about the visa?",
+      ca: "I el visat?",
     },
     answer: {
       es: [
@@ -205,6 +259,9 @@ export const studentFaqs: FaqSeed[] = [
       en: [
         "If you need one, the host committee sends you the acceptance letter and the documents to apply for it. The paperwork and fees are at your cost. Make sure your passport is valid for at least six months after the internship ends.",
       ],
+      ca: [
+        "Si el necessites, el comitè de destinació t'envia la carta d'acceptació i la documentació per sol·licitar-lo. Els tràmits i les taxes els pagues tu. Porta el passaport amb almenys sis mesos de validesa després del final de les pràctiques.",
+      ],
     },
   },
   {
@@ -212,6 +269,7 @@ export const studentFaqs: FaqSeed[] = [
     question: {
       es: "¿Quién me busca alojamiento?",
       en: "Who finds me housing?",
+      ca: "Qui em busca allotjament?",
     },
     answer: {
       es: [
@@ -220,6 +278,9 @@ export const studentFaqs: FaqSeed[] = [
       en: [
         "The IAESTE committee in the host country. The offer states the type of housing and, once you are accepted, they send you the details and how to book it. It can be a hall of residence, a shared flat or a host family.",
       ],
+      ca: [
+        "El comitè d'IAESTE del país de destinació. L'oferta indica el tipus d'allotjament i, quan t'accepten, et donen els detalls i com reservar-lo. Pot ser una residència, un pis compartit o una família.",
+      ],
     },
   },
   {
@@ -227,6 +288,7 @@ export const studentFaqs: FaqSeed[] = [
     question: {
       es: "¿Qué pasa cuando llego?",
       en: "What happens when I arrive?",
+      ca: "Què passa quan arribo?",
     },
     answer: {
       es: [
@@ -237,6 +299,10 @@ export const studentFaqs: FaqSeed[] = [
         "You send your travel details to your committee, which passes them to the host committee. Someone from IAESTE usually meets you, takes you to your housing and goes with you on your first day at work.",
         "During your stay you have the host committee's phone number, its social programme and the other IAESTE students in the area.",
       ],
+      ca: [
+        "Envies les dades del viatge al teu comitè, que les passa al de destinació. Normalment algú d'IAESTE et recull, et porta a l'allotjament i t'acompanya el primer dia de feina.",
+        "Durant l'estada tens el telèfon del comitè de destinació, el seu programa social i els altres estudiants d'IAESTE de la zona.",
+      ],
     },
   },
   {
@@ -244,12 +310,14 @@ export const studentFaqs: FaqSeed[] = [
     question: {
       es: "¿Puedo hacer IAESTE y Erasmus?",
       en: "Can I do IAESTE and Erasmus?",
+      ca: "Puc fer IAESTE i Erasmus?",
     },
     answer: {
       es: ["Sí. Son programas distintos y uno no limita el otro."],
       en: [
         "Yes. They are separate programmes and one does not limit the other.",
       ],
+      ca: ["Sí. Són programes diferents i l'un no limita l'altre."],
     },
   },
   {
@@ -257,6 +325,7 @@ export const studentFaqs: FaqSeed[] = [
     question: {
       es: "¿Hay prácticas remotas?",
       en: "Are there remote internships?",
+      ca: "Hi ha pràctiques en remot?",
     },
     answer: {
       es: [
@@ -265,6 +334,9 @@ export const studentFaqs: FaqSeed[] = [
       en: [
         "Yes, since 2020. There are fewer than on-site ones, and some are compensated with training, courses or allowances instead of pay. The offer always says which.",
       ],
+      ca: [
+        "Sí, des del 2020. N'hi ha menys que de presencials, i algunes es compensen amb formació, cursos o dietes en lloc de sou. L'oferta sempre ho indica.",
+      ],
     },
   },
   {
@@ -272,6 +344,7 @@ export const studentFaqs: FaqSeed[] = [
     question: {
       es: "¿Cómo contacto con mi comité?",
       en: "How do I contact my committee?",
+      ca: "Com contacto amb el meu comitè?",
     },
     answer: {
       es: [
@@ -279,6 +352,9 @@ export const studentFaqs: FaqSeed[] = [
       ],
       en: [
         "The local committees page has a map with each committee's email and social profiles. If your university has no committee, leave your details and we will help you start one.",
+      ],
+      ca: [
+        "A la pàgina de comitès locals tens el mapa amb el correu i les xarxes de cadascun. Si la teva universitat no té comitè, deixa'ns les teves dades i t'ajudem a fundar-lo.",
       ],
     },
   },

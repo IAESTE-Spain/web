@@ -34,6 +34,12 @@ const interestLabels: Record<LeadInterest, string> = {
   company: "Empresa interesada en acoger estudiantes",
 };
 
+const localeLabels: Record<Locale, string> = {
+  es: "Español",
+  en: "Inglés",
+  ca: "Catalán",
+};
+
 const studyYearLabels: Record<StudyYear, string> = {
   "1": "1.º",
   "2": "2.º",
@@ -104,10 +110,7 @@ export function LeadNotificationEmail({
         <Field label="Estudios" value={lead.degree} />
         <Field label="Curso" value={studyYearLabels[lead.studyYear]} />
         <Field label="Interés" value={interestLabels[lead.interest]} />
-        <Field
-          label="Idioma"
-          value={lead.locale === "es" ? "Español" : "Inglés"}
-        />
+        <Field label="Idioma" value={localeLabels[lead.locale]} />
         {utm ? <Field label="Campaña" value={utm} /> : null}
       </Section>
     </EmailLayout>

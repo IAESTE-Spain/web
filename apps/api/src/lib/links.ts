@@ -12,8 +12,8 @@ export interface LinkConfig {
  * owns them; the API only redirects there with `?result=`.
  */
 export const webPages = {
-  confirmed: { es: "/es/confirmado", en: "/en/confirmed" },
-  unsubscribed: { es: "/es/baja", en: "/en/unsubscribed" },
+  confirmed: { es: "/es/confirmado", en: "/en/confirmed", ca: "/ca/confirmat" },
+  unsubscribed: { es: "/es/baja", en: "/en/unsubscribed", ca: "/ca/baixa" },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type WebPage = keyof typeof webPages;
