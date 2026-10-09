@@ -3,6 +3,9 @@ import { describe, it } from "node:test";
 
 import { slugify } from "../../lib/slugify";
 import { translations } from "../localize";
+import { committeeEvents } from "./committee-events";
+import { committeeExperiences } from "./committee-experiences";
+import { committeePosts } from "./committee-posts";
 import { committeeSites } from "./committee-sites";
 import { committees } from "./committees";
 import { experiences } from "./experiences";
@@ -120,6 +123,57 @@ describe("committee site seed data", () => {
           site[locale].about.whoWeAre.body.length,
           site.es.about.whoWeAre.body.length,
           site.committeeSlug,
+        );
+        assert.deepEqual(
+          site[locale].home.stats.map((stat) => stat.value),
+          site.es.home.stats.map((stat) => stat.value),
+          site.committeeSlug,
+        );
+      }
+    }
+  });
+});
+
+describe("committee posts, events and testimonials", () => {
+  const content = [
+    ...committeePosts.map((post) => ({
+      slug: post.committeeSlug,
+      name: post.title.es,
+      body: post.body,
+    })),
+    ...committeeEvents.map((event) => ({
+      slug: event.committeeSlug,
+      name: event.title.es,
+      body: event.body,
+    })),
+    ...committeeExperiences.map((experience) => ({
+      slug: experience.committeeSlug,
+      name: experience.studentName,
+      body: experience.body,
+    })),
+  ];
+
+  it("belongs to a seeded, active committee", () => {
+    for (const { slug, name } of content) {
+      const committee = committees.find((c) => c.slug === slug);
+      assert.ok(committee?.active, name);
+    }
+  });
+
+  it("has the same blocks in every language", () => {
+    for (const { name, body } of content) {
+      for (const locale of translations) {
+        assert.equal(body[locale].length, body.es.length, name);
+      }
+    }
+  });
+
+  it("keeps quotes short enough for the cards", () => {
+    for (const experience of committeeExperiences) {
+      for (const locale of translations) {
+        assert.ok(
+          experience.quote[locale].length <= 240,
+          experience.studentName,
         );
       }
     }

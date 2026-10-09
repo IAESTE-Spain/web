@@ -6,9 +6,10 @@
  * `CMS_SEED_ADMIN_PASSWORD`, then the site's content: the local committees
  * (`data/committees.md`), the page copy, the questions, the blog posts, the
  * volunteer testimonials, the site settings, and the old legal texts as a
- * draft awaiting legal review. Events and the team have no real content
- * yet and get one entry titled «Ejemplo» each. Lleida gets a committee site
- * and an editor account, `lleida@example.com`, with the same password.
+ * draft awaiting legal review. National events and the team have no real
+ * content yet and get one entry titled «Ejemplo» each. Lleida gets a
+ * committee site, its own posts, events and a company testimonial, and an
+ * editor account, `lleida@example.com`, with the same password.
  */
 import config from "@payload-config";
 import { createLocalReq, getPayload } from "payload";

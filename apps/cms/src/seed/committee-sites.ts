@@ -1,27 +1,13 @@
 import type { Payload, PayloadRequest } from "payload";
 
-import type { Committee, Media } from "../payload-types";
+import type { Media } from "../payload-types";
 import type { CommitteeSiteCopy } from "./data/committee-sites";
 import type { ImageKey } from "./media";
+import { findCommittee } from "./committees";
 import { committeeSites } from "./data/committee-sites";
 import { translations, withRowIds } from "./localize";
 import { seedMedia } from "./media";
 import { paragraphs } from "./rich-text";
-
-async function findCommittee(
-  payload: Payload,
-  req: PayloadRequest,
-  slug: string,
-): Promise<Committee | undefined> {
-  const found = await payload.find({
-    collection: "committees",
-    where: { slug: { equals: slug } },
-    limit: 1,
-    req,
-    locale: "es",
-  });
-  return found.docs[0];
-}
 
 /** The copy in the shape the collection stores, rich text included. */
 function slots(copy: CommitteeSiteCopy) {

@@ -1,5 +1,8 @@
 import type { Payload, PayloadRequest } from "payload";
 
+import type { CommitteeExperienceSeed } from "./data/committee-experiences";
+import { findCommittee } from "./committees";
+import { committeeExperiences } from "./data/committee-experiences";
 import { experiences } from "./data/experiences";
 import { faqs } from "./data/faq";
 import { translations } from "./localize";
@@ -47,12 +50,27 @@ export async function seedFaq(payload: Payload, req: PayloadRequest) {
 /** The old site published these in December 2024. */
 const EXPERIENCES_PUBLISHED_AT = "2024-12-01T09:00:00.000Z";
 
+/** A story as the seed writes it; `committeeSlug` is optional. */
+type StorySeed = Omit<CommitteeExperienceSeed, "committeeSlug"> & {
+  committeeSlug?: string;
+};
+
 /**
- * The volunteer testimonials from the old site, published. The consent box
- * is ticked because each person put the same text and photo on iaeste.es.
+ * The volunteer testimonials from the old site and the committees'
+ * testimonials, published. The consent box is ticked because each person
+ * put the same text on iaeste.es or on their committee's site.
  */
 export async function seedExperiences(payload: Payload, req: PayloadRequest) {
-  for (const experience of experiences) {
+  const stories: StorySeed[] = [
+    ...experiences.map((experience) => ({
+      ...experience,
+      publishedAt: EXPERIENCES_PUBLISHED_AT,
+      // The national office's stories, so they stay on iaeste.es.
+      alsoOnNational: true,
+    })),
+    ...committeeExperiences,
+  ];
+  for (const experience of stories) {
     const existing = await payload.find({
       collection: "experiences",
       where: { studentName: { equals: experience.studentName } },
@@ -65,14 +83,9 @@ export async function seedExperiences(payload: Payload, req: PayloadRequest) {
 
     const photo = await uploadImage(payload, req, experience.photo);
     const committee = experience.committeeSlug
-      ? await payload.find({
-          collection: "committees",
-          where: { slug: { equals: experience.committeeSlug } },
-          limit: 1,
-          req,
-          locale: "es",
-        })
+      ? await findCommittee(payload, req, experience.committeeSlug)
       : undefined;
+    if (experience.committeeSlug && !committee) continue;
 
     const created = await payload.create({
       collection: "experiences",
@@ -80,7 +93,7 @@ export async function seedExperiences(payload: Payload, req: PayloadRequest) {
       req,
       data: {
         _status: "published",
-        publishedAt: EXPERIENCES_PUBLISHED_AT,
+        publishedAt: experience.publishedAt,
         consent: true,
         featured: experience.featured ?? false,
         title: experience.title.es,
@@ -90,12 +103,12 @@ export async function seedExperiences(payload: Payload, req: PayloadRequest) {
         degree: experience.degree?.es,
         role: experience.role.es,
         homeUniversity: experience.homeUniversity,
-        committee: committee?.docs[0]?.id,
-        // The national office's stories, so they stay on iaeste.es.
-        alsoOnNational: true,
-        // Volunteering in Spain, not an internship abroad.
+        committee: committee?.id,
+        alsoOnNational: experience.alsoOnNational,
+        // Volunteering, or hosting an intern, in Spain.
         country: "ES",
         city: experience.city,
+        hostCompany: experience.hostCompany,
         quote: experience.quote.es,
         photo: photo.id,
         body: paragraphs(...experience.body.es),

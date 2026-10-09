@@ -3,7 +3,10 @@ import type { Committee } from "../../payload-types";
 export type CommitteeSeed = Omit<
   Committee,
   "id" | "generateSlug" | "createdAt" | "updatedAt"
->;
+> & {
+  /** `description` in the other languages; it is written in Spanish. */
+  translations?: Record<"en" | "ca", { description: string }>;
+};
 
 /**
  * IAESTE local committees in Spain, from public sources checked on
@@ -91,6 +94,18 @@ export const committees: CommitteeSeed[] = [
         website: "https://www.udl.cat",
       },
     ],
+    description:
+      "Comité local de IAESTE en la Universitat de Lleida desde 2007. Estudiantes voluntarios que buscan prácticas en empresas de Lleida para estudiantes de otros países y plazas fuera para los de la UdL.",
+    translations: {
+      en: {
+        description:
+          "The IAESTE local committee at the Universitat de Lleida since 2007. Student volunteers who find internships at Lleida companies for students from abroad, and places abroad for UdL students.",
+      },
+      ca: {
+        description:
+          "Comitè local d'IAESTE a la Universitat de Lleida des del 2007. Estudiants voluntaris que busquen pràctiques en empreses de Lleida per a estudiants d'altres països i places a fora per als de la UdL.",
+      },
+    },
     email: "iaeste@udl.cat",
     website: "https://iaestelleida.cat",
     socials: [
@@ -103,8 +118,10 @@ export const committees: CommitteeSeed[] = [
         url: "https://www.linkedin.com/company/iaeste-lleida/",
       },
       { platform: "tiktok", url: "https://www.tiktok.com/@iaeste.lleida" },
+      { platform: "x", url: "https://x.com/IAESTELCLleida" },
     ],
     active: true,
+    foundedYear: 2007,
   },
   {
     name: "IAESTE LC Madrid",
