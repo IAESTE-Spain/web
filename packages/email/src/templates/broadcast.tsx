@@ -28,6 +28,11 @@ const copy = {
       "You are receiving this email because you signed up for IAESTE Spain updates on our website.",
     unsubscribe: "Unsubscribe",
   },
+  ca: {
+    reason:
+      "Reps aquest correu perquè et vas subscriure a les novetats d'IAESTE Espanya al nostre web.",
+    unsubscribe: "Donar-me de baixa",
+  },
 } as const;
 
 /**

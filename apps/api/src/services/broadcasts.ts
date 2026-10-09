@@ -40,11 +40,17 @@ export const sampleValues: Record<Locale, BroadcastPlaceholderValues> = {
     city: "Valencia",
     university: "Universitat Politècnica de València",
   },
+  ca: {
+    name: "Ana García",
+    city: "València",
+    university: "Universitat Politècnica de València",
+  },
 };
 
 const testSubjectPrefix: Record<Locale, string> = {
   es: "[Prueba]",
   en: "[Test]",
+  ca: "[Prova]",
 };
 
 export type SendBroadcastResult =

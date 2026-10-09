@@ -106,12 +106,13 @@ export const createConfig = (options: ConfigOptions) =>
       push: false,
     }),
 
-    // Content languages. Spanish is the source; English falls back to it
-    // field by field until translated.
+    // Content languages. Spanish is the source; English and Catalan fall
+    // back to it field by field until translated.
     localization: {
       locales: [
         { code: "es", label: "Español" },
         { code: "en", label: "English" },
+        { code: "ca", label: "Català" },
       ],
       defaultLocale: "es",
       fallback: true,

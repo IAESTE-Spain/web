@@ -5,7 +5,7 @@
  */
 
 /** Languages the site is published in. The first one is the default. */
-export const locales = ["es", "en"] as const;
+export const locales = ["es", "en", "ca"] as const;
 export const defaultLocale = "es" satisfies Locale;
 
 export type Locale = (typeof locales)[number];

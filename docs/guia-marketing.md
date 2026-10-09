@@ -23,7 +23,7 @@ Esta guía es para el equipo de marketing de IAESTE Spain. Explica cómo editar 
    - [Preguntas frecuentes](#preguntas-frecuentes)
    - [Equipo](#equipo)
 6. [Imágenes](#6-imágenes)
-7. [Traducciones: español e inglés](#7-traducciones-español-e-inglés)
+7. [Traducciones: español, inglés y catalán](#7-traducciones-español-inglés-y-catalán)
 8. [Borradores, publicación programada, vista previa y papelera](#8-borradores-publicación-programada-vista-previa-y-papelera)
 9. [Cómo llegan los cambios a la web](#9-cómo-llegan-los-cambios-a-la-web)
 10. [Contactos](#10-contactos)
@@ -66,7 +66,7 @@ Todo el panel está en español, independientemente del idioma en el que escriba
 
 ## 4. Editar las páginas fijas
 
-Cada página fija de la web corresponde a un documento en **Páginas**. La tabla dice qué documento editar para cada página y en qué dirección se ve en la web (en español; la versión inglesa es la misma ruta con `/en/` en vez de `/es/`, y un texto distinto según la traducción).
+Cada página fija de la web corresponde a un documento en **Páginas**. La tabla dice qué documento editar para cada página y en qué dirección se ve en la web (en español; las versiones inglesa y catalana usan `/en/` y `/ca/` en vez de `/es/`, con la ruta traducida).
 
 | Documento en el panel | Página en la web                                                                     |
 | --------------------- | ------------------------------------------------------------------------------------ |
@@ -159,15 +159,15 @@ Usa fotos propias o con permiso de uso explícito. No se deben enlazar fotos de 
 
 Tamaños recomendados según el uso: al menos 2000 px de ancho para las imágenes de cabecera de página, y al menos 1200–1600 px de ancho para portadas de noticias, fotos de eventos y de experiencias. El sistema genera automáticamente versiones más pequeñas para las miniaturas, así que no hace falta recortar antes de subir. Sí conviene subir en horizontal cuando la imagen va de fondo de una cabecera.
 
-## 7. Traducciones: español e inglés
+## 7. Traducciones: español, inglés y catalán
 
-El español es el idioma de referencia. Cada campo de texto marcado como traducible tiene una versión en español y otra en inglés, campo por campo, no documento por documento. Mientras un campo no tenga su versión en inglés, la web en inglés muestra automáticamente el texto en español para ese campo concreto, hasta que lo traduzcas.
+El español es el idioma de referencia. Cada campo de texto marcado como traducible tiene una versión en español, otra en inglés y otra en catalán, campo por campo, no documento por documento. Mientras un campo no tenga su versión en inglés o en catalán, la web en ese idioma muestra automáticamente el texto en español para ese campo concreto, hasta que lo traduzcas.
 
-Para escribir o revisar el inglés: cambia el selector de idioma del panel (normalmente arriba, junto al título del documento) a **English**, y edita los mismos campos otra vez, ahora en inglés. Los campos que no son de texto (imágenes, fechas, coordenadas, casillas) son los mismos en los dos idiomas; solo el texto se traduce.
+Para escribir o revisar una traducción: cambia el selector de idioma del panel (normalmente arriba, junto al título del documento) a **English** o **Català**, y edita los mismos campos otra vez, ahora en ese idioma. Los campos que no son de texto (imágenes, fechas, coordenadas, casillas) son los mismos en todos los idiomas; solo el texto se traduce.
 
-Para comprobar qué falta traducir sin tener que repasar todos los campos, mira el panel lateral **«Textos por idioma»** de cada documento: enumera, para español y para inglés, qué campos importantes de esa página o entrada siguen vacíos.
+Para comprobar qué falta traducir sin tener que repasar todos los campos, mira el panel lateral **«Textos por idioma»** de cada documento: enumera, para cada idioma, qué campos importantes de esa página o entrada siguen vacíos.
 
-Para ver cómo queda la versión en inglés en la web real, visita la misma dirección cambiando `/es/` por `/en/`, por ejemplo `iaeste.es/en/students` en vez de `iaeste.es/es/estudiantes`. También puedes usar el botón de vista previa (sección 8) y cambiar de idioma desde ahí.
+Para ver cómo queda una traducción en la web real, cambia `/es/` por `/en/` o `/ca/` en la dirección; la ruta también se traduce, por ejemplo `iaeste.es/en/students` o `iaeste.es/ca/estudiants` en vez de `iaeste.es/es/estudiantes`. También puedes usar el botón de vista previa (sección 8) y cambiar de idioma desde ahí. El selector de idioma de la cabecera de la web lleva a la misma página en el otro idioma.
 
 ## 8. Borradores, publicación programada, vista previa y papelera
 
@@ -208,7 +208,7 @@ Solo los contactos **confirmados** reciben envíos: han hecho clic en el enlace 
 1. **Escribir el mensaje.** Asunto y texto en markdown (`**negrita**`, `*cursiva*`, `[enlace](https://…)`, listas con `-`; un salto de línea se respeta tal cual). Puedes usar `{{name}}`, `{{city}}` y `{{university}}` para que cada persona reciba el mensaje con su propio nombre, ciudad y universidad. Cualquier otro `{{...}}` da un error al guardar, así que solo se pueden usar esos tres.
 2. **Elegir a quién llega.** Los mismos filtros que en Contactos (interés, ciudad, universidad, titulación, curso, idioma, búsqueda, fechas), pero siempre limitado a contactos confirmados: no hace falta filtrar por estado porque los demás nunca reciben envíos. Sin ningún filtro, llega a todos los confirmados. El panel muestra en todo momento a cuántas personas llegará con los filtros actuales.
 3. **Guardar como borrador.** El envío se guarda para retomarlo más tarde; nada se manda todavía.
-4. **Vista previa.** Un panel al lado muestra cómo quedará el correo, con datos de ejemplo en los huecos de `{{...}}`. Puedes cambiar el idioma del pie de página entre español e inglés para revisar los dos: cada persona recibe el correo en el suyo propio.
+4. **Vista previa.** Un panel al lado muestra cómo quedará el correo, con datos de ejemplo en los huecos de `{{...}}`. Puedes cambiar el idioma del pie de página entre español, inglés y catalán para revisarlos: cada persona recibe el correo en el suyo propio.
 5. **Enviarme una prueba.** Manda una copia a tu propio correo, con «[Prueba]» delante del asunto, para verlo tal cual llega a una bandeja de entrada real antes de mandarlo a nadie más.
 6. **Enviar.** Pide una confirmación explícita que muestra el número exacto de personas que lo recibirán en ese momento. Ese número puede haber cambiado desde que abriste el envío, por ejemplo si alguien se dio de baja mientras tanto. El sistema vuelve a comprobarlo justo antes de mandar y avisa si ha cambiado, en vez de mandarlo al número antiguo.
 

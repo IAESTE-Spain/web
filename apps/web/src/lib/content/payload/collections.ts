@@ -141,7 +141,11 @@ export function mapExperience(
   });
 }
 
-const ONLINE: Record<Locale, string> = { es: "En línea", en: "Online" };
+const ONLINE: Record<Locale, string> = {
+  es: "En línea",
+  en: "Online",
+  ca: "En línia",
+};
 
 export function mapEvent(
   wire: WireEvent,
@@ -179,28 +183,49 @@ export function mapEvent(
 
 /** Autonomous communities, keyed as the CMS stores them. */
 const REGIONS: Record<string, Record<Locale, string>> = {
-  andalucia: { es: "Andalucía", en: "Andalusia" },
-  aragon: { es: "Aragón", en: "Aragon" },
-  asturias: { es: "Asturias", en: "Asturias" },
-  baleares: { es: "Illes Balears", en: "Balearic Islands" },
-  canarias: { es: "Canarias", en: "Canary Islands" },
-  cantabria: { es: "Cantabria", en: "Cantabria" },
-  "castilla-la-mancha": { es: "Castilla-La Mancha", en: "Castilla-La Mancha" },
-  "castilla-y-leon": { es: "Castilla y León", en: "Castile and León" },
-  cataluna: { es: "Cataluña", en: "Catalonia" },
+  andalucia: { es: "Andalucía", en: "Andalusia", ca: "Andalusia" },
+  aragon: { es: "Aragón", en: "Aragon", ca: "Aragó" },
+  asturias: { es: "Asturias", en: "Asturias", ca: "Astúries" },
+  baleares: {
+    es: "Illes Balears",
+    en: "Balearic Islands",
+    ca: "Illes Balears",
+  },
+  canarias: { es: "Canarias", en: "Canary Islands", ca: "Canàries" },
+  cantabria: { es: "Cantabria", en: "Cantabria", ca: "Cantàbria" },
+  "castilla-la-mancha": {
+    es: "Castilla-La Mancha",
+    en: "Castilla-La Mancha",
+    ca: "Castella - la Manxa",
+  },
+  "castilla-y-leon": {
+    es: "Castilla y León",
+    en: "Castile and León",
+    ca: "Castella i Lleó",
+  },
+  cataluna: { es: "Cataluña", en: "Catalonia", ca: "Catalunya" },
   "comunidad-valenciana": {
     es: "Comunidad Valenciana",
     en: "Valencian Community",
+    ca: "Comunitat Valenciana",
   },
-  extremadura: { es: "Extremadura", en: "Extremadura" },
-  galicia: { es: "Galicia", en: "Galicia" },
-  madrid: { es: "Comunidad de Madrid", en: "Community of Madrid" },
-  murcia: { es: "Región de Murcia", en: "Region of Murcia" },
-  navarra: { es: "Navarra", en: "Navarre" },
-  "pais-vasco": { es: "País Vasco", en: "Basque Country" },
-  "la-rioja": { es: "La Rioja", en: "La Rioja" },
-  ceuta: { es: "Ceuta", en: "Ceuta" },
-  melilla: { es: "Melilla", en: "Melilla" },
+  extremadura: { es: "Extremadura", en: "Extremadura", ca: "Extremadura" },
+  galicia: { es: "Galicia", en: "Galicia", ca: "Galícia" },
+  madrid: {
+    es: "Comunidad de Madrid",
+    en: "Community of Madrid",
+    ca: "Comunitat de Madrid",
+  },
+  murcia: {
+    es: "Región de Murcia",
+    en: "Region of Murcia",
+    ca: "Regió de Múrcia",
+  },
+  navarra: { es: "Navarra", en: "Navarre", ca: "Navarra" },
+  "pais-vasco": { es: "País Vasco", en: "Basque Country", ca: "País Basc" },
+  "la-rioja": { es: "La Rioja", en: "La Rioja", ca: "La Rioja" },
+  ceuta: { es: "Ceuta", en: "Ceuta", ca: "Ceuta" },
+  melilla: { es: "Melilla", en: "Melilla", ca: "Melilla" },
 };
 
 /** Committees without a position cannot be drawn and are left out. */

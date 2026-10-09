@@ -35,6 +35,7 @@ export const studyYearLabels: Record<StudyYear, string> = {
 export const localeLabels: Record<Locale, string> = {
   es: "Español",
   en: "Inglés",
+  ca: "Catalán",
 };
 
 export const broadcastStatusLabels: Record<BroadcastStatus, string> = {

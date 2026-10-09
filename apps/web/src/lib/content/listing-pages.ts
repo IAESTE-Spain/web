@@ -62,6 +62,29 @@ const pages: Record<Locale, Record<ListingPageKey, ListingCopy>> = {
       lead: "What students, companies and universities ask us most.",
     },
   },
+  ca: {
+    experiences: {
+      title: "Experiències",
+      lead: "Persones de la xarxa expliquen el que han viscut amb IAESTE.",
+    },
+    blog: {
+      title: "Blog",
+      lead: "Com funciona IAESTE, novetats de la xarxa i guies per anar-te'n de pràctiques.",
+    },
+    events: {
+      title: "Esdeveniments",
+      lead: "Sessions informatives, trobades i activitats dels comitès.",
+    },
+    committees: {
+      title: "Comitès locals",
+      lead: "Cada comitè és un grup d'estudiants d'una universitat. És el teu primer contacte amb IAESTE.",
+      cta: { label: "Fundar un comitè", href: "/get-involved" },
+    },
+    faq: {
+      title: "Preguntes freqüents",
+      lead: "El que més ens pregunten estudiants, empreses i universitats.",
+    },
+  },
 };
 
 const LISTING_KEYS = new Set<StaticPageKey>(

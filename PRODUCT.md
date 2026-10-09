@@ -40,7 +40,7 @@ IAESTE Spain is the Spanish member of IAESTE, a student-run exchange network tha
 
 ## Brand Commitments
 
-- Name: IAESTE Spain (English) / IAESTE España (Spanish). The browser title suffix is "IAESTE Spain" in both languages.
+- Name: IAESTE Spain (English) / IAESTE España (Spanish). The browser title suffix is "IAESTE Spain" in every language.
 - The official IAESTE emblem and wordmark are used unmodified, in IAESTE navy or white.
 - The site has one colour scheme. There is no dark mode toggle.
 - Official IAESTE colours: navy #0B3D59 (the fill of the logo master), blue #1A84D7 (hover #1776C0), secondary blue #1B75BB, light blue #6AB3ED, and the neutrals #F9F9F9, #E1E1E1, #7A7A7A and #1A1A1A from iaeste.org's production stylesheet. Other tones are derived from these; tokens and sources live in `packages/ui/src/styles/theme.css`.
@@ -64,7 +64,7 @@ IAESTE Spain is the Spanish member of IAESTE, a student-run exchange network tha
 2. Explain the reciprocal exchange plainly; it is what makes IAESTE different from an internship board.
 3. A national family of students: show the network, the committees and real people rather than abstract global language.
 4. Modest, sourced claims over hype.
-5. Spanish and English say the same facts and offer the same actions.
+5. Spanish, English and Catalan say the same facts and offer the same actions.
 
 ## Accessibility & Inclusion
 

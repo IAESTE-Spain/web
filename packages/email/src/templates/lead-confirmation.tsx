@@ -44,6 +44,19 @@ const copy = {
     ignore:
       "If you did not fill in a form on our website, ignore this email and you will not hear from us again.",
   },
+  ca: {
+    subject: "Confirma el teu correu per rebre notícies d'IAESTE",
+    preview: "Un clic i t'avisarem de noves pràctiques i convocatòries.",
+    heading: "Confirma el teu correu",
+    greeting: (name: string) => `Hola, ${name}:`,
+    intro:
+      "Gràcies pel teu interès en IAESTE. Confirma la teva adreça i t'avisarem de noves convocatòries, places de pràctiques i activitats del comitè més proper.",
+    action: "Confirmar el meu correu",
+    expiry: (days: number) =>
+      `L'enllaç caduca d'aquí a ${days} dies. Si el botó no funciona, copia aquesta adreça al navegador:`,
+    ignore:
+      "Si no has omplert cap formulari al nostre web, ignora aquest correu i no t'escriurem més.",
+  },
 } as const;
 
 export function leadConfirmationSubject(locale: Locale): string {

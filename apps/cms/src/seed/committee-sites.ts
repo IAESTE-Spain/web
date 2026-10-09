@@ -4,7 +4,7 @@ import type { Committee, Media } from "../payload-types";
 import type { CommitteeSiteCopy } from "./data/committee-sites";
 import type { ImageKey } from "./media";
 import { committeeSites } from "./data/committee-sites";
-import { withRowIds } from "./localize";
+import { translations, withRowIds } from "./localize";
 import { seedMedia } from "./media";
 import { paragraphs } from "./rich-text";
 
@@ -111,18 +111,22 @@ export async function seedCommitteeSites(
       draft: true,
       req,
     });
-    await payload.update({
-      collection: "committee-sites",
-      id: created.id,
-      locale: "en",
-      req,
-      data: {
-        ...(withRowIds(slots(site.en), stored) as ReturnType<typeof slots>),
-        _status: "published",
-      },
-    });
+    for (const locale of translations) {
+      await payload.update({
+        collection: "committee-sites",
+        id: created.id,
+        locale,
+        req,
+        data: {
+          ...(withRowIds(slots(site[locale]), stored) as ReturnType<
+            typeof slots
+          >),
+          _status: "published",
+        },
+      });
+    }
     payload.logger.info(
-      `Seed: web de ${committee.name} publicada en español e inglés`,
+      `Seed: web de ${committee.name} publicada en todos los idiomas`,
     );
   }
 }

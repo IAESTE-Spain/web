@@ -59,6 +59,25 @@ const LABELS = {
       general: "General",
     },
   },
+  ca: {
+    language: "Català",
+    date: "Data",
+    place: "Lloc",
+    register: "Inscripció",
+    whoFor: "Per a qui",
+    universities: "Universitats",
+    website: "Web",
+    email: "Correu",
+    address: "Adreça",
+    follow: "Xarxes socials",
+    otherLanguages: "Altres idiomes",
+    faqCategories: {
+      students: "Estudiants",
+      companies: "Empreses",
+      universities: "Universitats",
+      general: "General",
+    },
+  },
 } as const;
 
 /** Turns a root-relative path into an absolute URL. */

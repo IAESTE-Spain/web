@@ -1,5 +1,6 @@
 /**
- * Copy for the committee sites the seed creates, in Spanish and English.
+ * Copy for the committee sites the seed creates, in Spanish, English and
+ * Catalan.
  * Only facts the committee publishes itself (`committees.md`): no figures,
  * people or testimonials. Images are attached by `../committee-sites.ts`.
  */
@@ -45,6 +46,7 @@ export interface CommitteeSiteSeed {
   committeeSlug: string;
   es: CommitteeSiteCopy;
   en: CommitteeSiteCopy;
+  ca: CommitteeSiteCopy;
 }
 
 const joinLink = (label: string): Link => ({
@@ -205,6 +207,79 @@ export const committeeSites: CommitteeSiteSeed[] = [
           heading: "Sign up",
           intro:
             "Leave your details and someone from the committee will write to you.",
+        },
+      },
+    },
+    ca: {
+      home: {
+        hero: {
+          eyebrow: "Universitat de Lleida",
+          heading: "Pràctiques a l'estranger des de Lleida",
+          subheading:
+            "Som el comitè local d'IAESTE a la Universitat de Lleida. Estudiants voluntaris que busquem pràctiques en empreses de Lleida per a estudiants d'altres països i, a canvi, places a fora per a estudiants de la UdL.",
+          primaryCta: joinLink("Uneix-te al comitè"),
+        },
+        about: {
+          heading: "Per cada estudiant que marxa, n'acollim un de fora",
+          intro:
+            "Així funciona l'intercanvi a Lleida. Cada pràctica que el comitè aconsegueix en una empresa d'aquí per a un estudiant estranger obre una plaça en un altre país per a un estudiant de la UdL.",
+          linkLabel: "Coneix el comitè",
+        },
+        cta: {
+          heading: "Estudies a la UdL?",
+          body: "Passa pel despatx 3.06 del carrer de Jaume II, 71, o escriu-nos i t'expliquem com funciona.",
+          button: lleidaEmail("Escriu-nos"),
+        },
+      },
+      about: {
+        hero: {
+          heading: "Qui som",
+          subheading: "El comitè local d'IAESTE a la Universitat de Lleida.",
+        },
+        whoWeAre: {
+          heading: "Un comitè d'estudiants de la UdL",
+          body: [
+            "IAESTE LC Lleida és el comitè local d'IAESTE a la Universitat de Lleida. El formem estudiants voluntaris.",
+            "Per cada estudiant de la UdL que marxa de pràctiques a l'estranger, acollim a Lleida un estudiant en pràctiques d'un altre país. Quan arriba, l'ajudem amb el visat i l'allotjament.",
+            "Ens trobaràs al despatx 3.06 del carrer de Jaume II, 71, a iaeste@udl.cat i al 973 70 33 64.",
+          ],
+        },
+        team: {
+          heading: "L'equip",
+          intro: "Les persones que porten el comitè aquest curs.",
+        },
+      },
+      join: {
+        hero: {
+          heading: "Uneix-te al comitè",
+          subheading:
+            "Si estudies a la Universitat de Lleida, pots formar part d'IAESTE Lleida. La feina es reparteix entre tots i cadascú tria on vol donar un cop de mà.",
+        },
+        volunteer: {
+          heading: "Què faràs",
+          intro:
+            "Aquestes són les tasques del comitè. En pots provar unes quantes.",
+          items: [
+            {
+              title: "Empreses",
+              description:
+                "Busques empreses de Lleida que acullin un estudiant d'un altre país. Cadascuna que diu que sí és una plaça a fora per a algú de la UdL.",
+            },
+            {
+              title: "Acollida",
+              description:
+                "Ajudes qui arriba a Lleida amb el visat i l'allotjament.",
+            },
+            {
+              title: "Comunicació",
+              description:
+                "Portes les xarxes del comitè a Instagram, LinkedIn i TikTok i dones a conèixer IAESTE a la universitat.",
+            },
+          ],
+        },
+        form: {
+          heading: "Apunta't",
+          intro: "Deixa'ns les teves dades i algú del comitè t'escriurà.",
         },
       },
     },

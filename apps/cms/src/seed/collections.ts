@@ -2,6 +2,7 @@ import type { Payload, PayloadRequest } from "payload";
 
 import type { PostBlock, PostSeed } from "./data/post-seed";
 import { posts } from "./data/posts";
+import { translations } from "./localize";
 import { seedMedia } from "./media";
 import { h, p, paragraphs, richText, ul } from "./rich-text";
 
@@ -38,11 +39,11 @@ function postBody(blocks: PostBlock[]) {
   );
 }
 
-/** Finds a tag by its Spanish name, or creates it in both languages. */
+/** Finds a tag by its Spanish name, or creates it in every language. */
 async function tagId(
   payload: Payload,
   req: PayloadRequest,
-  name: { es: string; en: string },
+  name: PostSeed["tags"][number],
 ): Promise<number> {
   const existing = await payload.find({
     collection: "tags",
@@ -59,13 +60,15 @@ async function tagId(
     locale: "es",
     data: { name: name.es },
   });
-  await payload.update({
-    collection: "tags",
-    id: created.id,
-    req,
-    locale: "en",
-    data: { name: name.en },
-  });
+  for (const locale of translations) {
+    await payload.update({
+      collection: "tags",
+      id: created.id,
+      req,
+      locale,
+      data: { name: name[locale] },
+    });
+  }
   return created.id;
 }
 
@@ -94,25 +97,27 @@ async function seedPost(
       tags,
     },
   });
-  await payload.update({
-    collection: "posts",
-    id: created.id,
-    req,
-    locale: "en",
-    data: {
-      _status: "published",
-      title: post.title.en,
-      slug: post.slug.en,
-      generateSlug: false,
-      excerpt: post.excerpt.en,
-      body: postBody(post.body.en),
-    },
-  });
+  for (const locale of translations) {
+    await payload.update({
+      collection: "posts",
+      id: created.id,
+      req,
+      locale,
+      data: {
+        _status: "published",
+        title: post.title[locale],
+        slug: post.slug[locale],
+        generateSlug: false,
+        excerpt: post.excerpt[locale],
+        body: postBody(post.body[locale]),
+      },
+    });
+  }
   payload.logger.info(`Seed: artículo «${post.title.es}» creado`);
 }
 
 /**
- * The blog posts, in both languages, plus one entry titled «Ejemplo» for
+ * The blog posts, in every language, plus one entry titled «Ejemplo» for
  * events and the team, which have no real content yet. Questions and
  * experiences are seeded from `content.ts`.
  */

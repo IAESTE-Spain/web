@@ -2,10 +2,12 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { slugify } from "../../lib/slugify";
+import { translations } from "../localize";
 import { committeeSites } from "./committee-sites";
 import { committees } from "./committees";
 import { experiences } from "./experiences";
 import { faqs } from "./faq";
+import { pagesCa } from "./pages-ca";
 import { pagesEn } from "./pages-en";
 import { pagesEs } from "./pages-es";
 
@@ -49,27 +51,45 @@ describe("page seed data", () => {
         ? page.stats.map((stat: { value: string }) => stat.value)
         : undefined;
     for (const slug of Object.keys(pagesEs) as (keyof typeof pagesEs)[]) {
-      assert.deepEqual(figures(pagesEn[slug]), figures(pagesEs[slug]), slug);
+      for (const translated of [pagesEn, pagesCa]) {
+        assert.deepEqual(
+          figures(translated[slug]),
+          figures(pagesEs[slug]),
+          slug,
+        );
+      }
     }
   });
 
-  it("has an English question for every Spanish one", () => {
+  it("translates every question, paragraph for paragraph", () => {
     for (const faq of faqs) {
-      assert.ok(faq.question.en && faq.answer.en.length > 0, faq.question.es);
+      for (const locale of translations) {
+        assert.ok(faq.question[locale], faq.question.es);
+        assert.equal(
+          faq.answer[locale].length,
+          faq.answer.es.length,
+          faq.question.es,
+        );
+      }
     }
   });
 });
 
 describe("experience seed data", () => {
-  it("has an English text, quote and role for every story", () => {
+  it("has a translated text, quote and role for every story", () => {
     for (const experience of experiences) {
-      assert.ok(experience.role.en, experience.studentName);
-      assert.ok(experience.quote.en.length <= 240, experience.studentName);
-      assert.equal(
-        experience.body.en.length,
-        experience.body.es.length,
-        experience.studentName,
-      );
+      for (const locale of translations) {
+        assert.ok(experience.role[locale], experience.studentName);
+        assert.ok(
+          experience.quote[locale].length <= 240,
+          experience.studentName,
+        );
+        assert.equal(
+          experience.body[locale].length,
+          experience.body.es.length,
+          experience.studentName,
+        );
+      }
     }
   });
 
@@ -88,18 +108,20 @@ describe("committee site seed data", () => {
     }
   });
 
-  it("has the same rows and paragraphs in both languages", () => {
-    for (const { committeeSlug, es, en } of committeeSites) {
-      assert.equal(
-        en.join.volunteer.items.length,
-        es.join.volunteer.items.length,
-        committeeSlug,
-      );
-      assert.equal(
-        en.about.whoWeAre.body.length,
-        es.about.whoWeAre.body.length,
-        committeeSlug,
-      );
+  it("has the same rows and paragraphs in every language", () => {
+    for (const site of committeeSites) {
+      for (const locale of translations) {
+        assert.equal(
+          site[locale].join.volunteer.items.length,
+          site.es.join.volunteer.items.length,
+          site.committeeSlug,
+        );
+        assert.equal(
+          site[locale].about.whoWeAre.body.length,
+          site.es.about.whoWeAre.body.length,
+          site.committeeSlug,
+        );
+      }
     }
   });
 });

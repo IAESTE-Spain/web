@@ -10,6 +10,7 @@ import { computeCompleteness } from "../lib/completeness";
 const LOCALE_LABELS: Record<string, string> = {
   es: "Español",
   en: "Inglés",
+  ca: "Catalán",
 };
 
 interface CustomProps {
@@ -18,8 +19,8 @@ interface CustomProps {
 
 /**
  * Sidebar panel on edit views: how many of the page's texts are written in
- * each language. English falls back to Spanish on the site, so a gap in
- * English is not an error, just a sign the English page is partly Spanish.
+ * each language. English and Catalan fall back to Spanish on the site, so
+ * a gap in either is not an error, just a sign that page is partly Spanish.
  * It reads the last saved version, so it updates after each save.
  */
 export const LocaleCompletenessField: UIFieldClientComponent = ({ field }) => {

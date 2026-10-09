@@ -13,6 +13,7 @@ import { localizedPath, matchPath, staticRoutes } from "@/lib/routes";
 const HEADINGS: Record<Locale, { pages: string; detail: string }> = {
   es: { pages: "Páginas en español", detail: "Artículos y experiencias" },
   en: { pages: "Pages in English", detail: "Articles and experiences" },
+  ca: { pages: "Pàgines en català", detail: "Articles i experiències" },
 };
 
 async function entry(path: string, absolute: Absolute): Promise<string> {
@@ -27,7 +28,7 @@ export async function renderLlmsTxt(absolute: Absolute): Promise<string> {
   const sections: string[] = [
     `# IAESTE Spain`,
     settings.description ? `> ${settings.description}` : "",
-    "IAESTE Spain (IAESTE España) is the Spanish member of IAESTE, the International Association for the Exchange of Students for Technical Experience. The site is published in Spanish (`/es`) and English (`/en`). Append `.md` to any page URL, or send `Accept: text/markdown`, to get its markdown version.",
+    "IAESTE Spain (IAESTE España) is the Spanish member of IAESTE, the International Association for the Exchange of Students for Technical Experience. The site is published in Spanish (`/es`), English (`/en`) and Catalan (`/ca`). Append `.md` to any page URL, or send `Accept: text/markdown`, to get its markdown version.",
   ];
 
   for (const locale of locales) {

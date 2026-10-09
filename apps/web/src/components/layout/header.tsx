@@ -15,7 +15,7 @@ import { NavLink } from "./nav-link";
  * It sticks to the top; where scroll-driven animations are supported it
  * starts transparent and gains a backdrop once the page scrolls. The main
  * action is always in it, at every width; the languages move into the menu
- * below `lg`.
+ * below `xl`.
  */
 export function Header() {
   const t = useTranslations();
@@ -31,7 +31,7 @@ export function Header() {
           <Signature country={t("Layout.country")} />
         </Link>
 
-        <nav aria-label={t("Layout.mainNav")} className="hidden lg:block">
+        <nav aria-label={t("Layout.mainNav")} className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {primaryNav.map((item) => (
               <li key={item.key}>
@@ -42,7 +42,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <LocaleSwitcher className="hidden lg:flex" />
+          <LocaleSwitcher className="hidden xl:flex" />
           <Button asChild size="sm">
             <Link href="/students">{t("Layout.headerCta")}</Link>
           </Button>
