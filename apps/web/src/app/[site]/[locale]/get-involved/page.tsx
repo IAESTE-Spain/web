@@ -60,7 +60,11 @@ async function CommitteeJoin({
           page.form?.lead ?? t("Committee.formLead", { name: committee.name })
         }
         committees={committees}
-        initialCity={committee.city}
+        initialUniversity={
+          committee.universities.length === 1
+            ? committee.universities[0]
+            : undefined
+        }
         initialInterest="join_committee"
         locale={locale}
       />

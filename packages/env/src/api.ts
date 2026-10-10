@@ -22,8 +22,13 @@ export const env = createEnv({
     RESEND_API_KEY: z.string().min(1).optional(),
     /** Sender for opt-in, notification and broadcast emails. */
     EMAIL_FROM: sender,
-    /** Inbox that is notified about new leads. */
+    /**
+     * Inbox notified about leads whose university has no committee, or whose
+     * committee has no email.
+     */
     LEADS_NOTIFY_TO: z.email(),
+    /** The CMS on the internal network, read for each committee's universities and email. */
+    CMS_INTERNAL_URL: z.url(),
   },
   runtimeEnv: process.env,
   emptyStringAsUndefined: true,

@@ -1,4 +1,5 @@
 import type { BroadcastFilters } from "@iaeste/validators/broadcast";
+import { NO_COMMITTEE } from "@iaeste/validators/lead-admin";
 
 import { interestLabels, localeLabels, studyYearLabels } from "../labels";
 
@@ -10,7 +11,12 @@ export function describeAudience(filters: BroadcastFilters): string[] {
       `Interés: ${filters.interest.map((i) => interestLabels[i]).join(", ")}`,
     );
   }
-  if (filters.city?.length) parts.push(`Ciudad: ${filters.city.join(", ")}`);
+  if (filters.committee?.length) {
+    const names = filters.committee.map((slug) =>
+      slug === NO_COMMITTEE ? "sin comité" : slug,
+    );
+    parts.push(`Comité: ${names.join(", ")}`);
+  }
   if (filters.university) parts.push(`Universidad: ${filters.university}`);
   if (filters.degree) parts.push(`Titulación: ${filters.degree}`);
   if (filters.studyYear?.length) {

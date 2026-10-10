@@ -5,6 +5,7 @@ import { DefaultTemplate } from "@payloadcms/next/templates";
 import { Gutter, SetStepNav } from "@payloadcms/ui";
 
 import type { User } from "../../payload-types";
+import type { Permission } from "../auth";
 import type { StepNavItem } from "@payloadcms/ui";
 import { authorize } from "../auth";
 import { paths } from "../paths";
@@ -14,6 +15,8 @@ import "../admin-views.css";
 
 interface AdminPageProps {
   view: AdminViewServerProps;
+  /** Who may open the page. Broadcasts are for national staff. */
+  permission?: Permission;
   /** Breadcrumbs after the dashboard link. */
   nav: StepNavItem[];
   /** Where to come back to after signing in. */
@@ -28,12 +31,18 @@ interface AdminPageProps {
  * login page and a user without the right role gets a message instead of
  * the page.
  */
-export function AdminPage({ view, nav, path, children }: AdminPageProps) {
+export function AdminPage({
+  view,
+  permission = "staff",
+  nav,
+  path,
+  children,
+}: AdminPageProps) {
   const { initPageResult, params, searchParams } = view;
   const { req, locale, permissions, visibleEntities } = initPageResult;
   const user = req.user?.collection === "users" ? req.user : null;
   if (!user) redirect(paths.login(path));
-  const allowed = authorize(user, "staff");
+  const allowed = authorize(user, permission);
 
   return (
     <DefaultTemplate

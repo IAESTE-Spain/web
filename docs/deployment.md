@@ -184,7 +184,8 @@ Set the real values on the Coolify resource:
   image sets); `apps/api/src/server.ts` refuses to start without it, unlike
   `apps/cms`, where the same variable stays optional and Payload logs
   emails to the console instead
-- `EMAIL_FROM`, `LEADS_NOTIFY_TO` — sender and notification inbox for lead emails
+- `EMAIL_FROM`, `LEADS_NOTIFY_TO` — sender, and the inbox for leads that have no committee with an email
+- `CMS_INTERNAL_URL` — internal address of `apps/cms`, where the API reads each committee's universities and email
 
 The image fixes `API_PORT=3002`.
 
@@ -403,6 +404,7 @@ docker run --rm -d --name iaeste-api --network host \
   -e WEB_PUBLIC_URL=http://localhost:3000 \
   -e EMAIL_FROM="IAESTE Spain <hola@iaeste.es>" \
   -e LEADS_NOTIFY_TO=dev@example.com \
+  -e CMS_INTERNAL_URL=http://localhost:3001 \
   iaeste-spain-api
 curl -fsS http://localhost:3002/health
 

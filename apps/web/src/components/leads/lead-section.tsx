@@ -2,6 +2,7 @@ import type { LeadInterest } from "@iaeste/validators/lead-options";
 import { Card } from "@iaeste/ui/components/card";
 
 import type { Committee, Media } from "@/lib/content";
+import { groupUniversities } from "@/lib/leads/form";
 import { Emblem } from "../brand/logo";
 import { Container } from "../sections/container";
 import { NightBand } from "../sections/night-band";
@@ -18,7 +19,7 @@ export function LeadSection({
   lead,
   image,
   committees,
-  initialCity,
+  initialUniversity,
   initialInterest,
   locale,
 }: {
@@ -27,16 +28,11 @@ export function LeadSection({
   lead: string;
   image?: Media;
   committees: Committee[];
-  initialCity?: string;
+  /** Preselected in the form, e.g. the university of a committee's site. */
+  initialUniversity?: string;
   initialInterest?: LeadInterest;
   locale: string;
 }) {
-  const cities = [...new Set(committees.map((c) => c.city))].sort((a, b) =>
-    a.localeCompare(b, locale),
-  );
-  const universities = [
-    ...new Set(committees.flatMap((c) => c.universities)),
-  ].sort((a, b) => a.localeCompare(b, locale));
   const headingId = `${id}-title`;
 
   return (
@@ -51,9 +47,8 @@ export function LeadSection({
         </div>
         <Card className="shadow-lift p-5 sm:p-8 lg:p-10">
           <LeadForm
-            cities={cities}
-            universities={universities}
-            initialCity={initialCity}
+            universityGroups={groupUniversities(committees, locale)}
+            initialUniversity={initialUniversity}
             initialInterest={initialInterest}
           />
         </Card>

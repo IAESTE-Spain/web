@@ -16,7 +16,7 @@ Timestamps are ISO 8601 strings in UTC.
 
 | Method and path                  | Does                                                                                   | Answers                                                                                   |
 | -------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `POST /v1/leads`                 | Stores or updates the lead, sends the opt-in, tells `LEADS_NOTIFY_TO`.                 | `202 { status: "accepted" }`, `400`, `429 { error: "rate_limited", retryAfterSeconds }`, `502 { error: "email_failed" }` |
+| `POST /v1/leads`                 | Stores or updates the lead, sends the opt-in, tells the lead's committee or `LEADS_NOTIFY_TO`. | `202 { status: "accepted" }`, `400`, `429 { error: "rate_limited", retryAfterSeconds }`, `502 { error: "email_failed" }` |
 | `GET /v1/leads/confirm?token=`   | Confirms the lead.                                                                     | `303` to the site, see below                                                              |
 | `POST /v1/unsubscribe?token=`    | RFC 8058 one-click unsubscribe. This is the URL in `List-Unsubscribe`.                  | `200 { status: "unsubscribed" }`, `404 { error: "invalid_token" }`                         |
 | `GET /v1/unsubscribe?token=`     | The footer link. Unsubscribes, then redirects.                                         | `303` to the site, see below                                                              |
@@ -29,6 +29,14 @@ When the address already exists:
 - `confirmed`: details are updated, no opt-in, and the team gets a "Contacto actualizado" email.
 - `unsubscribed`: the lead goes back to `pending` and gets a new opt-in. Submitting the form is fresh consent.
 
+`newsletterOptOut: true` is the form's "No quiero recibir la newsletter" box. The lead is stored, or turned, `unsubscribed` with a null `consentAt`, whatever its status was, and gets no opt-in email. The team is told about it as usual.
+
+### Committees
+
+`university` is the name the person picked from the form's list or typed in. The API matches it against the `name` and `shortName` of every university of the active committees in the CMS (`GET {CMS_INTERNAL_URL}/api/committees`, cached for five minutes), ignoring case, accents and punctuation, and stores the committee's slug in `committee`. The match is made when the form is submitted and is not revisited.
+
+The team notification goes to the committee's `email` and only there. A lead whose university no committee lists, or whose committee has no email, goes to `LEADS_NOTIFY_TO`. If the CMS cannot be read, the API logs the error and treats the lead as having no committee.
+
 ### Pages the site must provide
 
 The API redirects to these pages with a `result` query parameter. The locale is the lead's, or `es` when the token matched nobody.
@@ -39,8 +47,6 @@ The API redirects to these pages with a `result` query parameter. The locale is 
 | After leaving    | `/es/baja`       | `/en/unsubscribed` | `/ca/baixa`    | `unsubscribed`, `invalid`         |
 
 Opt-in links expire after 7 days. An expired link means filling in the form again.
-
-The form's `city` field should carry the committee's city name as people read it ("València", not a slug). It appears in the team notification, fills `{{city}}` in broadcasts, and feeds the expansion report.
 
 ## Admin endpoints
 
@@ -56,7 +62,7 @@ Leads, the CSV export and broadcast audiences share `leadFiltersSchema`. Every f
 | `interest`                 | `go_abroad`, `join_committee`, `company`                                  |
 | `studyYear`                | `1` to `6`, `master`, `phd`, `graduated`                                  |
 | `locale`                   | `es`, `en`, `ca`                                                          |
-| `city`                     | City name, ignoring case and accents. Checks the free-text city too.      |
+| `committee`                | Committee slug, or `none` for leads without a committee                   |
 | `university`, `degree`     | Substring, ignoring case                                                  |
 | `q`                        | Substring of name or email                                                |
 | `createdFrom`, `createdTo` | `YYYY-MM-DD`, both inclusive, UTC days                                    |
@@ -69,17 +75,19 @@ Lists take `page` (from 1) and `pageSize` (1 to 200, default 50) and answer `{ i
 | ------------------------------------------ | ------------------------------------------------ | --------------------------------------------------- |
 | `GET /v1/admin/leads`                      | filters, `page`, `pageSize`                      | `200 Page<LeadRecord>`, newest first                |
 | `GET /v1/admin/leads/export.csv`           | filters                                          | `200 text/csv` (UTF-8 with BOM, up to 50,000 rows)  |
-| `GET /v1/admin/leads/uncovered-cities`     | `committee` (repeatable), optional `status`      | `200 { items: UncoveredCity[] }`                    |
+| `GET /v1/admin/leads/uncovered-universities` | optional `status`                              | `200 { items: UncoveredUniversity[] }`              |
 | `GET /v1/admin/leads/:id`                  |                                                  | `200 LeadRecord`, `404`                             |
 | `DELETE /v1/admin/leads/:id`               |                                                  | `204`, `404`. Erases the lead and its send log.     |
 
-`LeadRecord` has `id, email, name, city, cityOther, university, degree, studyYear, interest, locale, utmSource, utmMedium, utmCampaign, status, consentAt, consentIp, confirmedAt, unsubscribedAt, createdAt, updatedAt`. Tokens never leave the API.
+`LeadRecord` has `id, email, name, university, committee, degree, studyYear, interest, locale, utmSource, utmMedium, utmCampaign, status, consentAt, consentIp, confirmedAt, unsubscribedAt, createdAt, updatedAt`. `committee` is a slug or null; `consentAt` is null for a newsletter opt-out. Tokens never leave the API.
 
-`uncovered-cities` groups leads by city and leaves out every city passed as `committee`. Committees live in Payload, so the CMS sends its list of committee cities with each call. Each item is `{ city, leads, confirmed, latestAt }`, most leads first. `city` is the spelling most people used.
+The API does no per-committee authorisation. The CMS shows a committee editor only their committee's leads by sending `committee=<slug>` with every list and export, and by checking `committee` on a single lead.
+
+`uncovered-universities` groups the leads without a committee by university, ignoring case and accents. Each item is `{ university, leads, confirmed, latestAt }`, most leads first. `university` is the spelling most people used.
 
 ### Broadcasts
 
-A broadcast is a draft until it is sent. The body is markdown, where a single line break stays a line break. Subject and body may use `{{name}}`, `{{city}}` and `{{university}}`. Any other placeholder is a 400 when the draft is saved. Values are escaped before the markdown is rendered, so a name cannot add formatting or HTML.
+A broadcast is a draft until it is sent. The body is markdown, where a single line break stays a line break. Subject and body may use `{{name}}` and `{{university}}`. Any other placeholder is a 400 when the draft is saved. Values are escaped before the markdown is rendered, so a name cannot add formatting or HTML.
 
 | Method and path                               | Body or query                                   | Answers                                                           |
 | --------------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------- |

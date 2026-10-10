@@ -4,7 +4,6 @@ import { testClient } from "hono/testing";
 
 import type { BroadcastFiltersInput } from "@iaeste/validators/broadcast";
 import type { LeadStatus } from "@iaeste/validators/lead-admin";
-import { cityKey } from "@iaeste/validators/lead-admin";
 
 import {
   adminHeaders,
@@ -18,15 +17,14 @@ let t = createTestApp();
 async function seed(
   name: string,
   status: LeadStatus,
-  extra: { city?: string; locale?: "es" | "en" } = {},
+  extra: { committee?: string; locale?: "es" | "en" } = {},
 ) {
-  const city = extra.city ?? "Valencia";
   const lead = await t.leads.insert({
     email: `${name.toLowerCase()}@example.com`,
     name,
-    city,
-    cityKey: cityKey(city),
     university: "UPV",
+    universityKey: "upv",
+    committee: extra.committee ?? null,
     degree: "Industrial",
     studyYear: "3",
     interest: "go_abroad",
@@ -44,7 +42,7 @@ const admin = () =>
 
 async function createDraft(
   filters: BroadcastFiltersInput = {},
-  body = "Hola, {{name}}:\n\nNos vemos en {{city}}.",
+  body = "Hola, {{name}}:\n\nNos vemos en la {{university}}.",
 ) {
   const res = await admin().v1.admin.broadcasts.$post({
     json: { subject: "Novedades para {{name}}", body, filters },
@@ -55,7 +53,7 @@ async function createDraft(
 beforeEach(async () => {
   t = createTestApp();
   await seed("Ana", "confirmed");
-  await seed("Bea", "confirmed", { city: "Madrid", locale: "en" });
+  await seed("Bea", "confirmed", { committee: "lleida", locale: "en" });
   await seed("Carlos", "pending");
   await seed("Dora", "unsubscribed");
 });
@@ -77,7 +75,7 @@ describe("broadcast drafts", () => {
 
     const edited = await admin().v1.admin.broadcasts[":id"].$patch({
       param: { id: draft.id },
-      json: { subject: "Nuevo asunto", filters: { city: "Madrid" } },
+      json: { subject: "Nuevo asunto", filters: { committee: "lleida" } },
     });
     assert.equal(edited.status, 200);
 
@@ -85,7 +83,7 @@ describe("broadcast drafts", () => {
     const page = await jsonOf(list, 200);
     assert.equal(page.total, 1);
     assert.equal(page.items[0]?.subject, "Nuevo asunto");
-    assert.deepEqual(page.items[0].filters, { city: ["Madrid"] });
+    assert.deepEqual(page.items[0].filters, { committee: ["lleida"] });
 
     const removed = await admin().v1.admin.broadcasts[":id"].$delete({
       param: { id: draft.id },
@@ -102,18 +100,24 @@ describe("broadcast drafts", () => {
     };
 
     assert.equal(await count({}), 2);
-    assert.equal(await count({ city: "madrid" }), 1);
+    assert.equal(await count({ committee: "lleida" }), 1);
     assert.equal(await count({ locale: "es" }), 1);
   });
 
   it("previews with sample values", async () => {
     const res = await admin().v1.admin.broadcasts.preview.$post({
-      json: { subject: "Hola {{name}}", body: "Te esperamos en {{city}}." },
+      json: {
+        subject: "Hola {{name}}",
+        body: "Te esperamos en la {{university}}.",
+      },
     });
     const preview = await jsonOf(res, 200);
 
     assert.equal(preview.subject, "Hola Ana García");
-    assert.match(preview.html, /Te esperamos en Valencia/);
+    assert.match(
+      preview.html,
+      /Te esperamos en la Universitat Politècnica de València/,
+    );
     assert.match(preview.text, /Darme de baja/);
   });
 
@@ -159,7 +163,7 @@ describe("POST /v1/admin/broadcasts/:id/send", () => {
     ]);
     const ana = byRecipient.get("ana@example.com");
     assert.equal(ana?.subject, "Novedades para Ana");
-    assert.match(ana.html, /Nos vemos en Valencia/);
+    assert.match(ana.html, /Nos vemos en la UPV/);
     assert.equal(
       ana.headers?.["List-Unsubscribe"],
       `<${API_URL}/v1/unsubscribe?token=${"ana".padEnd(43, "x")}>`,

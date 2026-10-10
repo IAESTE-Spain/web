@@ -1,6 +1,6 @@
 import type { Role } from "../access/roles";
 import type { ActionError, Result } from "./api/result";
-import { isAdministrator, isEditor } from "../access/roles";
+import { isAdministrator, isCommitteeEditor, isEditor } from "../access/roles";
 import { fail, messages, ok } from "./api/result";
 
 /**
@@ -9,16 +9,26 @@ import { fail, messages, ok } from "./api/result";
  * and the contact list: every view, server action and route handler runs one
  * before calling the API.
  *
- *   staff          editors and administrators: read leads, export, broadcasts
- *   administrator  also erase a lead (GDPR requests)
+ *   leads          staff, and committee editors for their own committee's
+ *                  leads (`leads/committees.ts` narrows them): the table, a
+ *                  lead's details, the export
+ *   staff          editors and administrators: every lead, broadcasts
+ *   administrator  also erase a lead (data-erasure requests)
  */
-export type Permission = "staff" | "administrator";
+export type Permission = "leads" | "staff" | "administrator";
 
 export interface AdminUser {
   id: number | string;
   email: string;
   role?: Role | null;
+  committee?: number | string | { id: number | string } | null;
 }
+
+const allows: Record<Permission, (user: AdminUser) => boolean> = {
+  leads: (user) => isEditor(user) || isCommitteeEditor(user),
+  staff: isEditor,
+  administrator: isAdministrator,
+};
 
 export function authorize<U extends AdminUser>(
   user: U | null | undefined,
@@ -30,9 +40,7 @@ export function authorize<U extends AdminUser>(
       message: messages.unauthenticated,
     });
   }
-  const allowed =
-    permission === "administrator" ? isAdministrator(user) : isEditor(user);
-  if (!allowed) {
+  if (!allows[permission](user)) {
     return fail<ActionError>({
       code: "forbidden",
       message: messages.forbidden,

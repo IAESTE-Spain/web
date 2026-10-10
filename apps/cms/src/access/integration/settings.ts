@@ -4,12 +4,13 @@ import { APIError } from "payload";
 
 import type { TestCms } from "./cms";
 import { authorize } from "../../admin/auth";
+import { committeeSlugs, leadsCommittee } from "../../admin/leads/committees";
 import { paragraphs } from "../../seed/rich-text";
 import { assertForbidden, committeeOfDoc, idsOf } from "./cms";
 
 /**
  * What only the national office runs: the committee directory, user
- * accounts, page globals, the FAQ, tags, and the leads and broadcasts views.
+ * accounts, page globals, the FAQ, tags, broadcasts and the full lead list.
  */
 export function settingsCases(cms: TestCms): void {
   describe("committees", () => {
@@ -289,10 +290,18 @@ function nationalContentCases(cms: TestCms): void {
     );
   });
 
-  it("leads and broadcasts are for the national office", () => {
+  it("broadcasts are for the national office", () => {
     const result = authorize(cms.user("editorA"), "staff");
     assert.equal(!result.ok && result.error.code, "forbidden");
     assert.equal(authorize(cms.user("national"), "staff").ok, true);
     assert.equal(authorize(cms.user("admin"), "staff").ok, true);
+  });
+
+  it("committee editors see only their committee's leads", async () => {
+    const slugOf = committeeSlugs(cms.payload);
+    assert.equal(authorize(cms.user("editorA"), "leads").ok, true);
+    assert.equal(await leadsCommittee(cms.user("editorA"), slugOf), "valencia");
+    assert.equal(await leadsCommittee(cms.user("editorB"), slugOf), "sevilla");
+    assert.equal(await leadsCommittee(cms.user("national"), slugOf), null);
   });
 }

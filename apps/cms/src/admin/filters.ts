@@ -11,8 +11,8 @@ import { locales } from "@iaeste/validators/locale";
 
 /**
  * The segment filters as the admin forms hold them: every field present,
- * lists for the multi-selects, plain strings for the text boxes. `city`
- * takes several cities separated by commas.
+ * lists for the multi-selects, plain strings for the text boxes.
+ * `committee` holds committee slugs and `NO_COMMITTEE`.
  *
  * The same values travel three ways: in the page URL (so a filtered table
  * can be bookmarked and the CSV export reuses it), as an API query string,
@@ -23,7 +23,7 @@ export interface FilterValues {
   interest: LeadInterest[];
   studyYear: StudyYear[];
   locale: Locale[];
-  city: string;
+  committee: string[];
   university: string;
   degree: string;
   q: string;
@@ -38,7 +38,7 @@ export const emptyFilters: FilterValues = {
   interest: [],
   studyYear: [],
   locale: [],
-  city: "",
+  committee: [],
   university: "",
   degree: "",
   q: "",
@@ -46,9 +46,10 @@ export const emptyFilters: FilterValues = {
   createdTo: "",
 };
 
-const textKeys = ["city", "university", "degree", "q"] as const;
+const textKeys = ["university", "degree", "q"] as const;
 const dateKeys = ["createdFrom", "createdTo"] as const;
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+const committeeSlug = /^[a-z0-9-]{1,120}$/;
 const TEXT_MAX = 200;
 
 function all(value: string | string[] | undefined): string[] {
@@ -68,18 +69,6 @@ function pick<T extends string>(
   return allowed.filter((option) => wanted.has(option));
 }
 
-/** Splits the city box: "Zaragoza, Huesca" is two cities. */
-export function splitCities(value: string): string[] {
-  return [
-    ...new Set(
-      value
-        .split(",")
-        .map((city) => city.trim())
-        .filter(Boolean),
-    ),
-  ];
-}
-
 /**
  * Reads filters from a URL's search params. Unknown values are dropped
  * rather than rejected: a hand-edited or outdated link still opens the page.
@@ -91,6 +80,9 @@ export function parseFilters(params: SearchParams): FilterValues {
     interest: pick(params.interest, leadInterests),
     studyYear: pick(params.studyYear, studyYears),
     locale: pick(params.locale, locales),
+    committee: [...new Set(all(params.committee))].filter((slug) =>
+      committeeSlug.test(slug),
+    ),
   };
   for (const key of textKeys) {
     values[key] = first(params[key]).trim().slice(0, TEXT_MAX);
@@ -120,8 +112,7 @@ export function toQuery(values: FilterValues): QueryValues {
   if (values.interest.length) query.interest = values.interest;
   if (values.studyYear.length) query.studyYear = values.studyYear;
   if (values.locale.length) query.locale = values.locale;
-  const cities = splitCities(values.city);
-  if (cities.length) query.city = cities;
+  if (values.committee.length) query.committee = values.committee;
   for (const key of ["university", "degree", "q", ...dateKeys] as const) {
     const value = values[key].trim();
     if (value) query[key] = value;
@@ -129,7 +120,7 @@ export function toQuery(values: FilterValues): QueryValues {
   return query;
 }
 
-/** `?status=pending&city=Zaragoza&page=2`, or "" when there is nothing. */
+/** `?status=pending&committee=lleida&page=2`, or "" when there is nothing. */
 export function toSearchString(
   values: FilterValues,
   extra: Record<string, string | number | undefined> = {},
@@ -167,7 +158,7 @@ export function fromBroadcastFilters(filters: BroadcastFilters): FilterValues {
     interest: filters.interest ?? [],
     studyYear: filters.studyYear ?? [],
     locale: filters.locale ?? [],
-    city: (filters.city ?? []).join(", "),
+    committee: filters.committee ?? [],
     university: filters.university ?? "",
     degree: filters.degree ?? "",
     q: filters.q ?? "",

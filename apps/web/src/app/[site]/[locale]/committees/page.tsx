@@ -37,7 +37,7 @@ export async function generateMetadata({
  * The committee finder: search and list on the left, the interactive map on
  * the right, then the page's own sections and the lead form for cities
  * without a committee. `?q=` and `?region=` filter the list on the server,
- * and `?city=` prefills the form, so the page works without JavaScript.
+ * so the page works without JavaScript.
  */
 export default async function CommitteesPage({
   params,
@@ -52,7 +52,6 @@ export default async function CommitteesPage({
     content.listCommittees(locale),
     getTranslations({ locale }),
   ]);
-  const city = Array.isArray(query.city) ? query.city[0] : query.city;
 
   return (
     <>
@@ -96,7 +95,6 @@ export default async function CommitteesPage({
         lead={t("Finder.formLead")}
         image={home.cta?.image}
         committees={committees}
-        initialCity={city?.slice(0, 120)}
         locale={locale}
       />
     </>

@@ -73,6 +73,7 @@ export async function submitLead(
   );
   return leadStateFromApi(outcome, {
     email: validation.data.email,
+    newsletter: !validation.data.newsletterOptOut,
     values,
     t,
   });

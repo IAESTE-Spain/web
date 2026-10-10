@@ -284,6 +284,9 @@ export interface Committee {
     latitude: number;
     longitude: number;
   };
+  /**
+   * Salen en el formulario de interés. Los contactos de estas universidades llegan al correo del comité.
+   */
   universities?:
     | {
         name: string;
@@ -296,6 +299,9 @@ export interface Committee {
    * Opcional. Dos o tres frases sobre el comité.
    */
   description?: string | null;
+  /**
+   * Recibe los contactos del formulario de sus universidades. Si está vacío, van a la oficina nacional.
+   */
   email?: string | null;
   website?: string | null;
   socials?:

@@ -1,0 +1,88 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import {
+  CMS_URL,
+  createClock,
+  fakeCms,
+  LLEIDA_EMAIL,
+} from "../test-support/app";
+import {
+  COMMITTEE_CACHE_MS,
+  createCommitteeDirectory,
+} from "./committee-directory";
+import { silentLogger } from "./logger";
+
+describe("createCommitteeDirectory", () => {
+  it("matches a university by name or short name, ignoring case and accents", async () => {
+    const cms = fakeCms();
+    const directory = createCommitteeDirectory({
+      cmsUrl: CMS_URL,
+      logger: silentLogger,
+      fetch: cms.fetch,
+    });
+
+    const lleida = { slug: "lleida", email: LLEIDA_EMAIL };
+    assert.deepEqual(
+      await directory.forUniversity("Universitat de Lleida"),
+      lleida,
+    );
+    assert.deepEqual(await directory.forUniversity(" UDL "), lleida);
+    assert.deepEqual(
+      await directory.forUniversity("universitat politecnica de valencia"),
+      { slug: "valencia", email: null },
+    );
+    assert.equal(await directory.forUniversity("Universidad de Soria"), null);
+
+    const [request] = cms.requests;
+    assert.ok(request);
+    assert.equal(
+      `${request.origin}${request.pathname}`,
+      `${CMS_URL}/api/committees`,
+    );
+    assert.equal(request.searchParams.get("where[active][equals]"), "true");
+  });
+
+  it("asks the CMS again only after the cache expires", async () => {
+    const cms = fakeCms();
+    const clock = createClock();
+    const directory = createCommitteeDirectory({
+      cmsUrl: CMS_URL,
+      logger: silentLogger,
+      now: clock.now,
+      fetch: cms.fetch,
+    });
+
+    await directory.forUniversity("UdL");
+    clock.advance(COMMITTEE_CACHE_MS - 1);
+    await directory.forUniversity("UPV");
+    assert.equal(cms.requests.length, 1);
+
+    clock.advance(1);
+    await directory.forUniversity("UdL");
+    assert.equal(cms.requests.length, 2);
+  });
+
+  it("logs a CMS it cannot read and answers no committee", async () => {
+    const errors: string[] = [];
+    const logger = {
+      ...silentLogger,
+      error: (message: string) => errors.push(message),
+    };
+    const answers = [
+      () => Promise.reject(new TypeError("fetch failed")),
+      () => Promise.resolve(new Response("nope", { status: 500 })),
+      () => Promise.resolve(Response.json({ unexpected: true })),
+    ];
+
+    for (const answer of answers) {
+      const directory = createCommitteeDirectory({
+        cmsUrl: CMS_URL,
+        logger,
+        fetch: answer,
+      });
+      assert.equal(await directory.forUniversity("UdL"), null);
+    }
+    assert.equal(errors.length, 3);
+  });
+});

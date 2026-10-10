@@ -56,8 +56,9 @@ const keepEditorsScoped: CollectionBeforeDeleteHook = async ({ id, req }) => {
 const directoryField = { update: editorsOnlyField };
 
 /**
- * Local committees. They feed the committee map and finder, and the city and
- * university options of the interest form. A committee's own editors may
+ * Local committees. They feed the committee map and finder, and the
+ * university options of the interest form: a lead from one of a committee's
+ * universities goes to the committee's email. A committee's own editors may
  * update its description, universities and contact details.
  */
 export const Committees: CollectionConfig = {
@@ -199,6 +200,10 @@ export const Committees: CollectionConfig = {
       label: "Universidades",
       labels: { singular: "Universidad", plural: "Universidades" },
       minRows: 1,
+      admin: {
+        description:
+          "Salen en el formulario de interés. Los contactos de estas universidades llegan al correo del comité.",
+      },
       fields: [
         {
           type: "row",
@@ -242,7 +247,11 @@ export const Committees: CollectionConfig = {
           name: "email",
           type: "email",
           label: "Correo de contacto",
-          admin: { width: "50%" },
+          admin: {
+            width: "50%",
+            description:
+              "Recibe los contactos del formulario de sus universidades. Si está vacío, van a la oficina nacional.",
+          },
         },
         {
           name: "website",

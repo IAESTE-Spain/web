@@ -5,6 +5,7 @@ import { secureHeaders } from "hono/secure-headers";
 
 import type { EmailSender } from "@iaeste/email";
 
+import type { CommitteeDirectory } from "./lib/committee-directory";
 import type { LinkConfig } from "./lib/links";
 import type { Logger } from "./lib/logger";
 import type { RateLimitOptions } from "./lib/rate-limit";
@@ -26,8 +27,10 @@ export interface AppOptions {
   /** Bearer token for `/v1/admin/*`. */
   adminToken: string;
   links: LinkConfig;
-  /** Inbox told about each new lead. */
+  /** Inbox told about leads without a committee that has an email. */
   leadsNotifyTo: string;
+  /** Matches a lead's university to its local committee. */
+  committees: CommitteeDirectory;
   leads: LeadRepository;
   broadcasts: BroadcastRepository;
   email: EmailSender;
@@ -59,6 +62,7 @@ export function createApp(options: AppOptions) {
   const leadService = createLeadService({
     ...services,
     leads: options.leads,
+    committees: options.committees,
     notifyTo: options.leadsNotifyTo,
   });
   const broadcastService = createBroadcastService({

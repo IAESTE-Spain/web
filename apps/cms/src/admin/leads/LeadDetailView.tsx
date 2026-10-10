@@ -1,9 +1,10 @@
-import type { AdminViewServerProps } from "payload";
+import type { AdminViewServerProps, Payload } from "payload";
 import type { ReactNode } from "react";
 import { Pill } from "@payloadcms/ui";
 
 import type { LeadRecord } from "@iaeste/validators/lead-admin";
 
+import type { User } from "../../payload-types";
 import { getAdminApi } from "../api/server";
 import { canDeleteLeads } from "../auth";
 import { AdminPage } from "../components/AdminPage";
@@ -17,8 +18,13 @@ import {
   studyYearLabels,
 } from "../labels";
 import { paths } from "../paths";
+import {
+  committeeLabel,
+  committeeOptions,
+  committeeSlugs,
+  leadsCommittee,
+} from "./committees";
 import { DeleteLeadButton } from "./DeleteLeadButton";
-import { leadCity } from "./LeadsTable";
 import { getLead } from "./service";
 
 function leadId(view: AdminViewServerProps): string {
@@ -27,16 +33,26 @@ function leadId(view: AdminViewServerProps): string {
   return list[1] ?? "";
 }
 
-/** `/admin/leads/:id`: everything stored about one person. */
+/**
+ * `/admin/leads/:id`: everything stored about one person. A committee
+ * editor can only open their committee's leads, and cannot erase them.
+ */
 export function LeadDetailView(props: AdminViewServerProps) {
   const id = leadId(props);
   return (
     <AdminPage
       view={props}
+      permission="leads"
       nav={[{ label: "Contactos", url: paths.leads }, { label: "Contacto" }]}
       path={paths.lead(id)}
     >
-      {(user) => <LeadDetail id={id} canDelete={canDeleteLeads(user)} />}
+      {(user) => (
+        <LeadDetail
+          id={id}
+          user={user}
+          payload={props.initPageResult.req.payload}
+        />
+      )}
     </AdminPage>
   );
 }
@@ -54,12 +70,18 @@ const orDash = (value: string | null) => value ?? "—";
 
 async function LeadDetail({
   id,
-  canDelete,
+  user,
+  payload,
 }: {
   id: string;
-  canDelete: boolean;
+  user: User;
+  payload: Payload;
 }) {
-  const result = await getLead(getAdminApi(), id);
+  const committee = await leadsCommittee(user, committeeSlugs(payload));
+  const [result, committees] = await Promise.all([
+    getLead(getAdminApi(), id, committee),
+    committeeOptions(payload),
+  ]);
   if (!result.ok) {
     return (
       <Notice
@@ -95,8 +117,10 @@ async function LeadDetail({
               <a href={`mailto:${lead.email}`}>{lead.email}</a>
             </Row>
             <Row label="Interés">{interestLabels[lead.interest]}</Row>
-            <Row label="Ciudad">{leadCity(lead)}</Row>
             <Row label="Universidad">{lead.university}</Row>
+            <Row label="Comité">
+              {committeeLabel(lead.committee, committees)}
+            </Row>
             <Row label="Titulación">{lead.degree}</Row>
             <Row label="Curso">{studyYearLabels[lead.studyYear]}</Row>
             <Row label="Idioma">{localeLabels[lead.locale]}</Row>
@@ -121,14 +145,20 @@ async function LeadDetail({
         </section>
       </div>
 
-      <section className="iaeste-panel iaeste-panel--danger">
-        <h2 className="iaeste-panel__title">Supresión de datos</h2>
-        <p className="iaeste-panel__intro">
-          Si esta persona pide que borremos sus datos, bórralo aquí. Se elimina
-          el contacto y su historial de envíos.
-        </p>
-        <DeleteLeadButton id={lead.id} email={lead.email} allowed={canDelete} />
-      </section>
+      {committee === null ? (
+        <section className="iaeste-panel iaeste-panel--danger">
+          <h2 className="iaeste-panel__title">Supresión de datos</h2>
+          <p className="iaeste-panel__intro">
+            Si esta persona pide que borremos sus datos, bórralo aquí. Se
+            elimina el contacto y su historial de envíos.
+          </p>
+          <DeleteLeadButton
+            id={lead.id}
+            email={lead.email}
+            allowed={canDeleteLeads(user)}
+          />
+        </section>
+      ) : null}
     </>
   );
 }

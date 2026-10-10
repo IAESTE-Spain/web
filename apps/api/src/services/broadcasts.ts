@@ -32,17 +32,14 @@ export const STALE_SEND_MS = 10 * 60 * 1000;
 export const sampleValues: Record<Locale, BroadcastPlaceholderValues> = {
   es: {
     name: "Ana García",
-    city: "Valencia",
     university: "Universitat Politècnica de València",
   },
   en: {
     name: "Ana García",
-    city: "Valencia",
     university: "Universitat Politècnica de València",
   },
   ca: {
     name: "Ana García",
-    city: "València",
     university: "Universitat Politècnica de València",
   },
 };
@@ -83,7 +80,6 @@ export function valuesFor(
 ): BroadcastPlaceholderValues {
   return {
     name: recipient.name,
-    city: recipient.cityOther ?? recipient.city,
     university: recipient.university,
   };
 }

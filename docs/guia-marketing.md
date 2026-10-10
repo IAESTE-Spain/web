@@ -47,7 +47,7 @@ Cada cuenta tiene uno de estos dos roles. Un editor puede estar además ligado a
 | Rol                     | Puede                                                                                                                                                                                             |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Editor**              | Crear y editar todo el contenido (páginas, noticias, eventos, experiencias, comités, FAQ, equipo, imágenes), preparar y enviar correos a los contactos, y ver la lista de contactos y exportarla. |
-| **Editor de un comité** | Editar la web de su comité y crear noticias, eventos, experiencias, miembros del equipo e imágenes de su comité. No ve el resto del panel (sección 14).                                           |
+| **Editor de un comité** | Editar la web de su comité y crear noticias, eventos, experiencias, miembros del equipo e imágenes de su comité, y ver y exportar los contactos de su comité. No ve el resto del panel (sección 14). |
 | **Administrador**       | Todo lo que puede un editor, y además gestionar cuentas de usuario y borrar contactos por una solicitud de protección de datos.                                                                   |
 
 Nadie fuera de estos dos roles puede entrar al panel. Si necesitas borrar los datos de una persona (por ejemplo, porque lo pide ella misma) y no eres administrador, pide a uno que lo haga.
@@ -135,7 +135,7 @@ Además de esa casilla, cada experiencia tiene: nombre, estudios, universidad de
 
 ### Comités locales
 
-Cada comité tiene nombre, ciudad, comunidad autónoma, año de fundación (opcional), sus universidades, un correo y web de contacto, redes sociales, una presentación breve (opcional) y las coordenadas de su campus principal para el mapa. Para sacar las coordenadas en Google Maps: clic derecho sobre el punto en el mapa y pulsa las coordenadas que aparecen arriba para copiarlas; la primera cifra es la latitud.
+Cada comité tiene nombre, ciudad, comunidad autónoma, año de fundación (opcional), sus universidades, un correo y web de contacto, redes sociales, una presentación breve (opcional) y las coordenadas de su campus principal para el mapa. Las universidades salen en el formulario de interés, y los contactos de esas universidades llegan al correo del comité (sección 10). Para sacar las coordenadas en Google Maps: clic derecho sobre el punto en el mapa y pulsa las coordenadas que aparecen arriba para copiarlas; la primera cifra es la latitud.
 
 La casilla **«Activo»** decide si el comité aparece en el mapa y en el formulario de interés. Desmárcala para ocultarlo temporalmente sin borrarlo, por ejemplo si un comité deja de estar operativo una temporada.
 
@@ -189,15 +189,17 @@ En cuanto publicas un cambio (o lo guardas, si el documento no tiene borrador), 
 
 ## 10. Contactos
 
-**Contactos** es la lista de todas las personas que han rellenado el formulario de interés de la web (estudiantes que quieren ir fuera, gente que quiere unirse a un comité, o empresas). Cada fila muestra su nombre, correo, estado (pendiente de confirmar, confirmado o dado de baja), qué interés marcó, ciudad, universidad, titulación, curso y fecha de alta.
+**Contactos** es la lista de todas las personas que han rellenado el formulario de interés de la web (estudiantes que quieren ir fuera, gente que quiere unirse a un comité, o empresas). Cada fila muestra su nombre, correo, estado (pendiente de confirmar, confirmado o dado de baja), qué interés marcó, universidad, comité, titulación, curso y fecha de alta.
 
-Solo los contactos **confirmados** reciben envíos: han hecho clic en el enlace de confirmación que reciben por correo al rellenar el formulario, es decir, han dado consentimiento explícito.
+**A quién llega cada contacto.** El formulario pregunta la universidad: se elige de la lista de universidades de los comités activos o, con «Otra universidad», se escribe. Si la universidad es de un comité, el aviso del nuevo contacto llega al correo de ese comité y no a la oficina nacional. Si no es de ningún comité, o el comité no tiene correo, llega a la oficina nacional. El comité de cada contacto se decide cuando rellena el formulario: si después se añade una universidad a un comité, los contactos anteriores no cambian.
 
-**Filtros.** Puedes filtrar por estado, interés, ciudad, universidad, titulación, curso, idioma, un texto de búsqueda libre (nombre o correo) y un rango de fechas de alta. Los filtros se combinan entre sí.
+Solo los contactos **confirmados** reciben envíos: han hecho clic en el enlace de confirmación que reciben por correo al rellenar el formulario, es decir, han dado consentimiento explícito. Quien marca «No quiero recibir la newsletter de IAESTE» no recibe ese correo y queda como dado de baja, pero su comité o la oficina nacional reciben igualmente sus datos.
+
+**Filtros.** Puedes filtrar por estado, interés, comité (o «Sin comité»), universidad, titulación, curso, idioma, un texto de búsqueda libre (nombre o correo) y un rango de fechas de alta. Los filtros se combinan entre sí.
 
 **Exportar CSV.** Con el botón «Exportar CSV» descargas la lista tal como está filtrada en ese momento, en un archivo que Excel abre sin problemas de acentos (hasta 50.000 filas).
 
-**Ciudades sin comité.** Al final de la lista hay un panel con las ciudades que tienen contactos pero ningún comité activo cerca. Sirve para decidir dónde tiene sentido abrir el siguiente comité: cuantas más personas confirmadas tenga una ciudad sin cubrir, más urgente es.
+**Universidades sin comité.** Al final de la lista hay un panel con las universidades de los contactos que no tenían comité cuando rellenaron el formulario. Sirve para decidir dónde tiene sentido abrir el siguiente comité: cuantas más personas confirmadas tenga una universidad sin cubrir, más urgente es.
 
 **Borrar un contacto por una solicitud de protección de datos.** Dentro de la ficha de cada persona hay un botón para borrar sus datos por completo (el contacto y su historial de envíos). Solo lo puede usar un administrador; un editor lo ve desactivado. Úsalo únicamente cuando alguien pida que borréis sus datos: no tiene deshacer.
 
@@ -205,8 +207,8 @@ Solo los contactos **confirmados** reciben envíos: han hecho clic en el enlace 
 
 **Envíos** es donde se preparan y mandan los correos a los contactos confirmados. Cada envío pasa por estos pasos:
 
-1. **Escribir el mensaje.** Asunto y texto en markdown (`**negrita**`, `*cursiva*`, `[enlace](https://…)`, listas con `-`; un salto de línea se respeta tal cual). Puedes usar `{{name}}`, `{{city}}` y `{{university}}` para que cada persona reciba el mensaje con su propio nombre, ciudad y universidad. Cualquier otro `{{...}}` da un error al guardar, así que solo se pueden usar esos tres.
-2. **Elegir a quién llega.** Los mismos filtros que en Contactos (interés, ciudad, universidad, titulación, curso, idioma, búsqueda, fechas), pero siempre limitado a contactos confirmados: no hace falta filtrar por estado porque los demás nunca reciben envíos. Sin ningún filtro, llega a todos los confirmados. El panel muestra en todo momento a cuántas personas llegará con los filtros actuales.
+1. **Escribir el mensaje.** Asunto y texto en markdown (`**negrita**`, `*cursiva*`, `[enlace](https://…)`, listas con `-`; un salto de línea se respeta tal cual). Puedes usar `{{name}}` y `{{university}}` para que cada persona reciba el mensaje con su propio nombre y universidad. Cualquier otro `{{...}}` da un error al guardar, así que solo se pueden usar esos dos.
+2. **Elegir a quién llega.** Los mismos filtros que en Contactos (interés, comité, universidad, titulación, curso, idioma, búsqueda, fechas), pero siempre limitado a contactos confirmados: no hace falta filtrar por estado porque los demás nunca reciben envíos. Sin ningún filtro, llega a todos los confirmados. El panel muestra en todo momento a cuántas personas llegará con los filtros actuales.
 3. **Guardar como borrador.** El envío se guarda para retomarlo más tarde; nada se manda todavía.
 4. **Vista previa.** Un panel al lado muestra cómo quedará el correo, con datos de ejemplo en los huecos de `{{...}}`. Puedes cambiar el idioma del pie de página entre español, inglés y catalán para revisarlos: cada persona recibe el correo en el suyo propio.
 5. **Enviarme una prueba.** Manda una copia a tu propio correo, con «[Prueba]» delante del asunto, para verlo tal cual llega a una bandeja de entrada real antes de mandarlo a nadie más.
@@ -258,7 +260,7 @@ Cada comité local puede tener su propia web, por ejemplo **lleida.iaeste.es**. 
 
 **Entrar.** El panel es el mismo, **cms.iaeste.es/admin**. Entra con la cuenta que te ha dado la oficina nacional.
 
-**Qué ves.** Solo lo de tu comité. En **Red de comités** están tu web y la ficha de tu comité, donde puedes cambiar la presentación, las universidades, el correo, la web y las redes. En **Contenido** están las noticias, eventos, experiencias, miembros del equipo e imágenes de tu comité. Todo lo que crees queda a nombre de tu comité sin que tengas que elegirlo. Las páginas nacionales, los ajustes, las preguntas frecuentes, los contactos y los envíos no aparecen.
+**Qué ves.** Solo lo de tu comité. En **Red de comités** están tu web y la ficha de tu comité, donde puedes cambiar la presentación, las universidades, el correo, la web y las redes. En **Contenido** están las noticias, eventos, experiencias, miembros del equipo e imágenes de tu comité. Todo lo que crees queda a nombre de tu comité sin que tengas que elegirlo. En **Comunicación → Contactos** están las personas de las universidades de tu comité que han rellenado el formulario de interés: puedes ver su ficha y exportarlas a CSV, pero no borrarlas (si alguien pide que borremos sus datos, avisa a la oficina nacional). Las páginas nacionales, los ajustes, las preguntas frecuentes, los contactos de otros comités y los envíos no aparecen.
 
 **Editar tu web.** Abre tu web en **Webs de comités**. Tiene una pestaña por página, más la de **SEO** (sección 12):
 

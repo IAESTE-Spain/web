@@ -7,8 +7,8 @@ import {
   gte,
   ilike,
   inArray,
+  isNull,
   lt,
-  notInArray,
   or,
   sql,
 } from "drizzle-orm";
@@ -16,9 +16,9 @@ import {
 import type { Database } from "@iaeste/db/client";
 import type { LeadFilters, LeadStatus } from "@iaeste/validators/lead-admin";
 import { leads } from "@iaeste/db/schema";
-import { cityKey } from "@iaeste/validators/lead-admin";
+import { NO_COMMITTEE } from "@iaeste/validators/lead-admin";
 
-import type { CityRollupRow, LeadRepository } from "./types";
+import type { LeadRepository, UniversityRollupRow } from "./types";
 import { dayAfter, startOfDay } from "./filters";
 
 /** Escapes `%`, `_` and `\` so user input matches literally in `ILIKE`. */
@@ -42,8 +42,16 @@ export function leadConditions(filters: LeadFilters): SQL | undefined {
   if (filters.locale?.length) {
     conditions.push(inArray(leads.locale, filters.locale));
   }
-  if (filters.city?.length) {
-    conditions.push(inArray(leads.cityKey, filters.city.map(cityKey)));
+  if (filters.committee?.length) {
+    const slugs = filters.committee.filter((slug) => slug !== NO_COMMITTEE);
+    conditions.push(
+      or(
+        slugs.length ? inArray(leads.committee, slugs) : undefined,
+        filters.committee.includes(NO_COMMITTEE)
+          ? isNull(leads.committee)
+          : undefined,
+      ),
+    );
   }
   if (filters.university) {
     conditions.push(ilike(leads.university, contains(filters.university)));
@@ -139,15 +147,14 @@ export function createDrizzleLeadRepository(db: Database): LeadRepository {
       return row?.total ?? 0;
     },
 
-    async cityRollup(
+    async universityRollup(
       statuses: readonly LeadStatus[],
-      excludeCityKeys: readonly string[],
-    ): Promise<CityRollupRow[]> {
+    ): Promise<UniversityRollupRow[]> {
       const total = count();
       const rows = await db
         .select({
-          cityKey: leads.cityKey,
-          city: sql<string>`mode() within group (order by coalesce(${leads.cityOther}, ${leads.city}))`,
+          universityKey: leads.universityKey,
+          university: sql<string>`mode() within group (order by ${leads.university})`,
           leads: total,
           confirmed: sql<number>`(count(*) filter (where ${leads.status} = 'confirmed'))::int`,
           latestAt: sql<Date>`max(${leads.createdAt})`.mapWith(
@@ -157,14 +164,12 @@ export function createDrizzleLeadRepository(db: Database): LeadRepository {
         .from(leads)
         .where(
           and(
+            isNull(leads.committee),
             statuses.length ? inArray(leads.status, [...statuses]) : undefined,
-            excludeCityKeys.length
-              ? notInArray(leads.cityKey, [...excludeCityKeys])
-              : undefined,
           ),
         )
-        .groupBy(leads.cityKey)
-        .orderBy(desc(total), leads.cityKey);
+        .groupBy(leads.universityKey)
+        .orderBy(desc(total), leads.universityKey);
       return rows;
     },
   };
