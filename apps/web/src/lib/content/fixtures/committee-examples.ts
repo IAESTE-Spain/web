@@ -10,9 +10,10 @@ import type { LocalizedDoc } from "./helpers";
 import { committeeEvents } from "./committee-event-seed";
 import { committeeExperiences } from "./committee-experience-seed";
 import { committeePosts } from "./committee-post-seed";
+import { photo } from "./committee-sites";
 import { committees } from "./committees";
 import { localizeDoc, p, rich } from "./helpers";
-import { block, coverFor } from "./posts";
+import { block } from "./posts";
 
 /**
  * Development fixtures owned by the Lleida committee, so its site has
@@ -107,7 +108,7 @@ export function committeeEventsFor(locale: Locale): EventItem[] {
     place: event.place[locale],
     city: event.city,
     committee: committeeRef(event.committeeSlug),
-    cover: coverFor("cardEvent", locale),
+    cover: photo(event.photo, locale),
     body: rich(...event.body[locale].map((text) => p(text))),
     updatedAt: UPDATED_AT,
   }));
@@ -121,7 +122,7 @@ export function committeePostsFor(locale: Locale): FixturePost[] {
     title: post.title[locale],
     excerpt: post.excerpt[locale],
     tags: post.tags.map((tag) => tag[locale]),
-    cover: coverFor(post.cover, locale),
+    cover: photo(post.photo, locale),
     body: rich(...post.body[locale].map(block)),
     publishedAt: post.publishedAt,
     updatedAt: UPDATED_AT,

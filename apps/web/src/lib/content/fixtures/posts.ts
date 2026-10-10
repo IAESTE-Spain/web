@@ -29,7 +29,7 @@ export function block(value: PostBlock): Block {
   return "h2" in value ? h2(value.h2) : ul(...value.ul);
 }
 
-export function coverFor(key: PostSeed["cover"], locale: Locale): Media {
+function coverFor(key: PostSeed["cover"], locale: Locale): Media {
   return { url: COVERS[key], alt: COVER_ALT[locale], width: 1200, height: 750 };
 }
 

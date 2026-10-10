@@ -1,8 +1,11 @@
+import type { PhotoKey } from "./committee-sites";
 import type { PostSeed } from "./post-seed";
 import { tags } from "./post-seed";
 
 /** A post written by a local committee, shown on the committee's site. */
-export type CommitteePostSeed = PostSeed & {
+export type CommitteePostSeed = Omit<PostSeed, "cover"> & {
+  /** Cover, one of the committee's own photos. */
+  photo: PhotoKey;
   /** Slug of a committee in `committees.ts`. */
   committeeSlug: string;
   /** Also listed on the national blog. */
@@ -33,7 +36,7 @@ export const committeePosts: CommitteePostSeed[] = [
       ca: "Tres dies d'assemblea a Lleida, del 3 al 5 d'octubre de 2025, amb el comitè local com a amfitrió.",
     },
     tags: [tags.committees],
-    cover: "cardEvent",
+    photo: "assembly",
     publishedAt: "2025-10-25T09:00:00.000Z",
     body: {
       es: [
@@ -72,7 +75,7 @@ export const committeePosts: CommitteePostSeed[] = [
       ca: "El comitè va viatjar a Madrid per a la subhasta nacional d'IAESTE Espanya, on els comitès trien les places a l'estranger per als seus estudiants.",
     },
     tags: [tags.committees, tags.programme],
-    cover: "cardPost",
+    photo: "auctionDinner",
     publishedAt: "2026-02-10T09:00:00.000Z",
     body: {
       es: [
@@ -111,7 +114,7 @@ export const committeePosts: CommitteePostSeed[] = [
       ca: "Com és la ciutat, què pots fer fora de la feina i en què t'ajuda el comitè quan arribes. Per a qui té plaça IAESTE a Lleida o s'ho està plantejant.",
     },
     tags: [tags.students],
-    cover: "cardPost",
+    photo: "hero",
     publishedAt: "2026-09-01T09:00:00.000Z",
     body: {
       es: [
@@ -210,7 +213,7 @@ export const committeePosts: CommitteePostSeed[] = [
       ca: "Sessions informatives a l'EPS i a l'ETSEAFiV, benvinguda als nous membres i assemblea general. Així ha començat el curs 2026–2027.",
     },
     tags: [tags.committees, tags.students],
-    cover: "cardPost",
+    photo: "assemblyDinner",
     publishedAt: "2026-10-08T09:00:00.000Z",
     body: {
       es: [

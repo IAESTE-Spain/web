@@ -103,9 +103,9 @@ const PHOTOS = {
   },
 } satisfies Record<string, Photo>;
 
-type PhotoKey = keyof typeof PHOTOS;
+export type PhotoKey = keyof typeof PHOTOS;
 
-function photo(key: PhotoKey, locale: Locale, caption?: string): Media {
+export function photo(key: PhotoKey, locale: Locale, caption?: string): Media {
   const { file, alt, ...rest }: Photo = PHOTOS[key];
   return {
     url: `/images/${file}`,
