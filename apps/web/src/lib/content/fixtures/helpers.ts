@@ -1,3 +1,5 @@
+import { locales } from "@iaeste/validators/locale";
+
 import type { Block, Inline, Locale, RichText } from "../types";
 
 /** A value written once per locale. */
@@ -64,7 +66,10 @@ function isLocalized(value: unknown): value is Localized<unknown> {
     return false;
   }
   const keys = Object.keys(value);
-  return keys.length === 2 && keys.includes("es") && keys.includes("en");
+  return (
+    keys.length === locales.length &&
+    locales.every((locale) => keys.includes(locale))
+  );
 }
 
 /** Resolves every per-locale field of a fixture document to one locale. */

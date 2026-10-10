@@ -47,6 +47,7 @@ export interface ResolvedPage {
 const SITE_LABEL: Record<Locale, string> = {
   es: "IAESTE España",
   en: "IAESTE Spain",
+  ca: "IAESTE Espanya",
 };
 
 /**
@@ -59,6 +60,7 @@ const FALLBACK_DESCRIPTION: Partial<
   privacy: {
     es: "Cómo trata IAESTE España los datos personales que recoge esta web, con qué fin y cómo ejercer tus derechos.",
     en: "How IAESTE Spain handles the personal data this site collects, what for, and how to exercise your rights.",
+    ca: "Com tracta IAESTE Espanya les dades personals que recull aquest web, amb quina finalitat i com exercir els teus drets.",
   },
 };
 

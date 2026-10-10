@@ -20,6 +20,7 @@ import { committees } from "./committees";
 import { eventsFor } from "./events";
 import { experiencesFor } from "./experiences";
 import { faqsFor } from "./faqs";
+import { pagesCa } from "./pages-ca";
 import { pagesEn } from "./pages-en";
 import { pagesEs } from "./pages-es";
 import { postsFor } from "./posts";
@@ -29,7 +30,7 @@ function limit<T>(items: T[], options?: ListOptions): T[] {
   return options?.limit === undefined ? items : items.slice(0, options.limit);
 }
 
-const pages = { es: pagesEs, en: pagesEn };
+const pages = { es: pagesEs, en: pagesEn, ca: pagesCa };
 
 interface Owned {
   committee?: CommitteeRef;

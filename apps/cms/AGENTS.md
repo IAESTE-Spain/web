@@ -15,7 +15,7 @@ Payload 3 running inside Next.js 16. Read the root `AGENTS.md` first. This file 
 ## Rules
 
 - The admin interface is Spanish only, in sentence case. Labels and descriptions are written for a marketing team, not developers.
-- Content is localised: `es` is the default and `en` falls back to it field by field. Mark text fields `localized: true`. Slugs are localised too.
+- Content is localised: `es` is the default, and `en` and `ca` fall back to it field by field. Mark text fields `localized: true`. Slugs are localised too.
 - Access control is server-side, in `src/access/roles.ts` and `src/access/committee.ts`, and every collection and global sets `access` explicitly. Hiding a field in the admin is not access control.
   - `administrator`: everything, including user accounts and emptying the trash.
   - `editor` without a committee (national editor): all content, pages and media; can move documents to the trash but not delete them for good; sees only their own user.
@@ -40,7 +40,7 @@ pnpm --filter @iaeste/cms test         # unit tests, plus access tests with CMS_
 
 `test` loads the root `.env` and needs no database. Set `CMS_TEST_DATABASE_URL` to a throwaway database (the compose Postgres creates `iaeste_cms_test` on first start) to also run `src/access/integration/`: it boots Payload with the real configuration on that database and checks what each role can read and write through the Local API with access control on. Every run drops the database's tables and applies the migrations, and uploads go to a temporary directory.
 
-`seed` refuses to run with `NODE_ENV=production` and only creates what is missing. It creates the administrator from `CMS_SEED_ADMIN_EMAIL` / `CMS_SEED_ADMIN_PASSWORD`, then the site's content, all under `src/seed/data/`: the local committees (evidence in `committees.md`; those without activity since 2024 are `active: false`), the page copy in Spanish and English, the FAQ, the blog posts, the site settings, and six volunteer testimonials from the old site, published with the consent box ticked because each person published the same text and photo there. The old privacy policy and legal notice are saved as a draft of `legal` that needs legal review before it is published. Events and the team have no real content yet and get one entry titled «Ejemplo» each. Lleida gets a committee site, switched on and published in both languages (`data/committee-sites.ts`), and a committee editor, `lleida@example.com`, with the administrator's password. A page is only written while it holds nothing but the first seed's starter heading, so editors' changes are never overwritten.
+`seed` refuses to run with `NODE_ENV=production` and only creates what is missing. It creates the administrator from `CMS_SEED_ADMIN_EMAIL` / `CMS_SEED_ADMIN_PASSWORD`, then the site's content, all under `src/seed/data/`: the local committees (evidence in `committees.md`; those without activity since 2024 are `active: false`), the page copy in Spanish, English and Catalan, the FAQ, the blog posts, the site settings, and six volunteer testimonials from the old site, published with the consent box ticked because each person published the same text and photo there. The old privacy policy and legal notice are saved as a draft of `legal` that needs legal review before it is published. National events and the team have no real content yet and get one entry titled «Ejemplo» each. Lleida is the worked example of a committee site: the site itself, switched on and published in every language (`data/committee-sites.ts`), plus the committee's own posts, events and a hosting company's testimonial (`data/committee-posts.ts`, `committee-events.ts`, `committee-experiences.ts`), all taken from what the committee publishes, and a committee editor, `lleida@example.com`, with the administrator's password. A page is only written while it holds nothing but the first seed's starter heading, so editors' changes are never overwritten.
 
 ## Layout
 
@@ -126,7 +126,7 @@ GET /api/committee-sites?locale=es&depth=1&where[committee.slug][equals]=lleida&
 GET /api/committee-sites?locale=es&depth=1&limit=100&select[committee]=true&select[updatedAt]=true
 ```
 
-Slugs are per language. A document not yet translated has no English slug, and listings in `en` return the Spanish one through fallback. For a detail page, look the slug up in the requested locale and, if nothing matches, in `es`, then read the document by id in the requested locale.
+Slugs are per language. A document not yet translated has no English or Catalan slug, and listings in `en` or `ca` return the Spanish one through fallback. For a detail page, look the slug up in the requested locale and, if nothing matches, in `es`, then read the document by id in the requested locale.
 
 ## Cache revalidation
 

@@ -52,7 +52,7 @@ function MenuAnchor({
 }
 
 /**
- * The menu below `lg`: the site's main destinations large, a group of
+ * The menu below `xl`: the site's main destinations large, a group of
  * further links small in two columns, and the main action pinned at the
  * bottom with the languages. Everything fits a 667px screen without
  * scrolling.
@@ -85,7 +85,7 @@ export function MobileNav({
         <Button
           variant="ghost"
           size="icon"
-          className="-mr-2 lg:hidden"
+          className="-mr-2 xl:hidden"
           aria-label={t("Layout.openMenu")}
         >
           <MenuIcon className="size-6" />

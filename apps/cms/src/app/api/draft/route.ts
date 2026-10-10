@@ -3,6 +3,7 @@ import config from "@payload-config";
 import { getPayload } from "payload";
 
 import { env } from "@iaeste/env/cms";
+import { locales as siteLocales } from "@iaeste/validators/locale";
 
 import type { Config } from "../../../payload-types";
 
@@ -28,7 +29,7 @@ const globals = new Set<string>([
   "contact",
   "legal",
 ]);
-const locales = new Set<string>(["es", "en"]);
+const locales = new Set<string>(siteLocales);
 
 function authorised(header: string | null): boolean {
   const given = Buffer.from(header ?? "");

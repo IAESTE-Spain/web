@@ -25,6 +25,10 @@ const copy = {
     country: "Spain",
     tagline: "Paid technical internships abroad",
   },
+  ca: {
+    country: "Espanya",
+    tagline: "Pràctiques tècniques remunerades a l'estranger",
+  },
 } satisfies Record<Locale, Record<string, string>>;
 
 export interface EmailLayoutProps {

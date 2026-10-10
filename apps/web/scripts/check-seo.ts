@@ -2,7 +2,7 @@
  * Checks the SEO surface of a running site against its own sitemap:
  *
  * - `robots.txt` points at the sitemap; the sitemap lists every page with
- *   `es`, `en` and `x-default` alternates.
+ *   an alternate per locale plus `x-default`.
  * - Every page answers 200 with a title, a description, a canonical equal to
  *   its URL, hreflang links that match the sitemap, resolve and point back,
  *   Open Graph and Twitter tags, a markdown alternate and valid JSON-LD.
@@ -17,6 +17,8 @@
  * `--committee` checks a local committee's site (`lleida.iaeste.es`): it has
  * no FAQ page, and the old iaeste.es redirects belong to the national site.
  */
+import { defaultLocale, locales } from "@iaeste/validators/locale";
+
 import type { Head, SitemapEntry } from "./seo/parse";
 import { legacyRedirects } from "../src/lib/seo/legacy-redirects";
 import { jsonLdTypes, validateJsonLd } from "../src/lib/seo/validate-json-ld";
@@ -29,8 +31,6 @@ import {
 } from "./seo/parse";
 
 const OG_MAX_BYTES = 300 * 1024;
-const LOCALES = ["es", "en"];
-const DEFAULT_LOCALE = "es";
 const CONCURRENCY = 4;
 
 const args = process.argv.slice(2);
@@ -120,11 +120,11 @@ async function loadSitemap(): Promise<SitemapEntry[]> {
     if (seen.has(entry.loc)) fail(where, "listed twice");
     seen.add(entry.loc);
     if (!/^https?:\/\//.test(entry.loc)) fail(where, "loc is not absolute");
-    for (const locale of [...LOCALES, "x-default"]) {
+    for (const locale of [...locales, "x-default"]) {
       if (!entry.alternates[locale]) fail(where, `no ${locale} alternate`);
     }
-    if (entry.alternates["x-default"] !== entry.alternates[DEFAULT_LOCALE]) {
-      fail(where, `x-default is not the ${DEFAULT_LOCALE} page`);
+    if (entry.alternates["x-default"] !== entry.alternates[defaultLocale]) {
+      fail(where, `x-default is not the ${defaultLocale} page`);
     }
     if (!Object.values(entry.alternates).includes(entry.loc)) {
       fail(where, "its alternates do not include itself");
@@ -227,7 +227,7 @@ async function checkPage(entry: SitemapEntry): Promise<PageResult> {
   const result = checkHead(url, head);
 
   const links = hreflangs(head);
-  for (const locale of [...LOCALES, "x-default"]) {
+  for (const locale of [...locales, "x-default"]) {
     if (links[locale] !== entry.alternates[locale]) {
       fail(
         where,

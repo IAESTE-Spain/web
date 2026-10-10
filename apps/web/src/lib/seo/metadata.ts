@@ -13,7 +13,11 @@ import { currentSiteKey } from "@/lib/sites/current";
 
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 
-const OG_LOCALE: Record<Locale, string> = { es: "es_ES", en: "en_GB" };
+const OG_LOCALE: Record<Locale, string> = {
+  es: "es_ES",
+  en: "en_GB",
+  ca: "ca_ES",
+};
 
 /** A short, stable hash so a changed page gets a new image URL. */
 function hash(input: string): string {

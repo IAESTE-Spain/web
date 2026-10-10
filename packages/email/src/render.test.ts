@@ -13,7 +13,7 @@ const siteUrl = "https://iaeste.example";
 const confirmUrl = "https://api.iaeste.example/v1/leads/confirm?token=abc";
 
 describe("renderLeadConfirmation", () => {
-  it("renders the opt-in in Spanish and English", async () => {
+  it("renders the opt-in in every language", async () => {
     const es = await renderLeadConfirmation({
       locale: "es",
       name: "Ana",
@@ -28,6 +28,13 @@ describe("renderLeadConfirmation", () => {
       expiresInDays: 7,
       siteUrl,
     });
+    const ca = await renderLeadConfirmation({
+      locale: "ca",
+      name: "Ana",
+      confirmUrl,
+      expiresInDays: 7,
+      siteUrl,
+    });
 
     assert.match(es.subject, /^Confirma tu correo/);
     assert.match(es.html, /lang="es"/);
@@ -35,6 +42,9 @@ describe("renderLeadConfirmation", () => {
     assert.ok(es.text.includes(confirmUrl));
     assert.match(en.subject, /^Confirm your email/);
     assert.match(en.text, /expires in 7 days/);
+    assert.match(ca.subject, /^Confirma el teu correu/);
+    assert.match(ca.html, /lang="ca"/);
+    assert.match(ca.text, /caduca d'aquí a 7 dies/);
   });
 
   it("keeps headings in sentence case in the plain-text part", async () => {

@@ -33,10 +33,10 @@ When the address already exists:
 
 The API redirects to these pages with a `result` query parameter. The locale is the lead's, or `es` when the token matched nobody.
 
-| Page             | `es`            | `en`               | `result` values                       |
-| ---------------- | --------------- | ------------------ | ------------------------------------- |
-| After confirming | `/es/confirmado` | `/en/confirmed`    | `confirmed`, `expired`, `invalid`     |
-| After leaving    | `/es/baja`       | `/en/unsubscribed` | `unsubscribed`, `invalid`             |
+| Page             | `es`             | `en`               | `ca`           | `result` values                   |
+| ---------------- | ---------------- | ------------------ | -------------- | --------------------------------- |
+| After confirming | `/es/confirmado` | `/en/confirmed`    | `/ca/confirmat` | `confirmed`, `expired`, `invalid` |
+| After leaving    | `/es/baja`       | `/en/unsubscribed` | `/ca/baixa`    | `unsubscribed`, `invalid`         |
 
 Opt-in links expire after 7 days. An expired link means filling in the form again.
 
@@ -55,7 +55,7 @@ Leads, the CSV export and broadcast audiences share `leadFiltersSchema`. Every f
 | `status`                   | `pending`, `confirmed`, `unsubscribed`. Not allowed on broadcasts.        |
 | `interest`                 | `go_abroad`, `join_committee`, `company`                                  |
 | `studyYear`                | `1` to `6`, `master`, `phd`, `graduated`                                  |
-| `locale`                   | `es`, `en`                                                                |
+| `locale`                   | `es`, `en`, `ca`                                                          |
 | `city`                     | City name, ignoring case and accents. Checks the free-text city too.      |
 | `university`, `degree`     | Substring, ignoring case                                                  |
 | `q`                        | Substring of name or email                                                |

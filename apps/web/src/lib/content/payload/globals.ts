@@ -27,6 +27,7 @@ import type {
   WireSection,
   WireSiteSettings,
 } from "./wire";
+import { LABELS } from "./labels";
 import { lexicalToBlocks, textToBlocks } from "./lexical";
 import { mapLink } from "./links";
 import { mapMedia } from "./media";
@@ -42,24 +43,6 @@ export const PAGE_GLOBALS: Record<GlobalPageKey, string> = {
   "get-involved": "join",
   contact: "contact",
   privacy: "legal",
-};
-
-const LABELS: Record<
-  Locale,
-  { name: string; history: string; privacy: string; updated: string }
-> = {
-  es: {
-    name: "IAESTE España",
-    history: "Historia",
-    privacy: "Privacidad",
-    updated: "Actualizado el",
-  },
-  en: {
-    name: "IAESTE Spain",
-    history: "History",
-    privacy: "Privacy",
-    updated: "Updated on",
-  },
 };
 
 function hero(wire: Maybe<WireHero>, ctx: MapContext) {

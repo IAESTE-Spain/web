@@ -9,27 +9,40 @@ import { defaultLocale, locales } from "@iaeste/validators/locale";
  */
 export const pathnames = {
   "/": "/",
-  "/about": { es: "/sobre-nosotros", en: "/about" },
-  "/students": { es: "/estudiantes", en: "/students" },
-  "/companies": { es: "/empresas", en: "/companies" },
-  "/universities": { es: "/universidades", en: "/universities" },
-  "/experiences": { es: "/experiencias", en: "/experiences" },
+  "/about": { es: "/sobre-nosotros", en: "/about", ca: "/sobre-nosaltres" },
+  "/students": { es: "/estudiantes", en: "/students", ca: "/estudiants" },
+  "/companies": { es: "/empresas", en: "/companies", ca: "/empreses" },
+  "/universities": {
+    es: "/universidades",
+    en: "/universities",
+    ca: "/universitats",
+  },
+  "/experiences": {
+    es: "/experiencias",
+    en: "/experiences",
+    ca: "/experiencies",
+  },
   "/experiences/[slug]": {
     es: "/experiencias/[slug]",
     en: "/experiences/[slug]",
+    ca: "/experiencies/[slug]",
   },
   "/blog": "/blog",
   "/blog/[slug]": "/blog/[slug]",
-  "/events": { es: "/eventos", en: "/events" },
-  "/events/[slug]": { es: "/eventos/[slug]", en: "/events/[slug]" },
-  "/committees": { es: "/comites", en: "/committees" },
-  "/get-involved": { es: "/unete", en: "/get-involved" },
-  "/contact": { es: "/contacto", en: "/contact" },
+  "/events": { es: "/eventos", en: "/events", ca: "/esdeveniments" },
+  "/events/[slug]": {
+    es: "/eventos/[slug]",
+    en: "/events/[slug]",
+    ca: "/esdeveniments/[slug]",
+  },
+  "/committees": { es: "/comites", en: "/committees", ca: "/comites" },
+  "/get-involved": { es: "/unete", en: "/get-involved", ca: "/uneix-te" },
+  "/contact": { es: "/contacto", en: "/contact", ca: "/contacte" },
   "/faq": "/faq",
-  "/privacy": { es: "/privacidad", en: "/privacy" },
+  "/privacy": { es: "/privacidad", en: "/privacy", ca: "/privacitat" },
   // Outcome pages for the links in lead emails; the API redirects here.
-  "/confirmed": { es: "/confirmado", en: "/confirmed" },
-  "/unsubscribed": { es: "/baja", en: "/unsubscribed" },
+  "/confirmed": { es: "/confirmado", en: "/confirmed", ca: "/confirmat" },
+  "/unsubscribed": { es: "/baja", en: "/unsubscribed", ca: "/baixa" },
 } as const;
 
 export const routing = defineRouting({

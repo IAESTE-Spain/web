@@ -6,17 +6,17 @@ The site is a public Next.js front end, a Payload CMS that the marketing team us
 
 ## Layout
 
-| Path                  | What it is                                                                       |
-| --------------------- | -------------------------------------------------------------------------------- |
-| `apps/web`            | Public site. Next.js 16 App Router, next-intl (`es` default, `en`), Tailwind v4. |
-| `apps/cms`            | Payload 3 on Next.js 16. Content, media and the admin for leads.                 |
-| `apps/api`            | Hono on Node. Leads, double opt-in, unsubscribe and email broadcasts.            |
-| `packages/api-client` | Typed Hono RPC client for `apps/api`.                                            |
-| `packages/db`         | Drizzle schema and migrations for the API database.                              |
-| `packages/env`        | Validated environment variables for every app.                                   |
-| `packages/ui`         | shadcn/ui components and the design tokens.                                      |
-| `packages/validators` | Zod schemas shared by the site and the API.                                      |
-| `tooling/*`           | Shared ESLint, Prettier and TypeScript configuration.                            |
+| Path                  | What it is                                                                             |
+| --------------------- | -------------------------------------------------------------------------------------- |
+| `apps/web`            | Public site. Next.js 16 App Router, next-intl (`es` default, `en`, `ca`), Tailwind v4. |
+| `apps/cms`            | Payload 3 on Next.js 16. Content, media and the admin for leads.                       |
+| `apps/api`            | Hono on Node. Leads, double opt-in, unsubscribe and email broadcasts.                  |
+| `packages/api-client` | Typed Hono RPC client for `apps/api`.                                                  |
+| `packages/db`         | Drizzle schema and migrations for the API database.                                    |
+| `packages/env`        | Validated environment variables for every app.                                         |
+| `packages/ui`         | shadcn/ui components and the design tokens.                                            |
+| `packages/validators` | Zod schemas shared by the site and the API.                                            |
+| `tooling/*`           | Shared ESLint, Prettier and TypeScript configuration.                                  |
 
 The API and the CMS each own a Postgres database (`iaeste_app` and `iaeste_cms`). Neither reads the other's.
 

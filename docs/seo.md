@@ -1,9 +1,9 @@
 # SEO checks
 
-`apps/web` publishes, for every page in both languages:
+`apps/web` publishes, for every page in every language:
 
 - a `<title>` (`<page> · IAESTE Spain`; the home page reads `IAESTE Spain · <headline>`), a meta description and a canonical URL;
-- `hreflang` links for `es`, `en` and `x-default` (the Spanish page), matching the sitemap;
+- `hreflang` links for `es`, `en`, `ca` and `x-default` (the Spanish page), matching the sitemap;
 - Open Graph and Twitter tags pointing at a social card from `/og/<page path>`: a 1200×630 JPEG, well under 300 KB;
 - a markdown version at `<page>.md`, also served for `Accept: text/markdown`, linked from the page with `<link rel="alternate" type="text/markdown">` and listed in `/llms.txt`;
 - JSON-LD: `NGO` on every page, `Article` on posts and experiences, `Event` on events, `FAQPage` where questions are listed.

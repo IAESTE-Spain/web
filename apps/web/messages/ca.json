@@ -1,0 +1,272 @@
+{
+  "Metadata": {
+    "title": "IAESTE Espanya",
+    "description": "Pràctiques tècniques remunerades a l'estranger per a estudiants universitaris, gestionades per una xarxa de comitès locals d'arreu d'Espanya."
+  },
+  "Layout": {
+    "country": "Espanya",
+    "skipToContent": "Vés al contingut",
+    "homeLabel": "IAESTE Espanya, inici",
+    "mainNav": "Navegació principal",
+    "openMenu": "Obre el menú",
+    "closeMenu": "Tanca el menú",
+    "menu": "Menú",
+    "moreLinks": "Més",
+    "headerCta": "Vull marxar",
+    "languageLabel": "Idioma",
+    "switchTo": "Veure en {language}",
+    "siteHomeLabel": "{name}, inici",
+    "committeeCta": "Apunta't",
+    "nationalSite": "IAESTE Espanya"
+  },
+  "Nav": {
+    "students": "Estudiants",
+    "companies": "Empreses",
+    "universities": "Universitats",
+    "experiences": "Experiències",
+    "committees": "Comitès",
+    "getInvolved": "Uneix-t'hi",
+    "about": "Qui som",
+    "blog": "Blog",
+    "events": "Esdeveniments",
+    "faq": "Preguntes freqüents",
+    "contact": "Contacte",
+    "privacy": "Privadesa"
+  },
+  "Footer": {
+    "tagline": "Pràctiques tècniques remunerades a l'estranger, gestionades per estudiants voluntaris a universitats d'arreu d'Espanya.",
+    "programme": "El programa",
+    "network": "La xarxa",
+    "organisation": "IAESTE Espanya",
+    "follow": "Segueix-nos",
+    "partOf": "Membre d'IAESTE, la xarxa internacional de pràctiques tècniques des del 1948.",
+    "rights": "© {year} IAESTE Espanya",
+    "committeePartOf": "{name} és un comitè local d'<link>IAESTE Espanya</link>."
+  },
+  "Common": {
+    "readMore": "Llegeix-ne més",
+    "allExperiences": "Totes les experiències",
+    "allPosts": "Tot el blog",
+    "allEvents": "Tots els esdeveniments",
+    "upcoming": "Pròxims",
+    "past": "Anteriors",
+    "nextEvent": "Pròxim esdeveniment",
+    "noEvents": "Ara mateix no hi ha cap esdeveniment programat. Segueix-nos a les xarxes per assabentar-te dels pròxims.",
+    "noPosts": "Encara no hi ha cap article publicat.",
+    "noExperiences": "Encara no hi ha cap experiència publicada.",
+    "figures": "IAESTE en xifres",
+    "worldwide": "IAESTE al món",
+    "spain": "IAESTE Espanya",
+    "photoPlaceholder": "Foto pendent",
+    "register": "Inscriu-t'hi",
+    "online": "En línia",
+    "date": "Data",
+    "time": "Hora",
+    "place": "Lloc",
+    "committee": "Comitè",
+    "university": "Universitat",
+    "degree": "Estudis",
+    "role": "Paper a IAESTE",
+    "published": "Publicat el {date}",
+    "backTo": "Torna a {section}",
+    "moreExperiences": "Més experiències",
+    "faqFor": "Preguntes d'{audience}",
+    "email": "Correu",
+    "website": "Web",
+    "address": "Adreça",
+    "sampleContent": "Contingut d'exemple",
+    "hostOrganisation": "Organització d'acollida",
+    "team": "Equip",
+    "organisedBy": "Organitza {name}"
+  },
+  "Home": {
+    "factsLabel": "IAESTE en xifres",
+    "steps": {
+      "find": {
+        "title": "El teu comitè aconsegueix unes pràctiques",
+        "body": "Entre octubre i desembre, estudiants de la teva universitat convencen una empresa de la teva ciutat perquè aculli algú d'un altre país."
+      },
+      "exchange": {
+        "title": "La plaça s'intercanvia",
+        "body": "Al gener, a la conferència anual d'IAESTE, aquesta plaça s'intercanvia una per una amb els altres països. Al febrer, les places es reparteixen a la subhasta nacional."
+      },
+      "go": {
+        "title": "Marxes tu",
+        "body": "El teu comitè decideix qui ocupa cada plaça segons la feina feta. Presentes la candidatura al març i, si l'empresa t'accepta, IAESTE et rep quan arribes."
+      }
+    },
+    "committeeCount": "{count, plural, one {# comitè local} other {# comitès locals}}",
+    "networkMapLabel": "Mapa d'Espanya amb els comitès locals d'IAESTE",
+    "experiencesRail": "Experiències, desplaça't en horitzontal",
+    "networkCta": "Uneix-te a un comitè o funda'n un",
+    "legendCanaries": "Illes Canàries",
+    "mapCredit": "Geometria: Natural Earth (domini públic) i límits autonòmics © Instituto Geográfico Nacional (CC BY 4.0)."
+  },
+  "Committees": {
+    "noCommittee": "No hi trobes la teva universitat?",
+    "noCommitteeBody": "Pots fundar un comitè al teu campus. T'ajudem a començar.",
+    "contact": "Contacta-hi"
+  },
+  "Contact": {
+    "committeeFirst": "Ets estudiant?",
+    "committeeFirstBody": "El teu comitè local és qui reparteix les places i et resol els dubtes.",
+    "findCommittee": "Troba el teu comitè",
+    "office": "Oficina nacional",
+    "companies": "Empreses i patrocini",
+    "write": "Escriu-nos",
+    "channels": "A qui escriure"
+  },
+  "Committee": {
+    "upcomingEvents": "Propers esdeveniments",
+    "latestPosts": "Últimes notícies",
+    "figures": "{name} en xifres",
+    "contactTitle": "On trobar-nos",
+    "universities": "{count, plural, one {Universitat} other {Universitats}}",
+    "socials": "Xarxes",
+    "joinCta": "Veure com unir-te",
+    "formTitle": "Apunta't",
+    "formLead": "Deixa'ns les teves dades i algú de {name} t'escriurà.",
+    "networkExperiences": "Experiències de tota la xarxa"
+  },
+  "Faq": {
+    "students": "Estudiants",
+    "companies": "Empreses",
+    "universities": "Universitats",
+    "jumpTo": "Vés a",
+    "general": "General"
+  },
+  "NotFound": {
+    "title": "Aquesta pàgina no existeix",
+    "body": "Potser l'enllaç és incorrecte o la pàgina s'ha mogut.",
+    "home": "Vés a l'inici"
+  },
+  "Outcome": {
+    "confirmed": {
+      "title": "Subscripció confirmada",
+      "body": "Gràcies. T'escriurem amb novetats d'IAESTE i del teu comitè local. Pots donar-te de baixa des de qualsevol correu."
+    },
+    "expired": {
+      "title": "L'enllaç ha caducat",
+      "body": "Aquest enllaç de confirmació ja no és vàlid. Torna a deixar les teves dades i te n'enviarem un de nou."
+    },
+    "invalid": {
+      "title": "L'enllaç no és vàlid",
+      "body": "No hem pogut reconèixer aquest enllaç. Comprova que l'has copiat sencer o torna a deixar les teves dades."
+    },
+    "unsubscribed": {
+      "title": "T'has donat de baixa",
+      "body": "No t'enviarem més correus. Si canvies d'opinió, pots tornar a deixar les teves dades quan vulguis."
+    },
+    "unsubscribeInvalid": {
+      "title": "No t'hem pogut donar de baixa",
+      "body": "Aquest enllaç no és vàlid. Si continues rebent correus, escriu-nos i ho resoldrem."
+    },
+    "home": "Vés a l'inici",
+    "retry": "Torna a començar",
+    "contact": "Escriu-nos",
+    "metaTitle": "Estat de la teva subscripció"
+  },
+  "Preview": {
+    "label": "Previsualització de l'esborrany",
+    "body": "Veus els canvis sense publicar. La resta de visitants veuen la versió publicada.",
+    "exit": "Surt de la previsualització"
+  },
+  "Error": {
+    "title": "No hem pogut carregar aquesta pàgina",
+    "body": "Ara mateix el contingut no està disponible. Torna-ho a provar d'aquí a uns minuts.",
+    "retry": "Torna-ho a provar",
+    "home": "Vés a l'inici"
+  },
+  "Finder": {
+    "title": "Cerca el teu comitè",
+    "search": "Ciutat o universitat",
+    "searchPlaceholder": "Per exemple, Zaragoza o Politècnica",
+    "region": "Comunitat autònoma",
+    "allRegions": "Totes",
+    "submit": "Cerca",
+    "clear": "Esborra els filtres",
+    "results": "{count, plural, =0 {Cap comitè} one {# comitè} other {# comitès}}",
+    "resultsFor": "{count, plural, =0 {Cap comitè} one {# comitè} other {# comitès}} per a «{query}»",
+    "viewList": "Llista",
+    "viewMap": "Mapa",
+    "showOnMap": "Mostra al mapa",
+    "mapLabel": "Mapa interactiu dels comitès locals d'IAESTE a Espanya",
+    "mapLoading": "S'està carregant el mapa…",
+    "mapError": "No s'ha pogut carregar el mapa interactiu. La llista té tota la informació.",
+    "committeeOn": "{city}, comitè local",
+    "close": "Tanca",
+    "universities": "Universitats",
+    "instagram": "Instagram",
+    "canaries": "Canàries",
+    "peninsula": "Península i Balears",
+    "zoomIn": "Amplia",
+    "zoomOut": "Redueix",
+    "emptyTitle": "No hi ha cap comitè a la teva ciutat?",
+    "emptyBody": "Deixa'ns les teves dades igualment. Així sabem on hi ha interès, t'avisem del que s'organitzi a prop i, si vols, t'ajudem a fundar un comitè al teu campus.",
+    "emptyBodyQuery": "Encara no hi ha cap comitè a «{query}». Deixa'ns les teves dades: així sabem que allà hi ha interès i t'ajudem a començar.",
+    "emptyCta": "Deixa'ns les teves dades",
+    "missingTitle": "No hi trobes la teva ciutat?",
+    "missingBody": "Explica'ns on estudies i et direm com pots participar-hi des d'allà.",
+    "formTitle": "T'ajudem des de la teva ciutat",
+    "formLead": "Digues-nos on estudies. Si hi ha comitè, et posem en contacte; si no, comptem amb tu per obrir-ne un."
+  },
+  "LeadForm": {
+    "name": "Nom i cognoms",
+    "email": "Correu electrònic",
+    "emailHint": "T'enviarem un enllaç per confirmar-lo.",
+    "city": "Ciutat on estudies",
+    "cityPlaceholder": "Tria la teva ciutat",
+    "cityOtherOption": "Una altra ciutat",
+    "cityOther": "Quina ciutat?",
+    "university": "Universitat",
+    "universityHint": "Comença a escriure i tria-la de la llista, o escriu-la sencera.",
+    "degree": "Què estudies",
+    "degreePlaceholder": "Per exemple, Enginyeria Química",
+    "studyYear": "Curs",
+    "studyYearPlaceholder": "Tria el teu curs",
+    "years": {
+      "1": "Primer",
+      "2": "Segon",
+      "3": "Tercer",
+      "4": "Quart",
+      "5": "Cinquè",
+      "6": "Sisè",
+      "master": "Màster",
+      "phd": "Doctorat",
+      "graduated": "Titulat recentment"
+    },
+    "interest": "T'interessa",
+    "interests": {
+      "go_abroad": "Marxar de pràctiques a l'estranger",
+      "join_committee": "Unir-me a un comitè o fundar-ne un",
+      "company": "Acollir un estudiant a la meva empresa"
+    },
+    "consent": "Vull rebre correus d'IAESTE Espanya sobre pràctiques, terminis i activitats del meu comitè. He llegit la <link>política de privadesa</link>.",
+    "consentHint": "Pots donar-te de baixa des de qualsevol correu.",
+    "honeypot": "Deixa aquest camp buit",
+    "optional": "opcional",
+    "submit": "Vull informació",
+    "submitting": "S'està enviant…",
+    "summary": "{count, plural, one {Revisa el camp marcat.} other {Revisa els # camps marcats.}}",
+    "successTitle": "Revisa el teu correu",
+    "successBody": "T'hem enviat un enllaç a <strong>{email}</strong>. Obre'l per confirmar la teva adreça; fins aleshores no t'escriurem.",
+    "successHint": "Si no el veus d'aquí a uns minuts, mira a la carpeta de correu brossa o de promocions. L'enllaç caduca al cap de 7 dies.",
+    "successAgain": "Envia una altra resposta",
+    "errors": {
+      "nameRequired": "Escriu el teu nom.",
+      "emailInvalid": "Escriu un correu vàlid, com ara nom@exemple.com.",
+      "cityRequired": "Tria la teva ciutat o «Una altra ciutat».",
+      "cityOtherRequired": "Digues-nos en quina ciutat estudies.",
+      "universityRequired": "Escriu la teva universitat.",
+      "degreeRequired": "Escriu què estudies.",
+      "studyYearInvalid": "Tria el teu curs.",
+      "interestInvalid": "Tria què t'interessa.",
+      "consentRequired": "Per escriure't, necessitem que ho acceptis.",
+      "tooLong": "És massa llarg. Escurça'l una mica.",
+      "rateLimited": "Hem rebut molts enviaments des de la teva connexió. Torna-ho a provar d'aquí a {minutes} minuts.",
+      "emailFailed": "No hem pogut enviar el correu a aquesta adreça. Revisa-la o prova'n una altra.",
+      "unavailable": "No hem pogut enviar les teves dades. Torna-ho a provar d'aquí a uns minuts o escriu-nos a office@iaeste.es.",
+      "invalid": "Alguna cosa no quadra al formulari. Revisa les dades i torna a enviar-lo."
+    }
+  }
+}

@@ -37,11 +37,11 @@ function signatureName(name: string): string {
  * It sticks to the top; where scroll-driven animations are supported it
  * starts transparent and gains a backdrop once the page scrolls. The main
  * action is always in it, at every width; the languages move into the menu
- * below `lg`.
+ * below `xl`.
  *
  * On a committee's site it carries the committee's name, links to the
- * committee's own pages, and leads back to the national site: from `xl` in
- * the bar, where it fits beside the committee's pages, and in the menu.
+ * committee's own pages, and leads back to the national site, in the bar and
+ * in the menu.
  */
 export async function Header() {
   const [t, requested, site] = await Promise.all([
@@ -97,7 +97,7 @@ export async function Header() {
           <Signature country={country} />
         </Link>
 
-        <nav aria-label={t("Layout.mainNav")} className="hidden lg:block">
+        <nav aria-label={t("Layout.mainNav")} className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {primary.map((item) =>
               "route" in item ? (
@@ -107,7 +107,7 @@ export async function Header() {
               ) : null,
             )}
             {committee ? (
-              <li className="ml-2 hidden border-l border-white/20 pl-2 xl:block">
+              <li className="ml-2 border-l border-white/20 pl-2">
                 <a
                   href={nationalHome}
                   className={cn(
@@ -124,7 +124,7 @@ export async function Header() {
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <LocaleSwitcher className="hidden lg:flex" />
+          <LocaleSwitcher className="hidden xl:flex" />
           <Button asChild size="sm">
             <Link href={cta.href}>{cta.label}</Link>
           </Button>

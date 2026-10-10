@@ -1,27 +1,43 @@
 import type { Fact, HomePage, Locale, SiteSettings } from "../types";
 import type { Localized } from "./helpers";
+import { pick } from "./helpers";
 
 export function settingsFor(locale: Locale): SiteSettings {
   return {
-    name: locale === "es" ? "IAESTE España" : "IAESTE Spain",
-    description:
-      locale === "es"
-        ? "Prácticas técnicas remuneradas en el extranjero para estudiantes universitarios, gestionadas por una red de comités locales en toda España."
-        : "Paid technical internships abroad for university students, run by a network of local committees across Spain.",
+    name: pick(
+      { es: "IAESTE España", en: "IAESTE Spain", ca: "IAESTE Espanya" },
+      locale,
+    ),
+    description: pick(
+      {
+        es: "Prácticas técnicas remuneradas en el extranjero para estudiantes universitarios, gestionadas por una red de comités locales en toda España.",
+        en: "Paid technical internships abroad for university students, run by a network of local committees across Spain.",
+        ca: "Pràctiques tècniques remunerades a l'estranger per a estudiants universitaris, gestionades per una xarxa de comitès locals arreu d'Espanya.",
+      },
+      locale,
+    ),
     emails: { general: "office@iaeste.es", companies: "office@iaeste.es" },
     applicationUrl: "https://iaeste.smartsimple.ie/",
     footer: {
       legalName: "IAESTE España",
-      about:
-        locale === "es"
-          ? "Comité Español para el Intercambio de Estudiantes Técnicos, miembro de IAESTE desde 1951. Prácticas técnicas remuneradas en más de 100 países."
-          : "The Spanish Committee for the Exchange of Technical Students, an IAESTE member since 1951. Paid technical internships in more than 100 countries.",
+      about: pick(
+        {
+          es: "Comité Español para el Intercambio de Estudiantes Técnicos, miembro de IAESTE desde 1951. Prácticas técnicas remuneradas en más de 100 países.",
+          en: "The Spanish Committee for the Exchange of Technical Students, an IAESTE member since 1951. Paid technical internships in more than 100 countries.",
+          ca: "Comitè Espanyol per a l'Intercanvi d'Estudiants Tècnics, membre d'IAESTE des de 1951. Pràctiques tècniques remunerades en més de 100 països.",
+        },
+        locale,
+      ),
     },
     office: {
-      name:
-        locale === "es"
-          ? "Secretaría General de IAESTE España"
-          : "IAESTE Spain General Secretariat",
+      name: pick(
+        {
+          es: "Secretaría General de IAESTE España",
+          en: "IAESTE Spain General Secretariat",
+          ca: "Secretaria General d'IAESTE Espanya",
+        },
+        locale,
+      ),
       lines: [
         "Universitat Politècnica de València, Edificio 8K",
         "Camino de Vera s/n",
@@ -87,6 +103,24 @@ const facts: Localized<Fact[]> = {
     },
     { value: "8", label: "local committees in Spain", scope: "spain" },
     { value: "60", label: "students leave Spain every year", scope: "spain" },
+  ],
+  ca: [
+    {
+      value: "100+",
+      label: "països amb pràctiques d'IAESTE",
+      scope: "worldwide",
+    },
+    {
+      value: "374 000+",
+      label: "estudiants en pràctiques des de 1948",
+      scope: "worldwide",
+    },
+    { value: "8", label: "comitès locals a Espanya", scope: "spain" },
+    {
+      value: "60",
+      label: "estudiants surten d'Espanya cada any",
+      scope: "spain",
+    },
   ],
 };
 
@@ -241,6 +275,82 @@ const home: Localized<Omit<HomePage, "facts">> = {
       },
       primary: { label: "Get information", href: "/students#info" },
       secondary: { label: "Write to us", href: "/contact" },
+    },
+  },
+  ca: {
+    updatedAt: "2026-09-25",
+    hero: {
+      title: "Pràctiques a l'estranger, amb tota una xarxa al darrere",
+      lead: "IAESTE Espanya és una xarxa d'estudiants voluntaris a universitats de tot el país. Aconseguim pràctiques tècniques remunerades en més de 100 països per a estudiants d'enginyeria, ciències i arquitectura.",
+      image: {
+        url: "/images/placeholder-hero-1.jpg",
+        alt: "Fons decoratiu blau marí amb l'emblema d'IAESTE",
+        width: 2400,
+        height: 1500,
+      },
+      primary: { label: "Vull anar-me'n de pràctiques", href: "/students" },
+      secondary: { label: "Troba el teu comitè", href: "/committees" },
+    },
+    audiences: {
+      items: [
+        {
+          key: "students",
+          title: "Estudiants",
+          summary:
+            "Pràctiques pagades de 4 a 52 setmanes en empreses, laboratoris i universitats d'altres països. La plaça te la guanyes treballant al teu comitè.",
+          href: "/students",
+          cta: "Com anar-te'n",
+        },
+        {
+          key: "get-involved",
+          title: "Uneix-t'hi",
+          summary:
+            "Entra al comitè de la teva universitat, o funda'n un on encara no n'hi ha.",
+          href: "/get-involved",
+          cta: "Formar-ne part",
+        },
+        {
+          key: "companies",
+          title: "Empreses",
+          summary:
+            "Acull un estudiant tècnic d'un altre país amb el perfil que necessites, sense cost de gestió.",
+          href: "/companies",
+          cta: "Oferir pràctiques",
+        },
+        {
+          key: "universities",
+          title: "Universitats",
+          summary:
+            "Fes de la teva escola o facultat un centre membre i obre places a l'estranger als teus estudiants.",
+          href: "/universities",
+          cta: "Ser centre membre",
+        },
+      ],
+    },
+    about: {
+      title: "Una plaça aquí és una plaça a fora",
+      lead: "IAESTE no és una borsa de treball. Cada oferta de pràctiques que un comitè aconsegueix a la seva ciutat es canvia, una per una, per una plaça en un altre país. Funciona així des de 1948.",
+    },
+    network: {
+      title: "Vuit comitès arreu d'Espanya",
+      lead: "Cada comitè local és un grup d'estudiants de la teva universitat. Aconsegueixen empreses, reben qui arriba i decideixen qui marxa. Si al teu campus no n'hi ha cap, t'ajudem a fundar-ne un.",
+      cta: { label: "Uneix-t'hi o funda un comitè", href: "/get-involved" },
+    },
+    experiences: {
+      title: "Explicat per qui ho viu",
+      lead: "Persones de la xarxa, en primera persona.",
+    },
+    cta: {
+      title: "Comença pel teu comitè",
+      lead: "Explica'ns la teva ciutat, la teva universitat i què estudies, i et direm com participar.",
+      image: {
+        url: "/images/placeholder-hero-2.jpg",
+        alt: "Fons decoratiu blau marí amb l'emblema d'IAESTE",
+        width: 2400,
+        height: 1500,
+      },
+      primary: { label: "Vull informació", href: "/students#info" },
+      secondary: { label: "Escriu-nos", href: "/contact" },
     },
   },
 };

@@ -23,6 +23,7 @@ const PHOTO_SIZES: Record<string, { width: number; height: number }> = {
 const ALT_PREFIX: Record<Locale, string> = {
   es: "Retrato de",
   en: "Portrait of",
+  ca: "Retrat de",
 };
 
 function committeeRef(slug: string | undefined): CommitteeRef | undefined {

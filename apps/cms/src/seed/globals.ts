@@ -4,14 +4,17 @@ import type { Media } from "../payload-types";
 import type { PageCopy } from "./data/pages-es";
 import type { ImageKey } from "./media";
 import { legalEs } from "./data/legal";
+import { pagesCa } from "./data/pages-ca";
 import { pagesEn } from "./data/pages-en";
 import { pagesEs } from "./data/pages-es";
 import { settingsCopy } from "./data/settings";
-import { withRowIds } from "./localize";
+import { translations, withRowIds } from "./localize";
 import { seedMedia } from "./media";
 
 type PageSlug = keyof PageCopy;
 type Tree = Record<string, unknown>;
+
+const translatedPages = { en: pagesEn, ca: pagesCa };
 
 /**
  * A slot the first version of the seed never filled. While it is empty the
@@ -106,16 +109,18 @@ async function seedPage(
     locale: "es",
     depth: 0,
   });
-  await payload.updateGlobal({
-    slug,
-    req,
-    locale: "en",
-    data: {
-      ...(withRowIds(pagesEn[slug], stored) as Tree),
-      _status: "published",
-    },
-  });
-  payload.logger.info(`Seed: página «${slug}» creada en español e inglés`);
+  for (const locale of translations) {
+    await payload.updateGlobal({
+      slug,
+      req,
+      locale,
+      data: {
+        ...(withRowIds(translatedPages[locale][slug], stored) as Tree),
+        _status: "published",
+      },
+    });
+  }
+  payload.logger.info(`Seed: página «${slug}» creada en todos los idiomas`);
 }
 
 /**
@@ -158,12 +163,14 @@ async function seedSettings(payload: Payload, req: PayloadRequest) {
     locale: "es",
     data: settingsCopy.es,
   });
-  await payload.updateGlobal({
-    slug: "site-settings",
-    req,
-    locale: "en",
-    data: settingsCopy.en,
-  });
+  for (const locale of translations) {
+    await payload.updateGlobal({
+      slug: "site-settings",
+      req,
+      locale,
+      data: settingsCopy[locale],
+    });
+  }
   payload.logger.info("Seed: ajustes del sitio creados");
 }
 
