@@ -21,6 +21,16 @@ export type CommitteeSeed = Omit<
  * Coordinates are the campus the committee works from, geocoded with
  * OpenStreetMap Nominatim and rounded to four decimals.
  */
+const lleidaLogo = {
+  committeeSlug: "lleida",
+  credit: "IAESTE LC Lleida",
+  alt: {
+    es: "Logo de IAESTE LC Lleida",
+    en: "IAESTE LC Lleida logo",
+    ca: "Logo d'IAESTE LC Lleida",
+  },
+};
+
 export const committees: CommitteeSeed[] = [
   {
     name: "IAESTE Aragón",
@@ -124,15 +134,18 @@ export const committees: CommitteeSeed[] = [
       { platform: "x", url: "https://x.com/IAESTELCLleida" },
     ],
     logo: {
-      onDark: {
-        filename: "lleida-logo-on-dark.png",
-        alt: "Logo de IAESTE LC Lleida",
+      onDark: { filename: "lleida-logo-on-dark.png", ...lleidaLogo },
+      onLight: { filename: "lleida-logo-on-light.png", ...lleidaLogo },
+      icon: {
+        filename: "lleida-icon.png",
+        committeeSlug: "lleida",
+        credit: "IAESTE LC Lleida",
+        alt: {
+          es: "Icono de IAESTE LC Lleida",
+          en: "IAESTE LC Lleida icon",
+          ca: "Icona d'IAESTE LC Lleida",
+        },
       },
-      onLight: {
-        filename: "lleida-logo-on-light.png",
-        alt: "Logo de IAESTE LC Lleida",
-      },
-      icon: { filename: "lleida-icon.png", alt: "Icono de IAESTE LC Lleida" },
     },
     active: true,
     foundedYear: 2007,

@@ -29,6 +29,8 @@ interface SendPanelProps {
   ensureSaved: () => Promise<string | null>;
   recount: () => Promise<Result<number>>;
   onAudienceChanged: (count: number) => void;
+  /** The saved draft cannot be sent as it is and has to be saved again. */
+  onDraftUnsupported: () => void;
   busy: boolean;
 }
 
@@ -45,6 +47,7 @@ export function SendPanel({
   ensureSaved,
   recount,
   onAudienceChanged,
+  onDraftUnsupported,
   busy,
 }: SendPanelProps) {
   const { openModal } = useModal();
@@ -107,6 +110,7 @@ export function SendPanel({
     ) {
       onAudienceChanged(error.actual);
     }
+    if (error.code === "unsupported_draft") onDraftUnsupported();
     setProblem(error.message);
     if (
       error.code === "already_sent" ||

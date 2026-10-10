@@ -13,6 +13,7 @@ export type ErrorCode =
   | "not_found"
   | "invalid_request"
   | "not_draft"
+  | "unsupported_draft"
   | "recipient_count_changed"
   | "already_sent"
   | "send_in_progress"

@@ -224,6 +224,9 @@ export function BroadcastEditor({
             onAudienceChanged={(count) => {
               setAudience({ status: "ready", count });
             }}
+            onDraftUnsupported={() => {
+              setDirty(true);
+            }}
             busy={saving}
           />
         </div>

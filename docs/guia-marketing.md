@@ -135,7 +135,7 @@ Además de esa casilla, cada experiencia tiene: nombre, estudios, universidad de
 
 ### Comités locales
 
-Cada comité tiene nombre, ciudad, comunidad autónoma, año de fundación (opcional), sus universidades, un correo y web de contacto, redes sociales, una presentación breve (opcional) y las coordenadas de su campus principal para el mapa. Las universidades salen en el formulario de interés, y los contactos de esas universidades llegan al correo del comité (sección 10). Para sacar las coordenadas en Google Maps: clic derecho sobre el punto en el mapa y pulsa las coordenadas que aparecen arriba para copiarlas; la primera cifra es la latitud.
+Cada comité tiene nombre, ciudad, comunidad autónoma, año de fundación (opcional), sus universidades, un correo y web de contacto, redes sociales, una presentación breve (opcional) y las coordenadas de su campus principal para el mapa. Las universidades salen en el formulario de interés, y los contactos de esas universidades llegan al correo del comité (sección 10). Por eso cada universidad solo puede estar en un comité: si añades una que ya está en otro, por nombre o por siglas, el panel no te deja guardar y te dice en cuál está. Para sacar las coordenadas en Google Maps: clic derecho sobre el punto en el mapa y pulsa las coordenadas que aparecen arriba para copiarlas; la primera cifra es la latitud.
 
 La casilla **«Activo»** decide si el comité aparece en el mapa y en el formulario de interés. Desmárcala para ocultarlo temporalmente sin borrarlo, por ejemplo si un comité deja de estar operativo una temporada.
 
@@ -212,7 +212,7 @@ Solo los contactos **confirmados** reciben envíos: han hecho clic en el enlace 
 3. **Guardar como borrador.** El envío se guarda para retomarlo más tarde; nada se manda todavía.
 4. **Vista previa.** Un panel al lado muestra cómo quedará el correo, con datos de ejemplo en los huecos de `{{...}}`. Puedes cambiar el idioma del pie de página entre español, inglés y catalán para revisarlos: cada persona recibe el correo en el suyo propio.
 5. **Enviarme una prueba.** Manda una copia a tu propio correo, con «[Prueba]» delante del asunto, para verlo tal cual llega a una bandeja de entrada real antes de mandarlo a nadie más.
-6. **Enviar.** Pide una confirmación explícita que muestra el número exacto de personas que lo recibirán en ese momento. Ese número puede haber cambiado desde que abriste el envío, por ejemplo si alguien se dio de baja mientras tanto. El sistema vuelve a comprobarlo justo antes de mandar y avisa si ha cambiado, en vez de mandarlo al número antiguo.
+6. **Enviar.** Pide una confirmación explícita que muestra el número exacto de personas que lo recibirán en ese momento. Ese número puede haber cambiado desde que abriste el envío, por ejemplo si alguien se dio de baja mientras tanto. El sistema vuelve a comprobarlo justo antes de mandar y avisa si ha cambiado, en vez de mandarlo al número antiguo. Tampoco manda un borrador guardado con un filtro o un `{{...}}` que ya no existe, como la ciudad: te avisa, y basta con revisar los destinatarios y el texto, guardar y volver a enviar.
 
 Una vez enviado, un envío no se puede editar ni deshacer. La página del envío enviado muestra un resumen (cuántos se mandaron, cuántos fallaron, cuántos se omitieron porque la persona se dio de baja justo antes) y el registro fila por fila, con el motivo del error cuando lo hay. Si un envío se detiene a medias por un error, se puede reanudar: solo se manda a quien todavía no lo ha recibido, nunca dos veces a la misma persona.
 

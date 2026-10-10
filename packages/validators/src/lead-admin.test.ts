@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { leadListQuerySchema, nameKey } from "./lead-admin";
+import { leadListQuerySchema, nameKey, universityKeys } from "./lead-admin";
 
 describe("nameKey", () => {
   it("ignores case, accents, spacing and punctuation", () => {
@@ -12,6 +12,22 @@ describe("nameKey", () => {
       nameKey("Universitat de Lleida · UdL"),
       "universitat-de-lleida-udl",
     );
+  });
+});
+
+describe("universityKeys", () => {
+  it("keys a university by its name and short name, skipping empty ones", () => {
+    assert.deepEqual(
+      universityKeys({ name: "Universitat de Lleida", shortName: "UdL" }),
+      ["universitat-de-lleida", "udl"],
+    );
+    assert.deepEqual(
+      universityKeys({ name: "Universidad de Soria", shortName: " " }),
+      ["universidad-de-soria"],
+    );
+    assert.deepEqual(universityKeys({ name: "Universidad de Soria" }), [
+      "universidad-de-soria",
+    ]);
   });
 });
 

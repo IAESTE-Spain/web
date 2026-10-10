@@ -304,7 +304,7 @@ export interface Committee {
     icon?: (number | null) | Media;
   };
   /**
-   * Salen en el formulario de interés. Los contactos de estas universidades llegan al correo del comité.
+   * Salen en el formulario de interés. Los contactos de estas universidades llegan al correo del comité. Cada universidad solo puede estar en un comité.
    */
   universities?:
     | {

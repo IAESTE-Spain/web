@@ -147,6 +147,15 @@ export function createAdminBroadcastRoutes({
         switch (result.error) {
           case "not_found":
             return c.json(notFound, 404);
+          case "unsupported_draft":
+            return c.json(
+              {
+                error: result.error,
+                filters: result.filters,
+                placeholders: result.placeholders,
+              },
+              409,
+            );
           case "recipient_count_changed":
             return c.json(
               {
