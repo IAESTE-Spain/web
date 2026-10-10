@@ -67,7 +67,7 @@ export const leadRecordSchema = z.object({
   utmMedium: z.string().nullable(),
   utmCampaign: z.string().nullable(),
   status: z.enum(leadStatuses),
-  /** Null when the person opted out of the newsletter. */
+  /** Null when the person opted out of the newsletter without consenting before. */
   consentAt: z.iso.datetime().nullable(),
   consentIp: z.string().nullable(),
   confirmedAt: z.iso.datetime().nullable(),

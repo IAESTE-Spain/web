@@ -29,7 +29,7 @@ When the address already exists:
 - `confirmed`: details are updated, no opt-in, and the team gets a "Contacto actualizado" email.
 - `unsubscribed`: the lead goes back to `pending` and gets a new opt-in. Submitting the form is fresh consent.
 
-`newsletterOptOut: true` is the form's "No quiero recibir la newsletter" box. The lead is stored, or turned, `unsubscribed` with a null `consentAt`, whatever its status was, and gets no opt-in email. The team is told about it as usual.
+`newsletterOptOut: true` is the form's "No quiero recibir la newsletter" box. The lead is stored, or turned, `unsubscribed`, whatever its status was, and gets no opt-in email. A new lead gets a null `consentAt`; a known one keeps the `consentAt` and `consentIp` of the consent it gave before. The team is told about it as usual.
 
 ### Committees
 
@@ -79,7 +79,7 @@ Lists take `page` (from 1) and `pageSize` (1 to 200, default 50) and answer `{ i
 | `GET /v1/admin/leads/:id`                  |                                                  | `200 LeadRecord`, `404`                             |
 | `DELETE /v1/admin/leads/:id`               |                                                  | `204`, `404`. Erases the lead and its send log.     |
 
-`LeadRecord` has `id, email, name, university, committee, degree, studyYear, interest, locale, utmSource, utmMedium, utmCampaign, status, consentAt, consentIp, confirmedAt, unsubscribedAt, createdAt, updatedAt`. `committee` is a slug or null; `consentAt` is null for a newsletter opt-out. Tokens never leave the API.
+`LeadRecord` has `id, email, name, university, committee, degree, studyYear, interest, locale, utmSource, utmMedium, utmCampaign, status, consentAt, consentIp, confirmedAt, unsubscribedAt, createdAt, updatedAt`. `committee` is a slug or null; `consentAt` is null for a lead that opted out of the newsletter without having consented before. Tokens never leave the API.
 
 The API does no per-committee authorisation. The CMS shows a committee editor only their committee's leads by sending `committee=<slug>` with every list and export, and by checking `committee` on a single lead.
 

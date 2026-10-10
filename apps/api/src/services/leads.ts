@@ -125,7 +125,7 @@ export function createLeadService({
      * updates the existing lead: a pending or unsubscribed lead is (re)sent
      * the opt-in, a confirmed lead just has its details refreshed. A
      * newsletter opt-out stores or turns any lead unsubscribed instead, with
-     * no opt-in. The team hears about every lead except a repeat from one
+     * no opt-in and no new consent. The team hears about every lead except a repeat from one
      * still pending, which it has already been told about.
      */
     async submit(
@@ -148,9 +148,10 @@ export function createLeadService({
         utmSource: form.utmSource ?? null,
         utmMedium: form.utmMedium ?? null,
         utmCampaign: form.utmCampaign ?? null,
-        consentAt: form.newsletterOptOut ? null : at,
-        consentIp: form.newsletterOptOut ? null : (meta.ip ?? null),
       } satisfies LeadPatch;
+      // An opt-out leaves these alone, so a lead that consented before keeps
+      // the proof of it.
+      const consent = { consentAt: at, consentIp: meta.ip ?? null };
 
       if (form.newsletterOptOut) {
         const optedOut = {
@@ -189,6 +190,7 @@ export function createLeadService({
         lead = await leads.insert({
           email: form.email,
           ...details,
+          ...consent,
           ...optIn.patch,
           status: "pending",
           unsubscribeToken: createToken(),
@@ -198,7 +200,7 @@ export function createLeadService({
       }
 
       if (existing?.status === "confirmed") {
-        lead = await leads.update(existing.id, details);
+        lead = await leads.update(existing.id, { ...details, ...consent });
         if (lead) await notifyTeam(lead, committee, true);
         return { ok: true, outcome: "updated" };
       }
@@ -212,6 +214,7 @@ export function createLeadService({
 
         lead = await leads.update(existing.id, {
           ...details,
+          ...consent,
           ...optIn.patch,
           status: "pending",
           unsubscribedAt: null,
