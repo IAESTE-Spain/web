@@ -32,6 +32,8 @@ export interface ImageSpec {
   committeeSlug?: string;
   /** Defaults to IAESTE España. */
   credit?: string;
+  /** Where crops keep the subject, in percent; the fixtures use the same. */
+  focal?: { x: number; y: number };
 }
 
 const LLEIDA = { committeeSlug: "lleida", credit: "IAESTE LC Lleida" } as const;
@@ -85,6 +87,7 @@ export const IMAGES = {
   lleidaHero: {
     ...LLEIDA,
     filename: "lleida-hero.webp",
+    focal: { x: 60, y: 62 },
     alt: {
       es: "Una estudiante con la camiseta de IAESTE LC Lleida, de espaldas y con los brazos abiertos, frente a un valle entre montañas",
       en: "A student in an IAESTE LC Lleida T-shirt, seen from behind with her arms open, facing a valley between mountains",
@@ -94,6 +97,7 @@ export const IMAGES = {
   lleidaAuctionDinner: {
     ...LLEIDA,
     filename: "lleida-auction-dinner.webp",
+    focal: { x: 50, y: 45 },
     alt: {
       es: "Estudiantes de IAESTE de varios comités cenan juntos durante la subasta nacional",
       en: "IAESTE students from several committees having dinner together during the national auction",
@@ -103,6 +107,7 @@ export const IMAGES = {
   lleidaAssemblyDinner: {
     ...LLEIDA,
     filename: "lleida-assembly-dinner-2024.webp",
+    focal: { x: 50, y: 48 },
     alt: {
       es: "Miembros de IAESTE Lleida cenan juntos en una mesa larga después de la asamblea general de 2024",
       en: "IAESTE Lleida members having dinner at a long table after the 2024 general assembly",
@@ -112,6 +117,7 @@ export const IMAGES = {
   lleidaAssembly: {
     ...LLEIDA,
     filename: "lleida-assembly-2024.webp",
+    focal: { x: 50, y: 66 },
     alt: {
       es: "Asamblea general ordinaria de IAESTE Lleida de 2024: el equipo presenta junto a la pantalla y los socios escuchan sentados",
       en: "IAESTE Lleida's 2024 ordinary general assembly: the team presents by the screen while members listen",
@@ -121,6 +127,7 @@ export const IMAGES = {
   lleidaAuctionZaragoza: {
     ...LLEIDA,
     filename: "lleida-auction-zaragoza.webp",
+    focal: { x: 50, y: 56 },
     alt: {
       es: "Foto de grupo de los comités de IAESTE España en la subasta nacional de Zaragoza, con banderas de IAESTE Spain e IAESTE Aragón",
       en: "Group photo of IAESTE Spain's committees at the national auction in Zaragoza, with IAESTE Spain and IAESTE Aragón banners",
@@ -185,6 +192,8 @@ export async function uploadImage(
       alt: alt.es,
       credit: spec.credit ?? CREDIT,
       committee: committee?.id,
+      focalX: spec.focal?.x,
+      focalY: spec.focal?.y,
     },
     file: {
       data,
