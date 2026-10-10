@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { APIError } from "payload";
+import { APIError, ValidationError } from "payload";
 
 import type { TestCms } from "./cms";
 import { authorize } from "../../admin/auth";
@@ -82,6 +82,28 @@ function committeeCases(cms: TestCms): void {
       assert.equal(after[field], before[field], field);
     }
     assert.deepEqual(after.location, before.location);
+  });
+
+  it("a committee editor cannot list another committee's university", async () => {
+    const claims = [
+      { name: "Universidad de Sevilla" },
+      { name: "Hispalense", shortName: "universidad de sevilla" },
+    ];
+    for (const claim of claims) {
+      await assert.rejects(
+        cms.payload.update({
+          collection: "committees",
+          id: committees().a,
+          data: { universities: [{ name: "Universidad de Valencia" }, claim] },
+          ...cms.as("editorA"),
+        }),
+        (error: unknown) =>
+          error instanceof ValidationError &&
+          error.data.errors.some(({ message }) =>
+            message.includes("ya está en IAESTE LC Sevilla"),
+          ),
+      );
+    }
   });
 
   it("a committee editor cannot update another committee", async () => {

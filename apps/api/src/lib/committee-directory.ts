@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { nameKey } from "@iaeste/validators/lead-admin";
+import { nameKey, universityKeys } from "@iaeste/validators/lead-admin";
 
 import type { Logger } from "./logger";
 
@@ -45,9 +45,10 @@ export interface CommitteeDirectoryOptions {
 
 /**
  * Reads the active committees from the CMS and matches a university by name
- * or short name, ignoring case and accents. When the CMS cannot be read, the
- * failure is logged and the lead is treated as having no committee, so it
- * still reaches the national inbox.
+ * or short name, ignoring case and accents. A university that several
+ * committees list belongs to none of them, and is logged. When the CMS cannot
+ * be read, the failure is logged and the lead is treated as having no
+ * committee, so it still reaches the national inbox.
  */
 export function createCommitteeDirectory({
   cmsUrl,
@@ -91,13 +92,19 @@ export function createCommitteeDirectory({
     async forUniversity(name) {
       const key = nameKey(name);
       if (!key) return null;
-      const match = (await committees())?.find((committee) =>
-        committee.universities?.some(
-          (university) =>
-            nameKey(university.name) === key ||
-            (university.shortName && nameKey(university.shortName) === key),
+      const matches = ((await committees()) ?? []).filter((committee) =>
+        committee.universities?.some((university) =>
+          universityKeys(university).includes(key),
         ),
       );
+      if (matches.length > 1) {
+        logger.warn("university is listed by several committees", {
+          university: name,
+          committees: matches.map(({ slug }) => slug),
+        });
+        return null;
+      }
+      const [match] = matches;
       return match ? { slug: match.slug, email: match.email ?? null } : null;
     },
   };

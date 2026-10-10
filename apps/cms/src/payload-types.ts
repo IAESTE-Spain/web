@@ -285,7 +285,7 @@ export interface Committee {
     longitude: number;
   };
   /**
-   * Salen en el formulario de interés. Los contactos de estas universidades llegan al correo del comité.
+   * Salen en el formulario de interés. Los contactos de estas universidades llegan al correo del comité. Cada universidad solo puede estar en un comité.
    */
   universities?:
     | {

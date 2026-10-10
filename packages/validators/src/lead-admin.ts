@@ -111,3 +111,17 @@ export function nameKey(name: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
+
+/**
+ * The keys a committee's university answers to: its name and its short
+ * name, through `nameKey`. A lead's university matches when its key is one
+ * of them.
+ */
+export function universityKeys(university: {
+  name?: string | null;
+  shortName?: string | null;
+}): string[] {
+  return [university.name, university.shortName]
+    .map((name) => nameKey(name ?? ""))
+    .filter(Boolean);
+}

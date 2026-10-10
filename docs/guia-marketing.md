@@ -135,7 +135,7 @@ Además de esa casilla, cada experiencia tiene: nombre, estudios, universidad de
 
 ### Comités locales
 
-Cada comité tiene nombre, ciudad, comunidad autónoma, año de fundación (opcional), sus universidades, un correo y web de contacto, redes sociales, una presentación breve (opcional) y las coordenadas de su campus principal para el mapa. Las universidades salen en el formulario de interés, y los contactos de esas universidades llegan al correo del comité (sección 10). Para sacar las coordenadas en Google Maps: clic derecho sobre el punto en el mapa y pulsa las coordenadas que aparecen arriba para copiarlas; la primera cifra es la latitud.
+Cada comité tiene nombre, ciudad, comunidad autónoma, año de fundación (opcional), sus universidades, un correo y web de contacto, redes sociales, una presentación breve (opcional) y las coordenadas de su campus principal para el mapa. Las universidades salen en el formulario de interés, y los contactos de esas universidades llegan al correo del comité (sección 10). Por eso cada universidad solo puede estar en un comité: si añades una que ya está en otro, por nombre o por siglas, el panel no te deja guardar y te dice en cuál está. Para sacar las coordenadas en Google Maps: clic derecho sobre el punto en el mapa y pulsa las coordenadas que aparecen arriba para copiarlas; la primera cifra es la latitud.
 
 La casilla **«Activo»** decide si el comité aparece en el mapa y en el formulario de interés. Desmárcala para ocultarlo temporalmente sin borrarlo, por ejemplo si un comité deja de estar operativo una temporada.
 

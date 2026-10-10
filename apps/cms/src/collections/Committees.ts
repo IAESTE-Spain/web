@@ -5,6 +5,7 @@ import { ownCommitteeDocument } from "../access/committee";
 import { editorsOnlyField } from "../access/roles";
 import { normaliseSlug } from "../fields/slug";
 import { socialsField } from "../fields/socials";
+import { oneCommitteePerUniversity } from "../fields/universities";
 import { httpsUrl } from "../fields/validators";
 import { slugify } from "../lib/slugify";
 import { referenceDefaults } from "./shared";
@@ -200,9 +201,10 @@ export const Committees: CollectionConfig = {
       label: "Universidades",
       labels: { singular: "Universidad", plural: "Universidades" },
       minRows: 1,
+      validate: oneCommitteePerUniversity,
       admin: {
         description:
-          "Salen en el formulario de interés. Los contactos de estas universidades llegan al correo del comité.",
+          "Salen en el formulario de interés. Los contactos de estas universidades llegan al correo del comité. Cada universidad solo puede estar en un comité.",
       },
       fields: [
         {

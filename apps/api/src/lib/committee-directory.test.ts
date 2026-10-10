@@ -6,6 +6,7 @@ import {
   createClock,
   fakeCms,
   LLEIDA_EMAIL,
+  testCommittees,
 } from "../test-support/app";
 import {
   COMMITTEE_CACHE_MS,
@@ -61,6 +62,37 @@ describe("createCommitteeDirectory", () => {
     clock.advance(1);
     await directory.forUniversity("UdL");
     assert.equal(cms.requests.length, 2);
+  });
+
+  it("routes a university several committees list to no committee, and says so", async () => {
+    const warnings: unknown[] = [];
+    const cms = fakeCms([
+      ...testCommittees,
+      {
+        id: 3,
+        slug: "tarragona",
+        email: null,
+        universities: [{ id: "c", name: "Rovira i Virgili", shortName: "UDL" }],
+      },
+    ]);
+    const directory = createCommitteeDirectory({
+      cmsUrl: CMS_URL,
+      logger: {
+        ...silentLogger,
+        warn: (_message, details) => warnings.push(details),
+      },
+      fetch: cms.fetch,
+    });
+
+    assert.equal(await directory.forUniversity("UdL"), null);
+    assert.deepEqual(warnings, [
+      { university: "UdL", committees: ["lleida", "tarragona"] },
+    ]);
+    assert.equal(
+      (await directory.forUniversity("Universitat de Lleida"))?.slug,
+      "lleida",
+      "a name only one committee lists still routes",
+    );
   });
 
   it("logs a CMS it cannot read and answers no committee", async () => {
