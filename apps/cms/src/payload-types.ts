@@ -76,6 +76,7 @@ export interface Config {
     media: Media;
     committees: Committee;
     'committee-sites': CommitteeSite;
+    'committee-pages': CommitteePage;
     users: User;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
@@ -94,6 +95,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     committees: CommitteesSelect<false> | CommitteesSelect<true>;
     'committee-sites': CommitteeSitesSelect<false> | CommitteeSitesSelect<true>;
+    'committee-pages': CommitteePagesSelect<false> | CommitteePagesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
@@ -893,6 +895,10 @@ export interface CommitteeSite {
    * Con la casilla marcada y la web publicada, la web se ve en la dirección del comité, por ejemplo lleida.iaeste.es.
    */
   enabled?: boolean | null;
+  /**
+   * Hasta dos páginas del comité para el menú, en este orden; arrástralas para cambiarlo. Todas las páginas publicadas salen en el pie.
+   */
+  menu?: (number | CommitteePage)[] | null;
   home: {
     hero: {
       /**
@@ -929,50 +935,26 @@ export interface CommitteeSite {
       };
     };
     /**
-     * Quiénes sois, en dos o tres frases.
+     * Añade, quita y ordena las secciones de la página arrastrándolas.
      */
-    about?: {
-      heading?: string | null;
-      intro?: string | null;
-      linkLabel?: string | null;
-    };
-    /**
-     * Hasta cuatro cifras que la web muestra en grande.
-     */
-    stats?:
-      | {
-          value: string;
-          label: string;
-          id?: string | null;
-        }[]
+    sections?:
+      | (
+          | FiguresSection
+          | UpcomingEventsSection
+          | LatestPostsSection
+          | ExperiencesSection
+          | TeamSection
+          | ContactSection
+          | JoinFormSection
+          | ExchangeSection
+          | CtaBandSection
+          | CardsSection
+          | ImageTextSection
+          | CarouselSection
+          | LogosSection
+          | QuoteSection
+        )[]
       | null;
-    cta?: {
-      heading?: string | null;
-      body?: string | null;
-      button?: {
-        label?: string | null;
-        type?: ('internal' | 'external') | null;
-        page?:
-          | (
-              | 'home'
-              | 'about'
-              | 'students'
-              | 'companies'
-              | 'universities'
-              | 'join'
-              | 'contact'
-              | 'experiences'
-              | 'posts'
-              | 'events'
-              | 'committees'
-              | 'faq'
-              | 'interest-form'
-            )
-          | null;
-        url?: string | null;
-      };
-      image?: (number | null) | Media;
-    };
   };
   about: {
     hero: {
@@ -987,32 +969,27 @@ export interface CommitteeSite {
        */
       image?: (number | null) | Media;
     };
-    whoWeAre?: {
-      heading?: string | null;
-      body?: {
-        root: {
-          type: string;
-          children: {
-            type: any;
-            version: number;
-            [k: string]: unknown;
-          }[];
-          direction: ('ltr' | 'rtl') | null;
-          format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-          indent: number;
-          version: number;
-        };
-        [k: string]: unknown;
-      } | null;
-      image?: (number | null) | Media;
-    };
     /**
-     * Las personas se gestionan en Contenido › Equipo. Aquí salen las de tu comité.
+     * Añade, quita y ordena las secciones de la página arrastrándolas.
      */
-    team?: {
-      heading?: string | null;
-      intro?: string | null;
-    };
+    sections?:
+      | (
+          | FiguresSection
+          | UpcomingEventsSection
+          | LatestPostsSection
+          | ExperiencesSection
+          | TeamSection
+          | ContactSection
+          | JoinFormSection
+          | ExchangeSection
+          | CtaBandSection
+          | CardsSection
+          | ImageTextSection
+          | CarouselSection
+          | LogosSection
+          | QuoteSection
+        )[]
+      | null;
   };
   join: {
     hero: {
@@ -1028,26 +1005,26 @@ export interface CommitteeSite {
       image?: (number | null) | Media;
     };
     /**
-     * Qué hace un voluntario en el comité.
+     * Añade, quita y ordena las secciones de la página arrastrándolas.
      */
-    volunteer?: {
-      heading?: string | null;
-      intro?: string | null;
-      items?:
-        | {
-            title: string;
-            description?: string | null;
-            id?: string | null;
-          }[]
-        | null;
-    };
-    /**
-     * Título y texto sobre el formulario para apuntarse al comité.
-     */
-    form?: {
-      heading?: string | null;
-      intro?: string | null;
-    };
+    sections?:
+      | (
+          | FiguresSection
+          | UpcomingEventsSection
+          | LatestPostsSection
+          | ExperiencesSection
+          | TeamSection
+          | ContactSection
+          | JoinFormSection
+          | ExchangeSection
+          | CtaBandSection
+          | CardsSection
+          | ImageTextSection
+          | CarouselSection
+          | LogosSection
+          | QuoteSection
+        )[]
+      | null;
   };
   /**
    * Opcional. Cómo aparece esta página en Google y al compartirla. Si lo dejas vacío se usan el título, el resumen y la imagen de la página.
@@ -1070,6 +1047,382 @@ export interface CommitteeSite {
   createdAt: string;
   deletedAt?: string | null;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Páginas propias de la web de un comité, además de inicio, quiénes somos y únete.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "committee-pages".
+ */
+export interface CommitteePage {
+  id: number;
+  /**
+   * También es el texto del enlace en el menú.
+   */
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  /**
+   * Parte final de la dirección de la página. Se genera a partir del título en cada idioma; cámbiala solo si es necesario, porque romperá los enlaces existentes.
+   */
+  slug?: string | null;
+  /**
+   * La página sale en la web de este comité.
+   */
+  committee?: (number | null) | Committee;
+  hero: {
+    /**
+     * Texto corto sobre el título. Opcional.
+     */
+    eyebrow?: string | null;
+    heading: string;
+    subheading?: string | null;
+    /**
+     * Foto real del grupo o de prácticas, en horizontal y de al menos 2000 px de ancho.
+     */
+    image?: (number | null) | Media;
+    primaryCta?: {
+      label?: string | null;
+      type?: ('internal' | 'external') | null;
+      page?:
+        | (
+            | 'home'
+            | 'about'
+            | 'students'
+            | 'companies'
+            | 'universities'
+            | 'join'
+            | 'contact'
+            | 'experiences'
+            | 'posts'
+            | 'events'
+            | 'committees'
+            | 'faq'
+            | 'interest-form'
+          )
+        | null;
+      url?: string | null;
+    };
+  };
+  /**
+   * Añade, quita y ordena las secciones de la página arrastrándolas.
+   */
+  sections?:
+    | (
+        | FiguresSection
+        | UpcomingEventsSection
+        | LatestPostsSection
+        | ExperiencesSection
+        | TeamSection
+        | ContactSection
+        | JoinFormSection
+        | ExchangeSection
+        | CtaBandSection
+        | CardsSection
+        | ImageTextSection
+        | CarouselSection
+        | LogosSection
+        | QuoteSection
+      )[]
+    | null;
+  /**
+   * Opcional. Cómo aparece esta página en Google y al compartirla. Si lo dejas vacío se usan el título, el resumen y la imagen de la página.
+   */
+  seo?: {
+    /**
+     * Hasta 60 caracteres se muestran completos.
+     */
+    title?: string | null;
+    /**
+     * Entre 120 y 160 caracteres es lo ideal.
+     */
+    description?: string | null;
+    /**
+     * Sustituye la imagen generada automáticamente al compartir en WhatsApp, LinkedIn, etc.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FiguresSection".
+ */
+export interface FiguresSection {
+  /**
+   * Sin título, la web pone el suyo.
+   */
+  heading?: string | null;
+  /**
+   * Hasta cuatro cifras que la web muestra en grande.
+   */
+  stats?:
+    | {
+        value: string;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'figures';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UpcomingEventsSection".
+ */
+export interface UpcomingEventsSection {
+  /**
+   * Los próximos eventos de tu comité, de Contenido › Eventos; si no hay ninguno, la sección no sale. Sin título, la web pone el suyo.
+   */
+  heading?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'upcomingEvents';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LatestPostsSection".
+ */
+export interface LatestPostsSection {
+  /**
+   * Las últimas noticias de tu comité, de Contenido › Blog. Sin título, la web pone el suyo.
+   */
+  heading?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'latestPosts';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ExperiencesSection".
+ */
+export interface ExperiencesSection {
+  /**
+   * Las experiencias de tu comité, de Contenido › Experiencias. Sin título, la web pone el suyo.
+   */
+  heading?: string | null;
+  intro?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'experiences';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TeamSection".
+ */
+export interface TeamSection {
+  /**
+   * Las personas de tu comité, de Contenido › Equipo. Sin título, la web pone el suyo.
+   */
+  heading?: string | null;
+  intro?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'team';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactSection".
+ */
+export interface ContactSection {
+  /**
+   * El correo, la web y las redes del comité, de Red de comités › Comités locales. Sin título, la web pone el suyo.
+   */
+  heading?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'contact';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "JoinFormSection".
+ */
+export interface JoinFormSection {
+  /**
+   * El formulario para apuntarse al comité, uno por página como máximo. Sin título, la web pone el suyo.
+   */
+  heading?: string | null;
+  intro?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'joinForm';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ExchangeSection".
+ */
+export interface ExchangeSection {
+  heading?: string | null;
+  intro?: string | null;
+  linkLabel?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'exchange';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CtaBandSection".
+ */
+export interface CtaBandSection {
+  heading?: string | null;
+  body?: string | null;
+  button?: {
+    label?: string | null;
+    type?: ('internal' | 'external' | 'committeePage') | null;
+    page?:
+      | (
+          | 'home'
+          | 'about'
+          | 'students'
+          | 'companies'
+          | 'universities'
+          | 'join'
+          | 'contact'
+          | 'experiences'
+          | 'posts'
+          | 'events'
+          | 'committees'
+          | 'faq'
+          | 'interest-form'
+        )
+      | null;
+    url?: string | null;
+    committeePage?: (number | null) | CommitteePage;
+  };
+  image?: (number | null) | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'ctaBand';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CardsSection".
+ */
+export interface CardsSection {
+  heading?: string | null;
+  intro?: string | null;
+  items?:
+    | {
+        title: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'cards';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImageTextSection".
+ */
+export interface ImageTextSection {
+  heading?: string | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  image?: (number | null) | Media;
+  link?: {
+    label?: string | null;
+    type?: ('internal' | 'external' | 'committeePage') | null;
+    page?:
+      | (
+          | 'home'
+          | 'about'
+          | 'students'
+          | 'companies'
+          | 'universities'
+          | 'join'
+          | 'contact'
+          | 'experiences'
+          | 'posts'
+          | 'events'
+          | 'committees'
+          | 'faq'
+          | 'interest-form'
+        )
+      | null;
+    url?: string | null;
+    committeePage?: (number | null) | CommitteePage;
+  };
+  imageSide?: ('left' | 'right') | null;
+  tone?: ('light' | 'navy') | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'imageText';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CarouselSection".
+ */
+export interface CarouselSection {
+  heading?: string | null;
+  intro?: string | null;
+  images?:
+    | {
+        image: number | Media;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  tone?: ('light' | 'navy') | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'carousel';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LogosSection".
+ */
+export interface LogosSection {
+  heading?: string | null;
+  intro?: string | null;
+  /**
+   * Siempre sobre fondo claro, porque los logos están pensados para el blanco.
+   */
+  logos?:
+    | {
+        image: number | Media;
+        name: string;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'logos';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "QuoteSection".
+ */
+export interface QuoteSection {
+  quote: string;
+  name: string;
+  role?: string | null;
+  photo?: (number | null) | Media;
+  tone?: ('light' | 'navy') | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'quote';
 }
 /**
  * Cuentas con acceso a este panel.
@@ -1259,6 +1612,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'committee-sites';
         value: number | CommitteeSite;
+      } | null)
+    | ({
+        relationTo: 'committee-pages';
+        value: number | CommitteePage;
       } | null)
     | ({
         relationTo: 'users';
@@ -1562,6 +1919,7 @@ export interface CommitteeSitesSelect<T extends boolean = true> {
   committee?: T;
   name?: T;
   enabled?: T;
+  menu?: T;
   home?:
     | T
     | {
@@ -1581,34 +1939,23 @@ export interface CommitteeSitesSelect<T extends boolean = true> {
                     url?: T;
                   };
             };
-        about?:
+        sections?:
           | T
           | {
-              heading?: T;
-              intro?: T;
-              linkLabel?: T;
-            };
-        stats?:
-          | T
-          | {
-              value?: T;
-              label?: T;
-              id?: T;
-            };
-        cta?:
-          | T
-          | {
-              heading?: T;
-              body?: T;
-              button?:
-                | T
-                | {
-                    label?: T;
-                    type?: T;
-                    page?: T;
-                    url?: T;
-                  };
-              image?: T;
+              figures?: T | FiguresSectionSelect<T>;
+              upcomingEvents?: T | UpcomingEventsSectionSelect<T>;
+              latestPosts?: T | LatestPostsSectionSelect<T>;
+              experiences?: T | ExperiencesSectionSelect<T>;
+              team?: T | TeamSectionSelect<T>;
+              contact?: T | ContactSectionSelect<T>;
+              joinForm?: T | JoinFormSectionSelect<T>;
+              exchange?: T | ExchangeSectionSelect<T>;
+              ctaBand?: T | CtaBandSectionSelect<T>;
+              cards?: T | CardsSectionSelect<T>;
+              imageText?: T | ImageTextSectionSelect<T>;
+              carousel?: T | CarouselSectionSelect<T>;
+              logos?: T | LogosSectionSelect<T>;
+              quote?: T | QuoteSectionSelect<T>;
             };
       };
   about?:
@@ -1622,18 +1969,23 @@ export interface CommitteeSitesSelect<T extends boolean = true> {
               subheading?: T;
               image?: T;
             };
-        whoWeAre?:
+        sections?:
           | T
           | {
-              heading?: T;
-              body?: T;
-              image?: T;
-            };
-        team?:
-          | T
-          | {
-              heading?: T;
-              intro?: T;
+              figures?: T | FiguresSectionSelect<T>;
+              upcomingEvents?: T | UpcomingEventsSectionSelect<T>;
+              latestPosts?: T | LatestPostsSectionSelect<T>;
+              experiences?: T | ExperiencesSectionSelect<T>;
+              team?: T | TeamSectionSelect<T>;
+              contact?: T | ContactSectionSelect<T>;
+              joinForm?: T | JoinFormSectionSelect<T>;
+              exchange?: T | ExchangeSectionSelect<T>;
+              ctaBand?: T | CtaBandSectionSelect<T>;
+              cards?: T | CardsSectionSelect<T>;
+              imageText?: T | ImageTextSectionSelect<T>;
+              carousel?: T | CarouselSectionSelect<T>;
+              logos?: T | LogosSectionSelect<T>;
+              quote?: T | QuoteSectionSelect<T>;
             };
       };
   join?:
@@ -1647,25 +1999,271 @@ export interface CommitteeSitesSelect<T extends boolean = true> {
               subheading?: T;
               image?: T;
             };
-        volunteer?:
+        sections?:
           | T
           | {
-              heading?: T;
-              intro?: T;
-              items?:
-                | T
-                | {
-                    title?: T;
-                    description?: T;
-                    id?: T;
-                  };
+              figures?: T | FiguresSectionSelect<T>;
+              upcomingEvents?: T | UpcomingEventsSectionSelect<T>;
+              latestPosts?: T | LatestPostsSectionSelect<T>;
+              experiences?: T | ExperiencesSectionSelect<T>;
+              team?: T | TeamSectionSelect<T>;
+              contact?: T | ContactSectionSelect<T>;
+              joinForm?: T | JoinFormSectionSelect<T>;
+              exchange?: T | ExchangeSectionSelect<T>;
+              ctaBand?: T | CtaBandSectionSelect<T>;
+              cards?: T | CardsSectionSelect<T>;
+              imageText?: T | ImageTextSectionSelect<T>;
+              carousel?: T | CarouselSectionSelect<T>;
+              logos?: T | LogosSectionSelect<T>;
+              quote?: T | QuoteSectionSelect<T>;
             };
-        form?:
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FiguresSection_select".
+ */
+export interface FiguresSectionSelect<T extends boolean = true> {
+  heading?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UpcomingEventsSection_select".
+ */
+export interface UpcomingEventsSectionSelect<T extends boolean = true> {
+  heading?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LatestPostsSection_select".
+ */
+export interface LatestPostsSectionSelect<T extends boolean = true> {
+  heading?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ExperiencesSection_select".
+ */
+export interface ExperiencesSectionSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TeamSection_select".
+ */
+export interface TeamSectionSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactSection_select".
+ */
+export interface ContactSectionSelect<T extends boolean = true> {
+  heading?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "JoinFormSection_select".
+ */
+export interface JoinFormSectionSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ExchangeSection_select".
+ */
+export interface ExchangeSectionSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  linkLabel?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CtaBandSection_select".
+ */
+export interface CtaBandSectionSelect<T extends boolean = true> {
+  heading?: T;
+  body?: T;
+  button?:
+    | T
+    | {
+        label?: T;
+        type?: T;
+        page?: T;
+        url?: T;
+        committeePage?: T;
+      };
+  image?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CardsSection_select".
+ */
+export interface CardsSectionSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImageTextSection_select".
+ */
+export interface ImageTextSectionSelect<T extends boolean = true> {
+  heading?: T;
+  body?: T;
+  image?: T;
+  link?:
+    | T
+    | {
+        label?: T;
+        type?: T;
+        page?: T;
+        url?: T;
+        committeePage?: T;
+      };
+  imageSide?: T;
+  tone?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CarouselSection_select".
+ */
+export interface CarouselSectionSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  images?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        id?: T;
+      };
+  tone?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LogosSection_select".
+ */
+export interface LogosSectionSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  logos?:
+    | T
+    | {
+        image?: T;
+        name?: T;
+        url?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "QuoteSection_select".
+ */
+export interface QuoteSectionSelect<T extends boolean = true> {
+  quote?: T;
+  name?: T;
+  role?: T;
+  photo?: T;
+  tone?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "committee-pages_select".
+ */
+export interface CommitteePagesSelect<T extends boolean = true> {
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  committee?: T;
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        subheading?: T;
+        image?: T;
+        primaryCta?:
           | T
           | {
-              heading?: T;
-              intro?: T;
+              label?: T;
+              type?: T;
+              page?: T;
+              url?: T;
             };
+      };
+  sections?:
+    | T
+    | {
+        figures?: T | FiguresSectionSelect<T>;
+        upcomingEvents?: T | UpcomingEventsSectionSelect<T>;
+        latestPosts?: T | LatestPostsSectionSelect<T>;
+        experiences?: T | ExperiencesSectionSelect<T>;
+        team?: T | TeamSectionSelect<T>;
+        contact?: T | ContactSectionSelect<T>;
+        joinForm?: T | JoinFormSectionSelect<T>;
+        exchange?: T | ExchangeSectionSelect<T>;
+        ctaBand?: T | CtaBandSectionSelect<T>;
+        cards?: T | CardsSectionSelect<T>;
+        imageText?: T | ImageTextSectionSelect<T>;
+        carousel?: T | CarouselSectionSelect<T>;
+        logos?: T | LogosSectionSelect<T>;
+        quote?: T | QuoteSectionSelect<T>;
       };
   seo?:
     | T
@@ -3644,6 +4242,10 @@ export interface TaskSchedulePublish {
       | ({
           relationTo: 'events';
           value: number | Event;
+        } | null)
+      | ({
+          relationTo: 'committee-pages';
+          value: number | CommitteePage;
         } | null);
     global?: string | null;
     user?: {

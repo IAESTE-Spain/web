@@ -11,6 +11,7 @@
     "./lead-options": "./src/lead-options.ts",
     "./locale": "./src/locale.ts",
     "./query": "./src/query.ts",
+    "./routes": "./src/routes.ts",
     "./site": "./src/site.ts"
   },
   "scripts": {

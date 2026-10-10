@@ -8,8 +8,9 @@
  * volunteer testimonials, the site settings, and the old legal texts as a
  * draft awaiting legal review. National events and the team have no real
  * content yet and get one entry titled «Ejemplo» each. Lleida gets a
- * committee site, its own posts, events and a company testimonial, and an
- * editor account, `lleida@example.com`, with the same password.
+ * committee site with a page of its own for companies, its own posts, events
+ * and a company testimonial, and an editor account, `lleida@example.com`,
+ * with the same password.
  */
 import config from "@payload-config";
 import { createLocalReq, getPayload } from "payload";
@@ -17,6 +18,7 @@ import { createLocalReq, getPayload } from "payload";
 import { env } from "@iaeste/env/cms";
 
 import { seedExamples } from "./collections";
+import { seedCommitteePages } from "./committee-pages";
 import { seedCommitteeEditors, seedCommitteeSites } from "./committee-sites";
 import { seedCommittees } from "./committees";
 import { seedExperiences, seedFaq } from "./content";
@@ -63,6 +65,7 @@ await seedCommittees(payload, req);
 await seedFaq(payload, req);
 await seedExperiences(payload, req);
 await seedExamples(payload, req);
+await seedCommitteePages(payload, req);
 await seedCommitteeSites(payload, req);
 if (password) await seedCommitteeEditors(payload, req, password);
 

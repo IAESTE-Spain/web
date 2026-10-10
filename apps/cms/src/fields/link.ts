@@ -1,5 +1,6 @@
 import type { Field, GroupField } from "payload";
 
+import { committeeIdOf } from "../lib/preview-origin";
 import { webOrMailUrl } from "./validators";
 
 /**
@@ -30,6 +31,29 @@ interface LinkOptions {
   label: string;
   description?: string;
   required?: boolean;
+  /**
+   * Also offer the committee's own pages (`committee-pages`). Only links in
+   * committee site sections use it.
+   */
+  committeePages?: boolean;
+}
+
+/** One of the pages of the committee that owns the site or page. */
+function committeePageField(): Field {
+  return {
+    name: "committeePage",
+    type: "relationship",
+    relationTo: "committee-pages",
+    label: "Página del comité",
+    filterOptions: ({ data }) => {
+      const committee = committeeIdOf(data as { committee?: unknown });
+      return committee === null ? true : { committee: { equals: committee } };
+    },
+    admin: {
+      width: "50%",
+      condition: (_, sibling) => sibling.type === "committeePage",
+    },
+  };
 }
 
 /**
@@ -41,6 +65,7 @@ export function linkField({
   label,
   description,
   required = false,
+  committeePages = false,
 }: LinkOptions): GroupField {
   const fields: Field[] = [
     {
@@ -61,6 +86,9 @@ export function linkField({
           options: [
             { label: "Página del sitio", value: "internal" },
             { label: "Dirección externa", value: "external" },
+            ...(committeePages
+              ? [{ label: "Página del comité", value: "committeePage" }]
+              : []),
           ],
           admin: { layout: "horizontal", width: "50%" },
         },
@@ -71,7 +99,8 @@ export function linkField({
           options: [...internalPages],
           admin: {
             width: "50%",
-            condition: (_, sibling) => sibling.type !== "external",
+            condition: (_, sibling) =>
+              sibling.type !== "external" && sibling.type !== "committeePage",
           },
         },
         {
@@ -85,6 +114,7 @@ export function linkField({
           },
           validate: webOrMailUrl,
         },
+        ...(committeePages ? [committeePageField()] : []),
       ],
     },
   ];

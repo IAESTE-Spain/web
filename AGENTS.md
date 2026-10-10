@@ -37,16 +37,17 @@ Scope to one workspace while iterating: `pnpm --filter @iaeste/validators test`,
 
 ## Where things live
 
-| Need                       | Import from                                                      |
-| -------------------------- | ---------------------------------------------------------------- |
-| Configuration for an app   | `@iaeste/env/web`, `@iaeste/env/cms`, `@iaeste/env/api`          |
-| Lead form shape and rules  | `@iaeste/validators/lead` (`createLeadFormSchema`)               |
-| Supported locales          | `@iaeste/validators/locale`                                      |
-| Calling the API            | `@iaeste/api-client` (`createApiClient`)                         |
-| UI primitives              | `@iaeste/ui/components/<name>`, `cn` from `@iaeste/ui/lib/utils` |
-| API database schema/client | `@iaeste/db/schema`, `@iaeste/db/client` (apps/api only)         |
-| Admin and email-link API   | `docs/api.md`                                                    |
-| SEO surface and its checks | `docs/seo.md`                                                    |
+| Need                               | Import from                                                      |
+| ---------------------------------- | ---------------------------------------------------------------- |
+| Configuration for an app           | `@iaeste/env/web`, `@iaeste/env/cms`, `@iaeste/env/api`          |
+| Lead form shape and rules          | `@iaeste/validators/lead` (`createLeadFormSchema`)               |
+| Supported locales                  | `@iaeste/validators/locale`                                      |
+| The site's own first path segments | `@iaeste/validators/routes` (`reservedPageSlugs`)                |
+| Calling the API                    | `@iaeste/api-client` (`createApiClient`)                         |
+| UI primitives                      | `@iaeste/ui/components/<name>`, `cn` from `@iaeste/ui/lib/utils` |
+| API database schema/client         | `@iaeste/db/schema`, `@iaeste/db/client` (apps/api only)         |
+| Admin and email-link API           | `docs/api.md`                                                    |
+| SEO surface and its checks         | `docs/seo.md`                                                    |
 
 ## Rules
 

@@ -1,4 +1,4 @@
-import type { Field, FieldHook } from "payload";
+import type { Field, FieldHook, TextFieldSingleValidation } from "payload";
 import { slugField } from "payload";
 
 import { isValidSlug, slugify } from "../lib/slugify";
@@ -25,15 +25,26 @@ export function normaliseSlug(useAsSlug: string): FieldHook {
   };
 }
 
+interface SlugOptions {
+  /** Drop the unique index, for slugs unique within a narrower scope. */
+  disableUnique?: boolean;
+  validate?: TextFieldSingleValidation;
+}
+
 /**
  * Localised URL slug, generated from `title` in each language until the
- * editor changes it by hand or the document is published. Unique per locale:
- * two posts can share a slug only if it is in different languages.
+ * editor changes it by hand or the document is published. Unique per locale
+ * unless `disableUnique`: two posts can share a slug only if it is in
+ * different languages.
  */
-export function localizedSlugField(useAsSlug = "title"): Field {
+export function localizedSlugField(
+  useAsSlug = "title",
+  { disableUnique = false, validate }: SlugOptions = {},
+): Field {
   return slugField({
     useAsSlug,
     localized: true,
+    disableUnique,
     // Required on publish only; drafts may still be untitled.
     required: false,
     slugify: ({ valueToSlugify }) =>
@@ -43,6 +54,7 @@ export function localizedSlugField(useAsSlug = "title"): Field {
         if (!("name" in field)) continue;
         if (field.name === "slug" && field.type === "text") {
           field.label = "Slug (URL)";
+          if (validate) field.validate = validate;
           field.admin = {
             ...field.admin,
             description:
