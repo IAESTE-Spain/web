@@ -5,6 +5,7 @@ import * as migration_20261008_210149_committee_scoping from './20261008_210149_
 import * as migration_20261008_211819_committee_sites from './20261008_211819_committee_sites';
 import * as migration_20261008_224601_also_on_national from './20261008_224601_also_on_national';
 import * as migration_20261009_225202_add_catalan from './20261009_225202_add_catalan';
+import * as migration_20261010_004247_guard_committee_sites from './20261010_004247_guard_committee_sites';
 
 export const migrations = [
   {
@@ -40,6 +41,11 @@ export const migrations = [
   {
     up: migration_20261009_225202_add_catalan.up,
     down: migration_20261009_225202_add_catalan.down,
-    name: '20261009_225202_add_catalan'
+    name: '20261009_225202_add_catalan',
+  },
+  {
+    up: migration_20261010_004247_guard_committee_sites.up,
+    down: migration_20261010_004247_guard_committee_sites.down,
+    name: '20261010_004247_guard_committee_sites',
   },
 ];
