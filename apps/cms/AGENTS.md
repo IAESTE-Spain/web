@@ -19,11 +19,12 @@ Payload 3 running inside Next.js 16. Read the root `AGENTS.md` first. This file 
 - Access control is server-side, in `src/access/roles.ts` and `src/access/committee.ts`, and every collection and global sets `access` explicitly. Hiding a field in the admin is not access control.
   - `administrator`: everything, including user accounts and emptying the trash.
   - `editor` without a committee (national editor): all content, pages and media; can move documents to the trash but not delete them for good; sees only their own user.
-  - `editor` with a `committee` (committee editor): only their committee's posts, events, experiences, team members and images, drafts included, plus their committee's contact details and its committee site. `committeeField()` stamps their committee on every save and is hidden from them. They cannot create or trash the committee site, change its committee or switch it on. Page globals, site settings, FAQ and the Comunicación views are hidden from them, and tags are read-only. `isEditor` is false for them, so a collection grants them nothing unless it uses the helpers in `committee.ts`.
+  - `editor` with a `committee` (committee editor): only their committee's posts, events, experiences, team members, images and committee pages, drafts included, plus their committee's contact details and its committee site. `committeeField()` stamps their committee on every save and is hidden from them. They cannot create or trash the committee site, change its committee or switch it on. Page globals, site settings, FAQ and the Comunicación views are hidden from them, and tags are read-only. `isEditor` is false for them, so a collection grants them nothing unless it uses the helpers in `committee.ts`.
   - Anonymous: published, untrashed documents and published page globals; committee sites also need `enabled`. Drafts are never public, even with `?draft=true`.
 - Rich text uses only `richTextEditor` from `src/lib/lexical.ts`: paragraphs, h2–h4, bold, italic, lists, links, blockquotes, uploaded images and horizontal rules. Adding a feature there means adding its renderer to `apps/web` in the same change.
-- Pages are fixed slots, not a block builder. Add a named field to the page's global rather than a free-form area.
-- Figures (`stats` arrays) are a value and a label, at most four per page. The site states them as its own.
+- National pages are fixed slots, not a block builder. Add a named field to the page's global rather than a free-form area.
+- Committee sites and committee pages are built from the section blocks in `src/fields/sections.ts`: the committee picks the sections and their order, and the only styling choices are the image side and a light or navy background. A new block, or a new field on one, needs its renderer in `apps/web` in the same change.
+- Figures (`stats` arrays) are a value and a label, at most four per page; on committee pages, at most one figures section. The site states them as its own.
 - Everything under `src/app/(payload)` comes from the Payload installer, apart from `custom.css` and its import in `layout.tsx`. `importMap.js` and `payload-types.ts` are generated.
 - After changing a collection, global or field, run `pnpm generate:types` and `pnpm generate:importmap` and commit the output. If the database schema changed, also run `pnpm migrate:create <name>` against a database that has every existing migration applied, and commit the migration.
 - Every environment, development included, changes the schema only through migrations: run `pnpm migrate` after pulling and before `pnpm dev`. Dev-mode schema push is disabled. Uploads go to `CMS_MEDIA_DIR`, a persistent volume in production.
@@ -40,25 +41,27 @@ pnpm --filter @iaeste/cms test         # unit tests, plus access tests with CMS_
 
 `test` loads the root `.env` and needs no database. Set `CMS_TEST_DATABASE_URL` to a throwaway database (the compose Postgres creates `iaeste_cms_test` on first start) to also run `src/access/integration/`: it boots Payload with the real configuration on that database and checks what each role can read and write through the Local API with access control on. Every run drops the database's tables and applies the migrations, and uploads go to a temporary directory.
 
-`seed` refuses to run with `NODE_ENV=production` and only creates what is missing. It creates the administrator from `CMS_SEED_ADMIN_EMAIL` / `CMS_SEED_ADMIN_PASSWORD`, then the site's content, all under `src/seed/data/`: the local committees (evidence in `committees.md`; those without activity since 2024 are `active: false`), the page copy in Spanish, English and Catalan, the FAQ, the blog posts, the site settings, and six volunteer testimonials from the old site, published with the consent box ticked because each person published the same text and photo there. The old privacy policy and legal notice are saved as a draft of `legal` that needs legal review before it is published. National events and the team have no real content yet and get one entry titled «Ejemplo» each. Lleida is the worked example of a committee site: the site itself, switched on and published in every language (`data/committee-sites.ts`), plus the committee's own posts, events and a hosting company's testimonial (`data/committee-posts.ts`, `committee-events.ts`, `committee-experiences.ts`), all taken from what the committee publishes, and a committee editor, `lleida@example.com`, with the administrator's password. A page is only written while it holds nothing but the first seed's starter heading, so editors' changes are never overwritten.
+To start the development database over, run `pnpm --filter @iaeste/cms with-env payload migrate:fresh --force-accept-warning`, which drops every table and applies the migrations, then `seed`.
+
+`seed` refuses to run with `NODE_ENV=production` and only creates what is missing. It creates the administrator from `CMS_SEED_ADMIN_EMAIL` / `CMS_SEED_ADMIN_PASSWORD`, then the site's content, all under `src/seed/data/`: the local committees (evidence in `committees.md`; those without activity since 2024 are `active: false`), the page copy in Spanish, English and Catalan, the FAQ, the blog posts, the site settings, and six volunteer testimonials from the old site, published with the consent box ticked because each person published the same text and photo there. The old privacy policy and legal notice are saved as a draft of `legal` that needs legal review before it is published. National events and the team have no real content yet and get one entry titled «Ejemplo» each. Lleida is the worked example of a committee site: the site itself, switched on and published in every language (`data/committee-sites.ts`), a page of its own for companies that host an intern, in its menu (`data/committee-pages.ts`), plus the committee's own posts, events and a hosting company's testimonial (`data/committee-posts.ts`, `committee-events.ts`, `committee-experiences.ts`), all taken from what the committee publishes, and a committee editor, `lleida@example.com`, with the administrator's password. A page is only written while it holds nothing but the first seed's starter heading, so editors' changes are never overwritten.
 
 ## Layout
 
-| Path                         | What                                                                                                                   |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `src/collections/`           | Collections. `shared.ts` holds the drafts, trash, access and revalidation defaults.                                    |
-| `src/globals/`               | Page globals. `page-global.ts` wraps each page with drafts, preview, SEO and the completeness panel.                   |
-| `src/fields/`                | Reusable fields: slug, SEO, link, hero, section, stats, socials, country, committee; `page.ts` for page tabs.          |
-| `src/lib/`                   | Pure helpers with tests: slugify, cache tags, preview tokens and hosts, completeness. Plus `lexical.ts`, `preview.ts`. |
-| `src/hooks/revalidate.ts`    | Calls the site's `/api/revalidate` after changes.                                                                      |
-| `src/app/api/draft/route.ts` | Draft reads for the site's Draft Mode, behind `CMS_PREVIEW_SECRET`.                                                    |
-| `src/components/`            | Admin components: logo, icon, per-language completeness panel.                                                         |
-| `src/admin/`                 | Contactos and Envíos views on the API's `/v1/admin` endpoints. See "Leads and broadcasts" below.                       |
-| `src/seed/`                  | Development seed.                                                                                                      |
+| Path                         | What                                                                                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/collections/`           | Collections. `shared.ts` holds the drafts, trash, access and revalidation defaults.                                                                           |
+| `src/globals/`               | Page globals. `page-global.ts` wraps each page with drafts, preview, SEO and the completeness panel.                                                          |
+| `src/fields/`                | Reusable fields: slug, SEO, link, hero, section, stats, socials, country, committee; `page.ts` for page tabs; `sections.ts` for the committee section blocks. |
+| `src/lib/`                   | Pure helpers with tests: slugify, cache tags, preview tokens and hosts, completeness. Plus `lexical.ts`, `preview.ts`.                                        |
+| `src/hooks/revalidate.ts`    | Calls the site's `/api/revalidate` after changes.                                                                                                             |
+| `src/app/api/draft/route.ts` | Draft reads for the site's Draft Mode, behind `CMS_PREVIEW_SECRET`.                                                                                           |
+| `src/components/`            | Admin components: logo, icon, per-language completeness panel.                                                                                                |
+| `src/admin/`                 | Contactos and Envíos views on the API's `/v1/admin` endpoints. See "Leads and broadcasts" below.                                                              |
+| `src/seed/`                  | Development seed.                                                                                                                                             |
 
 ## Content model
 
-All text is localised unless marked _(not localised)_. Uploads are `media` documents. Links (`primaryCta`, `button`, …) are `{ label, type: "internal" | "external", page, url }`: for `internal`, `page` is one of `home`, `about`, `students`, `companies`, `universities`, `join`, `contact`, `experiences`, `posts`, `events`, `committees`, `faq`, `interest-form`, and the site maps it to its localised URL. Sections are `{ heading, intro, …extra }`. Stats are `{ value (not localised), label }[]`, at most four. SEO is `seo: { title, description, image }`, all optional.
+All text is localised unless marked _(not localised)_. Uploads are `media` documents. Links (`primaryCta`, `button`, …) are `{ label, type: "internal" | "external", page, url }`: for `internal`, `page` is one of `home`, `about`, `students`, `companies`, `universities`, `join`, `contact`, `experiences`, `posts`, `events`, `committees`, `faq`, `interest-form`, and the site maps it to its localised URL. Links inside committee sections can also be `type: "committeePage"`, with `committeePage` → `committee-pages` (populated as `{ id, title, slug }`; a bare id when the page is unpublished or in the trash), and link to that page on the committee's site. Sections are `{ heading, intro, …extra }`. Stats are `{ value (not localised), label }[]`, at most four. SEO is `seo: { title, description, image }`, all optional.
 
 ### Collections
 
@@ -79,15 +82,37 @@ Collections with trash never return trashed documents to the public.
 
 `committee-sites` holds one document per local committee with a site of its own, served by the public site on `<committee slug>.<national host>` (`lleida.iaeste.es`; host rules in `@iaeste/validators/site`). It has drafts (no scheduling) and trash. The public reads a site only when it is published and `enabled`.
 
-| Field       | Notes                                                                                                                                                                                                                                                      |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `committee` | → `committees`, unique: one site per committee. Its `slug` is the subdomain. Set by the national office only.                                                                                                                                              |
-| `name`      | Not localised. Copied from the committee's name on every save.                                                                                                                                                                                             |
-| `enabled`   | Switched on by the national office only. Off: the site does not exist for the public, even if published.                                                                                                                                                   |
-| `home`      | The committee's home page, the national `home` minus what a committee does not have: `hero` (with `primaryCta`), `about { heading, intro, linkLabel }` (`linkLabel` links to the committee's about page), `stats`, `cta { heading, body, button, image }`. |
-| `about`     | `hero` (no button), `whoWeAre { heading, body (rich text), image }`, `team` (section; people from `team` where `committee` is this one). Same shapes as the national `about`.                                                                              |
-| `join`      | The committee's get-involved page: `hero` (no button), `volunteer { heading, intro, items[] { title, description } }`, `form` (section above the sign-up form). Same shapes as the national `join`.                                                        |
-| `seo`       | As on every page; for the committee's home and as its site default.                                                                                                                                                                                        |
+| Field       | Notes                                                                                                                                                              |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `committee` | → `committees`, unique: one site per committee. Its `slug` is the subdomain. Set by the national office only.                                                      |
+| `name`      | Not localised. Copied from the committee's name on every save.                                                                                                     |
+| `enabled`   | Switched on by the national office only. Off: the site does not exist for the public, even if published.                                                           |
+| `menu`      | → `committee-pages`, at most two, of this committee only, in menu order. Populated as `{ id, title, slug }`; drop entries that come back as bare ids (not public). |
+| `home`      | The committee's home page: `hero` (with `primaryCta`) and `sections`. A new site starts with figures, exchange, upcomingEvents, experiences, latestPosts, ctaBand. |
+| `about`     | `hero` (no button) and `sections`. A new site starts with imageText, team, contact, ctaBand.                                                                       |
+| `join`      | The committee's get-involved page: `hero` (no button) and `sections`. A new site starts with cards, joinForm.                                                      |
+| `seo`       | As on every page; for the committee's home and as its site default.                                                                                                |
+
+`committee-pages` holds a committee's own pages, at `<committee slug>.<national host>/<locale>/<slug>`. Drafts with scheduling, trash, and the same access as `posts`: the public reads published pages, a committee editor their committee's. Fields: `title` (also the menu label), `slug`, `committee` (required; stamped for committee editors), `hero` (with `primaryCta`), `sections`, `seo`. Relationships to it populate `{ id, title, slug }`. A slug is unique per committee across every language, because the site falls back to the Spanish slug, and is never one of the site's own first path segments (`reservedPageSlugs` in `@iaeste/validators/routes`); pages of different committees may share one. Every published page goes in the committee site's footer.
+
+`sections` is a list of blocks, each `{ id, blockType, blockName, …fields }`, in page order. The list is shared by every language and its texts are localised. In `figures`, `upcomingEvents`, `latestPosts`, `experiences`, `team`, `contact` and `joinForm` an empty `heading` means the site's own. A page holds at most one `joinForm` (the join hero's button jumps to it) and one `figures`.
+
+| `blockType`      | Fields                                                                                                                                    |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `figures`        | `heading`, `stats`                                                                                                                        |
+| `upcomingEvents` | `heading`; the committee's upcoming events                                                                                                |
+| `latestPosts`    | `heading`; the committee's latest posts                                                                                                   |
+| `experiences`    | `heading`, `intro`; the committee's experiences                                                                                           |
+| `team`           | `heading`, `intro`; the committee's team members                                                                                          |
+| `contact`        | `heading`; the committee's email, website and socials                                                                                     |
+| `joinForm`       | `heading`, `intro`; the interest form                                                                                                     |
+| `exchange`       | `heading`, `intro`, `linkLabel` (links to the about page)                                                                                 |
+| `ctaBand`        | `heading`, `body`, `button` (link), `image`. An empty heading falls back to the join page's hero, as a closing ask to join.               |
+| `cards`          | `heading`, `intro`, `items[] { title, description }`, at most eight                                                                       |
+| `imageText`      | `heading`, `body` (rich text), `image`, `link`, `imageSide` (`left` \| `right`, not localised), `tone` (`light` \| `navy`, not localised) |
+| `carousel`       | `heading`, `intro`, `images[] { image, caption }` (two to twelve), `tone`                                                                 |
+| `logos`          | `heading`, `intro`, `logos[] { image, name (not localised), url (not localised) }`, at most twelve; always on a light background          |
+| `quote`          | `quote` (at most 240 characters), `name` (not localised), `role`, `photo`, `tone`                                                         |
 
 Posts, events, experiences and team members of the committee come from their collections, filtered by `committee`. The national site lists a committee's post, event or experience only when its `alsoOnNational` box is ticked, and only national editors can tick it; a committee's team members never show there. Internal links (`page: "join"`, …) on a committee site resolve on its own host; the pages a committee site does not have redirect to the national site (`apps/web/src/lib/sites/routes.ts`).
 
@@ -124,6 +149,8 @@ GET /api/team?locale=es&depth=1&sort=_order&limit=100
 GET /api/committees?locale=es&depth=0&where[active][equals]=true&sort=city&limit=200
 GET /api/committee-sites?locale=es&depth=1&where[committee.slug][equals]=lleida&limit=1
 GET /api/committee-sites?locale=es&depth=1&limit=100&select[committee]=true&select[updatedAt]=true
+GET /api/committee-pages?locale=es&depth=1&where[committee.slug][equals]=lleida&where[slug][equals]=<slug>&limit=1
+GET /api/committee-pages?locale=es&depth=0&where[committee.slug][equals]=lleida&sort=title&limit=100&select[title]=true&select[slug]=true
 ```
 
 Slugs are per language. A document not yet translated has no English or Catalan slug, and listings in `en` or `ca` return the Spanish one through fallback. For a detail page, look the slug up in the requested locale and, if nothing matches, in `es`, then read the document by id in the requested locale.
@@ -145,15 +172,15 @@ Content-Type: application/json
 
 Tag the site's cached reads with these strings (`src/lib/cache-tags.ts`):
 
-| Tag                                                                                                                | Sent when                                                                                                           |
-| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `<collection>` (`posts`, `experiences`, `events`, `faq`, `team`, `tags`, `committees`, `committee-sites`, `media`) | Any visible change in that collection. Use for lists, carousels, sitemaps and anything that queries the collection. |
-| `<collection>:<id>`                                                                                                | That document changed, in any language. Detail pages add it once they know the id.                                  |
-| `<collection>:<locale>:<slug>`                                                                                     | That document changed; old and new slug in the locale that was edited.                                              |
-| `global:<slug>` (`global:home`, `global:site-settings`, …)                                                         | That global was published or saved.                                                                                 |
-| `cms`                                                                                                              | A media file or its alt text changed. Add `cms` to every CMS read so this purges everything.                        |
+| Tag                                                                                                                                   | Sent when                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `<collection>` (`posts`, `experiences`, `events`, `faq`, `team`, `tags`, `committees`, `committee-sites`, `committee-pages`, `media`) | Any visible change in that collection. Use for lists, carousels, sitemaps and anything that queries the collection. |
+| `<collection>:<id>`                                                                                                                   | That document changed, in any language. Detail pages add it once they know the id.                                  |
+| `<collection>:<locale>:<slug>`                                                                                                        | That document changed; old and new slug in the locale that was edited.                                              |
+| `global:<slug>` (`global:home`, `global:site-settings`, …)                                                                            | That global was published or saved.                                                                                 |
+| `cms`                                                                                                                                 | A media file or its alt text changed. Add `cms` to every CMS read so this purges everything.                        |
 
-Also sent: a change to `tags` sends `posts`; a change to `committees` sends `experiences` and `committee-sites`. Draft saves and autosaves of unpublished documents send nothing. The first draft saved on top of a published document sends an `unpublish`, which only causes a harmless refetch. Nothing is sent when a save passes `context.skipRevalidation`.
+Also sent: a change to `tags` sends `posts`; a change to `committees` sends `experiences` and `committee-sites`; a change to `committee-pages` sends `committee-sites`, whose menu shows page titles. Draft saves and autosaves of unpublished documents send nothing. The first draft saved on top of a published document sends an `unpublish`, which only causes a harmless refetch. Nothing is sent when a save passes `context.skipRevalidation`.
 
 ## Draft preview
 
@@ -179,7 +206,7 @@ GET {CMS_INTERNAL_URL}/api/draft?global=home&locale=es&depth=1
 Authorization: Bearer {CMS_PREVIEW_SECRET}
 ```
 
-It returns the latest draft in the same shape as the REST API, or 404 (also for a wrong secret). Collections: `posts`, `experiences`, `events`, `committee-sites`. Globals: every page global. `depth` is 0–3, default 1. Everything else on the page (lists, settings) keeps using published content.
+It returns the latest draft in the same shape as the REST API, or 404 (also for a wrong secret). Collections: `posts`, `experiences`, `events`, `committee-sites`, `committee-pages`. Globals: every page global. `depth` is 0–3, default 1. Everything else on the page (lists, settings) keeps using published content.
 
 The live preview panel loads the same link in an iframe (mobile, tablet and desktop sizes). With autosave every two seconds, a page that renders `RefreshRouteOnSave` from `@payloadcms/live-preview-react` refreshes as the editor types. The link stays the same within an hour, so the frame does not reload on each autosave.
 
@@ -198,4 +225,4 @@ The API trusts `API_ADMIN_TOKEN` completely, so the CMS is the authorisation bou
 
 ## Admin
 
-Navigation groups: Contenido (blog, experiences, events, FAQ, team, tags, images), Red de comités (committees and committee sites), Ajustes (users, site settings) and Páginas (one entry per page). Payload lists groups with collections before globals, which is why Páginas comes last. Edit views show a «Textos por idioma» panel with how many of the key texts are written in each language; it reads the last saved version. Brand the panel through `src/app/(payload)/custom.css` and the components in `src/components/`; do not restyle Payload beyond that.
+Navigation groups: Contenido (blog, experiences, events, FAQ, team, tags, images), Red de comités (committees, committee sites and committee pages), Ajustes (users, site settings) and Páginas (one entry per page). Payload lists groups with collections before globals, which is why Páginas comes last. Edit views show a «Textos por idioma» panel with how many of the key texts are written in each language; it reads the last saved version. Brand the panel through `src/app/(payload)/custom.css` and the components in `src/components/`; do not restyle Payload beyond that.

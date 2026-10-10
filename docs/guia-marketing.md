@@ -58,7 +58,7 @@ El menú de la izquierda agrupa las secciones:
 
 - **Páginas.** Las páginas fijas de la web (Inicio, Quiénes somos, Estudiantes, Empresas, Universidades, Participa, Contacto, Textos legales). Cada una es un documento único: no se crean páginas nuevas de este tipo, se edita la que ya existe.
 - **Contenido.** Lo que sí se crea y se borra libremente: noticias del blog, eventos, experiencias, preguntas frecuentes, equipo, etiquetas del blog e imágenes.
-- **Red de comités.** Los comités locales y sus webs (sección 14).
+- **Red de comités.** Los comités locales, sus webs y sus páginas (sección 14).
 - **Contactos** y **Envíos.** Dos vistas especiales, no son colecciones normales; se explican en las secciones 10 y 11.
 - **Ajustes.** Ajustes del sitio (correos, redes sociales, pie de página, SEO por defecto) y usuarios.
 
@@ -244,7 +244,7 @@ Si dejas estos campos vacíos, la web usa automáticamente el título, el resume
 
 ## 14. Webs de los comités locales
 
-Cada comité local puede tener su propia web, por ejemplo **lleida.iaeste.es**. Tiene su portada, su página de quiénes somos, su página para unirse y sus propias noticias, eventos, experiencias y equipo. Las páginas de estudiantes, empresas, universidades, contacto y preguntas frecuentes son las de la web nacional.
+Cada comité local puede tener su propia web, por ejemplo **lleida.iaeste.es**. Tiene su portada, su página de quiénes somos, su página para unirse, las páginas propias que cree el comité y sus propias noticias, eventos, experiencias y equipo. Las páginas de estudiantes, empresas, universidades, contacto y preguntas frecuentes son las de la web nacional.
 
 ### Para la oficina nacional
 
@@ -258,12 +258,15 @@ Cada comité local puede tener su propia web, por ejemplo **lleida.iaeste.es**. 
 
 **Entrar.** El panel es el mismo, **cms.iaeste.es/admin**. Entra con la cuenta que te ha dado la oficina nacional.
 
-**Qué ves.** Solo lo de tu comité. En **Red de comités** están tu web y la ficha de tu comité, donde puedes cambiar la presentación, las universidades, el correo, la web y las redes. En **Contenido** están las noticias, eventos, experiencias, miembros del equipo e imágenes de tu comité. Todo lo que crees queda a nombre de tu comité sin que tengas que elegirlo. Las páginas nacionales, los ajustes, las preguntas frecuentes, los contactos y los envíos no aparecen.
+**Qué ves.** Solo lo de tu comité. En **Red de comités** están tu web, tus páginas y la ficha de tu comité, donde puedes cambiar la presentación, las universidades, el correo, la web y las redes. En **Contenido** están las noticias, eventos, experiencias, miembros del equipo e imágenes de tu comité. Todo lo que crees queda a nombre de tu comité sin que tengas que elegirlo. Las páginas nacionales, los ajustes, las preguntas frecuentes, los contactos y los envíos no aparecen.
 
-**Editar tu web.** Abre tu web en **Webs de comités**. Tiene una pestaña por página, más la de **SEO** (sección 12):
+**Editar tu web.** Abre tu web en **Webs de comités**. Tiene una pestaña por página (**Inicio**, **Quiénes somos** y **Únete**), más la de **SEO** (sección 12). Cada pestaña tiene la cabecera y debajo sus **Secciones**: añade las que quieras, quita las que sobren y ordénalas arrastrándolas. Una web nueva ya trae las secciones habituales de cada página.
 
-- **Inicio.** La cabecera con un botón, una presentación corta del comité, hasta cuatro cifras y la llamada a la acción final.
-- **Quiénes somos.** La cabecera, un texto con imagen sobre el comité y el título de la sección del equipo. Las personas se añaden en **Contenido → Equipo**.
-- **Únete.** La cabecera, qué hace un voluntario en el comité y el texto sobre el formulario para apuntarse.
+- **Las que se rellenan solas:** próximos eventos, últimas noticias, experiencias, equipo, contacto del comité y formulario de interés. Muestran lo que hay en **Contenido** y en la ficha de tu comité; si dejas el título vacío, la web pone el suyo. Las personas del equipo se añaden en **Contenido → Equipo**.
+- **Las que escribes tú:** cifras (hasta cuatro), cómo funciona el intercambio, tarjetas, texto e imagen, carrusel de fotos (de 2 a 12), logos, cita y llamada a la acción.
+- **Diseño.** En texto e imagen eliges si la imagen va a la izquierda o a la derecha, y en texto e imagen, carrusel y cita, fondo claro o azul marino. Los logos van siempre sobre fondo claro. Los colores, letras y tamaños los pone la web.
+- Cada página admite un solo formulario de interés y un solo bloque de cifras.
+
+**Páginas propias.** En **Red de comités → Páginas de comités** crea una página con su título, su cabecera y sus secciones, igual que en tu web. La dirección se genera a partir del título en cada idioma; no puede coincidir con la de una página de la web (empresas, blog, contacto…) ni con la de otra página de tu comité, en ningún idioma. Para ponerla en el menú, elígela en **Páginas en el menú**, en la barra lateral de tu web: caben dos, en el orden en que las dejes. Todas las páginas publicadas salen en el pie de la web.
 
 **Publicar.** Funciona como en el resto del panel (sección 8). El panel guarda tus cambios como borrador y la web cambia cuando pulsas **Publicar**. Antes de publicar, revisa los cambios con **Vista previa**, que se abre en la dirección de tu comité, igual que la de tus noticias, eventos y experiencias. Lo que publicas sale en la web de tu comité; si algo sale también en iaeste.es lo decide la oficina nacional. Activar la web, desactivarla o moverla a la papelera también es cosa suya.
