@@ -18,6 +18,11 @@ export interface CommitteeDirectory {
 
 /** How long the committee list is reused before the CMS is asked again. */
 export const COMMITTEE_CACHE_MS = 5 * 60 * 1000;
+/**
+ * After a failed read with nothing cached, leads skip the CMS for this long,
+ * so a CMS that hangs costs one lead the fetch timeout, not every lead.
+ */
+export const COMMITTEE_RETRY_MS = 30 * 1000;
 const FETCH_TIMEOUT_MS = 5_000;
 
 const committeesSchema = z.object({
@@ -47,8 +52,9 @@ export interface CommitteeDirectoryOptions {
  * Reads the active committees from the CMS and matches a university by name
  * or short name, ignoring case and accents. A university that several
  * committees list belongs to none of them, and is logged. When the CMS cannot
- * be read, the failure is logged and the lead is treated as having no
- * committee, so it still reaches the national inbox.
+ * be read, the failure is logged and the last list read is used; with no list
+ * yet, the lead is treated as having no committee, so it still reaches the
+ * national inbox.
  */
 export function createCommitteeDirectory({
   cmsUrl,
@@ -70,10 +76,12 @@ export function createCommitteeDirectory({
   }).toString();
 
   let cache: { at: number; committees: Committee[] } | undefined;
+  let failedAt = -Infinity;
 
   async function committees(): Promise<Committee[] | null> {
     const at = now().getTime();
     if (cache && at - cache.at < COMMITTEE_CACHE_MS) return cache.committees;
+    if (!cache && at - failedAt < COMMITTEE_RETRY_MS) return null;
     try {
       const response = await fetchFn(url, {
         signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
@@ -83,7 +91,15 @@ export function createCommitteeDirectory({
       cache = { at, committees: docs };
       return docs;
     } catch (error) {
-      logger.error("committees could not be read from the CMS", { error });
+      logger.error("committees could not be read from the CMS", {
+        error,
+        usingStaleList: Boolean(cache),
+      });
+      if (cache) {
+        cache.at = at;
+        return cache.committees;
+      }
+      failedAt = at;
       return null;
     }
   }

@@ -35,7 +35,7 @@ When the address already exists:
 
 `university` is the name the person picked from the form's list or typed in. The API matches it against the `name` and `shortName` of every university of the active committees in the CMS (`GET {CMS_INTERNAL_URL}/api/committees`, cached for five minutes), ignoring case, accents and punctuation, and stores the committee's slug in `committee`. The match is made when the form is submitted and is not revisited.
 
-The team notification goes to the committee's `email` and only there. A lead whose university no committee lists, or whose committee has no email, goes to `LEADS_NOTIFY_TO`. The CMS refuses to list one university on two committees; if two still match, the API logs a warning and treats the lead as having no committee rather than pick one. If the CMS cannot be read, the API logs the error and treats the lead as having no committee.
+The team notification goes to the committee's `email` and only there. A lead whose university no committee lists, or whose committee has no email, goes to `LEADS_NOTIFY_TO`. The CMS refuses to list one university on two committees; if two still match, the API logs a warning and treats the lead as having no committee rather than pick one. If the CMS cannot be read, the API logs the error and keeps using the last list it read for another five minutes. With no list yet, it treats the lead as having no committee and does not ask the CMS again for 30 seconds.
 
 ### Pages the site must provide
 
