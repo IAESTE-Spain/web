@@ -28,7 +28,8 @@ summer day"), and were not reused here.
 
 ## IAESTE Lleida
 
-Photographs and supporter logos from IAESTE LC Lleida's own site
+Photographs, the committee's own logo and its supporters' logos from IAESTE
+LC Lleida's own site
 (iaestelleida.cat), used on the committee's site with the committee's
 permission. Photos re-encoded without EXIF data; logos resized to at most
 1200px wide.
@@ -45,6 +46,9 @@ permission. Photos re-encoded without EXIF data; logos resized to at most
 | `logo-alumni-udl.png`              | `collaborators/alumni.png`, Alumni UdL         |
 | `logo-diputacio-lleida.png`        | `collaborators/diputacio.png`                  |
 | `logo-paeria.png`                  | `collaborators/ajuntament.png`, la Paeria      |
+| `lleida-logo-on-dark.png`          | `brand/wordmark-horizontal-white.png`          |
+| `lleida-logo-on-light.png`         | `brand/wordmark-horizontal-navy.png`           |
+| `lleida-icon.png`                  | `brand/icon-navy.png`, the square mark         |
 
 ## Generated placeholders
 
