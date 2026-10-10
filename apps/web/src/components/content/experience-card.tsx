@@ -5,7 +5,7 @@ import { initials, Photo } from "../media/photo";
 import { DocLink } from "./doc-link";
 
 /**
- * A first-person story: portrait, the quote over it, and who said it.
+ * A first-person story: portrait, the quote over it, who said it and where.
  * Works on paper and on night bands. `committee` names the person's
  * committee, for lists that mix several; `away` is the story's URL when it
  * belongs to another site.
@@ -65,6 +65,14 @@ export function ExperienceCard({
         )}
       >
         {experience.role ?? experience.degree}
+      </p>
+      <p
+        className={cn(
+          "text-sm",
+          tone === "night" ? "text-white/70" : "text-ink-soft",
+        )}
+      >
+        {[experience.city, experience.country].filter(Boolean).join(", ")}
       </p>
       {committee ? (
         <p

@@ -7,11 +7,14 @@
  * - Instituto Geográfico Nacional, "Líneas límite" (CC BY 4.0), via
  *   `es-atlas`: the boundaries between autonomous communities.
  *
- * Outputs, both GeoJSON in longitude/latitude:
+ * Outputs, all GeoJSON in longitude/latitude:
  *
  * - `src/lib/geo/data/spain-outline.json`: simplified for the static SVG map
  *   the server renders on the home page.
  * - `public/geo/spain.json`: fuller detail for the interactive finder map.
+ * - `src/lib/geo/data/world.json`: every country, for the experiences map,
+ *   from Natural Earth 1:110m plus the small ones only 1:50m has (Malta,
+ *   Singapore). Each carries its ISO 3166-1 alpha-2 `code`.
  *
  * Run with `pnpm --filter @iaeste/web generate:geo` and commit the result.
  */
@@ -94,6 +97,12 @@ function clipPolygons(geometry: Geometry): Position[][][] {
   });
 }
 
+function multiPolygon(geometry: Polygon | MultiPolygon): MultiPolygon {
+  return geometry.type === "MultiPolygon"
+    ? geometry
+    : { type: "MultiPolygon", coordinates: [geometry.coordinates] };
+}
+
 function round(value: unknown, digits: number): unknown {
   if (typeof value === "number") return Number(value.toFixed(digits));
   if (Array.isArray(value)) return value.map((item) => round(item, digits));
@@ -130,8 +139,8 @@ function simplified(specifier: string, keep: number): Topology {
   return simplify(weighted, quantile(weighted, keep));
 }
 
-function countries(keep: number) {
-  const world = simplified("world-atlas/countries-10m.json", keep);
+function countries(keep: number, scale = "10m") {
+  const world = simplified(`world-atlas/countries-${scale}.json`, keep);
   return (
     feature(
       world,
@@ -174,12 +183,7 @@ function build({ detail, digits }: Variant): FeatureCollection {
     {
       type: "Feature",
       properties: { kind: "spain" },
-      geometry: roundGeometry(
-        spain.geometry.type === "MultiPolygon"
-          ? spain.geometry
-          : { type: "MultiPolygon", coordinates: [spain.geometry.coordinates] },
-        digits,
-      ),
+      geometry: roundGeometry(multiPolygon(spain.geometry), digits),
     },
     {
       type: "Feature",
@@ -220,10 +224,61 @@ const variants: Variant[] = [
   },
 ];
 
-for (const variant of variants) {
-  const target = path.join(root, variant.file);
-  mkdirSync(path.dirname(target), { recursive: true });
-  const json = JSON.stringify(build(variant));
-  writeFileSync(target, `${json}\n`);
-  console.log(`${variant.file}: ${(json.length / 1024).toFixed(1)} KiB`);
+/**
+ * world-atlas ids are ISO numeric codes, which Intl canonicalises to alpha-2
+ * ("und-276" is "und-DE"). Kosovo has no numeric code.
+ */
+function alpha2(country: Feature<Geometry, { name: string }>) {
+  if (country.properties.name === "Kosovo") return "XK";
+  if (country.id === undefined) return undefined;
+  const region = new Intl.Locale(`und-${String(country.id)}`).region;
+  return region && /^[A-Z]{2}$/.test(region) ? region : undefined;
 }
+
+function world(): FeatureCollection {
+  const tagged = (scale: string, keep = 1) =>
+    countries(keep, scale)
+      .filter((country) => country.properties.name !== "Antarctica")
+      .map((country): Feature<MultiPolygon, { code?: string }> => ({
+        type: "Feature",
+        properties: { code: alpha2(country) },
+        geometry: roundGeometry(multiPolygon(country.geometry), 1),
+      }))
+      // Simplifying and rounding can flatten a small island to nothing, or
+      // flip it into a ring that d3 reads as the rest of the globe.
+      .filter((country) => {
+        const area = geoArea(country);
+        return area > 0 && area < 2 * Math.PI;
+      });
+  const coarse = tagged("110m", 0.35);
+  const drawn = new Set(coarse.map((country) => country.properties.code));
+  const small = tagged("50m").filter(
+    (country) => !drawn.has(country.properties.code),
+  );
+  const features = [...coarse, ...small];
+  const codes = features.flatMap((country) => country.properties.code ?? []);
+  if (new Set(codes).size !== codes.length) {
+    throw new Error("A country code appears twice on the world map.");
+  }
+  for (const code of ["ES", "DE", "BR", "IN", "US", "LU", "MT", "SG", "XK"]) {
+    if (!codes.includes(code)) {
+      throw new Error(`${code} is missing from the world map.`);
+    }
+  }
+  return {
+    type: "FeatureCollection",
+    ...{ attribution: "Natural Earth (public domain)" },
+    features,
+  };
+}
+
+function write(file: string, collection: FeatureCollection) {
+  const target = path.join(root, file);
+  mkdirSync(path.dirname(target), { recursive: true });
+  const json = JSON.stringify(collection);
+  writeFileSync(target, `${json}\n`);
+  console.log(`${file}: ${(json.length / 1024).toFixed(1)} KiB`);
+}
+
+for (const variant of variants) write(variant.file, build(variant));
+write("src/lib/geo/data/world.json", world());

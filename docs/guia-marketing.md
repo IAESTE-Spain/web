@@ -133,6 +133,8 @@ Historias en primera persona de quien ha hecho las prácticas. Antes de publicar
 
 Además de esa casilla, cada experiencia tiene: nombre, estudios, universidad de origen, comité local, país y ciudad de destino, empresa o institución, fechas de inicio y fin, una cita destacada (aparece en el carrusel y en las tarjetas), una foto principal, una galería opcional y el texto completo. Marca **«Destacar en la página de inicio»** si quieres que salga en el carrusel de Inicio. Si eliges un comité local, la experiencia sale en la web de ese comité, y en iaeste.es solo si marcas **Mostrar también en iaeste.es** (sección 14).
 
+El país de destino coloca la experiencia en el mapa del mundo de la página Experiencias. Cada país con alguna historia sale coloreado, y al pulsarlo se ven solo las suyas. Cuantas más historias de prácticas fuera de Europa, más países se encienden, así que vale la pena pedírselas a quien vuelve de América, Asia o África.
+
 ### Comités locales
 
 Cada comité tiene nombre, ciudad, comunidad autónoma, año de fundación (opcional), sus universidades, un correo y web de contacto, redes sociales, una presentación breve (opcional) y las coordenadas de su campus principal para el mapa. Las universidades salen en el formulario de interés, y los contactos de esas universidades llegan al correo del comité (sección 10). Por eso cada universidad solo puede estar en un comité: si añades una que ya está en otro, por nombre o por siglas, el panel no te deja guardar y te dice en cuál está. Para sacar las coordenadas en Google Maps: clic derecho sobre el punto en el mapa y pulsa las coordenadas que aparecen arriba para copiarlas; la primera cifra es la latitud.
