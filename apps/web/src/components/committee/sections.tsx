@@ -275,15 +275,13 @@ export async function SectionList({
       case "ctaBand": {
         // Without a heading, the closing ask to join, in the join page's words.
         const own = section.heading !== undefined;
-        const primary = (own ? section.button : undefined) ?? joinLink;
         return (
           <CtaBand
             id={headingId}
             title={section.heading ?? join.hero.title}
             lead={own ? section.body : join.hero.lead}
             image={section.image ?? (own ? undefined : join.hero.image)}
-            primary={primary}
-            secondary={primary.href === joinLink.href ? undefined : joinLink}
+            primary={(own ? section.button : undefined) ?? joinLink}
           />
         );
       }
