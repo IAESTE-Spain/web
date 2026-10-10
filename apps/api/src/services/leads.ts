@@ -161,22 +161,26 @@ export function createLeadService({
           confirmTokenHash: null,
           confirmTokenExpiresAt: null,
         } satisfies LeadPatch;
-        const save = async (existing: Lead | undefined) =>
-          existing
-            ? leads.update(existing.id, optedOut)
-            : leads.insert({
-                email: form.email,
-                ...optedOut,
-                unsubscribeToken: createToken(),
-              });
         const existing = await leads.findByEmail(form.email);
+        const inserted = existing
+          ? undefined
+          : await leads.insert({
+              email: form.email,
+              ...optedOut,
+              unsubscribeToken: createToken(),
+            });
         // `insert` returns nothing when a concurrent submission of the same
         // address got there first; update that one instead.
+        const current =
+          existing ??
+          (inserted ? undefined : await leads.findByEmail(form.email));
         const lead =
-          (await save(existing)) ??
-          (await save(await leads.findByEmail(form.email)));
+          inserted ?? (current && (await leads.update(current.id, optedOut)));
         if (!lead) throw new Error(`Lead ${form.email} vanished while saving.`);
-        if (existing?.status !== "pending") {
+        // The team has heard of a pending lead already, and of one that a
+        // concurrent submission stored first.
+        const announced = existing ? existing.status === "pending" : !inserted;
+        if (!announced) {
           await notifyTeam(lead, committee, existing !== undefined);
         }
         return { ok: true, outcome: "opted_out" };

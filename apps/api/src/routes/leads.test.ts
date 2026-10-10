@@ -87,6 +87,20 @@ describe("POST /v1/leads", () => {
     assert.equal(rest.length, 0);
   });
 
+  it("does not tell the team twice when a concurrent submission stored the address first", async () => {
+    const insert = t.leads.insert.bind(t.leads);
+    t.leads.insert = async (values) => {
+      await insert(values);
+      return undefined;
+    };
+
+    const res = await submit({ ...validLead, newsletterOptOut: true });
+
+    assert.equal(res.status, 202);
+    assert.equal(onlyLead().status, "unsubscribed");
+    assert.equal(t.email.outbox.length, 0, "the other submission told them");
+  });
+
   it("rejects an invalid body with the shared error shape", async () => {
     const res = await submit({ email: "not-an-email" });
     const body = (await res.json()) as { error: string; issues: unknown[] };
