@@ -94,18 +94,46 @@ export const programmeNav: NavItem[] =
 
 /** The look of a header link; the current page keeps its underline. */
 export const navLinkClass = [
-  "relative block rounded-full px-3 py-2 text-[0.9375rem] font-semibold transition-colors",
+  "relative block rounded-full px-3 py-2 text-[0.9375rem] font-semibold whitespace-nowrap transition-colors",
   "after:bg-sky after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:transition-transform after:duration-300 after:ease-(--ease-out-expo)",
   "hover:after:scale-x-100 aria-[current=page]:after:scale-x-100",
 ].join(" ");
 
 /**
  * A link in the header or the menu, with its label already translated: a
- * page of the current site, or an absolute URL on another one.
+ * page of the current site, one of its committee's own pages (by slug), or
+ * an absolute URL on another site.
  */
 export type MenuLink =
   | { key: string; label: string; route: StaticPathname }
+  | { key: string; label: string; page: string }
   | { key: string; label: string; url: string };
+
+/** Where a link to a page of the current site goes, for `Link`. */
+export type SiteHref =
+  StaticPathname | { pathname: "/[slug]"; params: { slug: string } };
+
+export const pageHref = (slug: string): SiteHref => ({
+  pathname: "/[slug]",
+  params: { slug },
+});
+
+/**
+ * The committee's pages with its own pages after «about», where they read
+ * as more about the committee, before what it does and the way to join.
+ */
+export function withCommitteePages(
+  links: MenuLink[],
+  pages: { title: string; slug: string }[],
+): MenuLink[] {
+  const own = pages.map((page): MenuLink => ({
+    key: `page-${page.slug}`,
+    label: page.title,
+    page: page.slug,
+  }));
+  const about = links.findIndex((link) => link.key === "about") + 1;
+  return [...links.slice(0, about), ...own, ...links.slice(about)];
+}
 
 /** A titled group of links in the menu; the title may link somewhere too. */
 export interface MenuGroup {

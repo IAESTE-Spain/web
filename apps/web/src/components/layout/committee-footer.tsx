@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRightIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
@@ -6,34 +7,55 @@ import { Button } from "@iaeste/ui/components/button";
 
 import type { NavItem } from "./nav";
 import type { StaticPathname } from "@/i18n/routing";
-import type { CommitteeSite, SiteSettings } from "@/lib/content";
+import type {
+  CommitteePageLink,
+  CommitteeSite,
+  SiteSettings,
+} from "@/lib/content";
 import { Link } from "@/i18n/navigation";
 import { localizedPath } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/site";
 import { Lockup } from "../brand/logo";
 import { SOCIAL_NETWORKS, SocialIcon } from "../brand/social-icon";
 import { Container } from "../sections/container";
-import { committeeNav, programmeNav } from "./nav";
+import {
+  committeeNav,
+  pageHref,
+  programmeNav,
+  withCommitteePages,
+} from "./nav";
 
 const linkClass =
   "inline-block py-1 text-white/80 transition-colors hover:text-white";
 
 /**
  * The footer of a committee's site: how to reach the committee, its pages,
- * and the national site it belongs to, where the programme pages and the
- * privacy policy live.
+ * every one of its own pages included, and the national site it belongs
+ * to, where the programme pages and the privacy policy live.
  */
 export async function CommitteeFooter({
   site,
+  pages,
   settings,
   locale,
 }: {
   site: CommitteeSite;
+  /** The committee's published pages. */
+  pages: CommitteePageLink[];
   settings: SiteSettings;
   locale: Locale;
 }) {
   const t = await getTranslations({ locale });
   const { committee } = site;
+  const logo = committee.logo?.onDark;
+  const links = withCommitteePages(
+    committeeNav.map((item) => ({
+      key: item.key,
+      label: t(`Nav.${item.key}`),
+      route: item.href,
+    })),
+    pages,
+  );
   const national = (route: StaticPathname) =>
     absoluteUrl(localizedPath(locale, route));
   const nationalLinks: NavItem[] = [
@@ -46,7 +68,17 @@ export async function CommitteeFooter({
     <footer className="on-night bg-night relative overflow-hidden">
       <Container className="grid gap-12 pt-16 pb-10 lg:grid-cols-[1.1fr_2fr] lg:gap-20 lg:pt-20">
         <div className="flex flex-col gap-6 lg:gap-8">
-          <Lockup className="w-24 lg:w-28" />
+          {logo ? (
+            <Image
+              src={logo.url}
+              alt={committee.name}
+              width={Math.round((56 * logo.width) / logo.height)}
+              height={56}
+              className="h-12 w-fit lg:h-14"
+            />
+          ) : (
+            <Lockup className="w-24 lg:w-28" />
+          )}
           <div className="flex max-w-sm flex-col gap-3 text-white/75">
             {committee.description ? <p>{committee.description}</p> : null}
             <p>
@@ -85,13 +117,18 @@ export async function CommitteeFooter({
           <nav aria-label={committee.name}>
             <p className="text-sky text-sm font-semibold">{committee.name}</p>
             <ul className="mt-3 space-y-0.5">
-              {committeeNav.map((item) => (
-                <li key={item.key}>
-                  <Link href={item.href} className={linkClass}>
-                    {t(`Nav.${item.key}`)}
-                  </Link>
-                </li>
-              ))}
+              {links.map((link) =>
+                "url" in link ? null : (
+                  <li key={link.key}>
+                    <Link
+                      href={"route" in link ? link.route : pageHref(link.page)}
+                      className={linkClass}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ),
+              )}
             </ul>
           </nav>
           <nav aria-label={t("Layout.nationalSite")}>

@@ -2,6 +2,7 @@ import type { SiteKey } from "@iaeste/validators/site";
 import { defaultLocale } from "@iaeste/validators/locale";
 import { isCommitteeSite, NATIONAL_SITE } from "@iaeste/validators/site";
 
+import type { CommitteeLogo } from "@/lib/content";
 import { contentFor } from "@/lib/content";
 
 export interface NationalSite {
@@ -15,6 +16,7 @@ export interface CommitteeSite {
   key: SiteKey;
   /** The committee's name, e.g. «IAESTE LC Lleida». */
   name: string;
+  logo?: CommitteeLogo;
 }
 
 export type Site = NationalSite | CommitteeSite;
@@ -32,5 +34,7 @@ export const nationalSite: NationalSite = {
 export async function resolveSite(key: SiteKey): Promise<Site | null> {
   if (!isCommitteeSite(key)) return nationalSite;
   const site = await contentFor(key).getCommitteeSite(defaultLocale);
-  return site ? { kind: "committee", key, name: site.committee.name } : null;
+  if (!site) return null;
+  const { name, logo } = site.committee;
+  return { kind: "committee", key, name, ...(logo ? { logo } : {}) };
 }

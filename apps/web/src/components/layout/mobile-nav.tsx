@@ -1,5 +1,6 @@
 "use client";
 
+import type { ComponentProps } from "react";
 import { useState } from "react";
 import { ArrowRightIcon, ArrowUpRightIcon, MenuIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -16,9 +17,9 @@ import { cn } from "@iaeste/ui/lib/utils";
 
 import type { MenuAction, MenuGroup, MenuLink } from "./nav";
 import { Link } from "@/i18n/navigation";
-import { usePathname } from "@/i18n/pathname";
-import { Signature } from "../brand/logo";
+import { SiteMark } from "../brand/logo";
 import { LocaleSwitcher } from "./locale-switcher";
+import { siteHref, useIsCurrent } from "./nav-link";
 
 /** A page of this site through the locale-aware `Link`; anything else as a plain anchor. */
 function MenuAnchor({
@@ -32,10 +33,10 @@ function MenuAnchor({
   onClick: () => void;
   current?: boolean;
 }) {
-  if ("route" in link) {
+  if (!("url" in link)) {
     return (
       <Link
-        href={link.route}
+        href={siteHref(link)}
         onClick={onClick}
         aria-current={current ? "page" : undefined}
         className={className}
@@ -58,26 +59,23 @@ function MenuAnchor({
  * scrolling.
  */
 export function MobileNav({
-  country,
+  mark,
   primary,
   more,
   cta,
 }: {
-  /** The line under the wordmark, as in the header. */
-  country: string;
+  /** The site's mark, as in the header. */
+  mark: ComponentProps<typeof SiteMark>;
   primary: MenuLink[];
   more: MenuGroup;
   cta: MenuAction;
 }) {
   const t = useTranslations();
-  const pathname = usePathname();
+  const isCurrent = useIsCurrent();
   const [open, setOpen] = useState(false);
   const close = () => {
     setOpen(false);
   };
-  const isCurrent = (link: MenuLink) =>
-    "route" in link &&
-    (pathname === link.route || pathname.startsWith(`${link.route}/`));
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -98,7 +96,7 @@ export function MobileNav({
         className="px-gutter gap-0 overflow-y-auto pb-[max(1.5rem,env(safe-area-inset-bottom))]"
       >
         <div className="flex h-(--header-height) shrink-0 items-center">
-          <Signature country={country} />
+          <SiteMark {...mark} />
         </div>
         <SheetTitle className="sr-only">{t("Layout.menu")}</SheetTitle>
         <SheetDescription className="sr-only">

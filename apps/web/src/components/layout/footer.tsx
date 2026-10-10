@@ -28,6 +28,7 @@ export async function Footer({ locale }: { locale: Locale }) {
     return (
       <CommitteeFooter
         site={committeeSite}
+        pages={await contentFor(site).listCommitteePages(locale)}
         settings={settings}
         locale={locale}
       />

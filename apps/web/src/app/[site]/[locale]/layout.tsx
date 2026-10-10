@@ -53,7 +53,10 @@ export async function generateMetadata({
     getTranslations({ locale, namespace: "Metadata" }),
     resolveSite(siteKey),
   ]);
-  const name = site?.kind === "committee" ? site.name : SITE_NAME;
+  const committee = site?.kind === "committee" ? site : null;
+  const name = committee?.name ?? SITE_NAME;
+  // A committee's mark replaces the national icons in `app/`.
+  const icon = committee?.logo?.icon?.url;
 
   return {
     metadataBase: new URL(siteOrigin(siteKey)),
@@ -61,6 +64,7 @@ export async function generateMetadata({
     description: t("description"),
     applicationName: name,
     formatDetection: { telephone: false, address: false, email: false },
+    ...(icon ? { icons: { icon, apple: icon } } : {}),
   };
 }
 

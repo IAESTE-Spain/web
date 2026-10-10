@@ -7,11 +7,12 @@ import { defaultLocale, isLocale } from "@iaeste/validators/locale";
 
 import type { MenuAction, MenuGroup, MenuLink, NavItem } from "./nav";
 import { Link } from "@/i18n/navigation";
+import { contentFor } from "@/lib/content";
 import { localizedPath } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/site";
 import { currentSiteKey } from "@/lib/sites/current";
 import { resolveSite } from "@/lib/sites/registry";
-import { Signature } from "../brand/logo";
+import { SiteMark } from "../brand/logo";
 import { Container } from "../sections/container";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileNav } from "./mobile-nav";
@@ -21,6 +22,7 @@ import {
   primaryNav,
   programmeNav,
   secondaryNav,
+  withCommitteePages,
 } from "./nav";
 import { NavLink } from "./nav-link";
 
@@ -39,9 +41,10 @@ function signatureName(name: string): string {
  * action is always in it, at every width; the languages move into the menu
  * below `xl`.
  *
- * On a committee's site it carries the committee's name, links to the
- * committee's own pages, and leads back to the national site, in the bar and
- * in the menu.
+ * On a committee's site it carries the committee's logo, or its name under
+ * the IAESTE wordmark, links to the committee's pages, the ones it picked
+ * for its menu included, and leads back to the national site, in the bar
+ * and in the menu.
  */
 export async function Header() {
   const [t, requested, site] = await Promise.all([
@@ -51,6 +54,9 @@ export async function Header() {
   ]);
   const locale = isLocale(requested) ? requested : defaultLocale;
   const committee = site?.kind === "committee" ? site : null;
+  const committeeSite = committee
+    ? await contentFor(committee.key).getCommitteeSite(locale)
+    : null;
 
   const internal = (item: NavItem): MenuLink => ({
     key: item.key,
@@ -64,7 +70,9 @@ export async function Header() {
   });
 
   const nationalHome = absoluteUrl(localizedPath(locale, "/"));
-  const primary = (committee ? committeeNav : primaryNav).map(internal);
+  const primary = committeeSite
+    ? withCommitteePages(committeeNav.map(internal), committeeSite.menu)
+    : primaryNav.map(internal);
   const more: MenuGroup = committee
     ? {
         title: t("Layout.nationalSite"),
@@ -81,6 +89,11 @@ export async function Header() {
   const country = committee
     ? signatureName(committee.name)
     : t("Layout.country");
+  const mark = {
+    country,
+    logo: committeeSite?.committee.logo?.onDark,
+    name: committee?.name ?? t("Layout.homeLabel"),
+  };
 
   return (
     <header className="site-header on-night sticky top-0 z-40 -mb-(--header-height) h-(--header-height) text-white">
@@ -94,25 +107,32 @@ export async function Header() {
           }
           className="shrink-0 rounded-sm"
         >
-          <Signature country={country} />
+          <SiteMark {...mark} />
         </Link>
 
         <nav aria-label={t("Layout.mainNav")} className="hidden xl:block">
-          <ul className="flex items-center gap-1">
-            {primary.map((item) =>
-              "route" in item ? (
-                <li key={item.key}>
-                  <NavLink href={item.route}>{item.label}</NavLink>
-                </li>
-              ) : null,
+          <ul
+            className={cn(
+              "flex items-center",
+              committeeSite?.menu.length ? "gap-0" : "gap-1",
             )}
-            {committee ? (
+          >
+            {primary.map((item) =>
+              "url" in item ? null : (
+                <li key={item.key}>
+                  <NavLink link={item} />
+                </li>
+              ),
+            )}
+            {/* The bar has no room for both a committee's own pages and the
+                national site, which the menu and the footer also link. */}
+            {committee && !committeeSite?.menu.length ? (
               <li className="ml-2 border-l border-white/20 pl-2">
                 <a
                   href={nationalHome}
                   className={cn(
                     navLinkClass,
-                    "flex items-center gap-1 whitespace-nowrap text-white/80 hover:text-white",
+                    "flex items-center gap-1 text-white/80 hover:text-white",
                   )}
                 >
                   {t("Layout.nationalSite")}
@@ -128,12 +148,7 @@ export async function Header() {
           <Button asChild size="sm">
             <Link href={cta.href}>{cta.label}</Link>
           </Button>
-          <MobileNav
-            country={country}
-            primary={primary}
-            more={more}
-            cta={cta}
-          />
+          <MobileNav mark={mark} primary={primary} more={more} cta={cta} />
         </div>
       </Container>
     </header>
