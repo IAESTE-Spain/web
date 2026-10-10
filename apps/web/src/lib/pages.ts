@@ -154,6 +154,21 @@ export async function resolvePage(
   const slug = params.slug;
   if (!slug) return null;
 
+  if (route === "/[slug]") {
+    const doc = await content.getCommitteePage(locale, slug);
+    if (!doc) return null;
+    return {
+      ...base,
+      kind: "page",
+      alternates: slugAlternates(route, doc.slugs),
+      title: doc.seo?.title ?? doc.title,
+      description: doc.seo?.description ?? doc.hero.lead ?? "",
+      eyebrow: siteLabel,
+      image: doc.seo?.image ?? doc.hero.image,
+      updatedAt: doc.updatedAt,
+    };
+  }
+
   if (route === "/experiences/[slug]") {
     const [doc, section] = await Promise.all([
       content.getExperience(locale, slug),

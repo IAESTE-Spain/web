@@ -70,6 +70,10 @@ export function contentFor(site: SiteKey): ContentSource {
     getCommitteeSite: async (...args) =>
       (await source()).getCommitteeSite(...args),
     listCommitteeSites: async () => (await source()).listCommitteeSites(),
+    getCommitteePage: async (...args) =>
+      (await source()).getCommitteePage(...args),
+    listCommitteePages: async (...args) =>
+      (await source()).listCommitteePages(...args),
     getSiteSettings: async (...args) =>
       (await source()).getSiteSettings(...args),
     getHomePage: async (...args) => (await source()).getHomePage(...args),
@@ -109,6 +113,8 @@ async function listFor(
       return content.listPosts(locale);
     case "events":
       return content.listEvents(locale);
+    case "pages":
+      return content.listCommitteePages(locale);
   }
 }
 

@@ -5,7 +5,11 @@ import type { SiteSettings } from "../types";
 import type { WireCommitteeSite } from "./wire";
 import { committeeSettings, mapCommitteeSite, scopeQuery } from "./sites";
 
-const ctx = { locale: "es" as const, mediaOrigin: "https://cms.test" };
+const ctx = {
+  locale: "es" as const,
+  mediaOrigin: "https://cms.test",
+  pages: new Map([["4", { title: "Acoge en prácticas", slug: "acoge" }]]),
+};
 
 const wire: WireCommitteeSite = {
   id: 7,
@@ -21,6 +25,16 @@ const wire: WireCommitteeSite = {
     location: { latitude: 41.6, longitude: 0.62 },
     universities: [{ name: "Universitat de Lleida" }],
     email: "iaeste@udl.cat",
+    logo: {
+      onDark: {
+        id: 30,
+        alt: "Logo",
+        url: "/api/media/file/logo.png",
+        width: 1600,
+        height: 478,
+      },
+      icon: 31,
+    },
     description: "El comité de la Universitat de Lleida.",
     socials: [
       {
@@ -30,11 +44,22 @@ const wire: WireCommitteeSite = {
       { platform: "myspace", url: "https://example.com/x" },
     ],
   },
+  menu: [{ id: 4 }, 5],
   home: { hero: { heading: "Prácticas desde Lleida" } },
-  about: { hero: { heading: "Quiénes somos" } },
+  about: {
+    hero: { heading: "Quiénes somos" },
+    sections: [{ id: "c", blockType: "contact" }],
+  },
   join: {
     hero: { heading: "Únete" },
-    form: { heading: "Apúntate", intro: "Te escribimos." },
+    sections: [
+      {
+        id: "f",
+        blockType: "joinForm",
+        heading: "Apúntate",
+        intro: "Te escribimos.",
+      },
+    ],
   },
   seo: { description: "IAESTE en Lleida." },
 };
@@ -69,7 +94,7 @@ describe("scopeQuery", () => {
 });
 
 describe("mapCommitteeSite", () => {
-  it("maps the committee and its three pages", () => {
+  it("maps the committee, its three pages and its menu", () => {
     const site = mapCommitteeSite(wire, ctx);
     assert.ok(site);
     assert.equal(site.id, "7");
@@ -82,15 +107,26 @@ describe("mapCommitteeSite", () => {
       site.committee.socials.map((social) => social.network),
       ["instagram"],
     );
+    const { logo } = site.committee;
+    assert.ok(logo);
+    assert.equal(logo.onDark?.url, "https://cms.test/api/media/file/logo.png");
+    assert.equal(logo.icon, undefined);
     assert.equal(site.home.hero.title, "Prácticas desde Lleida");
-    assert.equal(site.home.seo?.description, "IAESTE en Lleida.");
-    assert.equal(site.about.key, "about");
-    assert.equal(site.join.key, "get-involved");
-    assert.deepEqual(site.join.form, {
-      title: "Apúntate",
-      lead: "Te escribimos.",
-    });
-    assert.equal(site.join.updatedAt, "2026-10-08T10:00:00.000Z");
+    assert.deepEqual(site.home.sections, []);
+    assert.equal(site.about.hero.title, "Quiénes somos");
+    assert.deepEqual(site.join.sections, [
+      {
+        kind: "joinForm",
+        id: "f",
+        heading: "Apúntate",
+        intro: "Te escribimos.",
+      },
+    ]);
+    assert.deepEqual(site.menu, [
+      { title: "Acoge en prácticas", slug: "acoge" },
+    ]);
+    assert.equal(site.seo?.description, "IAESTE en Lleida.");
+    assert.equal(site.updatedAt, "2026-10-08T10:00:00.000Z");
   });
 
   it("is null when the committee did not come back populated", () => {

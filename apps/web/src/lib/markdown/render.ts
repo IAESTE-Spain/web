@@ -6,10 +6,9 @@ import type { Locale } from "@iaeste/validators/locale";
 import type { SiteKey } from "@iaeste/validators/site";
 import { locales } from "@iaeste/validators/locale";
 
+import type { AppPathname } from "@/i18n/routing";
 import type {
-  CallToAction,
   ContentSource,
-  Fact,
   PageSection,
   RichText,
   StaticPageKey,
@@ -21,6 +20,12 @@ import { exchangeSteps } from "@/lib/home-steps";
 import { resolvePage } from "@/lib/pages";
 import { localizedPath, publicHref } from "@/lib/routes";
 import { richTextToMarkdown } from "./rich-text";
+import {
+  factsMarkdown,
+  linkMarkdown,
+  list,
+  sectionsMarkdown,
+} from "./sections";
 
 const LABELS = {
   es: {
@@ -85,9 +90,7 @@ const LABELS = {
 /** Turns a root-relative path into an absolute URL. */
 export type Absolute = (path: string) => string;
 
-const list = (items: string[]) => items.map((item) => `- ${item}`).join("\n");
-
-interface Writer {
+export interface Writer {
   locale: Locale;
   content: ContentSource;
   t: (typeof LABELS)[Locale];
@@ -261,13 +264,6 @@ function sectionMarkdown(section: PageSection, w: Writer): string {
     .join("\n\n");
 }
 
-function factsMarkdown(facts: Fact[]): string {
-  return list(facts.map((fact) => `**${fact.value}** ${fact.label}`));
-}
-
-const linkMarkdown = (cta: CallToAction | undefined, w: Writer) =>
-  cta ? `[${cta.label}](${w.href(cta.href)})` : "";
-
 async function staticBody(key: StaticPageKey, w: Writer): Promise<string[]> {
   const page = await w.content.getStaticPage(key, w.locale);
   const sections = page.sections.map((section) => sectionMarkdown(section, w));
@@ -332,7 +328,30 @@ async function homeBody(w: Writer): Promise<string[]> {
   ];
 }
 
+/** The pages a committee's site builds from sections. */
+const COMMITTEE_PAGES: Partial<Record<AppPathname, "home" | "about" | "join">> =
+  { "/": "home", "/about": "about", "/get-involved": "join" };
+
+/** The body of a page built from a committee's sections; null for others. */
+async function committeeBody(
+  page: ResolvedPage,
+  w: Writer,
+): Promise<string[] | null> {
+  const { route, params } = page.match;
+  const key = COMMITTEE_PAGES[route];
+  if (!key && route !== "/[slug]") return null;
+  const site = await w.content.getCommitteeSite(w.locale);
+  if (!site) return null;
+  const own = key
+    ? site[key]
+    : await w.content.getCommitteePage(w.locale, params.slug ?? "");
+  return own ? sectionsMarkdown(own, site, w) : [];
+}
+
 async function bodyFor(page: ResolvedPage, w: Writer): Promise<string[]> {
+  const committee = await committeeBody(page, w);
+  if (committee) return committee;
+
   const { locale, t } = w;
   const slug = page.match.params.slug ?? "";
 

@@ -5,9 +5,9 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@iaeste/validators/locale";
 import { Button } from "@iaeste/ui/components/button";
 
-import type { Committee, CommitteeSite } from "@/lib/content";
+import type { CommitteeSite, ContentSource } from "@/lib/content";
+import { CommitteePageView } from "@/components/committee/page";
 import { Network } from "@/components/home/network";
-import { LeadSection } from "@/components/leads/lead-section";
 import { CtaBand } from "@/components/sections/cta-band";
 import { StaticPageView } from "@/components/sections/static-page";
 import { siteContent } from "@/lib/content";
@@ -25,71 +25,56 @@ export async function generateMetadata({
 }
 
 /**
- * A committee's join page: what the committee does, then the sign-up form
- * set to the committee's city and to joining a committee. The hero button
- * jumps to the form, which on a phone is a few screens down.
+ * A committee's join page. When it has the sign-up form, the hero button
+ * jumps to it, which on a phone is a few screens down.
  */
 async function CommitteeJoin({
   site,
-  committees,
+  content,
   locale,
 }: {
   site: CommitteeSite;
-  committees: Committee[];
+  content: ContentSource;
   locale: Locale;
 }) {
   const t = await getTranslations({ locale });
-  const { join: page, committee } = site;
+  const form = site.join.sections.find(
+    (section) => section.kind === "joinForm",
+  );
   return (
-    <StaticPageView
-      page={page}
+    <CommitteePageView
+      page={site.join}
+      site={site}
+      content={content}
       locale={locale}
-      closing={null}
       heroExtra={
-        <Button asChild size="lg">
-          <a href="#info">
-            {page.form?.title ?? t("Committee.formTitle")}
-            <ArrowDownIcon />
-          </a>
-        </Button>
+        form ? (
+          <Button asChild size="lg">
+            <a href="#info">
+              {form.heading ?? t("Committee.formTitle")}
+              <ArrowDownIcon />
+            </a>
+          </Button>
+        ) : undefined
       }
-    >
-      <LeadSection
-        title={page.form?.title ?? t("Committee.formTitle")}
-        lead={
-          page.form?.lead ?? t("Committee.formLead", { name: committee.name })
-        }
-        committees={committees}
-        initialUniversity={
-          committee.universities.length === 1
-            ? committee.universities[0]
-            : undefined
-        }
-        initialInterest="join_committee"
-        locale={locale}
-      />
-    </StaticPageView>
+    />
   );
 }
 
 export default async function GetInvolvedPage({ params }: PageProps) {
   const content = await siteContent();
   const { locale } = await params;
-  const [page, committees, committeeSite, t] = await Promise.all([
-    content.getStaticPage("get-involved", locale),
-    content.listCommittees(locale),
-    content.getCommitteeSite(locale),
-    getTranslations({ locale }),
-  ]);
+  const committeeSite = await content.getCommitteeSite(locale);
   if (committeeSite) {
     return (
-      <CommitteeJoin
-        site={committeeSite}
-        committees={committees}
-        locale={locale}
-      />
+      <CommitteeJoin site={committeeSite} content={content} locale={locale} />
     );
   }
+  const [page, committees, t] = await Promise.all([
+    content.getStaticPage("get-involved", locale),
+    content.listCommittees(locale),
+    getTranslations({ locale }),
+  ]);
   const closing = page.closing;
 
   return (

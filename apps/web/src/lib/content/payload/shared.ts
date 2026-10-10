@@ -1,4 +1,11 @@
-import type { Closing, Fact, Locale, SectionIntro, SeoFields } from "../types";
+import type {
+  Closing,
+  CommitteePageLink,
+  Fact,
+  Locale,
+  SectionIntro,
+  SeoFields,
+} from "../types";
 import type { Maybe, WireCta, WireSection, WireSeo, WireStat } from "./wire";
 import { mapLink } from "./links";
 import { mapMedia } from "./media";
@@ -9,6 +16,11 @@ export interface MapContext {
   locale: Locale;
   /** Public origin of the CMS, for media URLs sent to the browser. */
   mediaOrigin: string;
+  /**
+   * The published pages of the committee whose site is read, by id. Menus
+   * and links reach only these; a link to any other page is dropped.
+   */
+  pages?: ReadonlyMap<string, CommitteePageLink>;
 }
 
 export { str } from "./text";

@@ -41,15 +41,23 @@ export async function renderLlmsTxt(
   ];
 
   for (const locale of locales) {
-    const pages = await Promise.all(
-      staticRoutes.map((route) =>
-        entry(localizedPath(locale, route), absolute, site),
-      ),
-    );
-    const [experiences, posts, events] = await Promise.all([
+    const [experiences, posts, events, committeePages] = await Promise.all([
       content.listExperiences(locale),
       content.listPosts(locale),
       content.listEvents(locale),
+      content.listCommitteePages(locale),
+    ]);
+    const pages = await Promise.all([
+      ...staticRoutes.map((route) =>
+        entry(localizedPath(locale, route), absolute, site),
+      ),
+      ...committeePages.map((doc) =>
+        entry(
+          localizedPath(locale, "/[slug]", { slug: doc.slug }),
+          absolute,
+          site,
+        ),
+      ),
     ]);
     const details = await Promise.all([
       ...experiences.map((doc) =>

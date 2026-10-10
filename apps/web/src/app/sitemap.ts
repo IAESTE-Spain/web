@@ -33,10 +33,11 @@ function toEntry(
 
 async function pathsFor(site: SiteKey, locale: Locale): Promise<string[]> {
   const content = contentFor(site);
-  const [experiences, posts, events] = await Promise.all([
+  const [experiences, posts, events, pages] = await Promise.all([
     content.listExperiences(locale),
     content.listPosts(locale),
     content.listEvents(locale),
+    content.listCommitteePages(locale),
   ]);
   const committee = isCommitteeSite(site);
   return [
@@ -52,6 +53,7 @@ async function pathsFor(site: SiteKey, locale: Locale): Promise<string[]> {
     ...events.map((doc) =>
       localizedPath(locale, "/events/[slug]", { slug: doc.slug }),
     ),
+    ...pages.map((doc) => localizedPath(locale, "/[slug]", { slug: doc.slug })),
   ];
 }
 

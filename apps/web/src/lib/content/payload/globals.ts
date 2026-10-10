@@ -45,7 +45,7 @@ export const PAGE_GLOBALS: Record<GlobalPageKey, string> = {
   privacy: "legal",
 };
 
-function hero(wire: Maybe<WireHero>, ctx: MapContext) {
+export function mapHero(wire: Maybe<WireHero>, ctx: MapContext) {
   return compact({
     eyebrow: str(wire?.eyebrow),
     title: str(wire?.heading) ?? "",
@@ -87,7 +87,7 @@ function audience(
 }
 
 export function mapHome(wire: WireHome, ctx: MapContext): HomePage {
-  const heroContent = hero(wire.hero, ctx);
+  const heroContent = mapHero(wire.hero, ctx);
   const about = mapIntro(wire.about);
   const aboutLabel = str(wire.about?.linkLabel);
   const cards = wire.audiences;
@@ -121,7 +121,7 @@ export function mapHome(wire: WireHome, ctx: MapContext): HomePage {
   });
 }
 
-function items(values: Maybe<WireItem[]>): ListItem[] {
+export function mapItems(values: Maybe<WireItem[]>): ListItem[] {
   return (values ?? []).flatMap((item) => {
     const title = str(item.title);
     if (!title) return [];
@@ -175,7 +175,7 @@ function basePage(
   wire: WireGlobalBase,
   ctx: MapContext,
 ): StaticPage {
-  const { title, lead, eyebrow, image, primary, secondary } = hero(
+  const { title, lead, eyebrow, image, primary, secondary } = mapHero(
     wire.hero,
     ctx,
   );
@@ -210,13 +210,13 @@ function mapAudiencePage(
         "benefits",
         "cards",
         wire.benefits,
-        items(wire.benefits?.items),
+        mapItems(wire.benefits?.items),
       ),
       ...listSection(
         "process",
         "steps",
         wire.process,
-        items(wire.process?.steps),
+        mapItems(wire.process?.steps),
       ),
       ...textSection(
         "details",
@@ -279,7 +279,12 @@ function mapAbout(wire: WireAbout, ctx: MapContext): StaticPage {
         wire.vision?.heading,
         textToBlocks(wire.vision?.body),
       ),
-      ...listSection("values", "cards", wire.values, items(wire.values?.items)),
+      ...listSection(
+        "values",
+        "cards",
+        wire.values,
+        mapItems(wire.values?.items),
+      ),
     ],
     facts: mapStats(wire.stats),
     team: mapIntro(wire.team),
@@ -294,17 +299,16 @@ function mapJoin(wire: WireJoin, ctx: MapContext): StaticPage {
         "volunteer",
         "cards",
         wire.volunteer,
-        items(wire.volunteer?.items),
+        mapItems(wire.volunteer?.items),
       ),
       ...listSection(
         "start-committee",
         "steps",
         wire.startCommittee,
-        items(wire.startCommittee?.steps),
+        mapItems(wire.startCommittee?.steps),
       ),
     ],
     network: mapIntro(wire.network),
-    form: mapIntro(wire.form),
     closing: mapClosing(wire.cta, ctx),
   });
 }

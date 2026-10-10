@@ -143,9 +143,9 @@ export function committeeExperiencesFor(locale: Locale): FixtureExperience[] {
     committee: committeeRef(story.committeeSlug),
     photo: {
       url: `/images/${story.photo.filename}`,
-      alt: PHOTO_ALT[locale],
-      width: 1200,
-      height: 750,
+      alt: story.photo.alt[locale],
+      width: story.photo.width,
+      height: story.photo.height,
     },
     quote: story.quote[locale],
     excerpt: story.excerpt[locale],

@@ -112,6 +112,20 @@ describe("previewPath", () => {
       "/es/blog",
     );
     assert.equal(
+      previewPath({ ...base, collection: "posts", id: "12", locale: "es" }),
+      "/es/blog/12",
+    );
+    assert.equal(
+      previewPath({
+        ...base,
+        collection: "committee-pages",
+        id: "4",
+        slug: "acull-en-practiques",
+        locale: "ca",
+      }),
+      "/ca/acull-en-practiques",
+    );
+    assert.equal(
       previewPath({ ...base, global: "unknown", locale: "es" }),
       null,
     );

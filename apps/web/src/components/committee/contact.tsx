@@ -37,20 +37,25 @@ export async function CommitteeContact({
   committee,
   locale,
   tone = "paper-deep",
+  title,
+  headingId = "committee-contact-title",
 }: {
   committee: CommitteeProfile;
   locale: Locale;
   tone?: "paper" | "paper-deep";
+  /** Instead of the site's own heading. */
+  title?: string;
+  headingId?: string;
 }) {
   const t = await getTranslations({ locale });
   const website = committee.website ? new URL(committee.website) : null;
 
   return (
-    <Section tone={tone} aria-labelledby="committee-contact-title">
+    <Section tone={tone} aria-labelledby={headingId}>
       <div className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12">
         <SectionHeading
-          id="committee-contact-title"
-          title={t("Committee.contactTitle")}
+          id={headingId}
+          title={title ?? t("Committee.contactTitle")}
           size="sm"
         />
         <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2">

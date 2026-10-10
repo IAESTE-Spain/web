@@ -15,12 +15,16 @@ export async function FactList({
   locale,
   title,
   variant = "section",
+  tone = "paper-deep",
+  headingId = "facts-title",
 }: {
   facts: Fact[];
   locale: Locale;
   /** The heading, or the accessible name of the strip. */
   title: string;
   variant?: "section" | "strip";
+  tone?: "paper" | "paper-deep";
+  headingId?: string;
 }) {
   const t = await getTranslations({ locale, namespace: "Common" });
   if (facts.length === 0) return null;
@@ -47,8 +51,8 @@ export async function FactList({
   }
 
   return (
-    <Section tone="paper-deep" aria-labelledby="facts-title">
-      <SectionHeading id="facts-title" title={title} size="sm" />
+    <Section tone={tone} aria-labelledby={headingId}>
+      <SectionHeading id={headingId} title={title} size="sm" />
       <dl className="bg-ink/12 mt-10 grid gap-px overflow-hidden rounded-lg sm:grid-cols-2 lg:grid-cols-4">
         {facts.map((fact) => (
           <div key={fact.label} className="bg-paper flex flex-col gap-2 p-6">

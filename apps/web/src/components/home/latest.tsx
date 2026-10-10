@@ -59,20 +59,25 @@ export async function UpcomingEvents({
   events,
   locale,
   tone = "paper",
+  title,
+  headingId = "upcoming-events-title",
 }: {
   events: EventItem[];
   locale: Locale;
   tone?: Tone;
+  /** Instead of the site's own heading. */
+  title?: string;
+  headingId?: string;
 }) {
   if (events.length === 0) return null;
   const t = await getTranslations({ locale });
   const all = { href: "/events" as const, label: t("Common.allEvents") };
 
   return (
-    <Section tone={tone} aria-labelledby="upcoming-events-title">
+    <Section tone={tone} aria-labelledby={headingId}>
       <Heading
-        id="upcoming-events-title"
-        title={t("Committee.upcomingEvents")}
+        id={headingId}
+        title={title ?? t("Committee.upcomingEvents")}
         all={all}
       />
       <ul className="divide-ink/12 border-ink/12 mt-8 divide-y border-y lg:mt-10">
@@ -92,10 +97,15 @@ export async function LatestPosts({
   posts,
   locale,
   tone = "paper",
+  title,
+  headingId = "latest-posts-title",
 }: {
   posts: Post[];
   locale: Locale;
   tone?: Tone;
+  /** Instead of the site's own heading. */
+  title?: string;
+  headingId?: string;
 }) {
   const [first, ...rest] = posts;
   if (!first) return null;
@@ -103,10 +113,10 @@ export async function LatestPosts({
   const all = { href: "/blog" as const, label: t("Common.allPosts") };
 
   return (
-    <Section tone={tone} aria-labelledby="latest-posts-title">
+    <Section tone={tone} aria-labelledby={headingId}>
       <Heading
-        id="latest-posts-title"
-        title={t("Committee.latestPosts")}
+        id={headingId}
+        title={title ?? t("Committee.latestPosts")}
         all={all}
       />
       <div className="mt-8 lg:mt-10">

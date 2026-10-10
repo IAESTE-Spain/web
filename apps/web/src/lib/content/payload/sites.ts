@@ -1,15 +1,15 @@
 import type {
+  CommitteeLogo,
   CommitteeSite,
   SiteScope,
   SiteSettings,
-  StaticPage,
 } from "../types";
 import type { Query } from "./client";
 import type { MapContext } from "./shared";
-import type { WireCommitteeSite } from "./wire";
+import type { WireCommittee, WireCommitteeSite } from "./wire";
 import { mapCommittee } from "./collections";
-import { mapHome, mapStaticPage } from "./globals";
-import { isPopulated } from "./media";
+import { isPopulated, mapMedia } from "./media";
+import { mapMenu, mapSitePage } from "./sections";
 import { compact, id, mapSeo, str } from "./shared";
 import { mapSocials } from "./socials";
 
@@ -36,9 +36,16 @@ export function scopeQuery(
   };
 }
 
-/** The site's pages carry the site's date, not the empty one of a tab. */
-function dated(page: StaticPage, updatedAt: string): StaticPage {
-  return { ...page, updatedAt };
+function mapLogo(
+  logo: WireCommittee["logo"],
+  ctx: MapContext,
+): CommitteeLogo | undefined {
+  const variants = compact({
+    onDark: mapMedia(logo?.onDark, ctx.mediaOrigin),
+    onLight: mapMedia(logo?.onLight, ctx.mediaOrigin),
+    icon: mapMedia(logo?.icon, ctx.mediaOrigin),
+  });
+  return Object.keys(variants).length > 0 ? variants : undefined;
 }
 
 /** A committee's site, or null when its committee cannot be shown. */
@@ -50,20 +57,20 @@ export function mapCommitteeSite(
   const committee = mapCommittee(wire.committee, ctx);
   if (!committee) return null;
 
-  const seo = mapSeo(wire.seo, ctx);
-  const updatedAt = wire.updatedAt ?? wire.createdAt ?? "";
   return compact({
     id: id(wire.id),
     committee: compact({
       ...committee,
       description: str(wire.committee.description),
       socials: mapSocials(wire.committee.socials),
+      logo: mapLogo(wire.committee.logo, ctx),
     }),
-    home: { ...mapHome(wire.home ?? {}, ctx), seo, updatedAt },
-    about: dated(mapStaticPage("about", wire.about ?? {}, ctx), updatedAt),
-    join: dated(mapStaticPage("get-involved", wire.join ?? {}, ctx), updatedAt),
-    seo,
-    updatedAt,
+    home: mapSitePage(wire.home, ctx),
+    about: mapSitePage(wire.about, ctx),
+    join: mapSitePage(wire.join, ctx),
+    menu: mapMenu(wire.menu, ctx),
+    seo: mapSeo(wire.seo, ctx),
+    updatedAt: wire.updatedAt ?? wire.createdAt ?? "",
   });
 }
 

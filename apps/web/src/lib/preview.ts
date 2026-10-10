@@ -59,6 +59,7 @@ const COLLECTION_ROUTES: Record<
   posts: { detail: "/blog/[slug]", index: "/blog" },
   experiences: { detail: "/experiences/[slug]", index: "/experiences" },
   events: { detail: "/events/[slug]", index: "/events" },
+  "committee-pages": { detail: "/[slug]", index: "/" },
 };
 
 const GLOBAL_ROUTES: Record<string, AppPathname> = {
@@ -83,7 +84,8 @@ const SITE_DOCUMENTS: Record<string, AppPathname> = {
 
 /**
  * The site URL that shows a previewed document. An untitled draft has no slug
- * yet, so it opens the collection index. Returns null for unknown documents.
+ * yet and opens at its id, which draft reads accept as the slug; without
+ * either, the collection index. Returns null for unknown documents.
  */
 export function previewPath(request: PreviewRequest): string | null {
   const { locale } = request;
@@ -95,8 +97,9 @@ export function previewPath(request: PreviewRequest): string | null {
   }
   const routes = COLLECTION_ROUTES[request.collection];
   if (!routes) return null;
-  return request.slug
-    ? localizedPath(locale, routes.detail, { slug: request.slug })
+  const slug = request.slug || request.id;
+  return slug
+    ? localizedPath(locale, routes.detail, { slug })
     : localizedPath(locale, routes.index);
 }
 

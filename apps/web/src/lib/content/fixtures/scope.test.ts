@@ -79,4 +79,34 @@ describe("fixture content scoping", () => {
     assert.equal(site?.committee.slug, "lleida");
     assert.deepEqual(await national.listCommitteeSites(), ["lleida"]);
   });
+
+  it("keeps a committee's pages on its own site", async () => {
+    const [page] = await lleida.listCommitteePages("ca");
+    assert.ok(page);
+    assert.equal(page.slug, "acull-en-practiques");
+    assert.equal(page.slugs.es, "acoge-en-practicas");
+    assert.equal(
+      (await lleida.getCommitteePage("ca", page.slug))?.title,
+      page.title,
+    );
+    assert.deepEqual(await national.listCommitteePages("ca"), []);
+    assert.equal(await national.getCommitteePage("ca", page.slug), null);
+    assert.equal(await valencia.getCommitteePage("ca", page.slug), null);
+  });
+
+  it("finds a page by its Spanish slug in every language, as the CMS does", async () => {
+    const page = await lleida.getCommitteePage("en", "acoge-en-practicas");
+    assert.equal(page?.slug, "host-an-intern");
+    assert.equal(
+      await lleida.getCommitteePage("en", "acull-en-practiques"),
+      null,
+    );
+  });
+
+  it("puts the committee's pages in its menu", async () => {
+    const site = await lleida.getCommitteeSite("en");
+    assert.deepEqual(site?.menu, [
+      { title: "Host an intern", slug: "host-an-intern" },
+    ]);
+  });
 });

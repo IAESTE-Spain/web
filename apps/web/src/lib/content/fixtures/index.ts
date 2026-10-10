@@ -8,6 +8,7 @@ import type {
   StaticPageKey,
 } from "../types";
 import type { FixturePost } from "./committee-examples";
+import { committeeHome, committeeStaticPage } from "../committee";
 import { isListingPage, listingPage } from "../listing-pages";
 import { byPublishedDesc, sortEvents } from "../sort";
 import {
@@ -16,7 +17,7 @@ import {
   committeePostsFor,
   teamFor,
 } from "./committee-examples";
-import { committeeSitesFor } from "./committee-sites";
+import { committeePagesFor, committeeSitesFor } from "./committee-sites";
 import { committees } from "./committees";
 import { eventsFor } from "./events";
 import { experiencesFor } from "./experiences";
@@ -78,6 +79,15 @@ export function fixtureSource(scope: SiteScope): ContentSource {
     return found;
   };
 
+  /** The pages of the committee in scope; a committee page has no home elsewhere. */
+  const pagesOf = (locale: Locale) =>
+    committeePagesFor(locale)
+      .filter(
+        (page) =>
+          scope.kind === "committee" && page.committeeSlug === scope.slug,
+      )
+      .map(({ committeeSlug: _, ...page }) => page);
+
   const experiences = (locale: Locale) =>
     scoped(
       [...experiencesFor(locale), ...committeeExperiencesFor(locale)],
@@ -104,6 +114,25 @@ export function fixtureSource(scope: SiteScope): ContentSource {
       Promise.resolve(
         committeeSitesFor("es").map((entry) => entry.committee.slug),
       ),
+    // Like the CMS, a page is found by its slug in `locale` or in Spanish.
+    getCommitteePage: (locale, slug) =>
+      Promise.resolve(
+        pagesOf(locale).find(
+          (page) => page.slug === slug || page.slugs.es === slug,
+        ) ?? null,
+      ),
+    listCommitteePages: (locale) =>
+      Promise.resolve(
+        pagesOf(locale)
+          .map(({ id, title, slug, slugs, updatedAt }) => ({
+            id,
+            title,
+            slug,
+            slugs,
+            updatedAt,
+          }))
+          .sort((a, b) => a.title.localeCompare(b.title, locale)),
+      ),
 
     getSiteSettings: (locale) => {
       const national = settingsFor(locale);
@@ -124,7 +153,9 @@ export function fixtureSource(scope: SiteScope): ContentSource {
     },
     getHomePage: (locale) =>
       Promise.resolve(
-        scope.kind === "committee" ? requireSite(locale).home : homeFor(locale),
+        scope.kind === "committee"
+          ? committeeHome(requireSite(locale))
+          : homeFor(locale),
       ),
     getStaticPage: (key: StaticPageKey, locale: Locale) => {
       if (isListingPage(key)) {
@@ -132,11 +163,11 @@ export function fixtureSource(scope: SiteScope): ContentSource {
           listingPage(key, locale, site(locale)?.committee),
         );
       }
-      if (scope.kind === "committee" && key === "about") {
-        return Promise.resolve(requireSite(locale).about);
-      }
-      if (scope.kind === "committee" && key === "get-involved") {
-        return Promise.resolve(requireSite(locale).join);
+      if (
+        scope.kind === "committee" &&
+        (key === "about" || key === "get-involved")
+      ) {
+        return Promise.resolve(committeeStaticPage(requireSite(locale), key));
       }
       return Promise.resolve({
         key,

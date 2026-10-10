@@ -4,6 +4,7 @@ import { env } from "@iaeste/env/web";
 import { defaultLocale } from "@iaeste/validators/locale";
 
 import type {
+  CommitteePageLink,
   CommitteeSite,
   ContentSource,
   EventItem,
@@ -20,6 +21,7 @@ import type { MapContext } from "./shared";
 import type { ScopedCollection } from "./sites";
 import type {
   WireCommittee,
+  WireCommitteePage,
   WireCommitteeSite,
   WireContact,
   WireEvent,
@@ -32,6 +34,7 @@ import type {
   WireSlugs,
   WireTeamMember,
 } from "./wire";
+import { committeeHome, committeeStaticPage } from "../committee";
 import { isListingPage, listingPage } from "../listing-pages";
 import { sortEvents } from "../sort";
 import { collectionTag, documentTag, globalTag, slugTag } from "../tags";
@@ -45,6 +48,8 @@ import {
   mapTeamMember,
 } from "./collections";
 import { mapHome, mapSettings, mapStaticPage, PAGE_GLOBALS } from "./globals";
+import { isPopulated } from "./media";
+import { mapCommitteePage, mapPageSummary } from "./sections";
 import { committeeSettings, mapCommitteeSite, scopeQuery } from "./sites";
 
 /** Upper bound for "all documents" reads (indexes, sitemaps). */
@@ -55,6 +60,7 @@ interface DetailWire {
   posts: WirePost;
   experiences: WireExperience;
   events: WireEvent;
+  "committee-pages": WireCommitteePage;
 }
 
 type DetailCollection = keyof DetailWire;
@@ -259,30 +265,55 @@ async function nationalSettings(locale: Locale): Promise<SiteSettings> {
 }
 
 const SITES = "committee-sites";
+const PAGES = "committee-pages";
+
+/** A committee's published pages, by id: what its menu and links may reach. */
+async function publishedPages(
+  committee: string,
+  locale: Locale,
+): Promise<Map<string, CommitteePageLink>> {
+  const docs = await list<WireCommitteePage>(PAGES, locale, {
+    depth: 0,
+    "where[committee.slug][equals]": committee,
+    ...select(["title", "slug"]),
+  });
+  return new Map(
+    docs.flatMap((doc) => {
+      const title = doc.title?.trim();
+      const slug = doc.slug?.trim();
+      return title && slug ? [[String(doc.id), { title, slug }] as const] : [];
+    }),
+  );
+}
 
 /**
  * A committee's published site; in Draft Mode, the draft being previewed
  * when it is this committee's, so a site can be checked before it goes live.
+ * Depth 2 brings the committee's logo with the committee.
  */
 async function readCommitteeSite(
   slug: string,
   locale: Locale,
 ): Promise<CommitteeSite | null> {
-  const ctx = context(locale);
+  const ctx = { ...context(locale), pages: await publishedPages(slug, locale) };
   const target = await previewTarget();
   if (target?.collection === SITES && target.id) {
     const draft = await draftGet<WireCommitteeSite>({
       collection: SITES,
       id: target.id,
       locale,
-      depth: 1,
+      depth: 2,
     });
     const site = draft ? mapCommitteeSite(draft, ctx) : null;
     if (site?.committee.slug === slug) return site;
   }
   const result = await cmsGet<WireList<WireCommitteeSite>>(
     `/api/${SITES}`,
-    { ...localized(locale), limit: 1, "where[committee.slug][equals]": slug },
+    {
+      ...localized(locale, 2),
+      limit: 1,
+      "where[committee.slug][equals]": slug,
+    },
     [collectionTag(SITES), collectionTag("committees")],
   );
   const doc = result?.docs[0];
@@ -292,6 +323,39 @@ async function readCommitteeSite(
 /** Content from Payload's REST API on `CMS_INTERNAL_URL`, for one site. */
 export function payloadSource(scope: SiteScope): ContentSource {
   const where = (collection: ScopedCollection) => scopeQuery(scope, collection);
+
+  // Committee pages exist only on their committee's site. The check on the
+  // committee also covers a draft, which the preview reads by id.
+  async function committeePage(locale: Locale, slug: string) {
+    if (scope.kind !== "committee") return null;
+    const committee = scope.slug;
+    const pages = await publishedPages(committee, locale);
+    return readDetail(
+      PAGES,
+      locale,
+      slug,
+      (wire, slugs, ctx) =>
+        isPopulated(wire.committee) && wire.committee.slug === committee
+          ? mapCommitteePage(wire, slugs, { ...ctx, pages })
+          : null,
+      { "where[committee.slug][equals]": committee },
+    );
+  }
+
+  async function committeePages(locale: Locale) {
+    if (scope.kind !== "committee") return [];
+    return listWithSlugs(
+      PAGES,
+      locale,
+      {
+        depth: 0,
+        sort: "title",
+        "where[committee.slug][equals]": scope.slug,
+        ...select(["title", "slug", "updatedAt"]),
+      },
+      mapPageSummary,
+    );
+  }
 
   async function committeeSite(locale: Locale): Promise<CommitteeSite> {
     const site =
@@ -321,6 +385,9 @@ export function payloadSource(scope: SiteScope): ContentSource {
       );
     },
 
+    getCommitteePage: committeePage,
+    listCommitteePages: committeePages,
+
     async getSiteSettings(locale) {
       const national = await nationalSettings(locale);
       if (scope.kind === "national") return national;
@@ -330,7 +397,7 @@ export function payloadSource(scope: SiteScope): ContentSource {
 
     async getHomePage(locale) {
       if (scope.kind === "committee") {
-        return (await committeeSite(locale)).home;
+        return committeeHome(await committeeSite(locale));
       }
       return mapHome(
         await readGlobal<WireHome>("home", locale),
@@ -347,8 +414,9 @@ export function payloadSource(scope: SiteScope): ContentSource {
         return listingPage(key, locale, site?.committee);
       }
       if (scope.kind === "committee") {
-        if (key === "about") return (await committeeSite(locale)).about;
-        if (key === "get-involved") return (await committeeSite(locale)).join;
+        if (key === "about" || key === "get-involved") {
+          return committeeStaticPage(await committeeSite(locale), key);
+        }
       }
       const wire = await readGlobal<object>(PAGE_GLOBALS[key], locale);
       return mapStaticPage(key, wire, context(locale));

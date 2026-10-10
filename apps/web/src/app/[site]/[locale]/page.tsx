@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@iaeste/validators/locale";
 import { isLocale } from "@iaeste/validators/locale";
 
-import { CommitteeHome } from "@/components/committee/home";
+import { SectionList } from "@/components/committee/sections";
 import { FactList } from "@/components/content/fact-list";
 import { Audiences } from "@/components/home/audiences";
 import { Exchange } from "@/components/home/exchange";
@@ -31,8 +31,8 @@ export async function generateMetadata({
 /**
  * The order tells the story a first-time visitor needs: the offer and its
  * proof, how the exchange works, which way in is theirs, the network that
- * makes it real, people who did it, and the ask. A committee's site has
- * its own home page.
+ * makes it real, people who did it, and the ask. A committee's home has the
+ * same hero, then the sections the committee picked.
  */
 export default async function HomePage({ params }: HomeProps) {
   const content = await siteContent();
@@ -42,8 +42,26 @@ export default async function HomePage({ params }: HomeProps) {
 
   const committeeSite = await content.getCommitteeSite(locale);
   if (committeeSite) {
+    const [next] = await content.listEvents(locale, { limit: 1 });
     return (
-      <CommitteeHome site={committeeSite} content={content} locale={locale} />
+      <>
+        <HomeHero
+          hero={committeeSite.home.hero}
+          notice={
+            <NextEvent
+              event={next}
+              locale={locale}
+              className="rise mt-8 [--rise-index:4] lg:mt-10"
+            />
+          }
+        />
+        <SectionList
+          sections={committeeSite.home.sections}
+          site={committeeSite}
+          content={content}
+          locale={locale}
+        />
+      </>
     );
   }
 
