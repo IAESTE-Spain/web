@@ -87,7 +87,7 @@ The API does no per-committee authorisation. The CMS shows a committee editor on
 
 ### Broadcasts
 
-A broadcast is a draft until it is sent. The body is markdown, where a single line break stays a line break. Subject and body may use `{{name}}` and `{{university}}`. Any other placeholder is a 400 when the draft is saved. Values are escaped before the markdown is rendered, so a name cannot add formatting or HTML.
+A broadcast is a draft until it is sent. The body is markdown, where a single line break stays a line break. Subject and body may use `{{name}}` and `{{university}}`. Any other placeholder is a 400 when the draft is saved, and a draft stored with one is refused when it is sent. Values are escaped before the markdown is rendered, so a name cannot add formatting or HTML.
 
 | Method and path                               | Body or query                                   | Answers                                                           |
 | --------------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------- |
@@ -112,10 +112,11 @@ The preview renders the same template the send uses, so the HTML can go straight
 
 `POST /v1/admin/broadcasts/:id/send` with `{ "expectedRecipients": n }`, where `n` is the count the editor confirmed from `/audience`.
 
-1. If the audience no longer has `n` people: `409 { error: "recipient_count_changed", expected, actual }`. Nothing is sent.
-2. The API marks the broadcast `sending` and copies the matching confirmed leads into the send log.
-3. It sends one message per person through Resend's batch endpoint, 100 per request, each with `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click`. Every log row records the provider's message id or its error. A lead who unsubscribed after step 2 is `skipped`.
-4. It answers `200 BroadcastRecord` with status `sent`. Individual failures show in `stats.failed` and in the recipients log.
+1. The stored draft is checked against what sending supports: its `filters` against `broadcastFiltersSchema` with no unknown keys, and its subject and body for unknown placeholders. A draft saved with a filter or placeholder the API does not have answers `409 { error: "unsupported_draft", filters, placeholders }`, naming the offenders, and nothing is sent. Saving the draft again replaces its filters.
+2. If the audience no longer has `n` people: `409 { error: "recipient_count_changed", expected, actual }`. Nothing is sent.
+3. The API marks the broadcast `sending` and copies the matching confirmed leads into the send log.
+4. It sends one message per person through Resend's batch endpoint, 100 per request, each with `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click`. Every log row records the provider's message id or its error. A lead who unsubscribed after step 3 is `skipped`.
+5. It answers `200 BroadcastRecord` with status `sent`. Individual failures show in `stats.failed` and in the recipients log.
 
 The call is synchronous. A few hundred recipients take a few seconds.
 

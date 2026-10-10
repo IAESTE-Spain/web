@@ -15,6 +15,12 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
+function strings(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === "string")
+    : [];
+}
+
 function broadcastIn(
   body: Record<string, unknown>,
 ): BroadcastRecord | undefined {
@@ -33,6 +39,26 @@ export function describeSendFailure(status: number, body: unknown): SendError {
   const broadcast = broadcastIn(body);
 
   switch (body.error) {
+    case "unsupported_draft": {
+      const filters = strings(body.filters);
+      const placeholders = strings(body.placeholders).map(
+        (name) => `{{${name}}}`,
+      );
+      const problems = [
+        ...(filters.length
+          ? [
+              `filtros de destinatarios que ya no existen (${filters.join(", ")})`,
+            ]
+          : []),
+        ...(placeholders.length
+          ? [`marcadores que no existen (${placeholders.join(", ")})`]
+          : []),
+      ];
+      return {
+        code: "unsupported_draft",
+        message: `Este borrador se guardó con ${problems.join(" y ") || "datos que ya no valen"}. No se ha enviado nada. Revisa los destinatarios y el texto, guarda el borrador y vuelve a enviarlo.`,
+      };
+    }
     case "recipient_count_changed": {
       const actual = typeof body.actual === "number" ? body.actual : undefined;
       const expected =

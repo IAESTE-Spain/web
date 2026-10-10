@@ -7,6 +7,10 @@ import type {
 } from "@iaeste/validators/broadcast";
 import type { Locale } from "@iaeste/validators/locale";
 import { renderBroadcast, unsubscribeHeaders } from "@iaeste/email";
+import {
+  broadcastFiltersSchema,
+  findUnknownPlaceholders,
+} from "@iaeste/validators/broadcast";
 
 import type { LinkConfig } from "../lib/links";
 import type { Logger } from "../lib/logger";
@@ -50,9 +54,41 @@ const testSubjectPrefix: Record<Locale, string> = {
   ca: "[Prova]",
 };
 
+/**
+ * Filters and placeholders a stored draft uses that sending does not know.
+ * Filters are stored as jsonb that nothing parses on the way out of the
+ * database, so a draft can hold a key the schema does not have, and the
+ * audience query would ignore it and reach more people.
+ */
+function unsupportedInDraft(broadcast: Broadcast): {
+  filters: string[];
+  placeholders: string[];
+} {
+  const parsed = broadcastFiltersSchema.strict().safeParse(broadcast.filters);
+  const filters = parsed.success
+    ? []
+    : parsed.error.issues.flatMap((issue) =>
+        issue.code === "unrecognized_keys"
+          ? issue.keys
+          : [String(issue.path[0])],
+      );
+  return {
+    filters: [...new Set(filters)],
+    placeholders: findUnknownPlaceholders(
+      `${broadcast.subject}\n${broadcast.body}`,
+    ),
+  };
+}
+
 export type SendBroadcastResult =
   | { ok: true; broadcast: Broadcast }
   | { ok: false; error: "not_found" }
+  | {
+      ok: false;
+      error: "unsupported_draft";
+      filters: string[];
+      placeholders: string[];
+    }
   | {
       ok: false;
       error: "already_sent" | "send_in_progress";
@@ -221,6 +257,9 @@ export function createBroadcastService({
      * per person. The audience is snapshotted into the send log first, and
      * each row records what the provider answered.
      *
+     * A draft whose stored filters or placeholders sending does not know is
+     * refused before anything is counted or sent.
+     *
      * Safe to call again: a sent broadcast is never sent twice, and a failed
      * or crashed one resumes with the rows still queued.
      */
@@ -232,6 +271,10 @@ export function createBroadcastService({
       if (!broadcast) return { ok: false, error: "not_found" };
 
       if (broadcast.status === "draft") {
+        const unsupported = unsupportedInDraft(broadcast);
+        if (unsupported.filters.length || unsupported.placeholders.length) {
+          return { ok: false, error: "unsupported_draft", ...unsupported };
+        }
         const actual = await audienceSize(broadcast.filters);
         if (actual !== expectedRecipients) {
           return {
