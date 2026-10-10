@@ -10,7 +10,6 @@ import type {
 } from "maplibre-gl";
 import { useEffect, useRef } from "react";
 import {
-  AttributionControl,
   getVersion,
   Map as MapLibre,
   NavigationControl,
@@ -56,23 +55,20 @@ function worldStyle(world: World, codes: string[]): StyleSpecification {
   return {
     version: 8,
     sources: {
-      world: { type: "geojson", data: world, attribution: "Natural Earth" },
+      world: { type: "geojson", data: world },
       dots: {
         type: "geojson",
         data: { type: "FeatureCollection", features: dots },
       },
     },
+    // No background layer: the canvas stays transparent, so the sea is the
+    // page itself. Grey land with white borders, like the Spain map.
     layers: [
-      {
-        id: "sea",
-        type: "background",
-        paint: { "background-color": MAP_COLOURS.sea },
-      },
       {
         id: "land",
         type: "fill",
         source: "world",
-        paint: { "fill-color": MAP_COLOURS.land },
+        paint: { "fill-color": MAP_COLOURS.regions },
       },
       {
         id: "stories",
@@ -85,7 +81,7 @@ function worldStyle(world: World, codes: string[]): StyleSpecification {
         id: "borders",
         type: "line",
         source: "world",
-        paint: { "line-color": MAP_COLOURS.regions, "line-width": 0.6 },
+        paint: { "line-color": MAP_COLOURS.land, "line-width": 0.6 },
       },
       // Countries too small to see at world scale, until zoomed in on.
       {
@@ -186,7 +182,6 @@ export default function ExperienceWorldMap({
           new NavigationControl({ showCompass: false }),
           "bottom-right",
         );
-        m.addControl(new AttributionControl({ compact: true }), "bottom-left");
         m.getCanvas().setAttribute("aria-label", labels.region);
 
         showRef.current = (code) => {

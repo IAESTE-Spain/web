@@ -10,7 +10,6 @@ import { Button } from "@iaeste/ui/components/button";
 
 import type { MapFocus } from "./experience-world-map";
 import type { ExperienceCountry } from "@/lib/experience-countries";
-import { MAP_COLOURS } from "@/lib/geo/map-style";
 
 const WorldMap = dynamic(() => import("./experience-world-map"), {
   ssr: false,
@@ -48,10 +47,7 @@ export function ExperienceExplorer({
 
   return (
     <>
-      <div
-        className="relative h-80 overflow-hidden rounded-lg sm:h-[26rem] lg:h-[32rem]"
-        style={{ backgroundColor: MAP_COLOURS.sea }}
-      >
+      <div className="relative h-80 sm:h-[26rem] lg:h-[32rem]">
         {status === "failed" ? (
           <p
             role="status"
