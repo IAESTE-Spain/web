@@ -254,6 +254,8 @@ Cada comité local puede tener su propia web, por ejemplo **lleida.iaeste.es**. 
 2. Pide a un administrador la cuenta del comité en **Ajustes → Usuarios**, con el rol **Editor** y el comité en **Comité local**.
 3. Cuando los textos estén listos, marca **Web activada** y publica. Desde ese momento la web se ve en la dirección del comité. Para retirarla sin borrarla, desmarca la casilla y vuelve a publicar.
 
+**Logo del comité.** Lo sube la oficina nacional en **Red de comités → Comités locales**, en la ficha del comité: una versión para fondos oscuros (blanca, la de la cabecera y el pie de su web), otra para fondos claros (azul marino) y el icono cuadrado de la pestaña del navegador, mejor en PNG con fondo transparente.
+
 **Qué sale también en iaeste.es.** Las noticias, eventos y experiencias de un comité salen solo en su web. Para que uno salga también en iaeste.es, ábrelo y marca **Mostrar también en iaeste.es** en la barra lateral, que aparece cuando el documento tiene comité. Si el comité aún no tiene web, lo que no tenga la casilla marcada no sale en ningún sitio. El equipo de un comité sale solo en su web.
 
 ### Para los editores de un comité

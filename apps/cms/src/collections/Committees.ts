@@ -195,6 +195,47 @@ export const Committees: CollectionConfig = {
       ],
     },
     {
+      name: "logo",
+      type: "group",
+      label: "Logo",
+      access: directoryField,
+      admin: {
+        description:
+          "Lo pone la oficina nacional. Queda mejor en PNG con fondo transparente; no se admite SVG.",
+      },
+      fields: [
+        {
+          name: "onDark",
+          type: "upload",
+          relationTo: "media",
+          label: "Para fondos oscuros",
+          admin: {
+            description:
+              "Versión blanca o clara. Sale en la cabecera y el pie de la web del comité.",
+          },
+        },
+        {
+          name: "onLight",
+          type: "upload",
+          relationTo: "media",
+          label: "Para fondos claros",
+          admin: {
+            description: "Versión azul marino u oscura, para fondos blancos.",
+          },
+        },
+        {
+          name: "icon",
+          type: "upload",
+          relationTo: "media",
+          label: "Icono",
+          admin: {
+            description:
+              "Símbolo cuadrado. Es el icono de la pestaña del navegador.",
+          },
+        },
+      ],
+    },
+    {
       name: "universities",
       type: "array",
       label: "Universidades",

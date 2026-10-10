@@ -287,6 +287,23 @@ export interface Committee {
     longitude: number;
   };
   /**
+   * Lo pone la oficina nacional. Queda mejor en PNG con fondo transparente; no se admite SVG.
+   */
+  logo?: {
+    /**
+     * Versión blanca o clara. Sale en la cabecera y el pie de la web del comité.
+     */
+    onDark?: (number | null) | Media;
+    /**
+     * Versión azul marino u oscura, para fondos blancos.
+     */
+    onLight?: (number | null) | Media;
+    /**
+     * Símbolo cuadrado. Es el icono de la pestaña del navegador.
+     */
+    icon?: (number | null) | Media;
+  };
+  /**
    * Salen en el formulario de interés. Los contactos de estas universidades llegan al correo del comité.
    */
   universities?:
@@ -1888,6 +1905,13 @@ export interface CommitteesSelect<T extends boolean = true> {
     | {
         latitude?: T;
         longitude?: T;
+      };
+  logo?:
+    | T
+    | {
+        onDark?: T;
+        onLight?: T;
+        icon?: T;
       };
   universities?:
     | T

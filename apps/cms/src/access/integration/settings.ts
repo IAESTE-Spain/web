@@ -27,7 +27,7 @@ export function settingsCases(cms: TestCms): void {
 function committeeCases(cms: TestCms): void {
   const committees = () => cms.fixtures.committees;
 
-  it("a committee editor updates their committee's contact details only", async () => {
+  it("a committee editor updates their committee's contact details only, not its logo", async () => {
     const before = await cms.payload.findByID({
       collection: "committees",
       id: committees().a,
@@ -51,6 +51,7 @@ function committeeCases(cms: TestCms): void {
         foundedYear: 1990,
         region: "cataluna",
         location: { latitude: 41.4, longitude: 2.2 },
+        logo: { onDark: cms.fixtures.media.a },
       },
       ...cms.as("editorA"),
     });
@@ -82,6 +83,7 @@ function committeeCases(cms: TestCms): void {
       assert.equal(after[field], before[field], field);
     }
     assert.deepEqual(after.location, before.location);
+    assert.deepEqual(after.logo, before.logo);
   });
 
   it("a committee editor cannot update another committee", async () => {
@@ -120,15 +122,21 @@ function committeeCases(cms: TestCms): void {
     );
   });
 
-  it("a national editor updates the directory fields", async () => {
+  it("a national editor updates the directory fields and the logo", async () => {
     const updated = await cms.payload.update({
       collection: "committees",
       id: committees().b,
-      data: { foundedYear: 1985, active: false },
+      depth: 0,
+      data: {
+        foundedYear: 1985,
+        active: false,
+        logo: { icon: cms.fixtures.media.b },
+      },
       ...cms.as("national"),
     });
     assert.equal(updated.foundedYear, 1985);
     assert.equal(updated.active, false);
+    assert.equal(updated.logo?.icon, cms.fixtures.media.b);
   });
 
   it("a committee with editor accounts cannot be deleted", async () => {
