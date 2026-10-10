@@ -27,7 +27,9 @@ describe("fixture content scoping", () => {
     const own = await valencia.listExperiences("es");
     assert.ok(own.length > 0);
     assert.ok(own.every((doc) => doc.committee?.slug === "valencia"));
-    assert.deepEqual(await lleida.listExperiences("es"), []);
+    const lleidaStories = await lleida.listExperiences("es");
+    assert.ok(lleidaStories.length > 0);
+    assert.ok(lleidaStories.every((doc) => doc.committee?.slug === "lleida"));
     assert.deepEqual(await valencia.listPosts("es"), []);
     for (const docs of [
       await lleida.listPosts("es"),
@@ -67,7 +69,7 @@ describe("fixture content scoping", () => {
     assert.ok(posts.some((doc) => !doc.committee));
     assert.deepEqual(
       posts.flatMap((doc) => (doc.committee ? [doc.slug] : [])),
-      ["ejemplo-noticia-del-comite"],
+      ["lleida-acogio-la-asamblea-general"],
     );
   });
 

@@ -12,6 +12,7 @@ import { isListingPage, listingPage } from "../listing-pages";
 import { byPublishedDesc, sortEvents } from "../sort";
 import {
   committeeEventsFor,
+  committeeExperiencesFor,
   committeePostsFor,
   teamFor,
 } from "./committee-examples";
@@ -78,7 +79,11 @@ export function fixtureSource(scope: SiteScope): ContentSource {
   };
 
   const experiences = (locale: Locale) =>
-    scoped(experiencesFor(locale), scope, "experiences");
+    scoped(
+      [...experiencesFor(locale), ...committeeExperiencesFor(locale)],
+      scope,
+      "experiences",
+    );
   const posts = (locale: Locale) => {
     const all: FixturePost[] = [
       ...postsFor(locale),

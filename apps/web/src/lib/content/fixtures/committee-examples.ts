@@ -1,121 +1,63 @@
 import type {
   CommitteeRef,
   EventItem,
+  Experience,
   Locale,
   Post,
   TeamMember,
 } from "../types";
 import type { LocalizedDoc } from "./helpers";
+import { committeeEvents } from "./committee-event-seed";
+import { committeeExperiences } from "./committee-experience-seed";
+import { committeePosts } from "./committee-post-seed";
+import { committees } from "./committees";
 import { localizeDoc, p, rich } from "./helpers";
-import { tags } from "./post-seed";
+import { block, coverFor } from "./posts";
 
 /**
  * Development fixtures owned by the Lleida committee, so its site has
- * something to render. The post is ticked for iaeste.es and the event is
- * not, so the post shows on both sites and the event only on Lleida's.
- * Every one is titled «Ejemplo» and describes nothing real.
+ * something to render: the posts, events and testimonial the CMS seed
+ * publishes for it (`apps/cms/src/seed/data/committee-*.ts`), plus
+ * placeholder team members, since the seed names no people.
  */
-const lleida: CommitteeRef = { slug: "lleida", name: "IAESTE LC Lleida" };
+const UPDATED_AT = "2026-10-08";
+
+function committeeRef(slug: string): CommitteeRef {
+  const committee = committees.find((entry) => entry.slug === slug);
+  if (!committee) throw new Error(`No committee fixture: ${slug}`);
+  return { slug: committee.slug, name: committee.name };
+}
 
 /** A post the national office also lists on the national blog. */
 export type FixturePost = Post & { alsoOnNational?: boolean };
 
+/** A testimonial the committee ticks for the national site or not. */
+export type FixtureExperience = Experience & { alsoOnNational: boolean };
+
 /** A team member, with the committee whose page lists them. */
 export type FixtureTeamMember = TeamMember & { committee?: CommitteeRef };
 
-const cover = (file: string) => ({
-  es: {
-    url: `/images/${file}`,
-    alt: "Fondo decorativo azul marino con el emblema de IAESTE",
-    width: 1200,
-    height: 750,
-  },
-  en: {
-    url: `/images/${file}`,
-    alt: "Decorative navy background with the IAESTE emblem",
-    width: 1200,
-    height: 750,
-  },
-});
+const lleida = committeeRef("lleida");
 
-const events: LocalizedDoc<Omit<EventItem, "slug">>[] = [
-  {
-    id: "event-sample-lleida",
-    slugs: {
-      es: "ejemplo-sesion-informativa-lleida",
-      en: "example-information-session-lleida",
-    },
-    startsAt: "2026-11-12T18:00:00+01:00",
-    endsAt: "2026-11-12T19:00:00+01:00",
-    place: { es: "Lugar por confirmar", en: "Venue to be confirmed" },
-    city: "Lleida",
-    committee: lleida,
-    updatedAt: "2026-10-08",
-    cover: cover("placeholder-card-3.jpg"),
-    title: {
-      es: "Ejemplo: sesión informativa del comité",
-      en: "Example: committee information session",
-    },
-    excerpt: {
-      es: "Evento de ejemplo de un comité local, para desarrollo. Los eventos reales se publican desde el CMS.",
-      en: "Sample local committee event for development. Real events are published from the CMS.",
-    },
-    body: {
-      es: rich(
-        p(
-          "Este es un evento de ejemplo de un comité local. Sale solo en la web del comité, porque la oficina nacional no lo ha marcado para iaeste.es.",
-        ),
-      ),
-      en: rich(
-        p(
-          "This is a sample local committee event. It shows only on the committee's site, because the national office has not ticked it for iaeste.es.",
-        ),
-      ),
-    },
-  },
-];
-
-const posts: LocalizedDoc<Omit<FixturePost, "slug">>[] = [
-  {
-    id: "post-sample-lleida",
-    slugs: {
-      es: "ejemplo-noticia-del-comite",
-      en: "example-committee-news",
-    },
-    publishedAt: "2026-09-14T09:00:00.000Z",
-    updatedAt: "2026-10-08",
-    committee: lleida,
-    alsoOnNational: true,
-    cover: cover("placeholder-card-1.jpg"),
-    tags: { es: [tags.committees.es], en: [tags.committees.en] },
-    title: {
-      es: "Ejemplo: noticia del comité",
-      en: "Example: committee news",
-    },
-    excerpt: {
-      es: "Artículo de ejemplo de un comité local, para desarrollo. No describe hechos reales.",
-      en: "Sample local committee post for development. It describes nothing real.",
-    },
-    body: {
-      es: rich(
-        p(
-          "Este es un artículo de ejemplo de un comité local, marcado para salir también en el blog nacional. Sirve para comprobar cómo se ve en los dos sitios.",
-        ),
-      ),
-      en: rich(
-        p(
-          "This is a sample local committee post, ticked to appear on the national blog too. It shows how it looks on both sites.",
-        ),
-      ),
-    },
-  },
-];
+const PHOTO_ALT = {
+  es: "Fondo decorativo azul marino con el emblema de IAESTE",
+  en: "Decorative navy background with the IAESTE emblem",
+  ca: "Fons decoratiu blau marí amb l'emblema d'IAESTE",
+} satisfies Record<Locale, string>;
 
 const team: LocalizedDoc<FixtureTeamMember>[] = [
   {
     id: "team-sample-lleida-1",
-    name: { es: "Ejemplo: persona del equipo", en: "Example: team member" },
-    role: { es: "Cargo de ejemplo", en: "Example role" },
+    name: {
+      es: "Ejemplo: persona del equipo",
+      en: "Example: team member",
+      ca: "Exemple: persona de l'equip",
+    },
+    role: {
+      es: "Cargo de ejemplo",
+      en: "Example role",
+      ca: "Càrrec d'exemple",
+    },
     committee: lleida,
   },
   {
@@ -123,8 +65,13 @@ const team: LocalizedDoc<FixtureTeamMember>[] = [
     name: {
       es: "Ejemplo: otra persona del equipo",
       en: "Example: another team member",
+      ca: "Exemple: una altra persona de l'equip",
     },
-    role: { es: "Cargo de ejemplo", en: "Example role" },
+    role: {
+      es: "Cargo de ejemplo",
+      en: "Example role",
+      ca: "Càrrec d'exemple",
+    },
     committee: lleida,
     photo: {
       es: {
@@ -139,22 +86,74 @@ const team: LocalizedDoc<FixtureTeamMember>[] = [
         width: 1200,
         height: 750,
       },
+      ca: {
+        url: "/images/placeholder-card-4.jpg",
+        alt: PHOTO_ALT.ca,
+        width: 1200,
+        height: 750,
+      },
     },
   },
 ];
 
 export function committeeEventsFor(locale: Locale): EventItem[] {
-  return events.map((fixture) => {
-    const doc = localizeDoc(fixture, locale);
-    return { ...doc, slug: doc.slugs[locale] };
-  });
+  return committeeEvents.map((event, index) => ({
+    id: `event-lleida-${String(index + 1)}`,
+    slug: event.slug[locale],
+    slugs: event.slug,
+    title: event.title[locale],
+    excerpt: event.excerpt[locale],
+    startsAt: event.startsAt,
+    place: event.place[locale],
+    city: event.city,
+    committee: committeeRef(event.committeeSlug),
+    cover: coverFor("cardEvent", locale),
+    body: rich(...event.body[locale].map((text) => p(text))),
+    updatedAt: UPDATED_AT,
+  }));
 }
 
 export function committeePostsFor(locale: Locale): FixturePost[] {
-  return posts.map((fixture) => {
-    const doc = localizeDoc(fixture, locale);
-    return { ...doc, slug: doc.slugs[locale] };
-  });
+  return committeePosts.map((post, index) => ({
+    id: `post-lleida-${String(index + 1)}`,
+    slug: post.slug[locale],
+    slugs: post.slug,
+    title: post.title[locale],
+    excerpt: post.excerpt[locale],
+    tags: post.tags.map((tag) => tag[locale]),
+    cover: coverFor(post.cover, locale),
+    body: rich(...post.body[locale].map(block)),
+    publishedAt: post.publishedAt,
+    updatedAt: UPDATED_AT,
+    committee: committeeRef(post.committeeSlug),
+    alsoOnNational: post.alsoOnNational,
+  }));
+}
+
+export function committeeExperiencesFor(locale: Locale): FixtureExperience[] {
+  return committeeExperiences.map((story, index) => ({
+    id: `exp-lleida-${String(index + 1)}`,
+    slug: story.slug[locale],
+    slugs: story.slug,
+    title: story.title[locale],
+    person: story.studentName,
+    role: story.role[locale],
+    hostOrganisation: story.hostCompany,
+    committeeSlug: story.committeeSlug,
+    committee: committeeRef(story.committeeSlug),
+    photo: {
+      url: `/images/${story.photo.filename}`,
+      alt: PHOTO_ALT[locale],
+      width: 1200,
+      height: 750,
+    },
+    quote: story.quote[locale],
+    excerpt: story.excerpt[locale],
+    body: rich(...story.body[locale].map((text) => p(text))),
+    publishedAt: story.publishedAt,
+    updatedAt: UPDATED_AT,
+    alsoOnNational: story.alsoOnNational,
+  }));
 }
 
 export function teamFor(locale: Locale): FixtureTeamMember[] {
