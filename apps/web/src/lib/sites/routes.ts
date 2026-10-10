@@ -25,6 +25,7 @@ export const routeAvailability = {
   "/privacy": "national",
   "/confirmed": "national",
   "/unsubscribed": "national",
+  "/[slug]": "all",
 } as const satisfies Record<AppPathname, "all" | "national">;
 
 export function isNationalOnly(route: AppPathname): boolean {

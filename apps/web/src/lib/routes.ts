@@ -88,8 +88,10 @@ export function routeOfPath(pathname: string): AppPathname | null {
   const [first, ...rest] = segments;
   if (!first || !isLocale(first)) return null;
 
+  // Any single segment matches a committee page, so a rendered path such as
+  // `/lleida/es/about` is checked against the internal route names first.
   const public_ = matchPath(`/${segments.join("/")}`);
-  if (public_) return public_.route;
+  if (public_ && public_.route !== "/[slug]") return public_.route;
   const routes = Object.keys(pathnames) as AppPathname[];
   return routes.find((route) => matchTemplate(route, rest)) ?? null;
 }
