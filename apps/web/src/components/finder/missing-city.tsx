@@ -9,8 +9,8 @@ import { cn } from "@iaeste/ui/lib/utils";
 import { requestLeadPrefill } from "../leads/prefill";
 
 /**
- * "No committee in your city?": sends the person to the lead form with the
- * city they searched for already filled in. Prominent when a search finds
+ * "No committee in your city?": sends the person to the lead form with
+ * "another university" already selected. Prominent when a search finds
  * nothing, quieter under a list of results.
  */
 export function MissingCity({
@@ -21,8 +21,6 @@ export function MissingCity({
   empty: boolean;
 }) {
   const t = useTranslations("Finder");
-  // Without JavaScript the query string carries the city to the form.
-  const href = query ? `?city=${encodeURIComponent(query)}#info` : "#info";
 
   return (
     <div
@@ -76,10 +74,10 @@ export function MissingCity({
         className="mt-2"
       >
         <a
-          href={href}
+          href="#info"
           onClick={(event) => {
             event.preventDefault();
-            requestLeadPrefill(query);
+            requestLeadPrefill();
           }}
         >
           {t("emptyCta")}

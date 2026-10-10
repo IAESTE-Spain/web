@@ -1,21 +1,28 @@
 import type { LeadFormInput } from "@iaeste/validators/lead";
 import type { Locale } from "@iaeste/validators/locale";
-import { OTHER_CITY } from "@iaeste/validators/lead-options";
 
 import type { Utm } from "./utm";
 import { normalize } from "../text";
 
-/** The fields a person fills in, in the order the form shows them. */
+/**
+ * Value of the university select for a university with no committee. Its
+ * name then goes in `universityOther`.
+ */
+export const OTHER_UNIVERSITY = "other";
+
+/**
+ * The fields a person fills in, in the order the form shows them.
+ * `universityOther` exists only on the form: it becomes `university`.
+ */
 export const leadFields = [
   "name",
   "email",
-  "city",
-  "cityOther",
   "university",
+  "universityOther",
   "degree",
   "studyYear",
   "interest",
-  "consent",
+  "newsletterOptOut",
 ] as const;
 export type LeadField = (typeof leadFields)[number];
 
@@ -37,7 +44,12 @@ export type LeadFormState =
       formError?: string;
       values: LeadFormValues;
     }
-  | { status: "success"; email: string };
+  | {
+      status: "success";
+      email: string;
+      /** False when the person opted out, so no opt-in email is coming. */
+      newsletter: boolean;
+    };
 
 export const initialLeadFormState: LeadFormState = { status: "idle" };
 
@@ -59,13 +71,14 @@ export function leadInputFromFormData(
     const value = text(formData, name)?.trim();
     return value === "" ? undefined : value;
   };
-  const city = text(formData, "city") ?? "";
+  const university = text(formData, "university") ?? "";
   return {
     name: text(formData, "name") ?? "",
     email: text(formData, "email") ?? "",
-    city,
-    cityOther: city === OTHER_CITY ? optional("cityOther") : undefined,
-    university: text(formData, "university") ?? "",
+    university:
+      university === OTHER_UNIVERSITY
+        ? (text(formData, "universityOther") ?? "")
+        : university,
     degree: text(formData, "degree") ?? "",
     studyYear: text(formData, "studyYear") ?? "",
     interest: text(formData, "interest") ?? "",
@@ -73,7 +86,7 @@ export function leadInputFromFormData(
     utmSource: utm.utmSource,
     utmMedium: utm.utmMedium,
     utmCampaign: utm.utmCampaign,
-    consent: formData.get("consent") === "on",
+    newsletterOptOut: formData.get("newsletterOptOut") === "on",
     website: optional("website"),
   };
 }
@@ -88,20 +101,55 @@ export function leadFormValues(formData: FormData): LeadFormValues {
   return values;
 }
 
+/** The universities of the committees in one city, for an `<optgroup>`. */
+export interface UniversityGroup {
+  city: string;
+  universities: string[];
+}
+
 /**
- * Pre-selects a city: a committee city when the name matches one, otherwise
+ * Committee universities grouped by the committee's city, cities and
+ * universities in alphabetical order, each university once.
+ */
+export function groupUniversities(
+  committees: readonly { city: string; universities: readonly string[] }[],
+  locale: string,
+): UniversityGroup[] {
+  const byCity = new Map<string, Set<string>>();
+  const seen = new Set<string>();
+  for (const { city, universities } of committees) {
+    const group = byCity.get(city) ?? new Set();
+    for (const university of universities) {
+      if (seen.has(university)) continue;
+      seen.add(university);
+      group.add(university);
+    }
+    byCity.set(city, group);
+  }
+  const sort = (a: string, b: string) => a.localeCompare(b, locale);
+  return [...byCity]
+    .filter(([, universities]) => universities.size > 0)
+    .sort(([a], [b]) => sort(a, b))
+    .map(([city, universities]) => ({
+      city,
+      universities: [...universities].sort(sort),
+    }));
+}
+
+/**
+ * Pre-selects a university: a listed one when the name matches it, otherwise
  * "other" with the name typed in.
  */
-export function cityPrefill(
+export function universityPrefill(
   name: string | undefined,
-  committeeCities: readonly string[],
-): { city: string; cityOther: string } | null {
+  listed: readonly string[],
+): { university: string; universityOther: string } | null {
   const wanted = name?.trim();
   if (!wanted) return null;
-  const match = committeeCities.find(
-    (city) => normalize(city) === normalize(wanted),
+  const match = listed.find(
+    (university) => normalize(university) === normalize(wanted),
   );
   return match
-    ? { city: match, cityOther: "" }
-    : { city: OTHER_CITY, cityOther: wanted.slice(0, 120) };
+    ? { university: match, universityOther: "" }
+    : { university: OTHER_UNIVERSITY, universityOther: wanted.slice(0, 200) };
 }

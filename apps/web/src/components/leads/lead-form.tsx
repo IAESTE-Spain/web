@@ -7,21 +7,23 @@ import { useLocale, useTranslations } from "next-intl";
 
 import type { LeadFormTranslator } from "@iaeste/validators/lead-options";
 import { Button } from "@iaeste/ui/components/button";
-import {
-  leadInterests,
-  OTHER_CITY,
-  studyYears,
-} from "@iaeste/validators/lead-options";
+import { leadInterests, studyYears } from "@iaeste/validators/lead-options";
 
-import type { FieldErrors, LeadField, LeadFormState } from "@/lib/leads/form";
+import type {
+  FieldErrors,
+  LeadField,
+  LeadFormState,
+  UniversityGroup,
+} from "@/lib/leads/form";
 import type { validateLead } from "@/lib/leads/validate";
 import { Link } from "@/i18n/navigation";
 import { submitLead } from "@/lib/leads/actions";
 import {
-  cityPrefill,
   initialLeadFormState,
   leadFields,
   leadInputFromFormData,
+  OTHER_UNIVERSITY,
+  universityPrefill,
 } from "@/lib/leads/form";
 import {
   describedBy,
@@ -49,12 +51,10 @@ const loadValidator = () =>
   }));
 
 export interface LeadFormProps {
-  /** Cities with a committee, as people read them. */
-  cities: string[];
-  /** Suggestions for the university field. */
-  universities: string[];
-  /** City to preselect, e.g. from the finder's "no committee" link. */
-  initialCity?: string;
+  /** Universities with a committee, grouped by the committee's city. */
+  universityGroups: UniversityGroup[];
+  /** University to preselect, e.g. on a committee's own page. */
+  initialUniversity?: string;
 }
 
 /**
@@ -62,7 +62,10 @@ export interface LeadFormProps {
  * types, submits through a server action, and still works as a plain HTML
  * form when JavaScript has not loaded.
  */
-export function LeadForm({ cities, universities, initialCity }: LeadFormProps) {
+export function LeadForm({
+  universityGroups,
+  initialUniversity,
+}: LeadFormProps) {
   const t = useTranslations("LeadForm");
   const tErrors = useTranslations("LeadForm.errors");
   const locale = useLocale();
@@ -82,7 +85,10 @@ export function LeadForm({ cities, universities, initialCity }: LeadFormProps) {
   }
 
   const values = state.status === "error" ? state.values : {};
-  const prefill = cityPrefill(initialCity, cities);
+  const prefill = universityPrefill(
+    initialUniversity,
+    universityGroups.flatMap((group) => group.universities),
+  );
   const translate: LeadFormTranslator = (key) => tErrors(key);
   const fieldId = (field: LeadField) => `${id}-${field}`;
 
@@ -103,19 +109,15 @@ export function LeadForm({ cities, universities, initialCity }: LeadFormProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);
 
-  // The finder's "no committee here" link fills in the city.
+  // The finder's "no committee here" link picks "another university".
   useEffect(() => {
-    const onPrefill = (event: Event) => {
+    const onPrefill = () => {
       const form = formRef.current;
-      const detail = (event as CustomEvent<{ city: string }>).detail;
-      const match = cityPrefill(detail.city, cities);
       if (!form) return;
-      if (match) {
-        const city = form.elements.namedItem("city") as HTMLSelectElement;
-        const other = form.elements.namedItem("cityOther") as HTMLInputElement;
-        city.value = match.city;
-        other.value = match.cityOther;
-      }
+      const university = form.elements.namedItem(
+        "university",
+      ) as HTMLSelectElement;
+      university.value = OTHER_UNIVERSITY;
       form.scrollIntoView({ block: "start" });
       (form.elements.namedItem("name") as HTMLInputElement).focus({
         preventScroll: true,
@@ -125,7 +127,7 @@ export function LeadForm({ cities, universities, initialCity }: LeadFormProps) {
     return () => {
       window.removeEventListener(LEAD_PREFILL_EVENT, onPrefill);
     };
-  }, [cities]);
+  }, []);
 
   const check = (form: HTMLFormElement, { validateLead: run }: Validator) =>
     run(
@@ -195,7 +197,9 @@ export function LeadForm({ cities, universities, initialCity }: LeadFormProps) {
     });
   };
 
-  if (state.status === "success") return <LeadSuccess email={state.email} />;
+  if (state.status === "success") {
+    return <LeadSuccess email={state.email} newsletter={state.newsletter} />;
+  }
 
   const errorCount = Object.keys(errors).length;
   const formError = state.status === "error" ? state.formError : undefined;
@@ -217,7 +221,7 @@ export function LeadForm({ cities, universities, initialCity }: LeadFormProps) {
       onChange={onChange}
       onFocus={() => void loadValidator()}
       noValidate
-      className="relative grid gap-x-5 gap-y-6 sm:grid-cols-2 [&:has(option[value=other]:checked)_[data-city-other]]:flex"
+      className="relative grid gap-x-5 gap-y-6 sm:grid-cols-2 [&:has(option[value=other]:checked)_[data-university-other]]:flex"
     >
       <input type="hidden" name="locale" value={locale} />
 
@@ -257,61 +261,45 @@ export function LeadForm({ cities, universities, initialCity }: LeadFormProps) {
         />
       </Field>
 
-      <Field id={fieldId("city")} label={t("city")} error={errors.city}>
+      <Field
+        id={fieldId("university")}
+        label={t("university")}
+        error={errors.university}
+        className="sm:col-span-2"
+      >
         <NativeSelect
-          {...control("city")}
+          {...control("university")}
           required
-          defaultValue={values.city ?? prefill?.city ?? ""}
+          defaultValue={values.university ?? prefill?.university ?? ""}
         >
           <option value="" disabled>
-            {t("cityPlaceholder")}
+            {t("universityPlaceholder")}
           </option>
-          {cities.map((city) => (
-            <option key={city} value={city}>
-              {city}
-            </option>
+          {universityGroups.map(({ city, universities }) => (
+            <optgroup key={city} label={city}>
+              {universities.map((university) => (
+                <option key={university} value={university}>
+                  {university}
+                </option>
+              ))}
+            </optgroup>
           ))}
-          <option value={OTHER_CITY}>{t("cityOtherOption")}</option>
+          <option value={OTHER_UNIVERSITY}>{t("universityOtherOption")}</option>
         </NativeSelect>
       </Field>
 
       {/* Shown by the form's `:has()` rule while "other" is selected, so it
           also works before JavaScript loads. */}
-      <div data-city-other className="hidden flex-col">
-        <Field
-          id={fieldId("cityOther")}
-          label={t("cityOther")}
-          error={errors.cityOther}
-        >
+      <div data-university-other className="hidden flex-col sm:col-span-2">
+        <Field id={fieldId("universityOther")} label={t("universityOther")}>
           <TextInput
-            {...control("cityOther")}
-            autoComplete="address-level2"
-            defaultValue={values.cityOther ?? prefill?.cityOther}
-            maxLength={120}
+            {...control("universityOther")}
+            autoComplete="organization"
+            defaultValue={values.universityOther ?? prefill?.universityOther}
+            maxLength={200}
           />
         </Field>
       </div>
-
-      <Field
-        id={fieldId("university")}
-        label={t("university")}
-        hint={t("universityHint")}
-        error={errors.university}
-        className="sm:col-span-2"
-      >
-        <TextInput
-          {...control("university", true)}
-          list={`${id}-universities`}
-          autoComplete="organization"
-          defaultValue={values.university}
-          maxLength={200}
-        />
-        <datalist id={`${id}-universities`}>
-          {universities.map((university) => (
-            <option key={university} value={university} />
-          ))}
-        </datalist>
-      </Field>
 
       <Field id={fieldId("degree")} label={t("degree")} error={errors.degree}>
         <TextInput
@@ -373,40 +361,19 @@ export function LeadForm({ cities, universities, initialCity }: LeadFormProps) {
         <FieldError id={fieldId("interest")} error={errors.interest} />
       </fieldset>
 
-      <div className="flex flex-col gap-2 sm:col-span-2">
-        <div className="flex items-start gap-3">
-          <input
-            type="checkbox"
-            {...control("consent", true)}
-            defaultChecked={values.consent === "on"}
-            className="accent-navy mt-0.5 size-5 shrink-0 cursor-pointer"
-          />
-          <label
-            htmlFor={fieldId("consent")}
-            className="text-ink text-sm leading-relaxed"
-          >
-            {t.rich("consent", {
-              link: (chunks) => (
-                <Link
-                  href="/privacy"
-                  target="_blank"
-                  className="text-blue-strong font-semibold underline underline-offset-3"
-                >
-                  {chunks}
-                </Link>
-              ),
-            })}
-          </label>
-        </div>
-        <p
-          id={`${fieldId("consent")}-hint`}
-          className="text-ink-soft pl-8 text-sm"
+      <div className="flex items-start gap-3 sm:col-span-2">
+        <input
+          type="checkbox"
+          {...control("newsletterOptOut")}
+          defaultChecked={values.newsletterOptOut === "on"}
+          className="accent-navy mt-0.5 size-5 shrink-0 cursor-pointer"
+        />
+        <label
+          htmlFor={fieldId("newsletterOptOut")}
+          className="text-ink text-sm leading-relaxed"
         >
-          {t("consentHint")}
-        </p>
-        <div className="pl-8">
-          <FieldError id={fieldId("consent")} error={errors.consent} />
-        </div>
+          {t("newsletterOptOut")}
+        </label>
       </div>
 
       {/* Hidden from people; bots that fill every field give themselves away. */}
@@ -424,7 +391,20 @@ export function LeadForm({ cities, universities, initialCity }: LeadFormProps) {
         />
       </div>
 
-      <div className="sm:col-span-2">
+      <div className="flex flex-col items-start gap-4 sm:col-span-2">
+        <p className="text-ink-soft text-sm leading-relaxed">
+          {t.rich("privacy", {
+            link: (chunks) => (
+              <Link
+                href="/privacy"
+                target="_blank"
+                className="text-blue-strong font-semibold underline underline-offset-3"
+              >
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
         <Button
           type="submit"
           size="lg"
