@@ -5,6 +5,7 @@ import { createConsoleSender, createResendSender } from "@iaeste/email";
 import { env } from "@iaeste/env/api";
 
 import { createApp } from "./app";
+import { createCommitteeDirectory } from "./lib/committee-directory";
 import { consoleLogger } from "./lib/logger";
 import { createDrizzleBroadcastRepository } from "./repositories/drizzle-broadcasts";
 import { createDrizzleLeadRepository } from "./repositories/drizzle-leads";
@@ -23,6 +24,10 @@ const app = createApp({
   adminToken: env.API_ADMIN_TOKEN,
   links: { apiPublicUrl: env.API_PUBLIC_URL, webPublicUrl: env.WEB_PUBLIC_URL },
   leadsNotifyTo: env.LEADS_NOTIFY_TO,
+  committees: createCommitteeDirectory({
+    cmsUrl: env.CMS_INTERNAL_URL,
+    logger: consoleLogger,
+  }),
   leads: createDrizzleLeadRepository(database.db),
   broadcasts: createDrizzleBroadcastRepository(database.db),
   email: env.RESEND_API_KEY

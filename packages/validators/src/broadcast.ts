@@ -9,7 +9,7 @@ import { paginationSchema } from "./query";
  * The set is closed: an unknown `{{placeholder}}` is a validation error when
  * the draft is saved, not a literal "{{nmae}}" in every inbox.
  */
-export const broadcastPlaceholders = ["name", "city", "university"] as const;
+export const broadcastPlaceholders = ["name", "university"] as const;
 export type BroadcastPlaceholder = (typeof broadcastPlaceholders)[number];
 export type BroadcastPlaceholderValues = Record<BroadcastPlaceholder, string>;
 

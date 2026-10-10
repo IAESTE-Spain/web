@@ -4,9 +4,9 @@ import type {
   Broadcast,
   BroadcastRecipient,
   BroadcastRepository,
-  CityRollupRow,
   Lead,
   LeadRepository,
+  UniversityRollupRow,
 } from "../repositories/types";
 import { matchesLeadFilters } from "../repositories/filters";
 
@@ -54,10 +54,9 @@ export function createMemoryLeadRepository(
         id: values.id ?? randomUUID(),
         email: values.email,
         name: values.name,
-        city: values.city,
-        cityOther: values.cityOther ?? null,
-        cityKey: values.cityKey,
         university: values.university,
+        universityKey: values.universityKey,
+        committee: values.committee ?? null,
         degree: values.degree,
         studyYear: values.studyYear,
         interest: values.interest,
@@ -66,7 +65,7 @@ export function createMemoryLeadRepository(
         utmMedium: values.utmMedium ?? null,
         utmCampaign: values.utmCampaign ?? null,
         status: values.status ?? "pending",
-        consentAt: values.consentAt,
+        consentAt: values.consentAt ?? null,
         consentIp: values.consentIp ?? null,
         confirmTokenHash: values.confirmTokenHash ?? null,
         confirmTokenExpiresAt: values.confirmTokenExpiresAt ?? null,
@@ -119,26 +118,27 @@ export function createMemoryLeadRepository(
         all().filter((lead) => matchesLeadFilters(lead, filters)).length,
       ),
 
-    cityRollup(statuses, excludeCityKeys) {
+    universityRollup(statuses) {
       const groups = new Map<string, Lead[]>();
       for (const lead of all()) {
+        if (lead.committee !== null) continue;
         if (statuses.length && !statuses.includes(lead.status)) continue;
-        if (excludeCityKeys.includes(lead.cityKey)) continue;
-        groups.set(lead.cityKey, [...(groups.get(lead.cityKey) ?? []), lead]);
+        const key = lead.universityKey;
+        groups.set(key, [...(groups.get(key) ?? []), lead]);
       }
 
-      const rows: CityRollupRow[] = [...groups].map(([key, members]) => {
+      const rows: UniversityRollupRow[] = [...groups].map(([key, members]) => {
         const spellings = new Map<string, number>();
         for (const lead of members) {
-          const name = lead.cityOther ?? lead.city;
+          const name = lead.university;
           spellings.set(name, (spellings.get(name) ?? 0) + 1);
         }
-        const [city = key] = [...spellings]
+        const [university = key] = [...spellings]
           .sort(([a, x], [b, y]) => y - x || a.localeCompare(b))
           .map(([name]) => name);
         return {
-          cityKey: key,
-          city,
+          universityKey: key,
+          university,
           leads: members.length,
           confirmed: members.filter((lead) => lead.status === "confirmed")
             .length,
@@ -149,7 +149,8 @@ export function createMemoryLeadRepository(
       });
       return Promise.resolve(
         rows.sort(
-          (a, b) => b.leads - a.leads || a.cityKey.localeCompare(b.cityKey),
+          (a, b) =>
+            b.leads - a.leads || a.universityKey.localeCompare(b.universityKey),
         ),
       );
     },
@@ -278,8 +279,6 @@ export function createMemoryBroadcastRepository(
                   email: row.email,
                   leadStatus: lead.status,
                   name: lead.name,
-                  city: lead.city,
-                  cityOther: lead.cityOther,
                   university: lead.university,
                   locale: lead.locale,
                   unsubscribeToken: lead.unsubscribeToken,

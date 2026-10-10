@@ -1,17 +1,17 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import {
-  cityKey,
-  leadListQuerySchema,
-  uncoveredCitiesQuerySchema,
-} from "./lead-admin";
+import { leadListQuerySchema, nameKey } from "./lead-admin";
 
-describe("cityKey", () => {
+describe("nameKey", () => {
   it("ignores case, accents, spacing and punctuation", () => {
-    assert.equal(cityKey(" València "), "valencia");
-    assert.equal(cityKey("A Coruña"), "a-coruna");
-    assert.equal(cityKey("San Sebastián / Donostia"), "san-sebastian-donostia");
+    assert.equal(nameKey(" València "), "valencia");
+    assert.equal(nameKey("A Coruña"), "a-coruna");
+    assert.equal(nameKey("San Sebastián / Donostia"), "san-sebastian-donostia");
+    assert.equal(
+      nameKey("Universitat de Lleida · UdL"),
+      "universitat-de-lleida-udl",
+    );
   });
 });
 
@@ -38,6 +38,17 @@ describe("leadListQuerySchema", () => {
     assert.equal(leadListQuerySchema.safeParse({ page: "0" }).success, false);
   });
 
+  it("takes committee slugs and the no-committee value", () => {
+    assert.deepEqual(
+      leadListQuerySchema.parse({ committee: ["lleida", "none"] }).committee,
+      ["lleida", "none"],
+    );
+    assert.equal(
+      leadListQuerySchema.safeParse({ committee: "Lleida City" }).success,
+      false,
+    );
+  });
+
   it("rejects unknown enum values and malformed dates", () => {
     assert.equal(
       leadListQuerySchema.safeParse({ status: "maybe" }).success,
@@ -47,11 +58,5 @@ describe("leadListQuerySchema", () => {
       leadListQuerySchema.safeParse({ createdFrom: "03/02/2026" }).success,
       false,
     );
-  });
-});
-
-describe("uncoveredCitiesQuerySchema", () => {
-  it("defaults to no committee cities", () => {
-    assert.deepEqual(uncoveredCitiesQuerySchema.parse({}), { committee: [] });
   });
 });

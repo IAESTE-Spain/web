@@ -6,6 +6,7 @@ import { createMemorySender } from "@iaeste/email/testing";
 
 import type { AppOptions } from "../app";
 import { createApp } from "../app";
+import { createCommitteeDirectory } from "../lib/committee-directory";
 import { silentLogger } from "../lib/logger";
 import {
   createMemoryBroadcastRepository,
@@ -17,6 +18,42 @@ export const ADMIN_TOKEN = "test-admin-token-0000000000000000000000";
 export const API_URL = "https://api.example.test";
 export const WEB_URL = "https://web.example.test";
 export const NOTIFY_TO = "team@example.test";
+export const LLEIDA_EMAIL = "lleida@example.test";
+export const CMS_URL = "http://cms.example.test";
+
+/** Active committees as `GET /api/committees` returns them. */
+export const testCommittees = [
+  {
+    id: 1,
+    slug: "lleida",
+    email: LLEIDA_EMAIL,
+    universities: [
+      { id: "a", name: "Universitat de Lleida", shortName: "UdL" },
+    ],
+  },
+  {
+    id: 2,
+    slug: "valencia",
+    email: null,
+    universities: [
+      {
+        id: "b",
+        name: "Universitat Politècnica de València",
+        shortName: "UPV",
+      },
+    ],
+  },
+];
+
+/** A `fetch` that answers every request with `docs`, and counts the calls. */
+export function fakeCms(docs: unknown[] = testCommittees) {
+  const requests: URL[] = [];
+  const fetch: typeof globalThis.fetch = (input) => {
+    requests.push(new URL(input instanceof Request ? input.url : input));
+    return Promise.resolve(Response.json({ docs }));
+  };
+  return { fetch, requests };
+}
 
 /** A clock tests can move forward. */
 export function createClock(start = "2026-03-02T10:00:00.000Z") {
@@ -43,6 +80,12 @@ export function createTestApp(overrides: Partial<AppOptions> = {}) {
     adminToken: ADMIN_TOKEN,
     links: { apiPublicUrl: API_URL, webPublicUrl: WEB_URL },
     leadsNotifyTo: NOTIFY_TO,
+    committees: createCommitteeDirectory({
+      cmsUrl: CMS_URL,
+      logger: silentLogger,
+      now: clock.now,
+      fetch: fakeCms().fetch,
+    }),
     leads,
     broadcasts,
     email,
@@ -62,13 +105,11 @@ export const adminHeaders = {
 export const validLead = {
   name: "Ana García",
   email: "ana@example.com",
-  city: "Valencia",
   university: "Universitat Politècnica de València",
   degree: "Ingeniería Informática",
   studyYear: "3",
   interest: "go_abroad",
   locale: "es",
-  consent: true,
 } satisfies LeadFormInput;
 
 export function postJson(path: string, body: unknown, headers = {}) {

@@ -1,13 +1,15 @@
 import { Hono } from "hono";
 import { z } from "zod";
 
-import type { LeadRecord, UncoveredCity } from "@iaeste/validators/lead-admin";
+import type {
+  LeadRecord,
+  UncoveredUniversity,
+} from "@iaeste/validators/lead-admin";
 import type { Page } from "@iaeste/validators/query";
 import {
-  cityKey,
   leadFiltersSchema,
   leadListQuerySchema,
-  uncoveredCitiesQuerySchema,
+  uncoveredUniversitiesQuerySchema,
 } from "@iaeste/validators/lead-admin";
 
 import type { LeadRepository } from "../../repositories/types";
@@ -22,9 +24,8 @@ const csvColumns = [
   "id",
   "email",
   "name",
-  "city",
-  "cityOther",
   "university",
+  "committee",
   "degree",
   "studyYear",
   "interest",
@@ -70,15 +71,13 @@ export function createAdminLeadRoutes({ leads }: { leads: LeadRepository }) {
       });
     })
     .get(
-      "/uncovered-cities",
-      validate("query", uncoveredCitiesQuerySchema),
+      "/uncovered-universities",
+      validate("query", uncoveredUniversitiesQuerySchema),
       async (c) => {
-        const { committee, status } = c.req.valid("query");
-        const rows = await leads.cityRollup(status ?? [], [
-          ...new Set(committee.map(cityKey)),
-        ]);
-        const items: UncoveredCity[] = rows.map((row) => ({
-          city: row.city,
+        const { status } = c.req.valid("query");
+        const rows = await leads.universityRollup(status ?? []);
+        const items: UncoveredUniversity[] = rows.map((row) => ({
+          university: row.university,
           leads: row.leads,
           confirmed: row.confirmed,
           latestAt: row.latestAt.toISOString(),
