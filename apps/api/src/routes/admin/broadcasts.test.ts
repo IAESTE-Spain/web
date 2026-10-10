@@ -208,6 +208,32 @@ describe("POST /v1/admin/broadcasts/:id/send", () => {
     assert.equal(t.email.outbox.length, 0);
   });
 
+  it("refuses a draft stored with filters or placeholders it does not know", async () => {
+    const draft = await createDraft();
+    const stored = t.store.broadcasts.get(draft.id);
+    assert.ok(stored);
+    const outdated = { city: ["valencia"], committee: ["lleida"] };
+    t.store.broadcasts.set(draft.id, {
+      ...stored,
+      body: "Nos vemos en {{city}}.",
+      filters: outdated,
+    });
+
+    const res = await admin().v1.admin.broadcasts[":id"].send.$post({
+      param: { id: draft.id },
+      json: { expectedRecipients: 2 },
+    });
+
+    assert.equal(res.status, 409);
+    assert.deepEqual(await res.json(), {
+      error: "unsupported_draft",
+      filters: ["city"],
+      placeholders: ["city"],
+    });
+    assert.equal(t.email.outbox.length, 0);
+    assert.equal(t.store.broadcasts.get(draft.id)?.status, "draft");
+  });
+
   it("records failures per recipient and keeps the log", async () => {
     t.email.failFor("bea@example.com", "mailbox full");
     const draft = await createDraft();

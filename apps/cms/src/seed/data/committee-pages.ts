@@ -52,7 +52,7 @@ export const committeePages: CommitteePageSeed[] = [
         subheading:
           "Aporta experiencia internacional a tu equipo. Únete al programa de intercambio de IAESTE y acoge en prácticas remuneradas a estudiantes técnicos de más de 100 países.",
         primaryCta: lleidaEmail("Envíanos un correo"),
-        image: "heroCompaniesOrUniversities",
+        image: "lleidaAssembly",
       },
       sections: [
         {
@@ -62,7 +62,7 @@ export const committeePages: CommitteePageSeed[] = [
             "Al acoger a estudiantes de IAESTE, tu empresa accede a jóvenes motivados, formados en áreas técnicas en universidades de todo el mundo.",
             "Aportan nuevas perspectivas y soluciones creativas gracias al intercambio cultural, y tu empresa amplía su alcance mientras contribuye a la movilidad internacional.",
           ],
-          image: "section",
+          image: "lleidaHero",
         },
         {
           blockType: "imageText",
@@ -71,7 +71,7 @@ export const committeePages: CommitteePageSeed[] = [
             "IAESTE se encarga de la logística, como el visado y el alojamiento, para que acoger a un estudiante sea sencillo.",
             "En Lleida, el comité recibe al estudiante cuando llega y le ayuda con el visado, el alojamiento y los papeles. Y cada plaza que abre una empresa de Lleida es una plaza en otro país para un estudiante de la UdL.",
           ],
-          image: "cardExample",
+          image: "lleidaAssemblyDinner",
           imageSide: "left",
           tone: "navy",
         },
@@ -80,13 +80,14 @@ export const committeePages: CommitteePageSeed[] = [
           quote: factoryData.quote.es,
           name: factoryData.studentName,
           role: "CEO de Factory Data",
+          photo: "lleidaJoanCabos",
         },
         {
           blockType: "ctaBand",
           heading: "Empieza a colaborar con nosotros",
           body: "Escríbenos a iaeste@udl.cat y descubre cómo acoger a un estudiante internacional puede aportar valor a tu empresa. Los plazos y las condiciones de IAESTE están en la página para empresas.",
           button: companiesPage("Cómo funciona para empresas"),
-          image: "heroCta",
+          image: "lleidaAuctionZaragoza",
         },
       ],
     },

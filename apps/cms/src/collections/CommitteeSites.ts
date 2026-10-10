@@ -13,6 +13,7 @@ import {
   isCommitteeEditor,
   trashOrAdministrators,
 } from "../access/roles";
+import { ownCommitteePagesOnly } from "../fields/link";
 import { pageFields } from "../fields/page";
 import { heroField } from "../fields/page-sections";
 import { sectionsField } from "../fields/sections";
@@ -133,6 +134,7 @@ export const CommitteeSites: CollectionConfig = {
           ? false
           : { committee: { equals: committee } };
       },
+      hooks: { beforeChange: [ownCommitteePagesOnly] },
       admin: {
         position: "sidebar",
         description:

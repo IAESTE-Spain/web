@@ -222,7 +222,10 @@ function committeeEditorCases(cms: TestCms): void {
       cms.payload.update({
         collection: "committee-sites",
         id: siteA(),
-        data: { menu: [cms.fixtures.pages.b.published] },
+        data: {
+          menu: [cms.fixtures.pages.b.published],
+          _status: "published",
+        },
         ...cms.as("editorA"),
       }),
       (error) =>

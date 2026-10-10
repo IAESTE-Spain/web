@@ -10,6 +10,9 @@
  * The photos are the ones each person published with their text; see
  * `apps/web/public/images/SOURCES.md`.
  */
+
+import type { ImageSpec } from "../media";
+
 export interface ExperienceSeed {
   /** Name as it appears on the card. First names come from the photo files. */
   studentName: string;
@@ -18,7 +21,7 @@ export interface ExperienceSeed {
   city?: string;
   homeUniversity?: string;
   featured?: boolean;
-  photo: { filename: string; alt: string };
+  photo: ImageSpec;
   degree?: { es: string; en: string; ca: string };
   /** Shown under the name; what the person did in IAESTE. */
   role: { es: string; en: string; ca: string };

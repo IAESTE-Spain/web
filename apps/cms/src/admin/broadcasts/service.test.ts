@@ -137,6 +137,25 @@ describe("sendBroadcast", () => {
     assert.match(result.error.message, /No se ha enviado nada/);
   });
 
+  it("reports a draft stored with filters or placeholders that do not exist", async () => {
+    const { api } = fakeApi(() =>
+      json(
+        {
+          error: "unsupported_draft",
+          filters: ["city"],
+          placeholders: ["city"],
+        },
+        409,
+      ),
+    );
+    const result = await sendBroadcast(api, editor, id, 2);
+    assert.equal(result.ok, false);
+    assert.equal(result.error.code, "unsupported_draft");
+    assert.match(result.error.message, /filtros de destinatarios .*\(city\)/);
+    assert.match(result.error.message, /marcadores .*\(\{\{city\}\}\)/);
+    assert.match(result.error.message, /No se ha enviado nada/);
+  });
+
   it("maps the other refusals with the broadcast", async () => {
     const cases = [
       [409, "already_sent", /ya se había enviado/],

@@ -30,7 +30,7 @@ pnpm --filter @iaeste/api dev          # watch mode on API_PORT
 
 Without `RESEND_API_KEY`, emails are printed to the terminal with their plain-text part, so you can follow the opt-in link by hand. Production refuses to start without the key.
 
-A lead's committee comes from the CMS on `CMS_INTERNAL_URL` (`src/lib/committee-directory.ts`). Without a running CMS the API still takes leads: it logs the error and sends every notification to `LEADS_NOTIFY_TO`.
+A lead's committee comes from the CMS on `CMS_INTERNAL_URL` (`src/lib/committee-directory.ts`). Without a running CMS the API still takes leads: it logs the error and routes with the last committee list it read, or sends every notification to `LEADS_NOTIFY_TO` if it has none.
 
 `pnpm start` runs `dist/migrate.js` and then `dist/server.js`. The migrator reads its SQL from `packages/db/drizzle`, three directories above `dist/`, so a container image needs that folder at the same relative path. Two containers starting together are safe: the second waits on the lock and finds nothing to apply.
 

@@ -87,6 +87,20 @@ describe("POST /v1/leads", () => {
     assert.equal(rest.length, 0);
   });
 
+  it("does not tell the team twice when a concurrent submission stored the address first", async () => {
+    const insert = t.leads.insert.bind(t.leads);
+    t.leads.insert = async (values) => {
+      await insert(values);
+      return undefined;
+    };
+
+    const res = await submit({ ...validLead, newsletterOptOut: true });
+
+    assert.equal(res.status, 202);
+    assert.equal(onlyLead().status, "unsubscribed");
+    assert.equal(t.email.outbox.length, 0, "the other submission told them");
+  });
+
   it("rejects an invalid body with the shared error shape", async () => {
     const res = await submit({ email: "not-an-email" });
     const body = (await res.json()) as { error: string; issues: unknown[] };
@@ -169,17 +183,24 @@ describe("POST /v1/leads", () => {
       assert.match(t.email.outbox[0]?.subject ?? "", /Contacto actualizado/);
     });
 
-    it("unsubscribes a confirmed lead who opts out", async () => {
-      await submit();
+    it("unsubscribes a confirmed lead who opts out, keeping their consent", async () => {
+      await submit(validLead, { "x-forwarded-for": "203.0.113.9" });
+      const consentAt = t.clock.now();
       await t.leads.update(onlyLead().id, { status: "confirmed" });
       t.email.clear();
+      t.clock.advance(60_000);
 
-      const res = await submit({ ...validLead, newsletterOptOut: true });
+      const res = await submit(
+        { ...validLead, newsletterOptOut: true },
+        { "x-forwarded-for": "198.51.100.7" },
+      );
 
       assert.equal(res.status, 202);
       const lead = onlyLead();
       assert.equal(lead.status, "unsubscribed");
-      assert.equal(lead.consentAt, null);
+      assert.deepEqual(lead.unsubscribedAt, t.clock.now());
+      assert.deepEqual(lead.consentAt, consentAt);
+      assert.equal(lead.consentIp, "203.0.113.9");
       assert.deepEqual(
         t.email.outbox.map((message) => message.to),
         [NOTIFY_TO],

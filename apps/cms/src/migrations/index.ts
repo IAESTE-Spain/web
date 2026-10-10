@@ -8,6 +8,7 @@ import * as migration_20261009_225202_add_catalan from './20261009_225202_add_ca
 import * as migration_20261010_004247_guard_committee_sites from './20261010_004247_guard_committee_sites';
 import * as migration_20261010_004321_drop_committee_site_slots from './20261010_004321_drop_committee_site_slots';
 import * as migration_20261010_004557_committee_sections from './20261010_004557_committee_sections';
+import * as migration_20261010_013513_committee_logos from './20261010_013513_committee_logos';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261010_004557_committee_sections.up,
     down: migration_20261010_004557_committee_sections.down,
-    name: '20261010_004557_committee_sections'
+    name: '20261010_004557_committee_sections',
+  },
+  {
+    up: migration_20261010_013513_committee_logos.up,
+    down: migration_20261010_013513_committee_logos.down,
+    name: '20261010_013513_committee_logos'
   },
 ];

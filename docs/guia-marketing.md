@@ -135,7 +135,7 @@ Además de esa casilla, cada experiencia tiene: nombre, estudios, universidad de
 
 ### Comités locales
 
-Cada comité tiene nombre, ciudad, comunidad autónoma, año de fundación (opcional), sus universidades, un correo y web de contacto, redes sociales, una presentación breve (opcional) y las coordenadas de su campus principal para el mapa. Las universidades salen en el formulario de interés, y los contactos de esas universidades llegan al correo del comité (sección 10). Para sacar las coordenadas en Google Maps: clic derecho sobre el punto en el mapa y pulsa las coordenadas que aparecen arriba para copiarlas; la primera cifra es la latitud.
+Cada comité tiene nombre, ciudad, comunidad autónoma, año de fundación (opcional), sus universidades, un correo y web de contacto, redes sociales, una presentación breve (opcional) y las coordenadas de su campus principal para el mapa. Las universidades salen en el formulario de interés, y los contactos de esas universidades llegan al correo del comité (sección 10). Por eso cada universidad solo puede estar en un comité: si añades una que ya está en otro, por nombre o por siglas, el panel no te deja guardar y te dice en cuál está. Para sacar las coordenadas en Google Maps: clic derecho sobre el punto en el mapa y pulsa las coordenadas que aparecen arriba para copiarlas; la primera cifra es la latitud.
 
 La casilla **«Activo»** decide si el comité aparece en el mapa y en el formulario de interés. Desmárcala para ocultarlo temporalmente sin borrarlo, por ejemplo si un comité deja de estar operativo una temporada.
 
@@ -212,7 +212,7 @@ Solo los contactos **confirmados** reciben envíos: han hecho clic en el enlace 
 3. **Guardar como borrador.** El envío se guarda para retomarlo más tarde; nada se manda todavía.
 4. **Vista previa.** Un panel al lado muestra cómo quedará el correo, con datos de ejemplo en los huecos de `{{...}}`. Puedes cambiar el idioma del pie de página entre español, inglés y catalán para revisarlos: cada persona recibe el correo en el suyo propio.
 5. **Enviarme una prueba.** Manda una copia a tu propio correo, con «[Prueba]» delante del asunto, para verlo tal cual llega a una bandeja de entrada real antes de mandarlo a nadie más.
-6. **Enviar.** Pide una confirmación explícita que muestra el número exacto de personas que lo recibirán en ese momento. Ese número puede haber cambiado desde que abriste el envío, por ejemplo si alguien se dio de baja mientras tanto. El sistema vuelve a comprobarlo justo antes de mandar y avisa si ha cambiado, en vez de mandarlo al número antiguo.
+6. **Enviar.** Pide una confirmación explícita que muestra el número exacto de personas que lo recibirán en ese momento. Ese número puede haber cambiado desde que abriste el envío, por ejemplo si alguien se dio de baja mientras tanto. El sistema vuelve a comprobarlo justo antes de mandar y avisa si ha cambiado, en vez de mandarlo al número antiguo. Tampoco manda un borrador guardado con un filtro o un `{{...}}` que ya no existe, como la ciudad: te avisa, y basta con revisar los destinatarios y el texto, guardar y volver a enviar.
 
 Una vez enviado, un envío no se puede editar ni deshacer. La página del envío enviado muestra un resumen (cuántos se mandaron, cuántos fallaron, cuántos se omitieron porque la persona se dio de baja justo antes) y el registro fila por fila, con el motivo del error cuando lo hay. Si un envío se detiene a medias por un error, se puede reanudar: solo se manda a quien todavía no lo ha recibido, nunca dos veces a la misma persona.
 
@@ -254,6 +254,8 @@ Cada comité local puede tener su propia web, por ejemplo **lleida.iaeste.es**. 
 2. Pide a un administrador la cuenta del comité en **Ajustes → Usuarios**, con el rol **Editor** y el comité en **Comité local**.
 3. Cuando los textos estén listos, marca **Web activada** y publica. Desde ese momento la web se ve en la dirección del comité. Para retirarla sin borrarla, desmarca la casilla y vuelve a publicar.
 
+**Logo del comité.** Lo sube la oficina nacional en **Red de comités → Comités locales**, en la ficha del comité: una versión para fondos oscuros (blanca, la de la cabecera y el pie de su web), otra para fondos claros (azul marino) y el icono cuadrado de la pestaña del navegador, mejor en PNG con fondo transparente.
+
 **Qué sale también en iaeste.es.** Las noticias, eventos y experiencias de un comité salen solo en su web. Para que uno salga también en iaeste.es, ábrelo y marca **Mostrar también en iaeste.es** en la barra lateral, que aparece cuando el documento tiene comité. Si el comité aún no tiene web, lo que no tenga la casilla marcada no sale en ningún sitio. El equipo de un comité sale solo en su web.
 
 ### Para los editores de un comité
@@ -269,6 +271,6 @@ Cada comité local puede tener su propia web, por ejemplo **lleida.iaeste.es**. 
 - **Diseño.** En texto e imagen eliges si la imagen va a la izquierda o a la derecha, y en texto e imagen, carrusel y cita, fondo claro o azul marino. Los logos van siempre sobre fondo claro. Los colores, letras y tamaños los pone la web.
 - Cada página admite un solo formulario de interés y un solo bloque de cifras.
 
-**Páginas propias.** En **Red de comités → Páginas de comités** crea una página con su título, su cabecera y sus secciones, igual que en tu web. La dirección se genera a partir del título en cada idioma; no puede coincidir con la de una página de la web (empresas, blog, contacto…) ni con la de otra página de tu comité, en ningún idioma. Para ponerla en el menú, elígela en **Páginas en el menú**, en la barra lateral de tu web: caben dos, en el orden en que las dejes. Todas las páginas publicadas salen en el pie de la web.
+**Páginas propias.** En **Red de comités → Páginas de comités** crea una página con su título, su cabecera y sus secciones, igual que en tu web. La dirección se genera a partir del título en cada idioma; no puede coincidir con la de una página de la web (empresas, blog, contacto…) ni con la de otra página de tu comité, en ningún idioma, aunque esa página esté en la papelera. Para ponerla en el menú, elígela en **Páginas en el menú**, en la barra lateral de tu web: caben dos, en el orden en que las dejes. Todas las páginas publicadas salen en el pie de la web.
 
 **Publicar.** Funciona como en el resto del panel (sección 8). El panel guarda tus cambios como borrador y la web cambia cuando pulsas **Publicar**. Antes de publicar, revisa los cambios con **Vista previa**, que se abre en la dirección de tu comité, igual que la de tus noticias, eventos y experiencias. Lo que publicas sale en la web de tu comité; si algo sale también en iaeste.es lo decide la oficina nacional. Activar la web, desactivarla o moverla a la papelera también es cosa suya.

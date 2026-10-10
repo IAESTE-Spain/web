@@ -7,15 +7,18 @@ import { committeePageSlug } from "./committee-page-slug";
 type Options = Parameters<TextFieldSingleValidation>[1];
 
 /**
- * Options for validating the slug of page 1 of committee 7, where the lookup
- * of other pages finds `found`. The database side is covered by the access
- * suite in `../access/integration/committee-pages.ts`.
+ * Options for validating the Spanish slug of page 1 of committee 7, whose
+ * latest draft has the slugs `stored`, where the lookup of other pages finds
+ * `found`. The database side is covered by the access suite in
+ * `../access/integration/committee-pages.ts`.
  */
-function setup(found: number[] = []) {
+function setup(found: number[] = [], stored: Record<string, string> = {}) {
   const queries: { where?: unknown }[] = [];
   const req = {
+    locale: "es",
     t: (key: string) => key,
     payload: {
+      findByID: () => Promise.resolve({ id: 1, slug: stored }),
       find: (args: { where?: unknown }) => {
         queries.push(args);
         return Promise.resolve({ docs: found.map((id) => ({ id })) });
@@ -51,6 +54,29 @@ describe("committee page slugs", () => {
         { id: { not_equals: 1 } },
       ],
     });
+  });
+
+  it("also checks the slugs the page has in the other languages", async () => {
+    const reserved = setup([], { es: "practicas", en: "companies" });
+    const message = await committeePageSlug("practicas", reserved.options);
+    assert.match(String(message), /inglés \(«companies»\)/);
+
+    const { queries, options } = setup([], {
+      es: "practicas",
+      en: "internships",
+      ca: "practicas",
+    });
+    assert.equal(await committeePageSlug("practicas-nuevas", options), true);
+    const searched = queries.map(
+      (query) =>
+        (query.where as { and: { or?: Record<string, unknown>[] }[] }).and[1]
+          ?.or?.[0],
+    );
+    assert.deepEqual(searched, [
+      { "slug.es": { equals: "practicas-nuevas" } },
+      { "slug.es": { equals: "internships" } },
+      { "slug.es": { equals: "practicas" } },
+    ]);
   });
 
   it("refuses a slug another page of the committee uses", async () => {

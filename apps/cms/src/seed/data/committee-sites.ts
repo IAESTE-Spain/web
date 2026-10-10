@@ -7,6 +7,7 @@
  */
 
 import type { Link, PageCopy } from "./committee-copy";
+import { lleidaCarousel, lleidaLogos } from "./committee-gallery";
 
 export interface CommitteeSiteCopy {
   home: PageCopy;
@@ -45,7 +46,7 @@ export const committeeSites: CommitteeSiteSeed[] = [
           subheading:
             "Somos el comité local de IAESTE en la Universitat de Lleida. Buscamos prácticas en empresas de Lleida para estudiantes de otros países y, a cambio, plazas fuera para estudiantes de la UdL.",
           primaryCta: joinLink("Únete al comité"),
-          image: "heroHome",
+          image: "lleidaHero",
         },
         sections: [
           {
@@ -74,7 +75,7 @@ export const committeeSites: CommitteeSiteSeed[] = [
             heading: "¿Estudias en la UdL?",
             body: "Pásate por el despacho 3.06 de la calle de Jaume II, 71, en el campus de Cappont, o escríbenos y te contamos cómo funciona.",
             button: lleidaEmail("Escríbenos"),
-            image: "heroCta",
+            image: "lleidaAuctionDinner",
           },
         ],
       },
@@ -83,7 +84,7 @@ export const committeeSites: CommitteeSiteSeed[] = [
           heading: "Quiénes somos",
           subheading:
             "El comité local de IAESTE en la Universitat de Lleida desde 2007.",
-          image: "heroAbout",
+          image: "lleidaAssemblyDinner",
         },
         sections: [
           {
@@ -96,13 +97,15 @@ export const committeeSites: CommitteeSiteSeed[] = [
               "Nos apoyan la Universitat de Lleida, Alumni UdL, la Diputació de Lleida y el Ajuntament de Lleida.",
               "Nos encuentras en el despacho 3.06 de la calle de Jaume II, 71, en el campus de Cappont, en iaeste@udl.cat y en el 973 70 33 64.",
             ],
-            image: "section",
+            image: "lleidaAssembly",
           },
+          lleidaCarousel.es,
           {
             blockType: "team",
             heading: "El equipo",
             intro: "Las personas que llevan el comité este curso.",
           },
+          lleidaLogos.es,
           { blockType: "contact" },
           { blockType: "ctaBand" },
         ],
@@ -112,7 +115,7 @@ export const committeeSites: CommitteeSiteSeed[] = [
           heading: "Únete al comité",
           subheading:
             "Si estudias en la Universitat de Lleida, puedes formar parte de IAESTE Lleida. Al empezar el curso abrimos inscripciones y cada persona elige el equipo en el que quiere ayudar.",
-          image: "heroStudentsOrJoin",
+          image: "lleidaAuctionZaragoza",
         },
         sections: [
           {
@@ -213,11 +216,13 @@ export const committeeSites: CommitteeSiteSeed[] = [
               "You can find us in office 3.06 at carrer de Jaume II, 71, on the Cappont campus, at iaeste@udl.cat and on 973 70 33 64.",
             ],
           },
+          lleidaCarousel.en,
           {
             blockType: "team",
             heading: "The team",
             intro: "The people running the committee this year.",
           },
+          lleidaLogos.en,
           { blockType: "contact" },
           { blockType: "ctaBand" },
         ],
@@ -329,11 +334,13 @@ export const committeeSites: CommitteeSiteSeed[] = [
               "Ens trobaràs al despatx 3.06 del carrer de Jaume II, 71, al campus de Cappont, a iaeste@udl.cat i al 973 70 33 64.",
             ],
           },
+          lleidaCarousel.ca,
           {
             blockType: "team",
             heading: "L'equip",
             intro: "Les persones que porten el comitè aquest curs.",
           },
+          lleidaLogos.ca,
           { blockType: "contact" },
           { blockType: "ctaBand" },
         ],

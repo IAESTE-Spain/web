@@ -121,6 +121,10 @@ function sectionShapes(page: PageCopy) {
         return [section.blockType, section.body.length];
       case "cards":
         return [section.blockType, section.items.length];
+      case "carousel":
+        return [section.blockType, section.images.length];
+      case "logos":
+        return [section.blockType, section.logos.map((logo) => logo.url)];
       default:
         return [section.blockType];
     }

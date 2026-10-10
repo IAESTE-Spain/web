@@ -3,6 +3,7 @@ import { after, before, describe } from "node:test";
 import { env } from "@iaeste/env/test";
 
 import { TestCms } from "./cms";
+import { committeePageLinkCases } from "./committee-page-links";
 import { committeePageCases } from "./committee-pages";
 import { committeeSiteCases } from "./committee-sites";
 import { editorialCases } from "./editorial";
@@ -36,6 +37,9 @@ describe(
     });
     describe("committee pages", () => {
       committeePageCases(cms);
+    });
+    describe("links to committee pages", () => {
+      committeePageLinkCases(cms);
     });
     settingsCases(cms);
   },

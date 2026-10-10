@@ -170,6 +170,10 @@ function accessCases(cms: TestCms): void {
   });
 }
 
+const onSlug = (error: unknown) =>
+  error instanceof ValidationError &&
+  error.data.errors.some((field) => field.path === "slug");
+
 function validationCases(cms: TestCms): void {
   const committeeA = () => cms.fixtures.committees.a;
   const committeeB = () => cms.fixtures.committees.b;
@@ -182,7 +186,7 @@ function validationCases(cms: TestCms): void {
         { title: "Empresas", slug: "empresas" },
         cms.system,
       ),
-      ValidationError,
+      onSlug,
     );
   });
 
@@ -213,7 +217,7 @@ function validationCases(cms: TestCms): void {
           { title: slug, slug },
           cms.system,
         ),
-        ValidationError,
+        onSlug,
         slug,
       );
     }
@@ -244,6 +248,69 @@ function validationCases(cms: TestCms): void {
       ...cms.system,
     });
     assert.equal(updated.slug, "patrocinio");
+  });
+
+  it("refuses publishing a page whose draft in another language has a slug the site uses", async () => {
+    const page = await createPage(
+      cms.payload,
+      committeeA(),
+      { title: "Prácticas de verano" },
+      cms.system,
+    );
+    await cms.payload.update({
+      collection: "committee-pages",
+      id: page.id,
+      locale: "en",
+      draft: true,
+      data: { title: "Companies", slug: "companies" },
+      ...cms.as("editorA"),
+    });
+    await assert.rejects(
+      cms.payload.update({
+        collection: "committee-pages",
+        id: page.id,
+        locale: "es",
+        data: { title: "Prácticas de verano 2027" },
+        ...cms.as("editorA"),
+      }),
+      onSlug,
+    );
+  });
+
+  it("refuses moving a page to a committee that uses one of its slugs in any language", async () => {
+    await createPage(
+      cms.payload,
+      committeeA(),
+      { title: "Patrocinadores", slug: "patrocinadores" },
+      cms.system,
+    );
+    const moved = await createPage(
+      cms.payload,
+      committeeB(),
+      { title: "Socios", slug: "socios" },
+      cms.system,
+    );
+    await cms.payload.update({
+      collection: "committee-pages",
+      id: moved.id,
+      locale: "en",
+      data: {
+        title: "Sponsors",
+        slug: "patrocinadores",
+        hero: { heading: "Sponsors" },
+      },
+      ...cms.system,
+    });
+    await assert.rejects(
+      cms.payload.update({
+        collection: "committee-pages",
+        id: moved.id,
+        locale: "es",
+        data: { committee: committeeA() },
+        ...cms.as("national"),
+      }),
+      onSlug,
+    );
   });
 
   it("allows one interest form per page", async () => {

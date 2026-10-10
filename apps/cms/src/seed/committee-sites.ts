@@ -11,13 +11,13 @@ import { seedMedia } from "./media";
 import { paragraphs } from "./rich-text";
 
 /**
- * A page's copy as the collection stores it: rich text built and, given the
- * uploaded images, image keys swapped for their ids. Translations pass no
- * images, so they keep the Spanish ones.
+ * A page's copy as the collection stores it: rich text built and image keys
+ * swapped for the uploaded images' ids. Translations leave optional images
+ * unnamed, so they keep the Spanish ones.
  */
-export function storedPage(copy: PageCopy, media?: Record<ImageKey, Media>) {
+export function storedPage(copy: PageCopy, media: Record<ImageKey, Media>) {
   const imageId = (key: ImageKey | undefined) =>
-    key && media ? media[key].id : undefined;
+    key ? media[key].id : undefined;
   return {
     hero: { ...copy.hero, image: imageId(copy.hero.image) },
     sections: copy.sections.map((section) => {
@@ -30,6 +30,24 @@ export function storedPage(copy: PageCopy, media?: Record<ImageKey, Media>) {
           };
         case "ctaBand":
           return { ...section, image: imageId(section.image) };
+        case "carousel":
+          return {
+            ...section,
+            images: section.images.map((row) => ({
+              ...row,
+              image: media[row.image].id,
+            })),
+          };
+        case "logos":
+          return {
+            ...section,
+            logos: section.logos.map((row) => ({
+              ...row,
+              image: media[row.image].id,
+            })),
+          };
+        case "quote":
+          return { ...section, photo: imageId(section.photo) };
         default:
           return section;
       }
@@ -37,7 +55,7 @@ export function storedPage(copy: PageCopy, media?: Record<ImageKey, Media>) {
   };
 }
 
-function storedSite(copy: CommitteeSiteCopy, media?: Record<ImageKey, Media>) {
+function storedSite(copy: CommitteeSiteCopy, media: Record<ImageKey, Media>) {
   return {
     home: storedPage(copy.home, media),
     about: storedPage(copy.about, media),
@@ -113,7 +131,7 @@ export async function seedCommitteeSites(
         locale,
         req,
         data: {
-          ...(withRowIds(storedSite(site[locale]), stored) as ReturnType<
+          ...(withRowIds(storedSite(site[locale], media), stored) as ReturnType<
             typeof storedSite
           >),
           _status: "published",
