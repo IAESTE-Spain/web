@@ -1,11 +1,14 @@
 import type { Committee } from "../../payload-types";
+import type { ImageSpec } from "../media";
 
 export type CommitteeSeed = Omit<
   Committee,
-  "id" | "generateSlug" | "createdAt" | "updatedAt"
+  "id" | "generateSlug" | "createdAt" | "updatedAt" | "logo"
 > & {
   /** `description` in the other languages; it is written in Spanish. */
   translations?: Record<"en" | "ca", { description: string }>;
+  /** Logo files in the web app's `public/images`. */
+  logo?: Record<keyof NonNullable<Committee["logo"]>, ImageSpec>;
 };
 
 /**
@@ -120,6 +123,17 @@ export const committees: CommitteeSeed[] = [
       { platform: "tiktok", url: "https://www.tiktok.com/@iaeste.lleida" },
       { platform: "x", url: "https://x.com/IAESTELCLleida" },
     ],
+    logo: {
+      onDark: {
+        filename: "lleida-logo-on-dark.png",
+        alt: "Logo de IAESTE LC Lleida",
+      },
+      onLight: {
+        filename: "lleida-logo-on-light.png",
+        alt: "Logo de IAESTE LC Lleida",
+      },
+      icon: { filename: "lleida-icon.png", alt: "Icono de IAESTE LC Lleida" },
+    },
     active: true,
     foundedYear: 2007,
   },
