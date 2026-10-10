@@ -2,18 +2,16 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { LeadFormInput } from "./lead";
-import { createLeadFormSchema, leadFormSchema, OTHER_CITY } from "./lead";
+import { createLeadFormSchema, leadFormSchema } from "./lead";
 
 const validLead = {
   name: "  Ana García ",
   email: " Ana.Garcia@Example.com ",
-  city: "valencia",
   university: "Universitat Politècnica de València",
   degree: "Ingeniería Informática",
   studyYear: "3",
   interest: "go_abroad",
   locale: "es",
-  consent: true,
 } satisfies LeadFormInput;
 
 /** Parses input that must fail and returns the first issue. */
@@ -29,12 +27,13 @@ describe("leadFormSchema", () => {
 
     assert.equal(lead.name, "Ana García");
     assert.equal(lead.email, "ana.garcia@example.com");
+    assert.equal(lead.newsletterOptOut, false, "the newsletter is opt-out");
   });
 
-  it("requires consent to be explicitly given", () => {
-    const issue = firstIssue({ ...validLead, consent: false });
+  it("keeps a newsletter opt-out", () => {
+    const lead = leadFormSchema.parse({ ...validLead, newsletterOptOut: true });
 
-    assert.deepEqual(issue?.path, ["consent"]);
+    assert.equal(lead.newsletterOptOut, true);
   });
 
   it("rejects an invalid email", () => {
@@ -43,16 +42,10 @@ describe("leadFormSchema", () => {
     assert.deepEqual(issue?.path, ["email"]);
   });
 
-  it("requires the city name when the city has no committee", () => {
-    const issue = firstIssue({ ...validLead, city: OTHER_CITY });
-    const given = leadFormSchema.safeParse({
-      ...validLead,
-      city: OTHER_CITY,
-      cityOther: "Soria",
-    });
+  it("requires a university", () => {
+    const issue = firstIssue({ ...validLead, university: "  " });
 
-    assert.deepEqual(issue?.path, ["cityOther"]);
-    assert.equal(given.success, true);
+    assert.deepEqual(issue?.path, ["university"]);
   });
 
   it("rejects an unknown locale or interest", () => {

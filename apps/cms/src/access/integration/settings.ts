@@ -1,15 +1,16 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { APIError } from "payload";
+import { APIError, ValidationError } from "payload";
 
 import type { TestCms } from "./cms";
 import { authorize } from "../../admin/auth";
+import { committeeSlugs, leadsCommittee } from "../../admin/leads/committees";
 import { paragraphs } from "../../seed/rich-text";
 import { assertForbidden, committeeOfDoc, idsOf } from "./cms";
 
 /**
  * What only the national office runs: the committee directory, user
- * accounts, page globals, the FAQ, tags, and the leads and broadcasts views.
+ * accounts, page globals, the FAQ, tags, broadcasts and the full lead list.
  */
 export function settingsCases(cms: TestCms): void {
   describe("committees", () => {
@@ -26,7 +27,7 @@ export function settingsCases(cms: TestCms): void {
 function committeeCases(cms: TestCms): void {
   const committees = () => cms.fixtures.committees;
 
-  it("a committee editor updates their committee's contact details only", async () => {
+  it("a committee editor updates their committee's contact details only, not its logo", async () => {
     const before = await cms.payload.findByID({
       collection: "committees",
       id: committees().a,
@@ -50,6 +51,7 @@ function committeeCases(cms: TestCms): void {
         foundedYear: 1990,
         region: "cataluna",
         location: { latitude: 41.4, longitude: 2.2 },
+        logo: { onDark: cms.fixtures.media.a },
       },
       ...cms.as("editorA"),
     });
@@ -81,6 +83,29 @@ function committeeCases(cms: TestCms): void {
       assert.equal(after[field], before[field], field);
     }
     assert.deepEqual(after.location, before.location);
+    assert.deepEqual(after.logo, before.logo);
+  });
+
+  it("a committee editor cannot list another committee's university", async () => {
+    const claims = [
+      { name: "Universidad de Sevilla" },
+      { name: "Hispalense", shortName: "universidad de sevilla" },
+    ];
+    for (const claim of claims) {
+      await assert.rejects(
+        cms.payload.update({
+          collection: "committees",
+          id: committees().a,
+          data: { universities: [{ name: "Universidad de Valencia" }, claim] },
+          ...cms.as("editorA"),
+        }),
+        (error: unknown) =>
+          error instanceof ValidationError &&
+          error.data.errors.some(({ message }) =>
+            message.includes("ya está en IAESTE LC Sevilla"),
+          ),
+      );
+    }
   });
 
   it("a committee editor cannot update another committee", async () => {
@@ -119,15 +144,21 @@ function committeeCases(cms: TestCms): void {
     );
   });
 
-  it("a national editor updates the directory fields", async () => {
+  it("a national editor updates the directory fields and the logo", async () => {
     const updated = await cms.payload.update({
       collection: "committees",
       id: committees().b,
-      data: { foundedYear: 1985, active: false },
+      depth: 0,
+      data: {
+        foundedYear: 1985,
+        active: false,
+        logo: { icon: cms.fixtures.media.b },
+      },
       ...cms.as("national"),
     });
     assert.equal(updated.foundedYear, 1985);
     assert.equal(updated.active, false);
+    assert.equal(updated.logo?.icon, cms.fixtures.media.b);
   });
 
   it("a committee with editor accounts cannot be deleted", async () => {
@@ -289,10 +320,18 @@ function nationalContentCases(cms: TestCms): void {
     );
   });
 
-  it("leads and broadcasts are for the national office", () => {
+  it("broadcasts are for the national office", () => {
     const result = authorize(cms.user("editorA"), "staff");
     assert.equal(!result.ok && result.error.code, "forbidden");
     assert.equal(authorize(cms.user("national"), "staff").ok, true);
     assert.equal(authorize(cms.user("admin"), "staff").ok, true);
+  });
+
+  it("committee editors see only their committee's leads", async () => {
+    const slugOf = committeeSlugs(cms.payload);
+    assert.equal(authorize(cms.user("editorA"), "leads").ok, true);
+    assert.equal(await leadsCommittee(cms.user("editorA"), slugOf), "valencia");
+    assert.equal(await leadsCommittee(cms.user("editorB"), slugOf), "sevilla");
+    assert.equal(await leadsCommittee(cms.user("national"), slugOf), null);
   });
 }

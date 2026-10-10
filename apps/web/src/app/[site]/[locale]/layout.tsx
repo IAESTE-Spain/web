@@ -12,7 +12,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { PreviewBar } from "@/components/preview/preview-bar";
 import { routing } from "@/i18n/routing";
-import { loadSiteSettings, prerenderAtBuild } from "@/lib/content";
+import { contentFor, loadSiteSettings, prerenderAtBuild } from "@/lib/content";
 import { localizedPath } from "@/lib/routes";
 import { JsonLd, organizationJsonLd } from "@/lib/seo/json-ld";
 import { absoluteUrl, SITE_NAME, siteOrigin } from "@/lib/site";
@@ -30,9 +30,12 @@ interface LocaleLayoutProps {
  * which the build cannot rely on, pages render on their first request and
  * are then served from the cache until the CMS revalidates their tags.
  */
-export function generateStaticParams() {
+export async function generateStaticParams() {
   if (!prerenderAtBuild()) return [];
-  return routing.locales.map((locale) => ({ site: NATIONAL_SITE, locale }));
+  const committees = await contentFor(NATIONAL_SITE).listCommitteeSites();
+  return [NATIONAL_SITE, ...committees].flatMap((site) =>
+    routing.locales.map((locale) => ({ site, locale })),
+  );
 }
 
 export const viewport: Viewport = {
@@ -43,17 +46,25 @@ export const viewport: Viewport = {
 export async function generateMetadata({
   params,
 }: Omit<LocaleLayoutProps, "children">): Promise<Metadata> {
-  const { site, locale } = await params;
+  const { site: siteKey, locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
 
-  const t = await getTranslations({ locale, namespace: "Metadata" });
+  const [t, site] = await Promise.all([
+    getTranslations({ locale, namespace: "Metadata" }),
+    resolveSite(siteKey),
+  ]);
+  const committee = site?.kind === "committee" ? site : null;
+  const name = committee?.name ?? SITE_NAME;
+  // A committee's mark replaces the national icons in `app/`.
+  const icon = committee?.logo?.icon?.url;
 
   return {
-    metadataBase: new URL(siteOrigin(site)),
-    title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
+    metadataBase: new URL(siteOrigin(siteKey)),
+    title: { default: name, template: `%s · ${name}` },
     description: t("description"),
-    applicationName: SITE_NAME,
+    applicationName: name,
     formatDetection: { telephone: false, address: false, email: false },
+    ...(icon ? { icons: { icon, apple: icon } } : {}),
   };
 }
 
@@ -66,13 +77,12 @@ export default async function LocaleLayout({
 
   // A root layout cannot render its own not-found page, and a committee host
   // without a published site is better served by the committee finder.
-  if (!(await resolveSite(siteKey))) {
-    redirect(absoluteUrl(localizedPath(locale, "/committees")));
-  }
+  const site = await resolveSite(siteKey);
+  if (!site) redirect(absoluteUrl(localizedPath(locale, "/committees")));
 
   const [t, settings, draft] = await Promise.all([
     getTranslations({ locale, namespace: "Layout" }),
-    loadSiteSettings(locale),
+    loadSiteSettings(siteKey, locale),
     draftMode(),
   ]);
 
@@ -95,7 +105,7 @@ export default async function LocaleLayout({
           <Footer locale={locale} />
           {draft.isEnabled ? <PreviewBar locale={locale} /> : null}
         </NextIntlClientProvider>
-        <JsonLd data={organizationJsonLd(settings)} />
+        <JsonLd data={organizationJsonLd(settings, site)} />
       </body>
     </html>
   );

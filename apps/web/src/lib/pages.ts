@@ -5,19 +5,32 @@
  * `llms.txt` all read from here, so they never disagree.
  */
 import type { Locale } from "@iaeste/validators/locale";
+import type { SiteKey } from "@iaeste/validators/site";
 import { locales } from "@iaeste/validators/locale";
 
 import type { AppPathname } from "@/i18n/routing";
 import type { Media, StaticPageKey } from "@/lib/content";
 import type { RouteMatch, RouteParams } from "@/lib/routes";
-import { content } from "@/lib/content";
+import { contentFor } from "@/lib/content";
 import { localizedPath } from "@/lib/routes";
+import { SITE_NAME } from "@/lib/site";
+import { homeSiteOf } from "@/lib/sites/links";
 
 export type PageKind = "home" | "page" | "experience" | "post" | "event";
 
 export interface ResolvedPage {
   kind: PageKind;
   match: RouteMatch;
+  /** The site the page was requested on. */
+  site: SiteKey;
+  /** That site's name in titles: «IAESTE Spain» or «IAESTE LC Lleida». */
+  siteName: string;
+  /**
+   * The site where the page's URL is canonical: the requesting site for
+   * fixed pages, the owning committee's for its documents while its site is
+   * published (`homeSiteOf`).
+   */
+  home: SiteKey;
   /** Public path in this locale, e.g. `/es/experiencias/ana`. */
   path: string;
   /** Public path per locale, only for locales where the page exists. */
@@ -87,9 +100,23 @@ function slugAlternates(
 
 export async function resolvePage(
   match: RouteMatch,
+  site: SiteKey,
 ): Promise<ResolvedPage | null> {
+  const content = contentFor(site);
   const { locale, route, params } = match;
-  const base = { match, path: localizedPath(locale, route, params) };
+  const [committeeSite, liveSites] = await Promise.all([
+    content.getCommitteeSite(locale),
+    content.listCommitteeSites(),
+  ]);
+  const siteName = committeeSite?.committee.name ?? SITE_NAME;
+  const siteLabel = committeeSite?.committee.name ?? SITE_LABEL[locale];
+  const base = {
+    match,
+    site,
+    siteName,
+    home: site,
+    path: localizedPath(locale, route, params),
+  };
 
   if (route === "/") {
     const home = await content.getHomePage(locale);
@@ -99,7 +126,7 @@ export async function resolvePage(
       alternates: everyLocale(route),
       title: home.seo?.title ?? home.hero.title,
       description: home.seo?.description ?? home.hero.lead ?? "",
-      eyebrow: SITE_LABEL[locale],
+      eyebrow: siteLabel,
       image: home.seo?.image ?? home.hero.image,
       updatedAt: home.updatedAt,
     };
@@ -118,7 +145,7 @@ export async function resolvePage(
         (page.lead !== ""
           ? page.lead
           : (FALLBACK_DESCRIPTION[staticKey]?.[locale] ?? "")),
-      eyebrow: SITE_LABEL[locale],
+      eyebrow: siteLabel,
       image: page.seo?.image ?? page.heroImage,
       updatedAt: page.updatedAt,
     };
@@ -126,6 +153,21 @@ export async function resolvePage(
 
   const slug = params.slug;
   if (!slug) return null;
+
+  if (route === "/[slug]") {
+    const doc = await content.getCommitteePage(locale, slug);
+    if (!doc) return null;
+    return {
+      ...base,
+      kind: "page",
+      alternates: slugAlternates(route, doc.slugs),
+      title: doc.seo?.title ?? doc.title,
+      description: doc.seo?.description ?? doc.hero.lead ?? "",
+      eyebrow: siteLabel,
+      image: doc.seo?.image ?? doc.hero.image,
+      updatedAt: doc.updatedAt,
+    };
+  }
 
   if (route === "/experiences/[slug]") {
     const [doc, section] = await Promise.all([
@@ -136,6 +178,7 @@ export async function resolvePage(
     return {
       ...base,
       kind: "experience",
+      home: homeSiteOf(doc, liveSites),
       alternates: slugAlternates(route, doc.slugs),
       title: doc.seo?.title ?? doc.title,
       description: doc.seo?.description ?? doc.excerpt,
@@ -157,6 +200,7 @@ export async function resolvePage(
     return {
       ...base,
       kind: "post",
+      home: homeSiteOf(doc, liveSites),
       alternates: slugAlternates(route, doc.slugs),
       title: doc.seo?.title ?? doc.title,
       description: doc.seo?.description ?? doc.excerpt,
@@ -176,6 +220,7 @@ export async function resolvePage(
     return {
       ...base,
       kind: "event",
+      home: homeSiteOf(doc, liveSites),
       alternates: slugAlternates(route, doc.slugs),
       title: doc.seo?.title ?? doc.title,
       description: doc.seo?.description ?? doc.excerpt,

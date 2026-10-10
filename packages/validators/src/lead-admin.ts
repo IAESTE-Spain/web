@@ -11,11 +11,15 @@ import { oneOrMany, paginationSchema, searchTerm } from "./query";
 export const leadStatuses = ["pending", "confirmed", "unsubscribed"] as const;
 export type LeadStatus = (typeof leadStatuses)[number];
 
+/** `committee` filter value for leads whose university has no committee. */
+export const NO_COMMITTEE = "none";
+
 /**
  * Segment filters, shared by the leads table, the CSV export and broadcast
  * audiences. Every field is optional; an empty object matches every lead.
  *
- * - `city` matches the committee city or the free-text city, ignoring case.
+ * - `committee` takes committee slugs, plus `NO_COMMITTEE` for leads that
+ *   belong to none.
  * - `university`, `degree` and `q` match a substring, ignoring case. `q`
  *   searches name and email.
  * - `createdFrom` and `createdTo` are inclusive calendar days (UTC).
@@ -25,7 +29,12 @@ export const leadFiltersSchema = z.object({
   interest: oneOrMany(z.enum(leadInterests)).optional(),
   studyYear: oneOrMany(z.enum(studyYears)).optional(),
   locale: oneOrMany(localeSchema).optional(),
-  city: oneOrMany(z.string().trim().min(1).max(120)).optional(),
+  committee: oneOrMany(
+    z
+      .string()
+      .trim()
+      .regex(/^[a-z0-9-]{1,120}$/),
+  ).optional(),
   university: searchTerm.optional(),
   degree: searchTerm.optional(),
   q: searchTerm.optional(),
@@ -47,9 +56,9 @@ export const leadRecordSchema = z.object({
   id: z.uuid(),
   email: z.email(),
   name: z.string(),
-  city: z.string(),
-  cityOther: z.string().nullable(),
   university: z.string(),
+  /** Slug of the committee the lead belongs to, or null for the national office. */
+  committee: z.string().nullable(),
   degree: z.string(),
   studyYear: z.enum(studyYears),
   interest: z.enum(leadInterests),
@@ -58,7 +67,8 @@ export const leadRecordSchema = z.object({
   utmMedium: z.string().nullable(),
   utmCampaign: z.string().nullable(),
   status: z.enum(leadStatuses),
-  consentAt: z.iso.datetime(),
+  /** Null when the person opted out of the newsletter without consenting before. */
+  consentAt: z.iso.datetime().nullable(),
   consentIp: z.string().nullable(),
   confirmedAt: z.iso.datetime().nullable(),
   unsubscribedAt: z.iso.datetime().nullable(),
@@ -67,37 +77,51 @@ export const leadRecordSchema = z.object({
 });
 export type LeadRecord = z.output<typeof leadRecordSchema>;
 
-/**
- * `GET /v1/admin/leads/uncovered-cities` query. Committees live in the CMS,
- * so the caller passes the cities that already have one (names or slugs;
- * matching ignores case, accents and punctuation).
- */
-export const uncoveredCitiesQuerySchema = z.object({
-  committee: oneOrMany(z.string().trim().min(1).max(120)).default([]),
+/** `GET /v1/admin/leads/uncovered-universities` query. */
+export const uncoveredUniversitiesQuerySchema = z.object({
   status: oneOrMany(z.enum(leadStatuses)).optional(),
 });
-export type UncoveredCitiesQuery = z.output<typeof uncoveredCitiesQuerySchema>;
+export type UncoveredUniversitiesQuery = z.output<
+  typeof uncoveredUniversitiesQuerySchema
+>;
 
-/** One city with leads but no committee, for expansion planning. */
-export interface UncoveredCity {
-  /** The most common spelling people used for this city. */
-  city: string;
-  /** Every lead in the city, whatever its status. */
+/**
+ * One university with leads but no committee, for expansion planning. Only
+ * leads stored without a committee count.
+ */
+export interface UncoveredUniversity {
+  /** The most common spelling people used for this university. */
+  university: string;
+  /** Every lead from the university, whatever its status. */
   leads: number;
   confirmed: number;
-  /** When the most recent lead from this city arrived (ISO 8601). */
+  /** When the most recent lead from this university arrived (ISO 8601). */
   latestAt: string;
 }
 
 /**
- * Reduces a city name to a comparable key: lower case, no accents, words
- * joined with `-`. "València", "valencia" and "Valencia " share a key.
+ * Reduces a name to a comparable key: lower case, no accents, words joined
+ * with `-`. "València", "valencia" and "Valencia " share a key.
  */
-export function cityKey(name: string): string {
+export function nameKey(name: string): string {
   return name
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+}
+
+/**
+ * The keys a committee's university answers to: its name and its short
+ * name, through `nameKey`. A lead's university matches when its key is one
+ * of them.
+ */
+export function universityKeys(university: {
+  name?: string | null;
+  shortName?: string | null;
+}): string[] {
+  return [university.name, university.shortName]
+    .map((name) => nameKey(name ?? ""))
+    .filter(Boolean);
 }

@@ -11,8 +11,11 @@
  *   and is listed in `/llms.txt`.
  * - Every redirect from the old iaeste.es is permanent and lands on a page.
  *
- * Usage: `pnpm --filter @iaeste/web check:seo [base-url]`
+ * Usage: `pnpm --filter @iaeste/web check:seo [base-url] [--committee]`
  * (default `http://localhost:3000`). Exits 1 when a check fails.
+ *
+ * `--committee` checks a local committee's site (`lleida.iaeste.es`): it has
+ * no FAQ page, and the old iaeste.es redirects belong to the national site.
  */
 import { defaultLocale, locales } from "@iaeste/validators/locale";
 
@@ -28,10 +31,18 @@ import {
 } from "./seo/parse";
 
 const OG_MAX_BYTES = 300 * 1024;
-const REQUIRED_JSON_LD = ["NGO", "Article", "Event", "FAQPage"];
 const CONCURRENCY = 4;
 
-const base = (process.argv[2] ?? "http://localhost:3000").replace(/\/+$/, "");
+const args = process.argv.slice(2);
+const committee = args.includes("--committee");
+const base = (
+  args.find((arg) => !arg.startsWith("--")) ?? "http://localhost:3000"
+).replace(/\/+$/, "");
+const REQUIRED_JSON_LD = committee
+  ? ["NGO"]
+  : ["NGO", "Article", "Event", "FAQPage"];
+/** Every committee's name starts with IAESTE («IAESTE LC Lleida»). */
+const SITE_NAME = committee ? "IAESTE" : "IAESTE Spain";
 const errors: string[] = [];
 const warnings: string[] = [];
 
@@ -140,7 +151,7 @@ function checkHead(url: string, head: Head): PageResult {
   if (head.lang !== locale)
     fail(where, `<html lang="${head.lang}">, expected ${locale}`);
   if (!head.title) fail(where, "no <title>");
-  else if (!head.title.includes("IAESTE Spain")) {
+  else if (!head.title.includes(SITE_NAME)) {
     fail(where, `title "${head.title}" does not carry the site name`);
   } else if (head.title.length > 70) {
     warn(where, `title is ${head.title.length} characters`);
@@ -365,12 +376,12 @@ async function main() {
     checkMarkdown(entry.loc, llms),
   );
 
-  await checkLegacyRedirects();
+  if (!committee) await checkLegacyRedirects();
 
   for (const warning of warnings) console.log(`warn  ${warning}`);
   for (const error of errors) console.log(`fail  ${error}`);
   console.log(
-    `\n${entries.length} pages, ${images.length} social cards, ${legacyRedirects().length} redirects: ${errors.length} failures, ${warnings.length} warnings`,
+    `\n${entries.length} pages, ${images.length} social cards, ${committee ? 0 : legacyRedirects().length} redirects: ${errors.length} failures, ${warnings.length} warnings`,
   );
   process.exitCode = errors.length > 0 ? 1 : 0;
 }

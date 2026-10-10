@@ -16,6 +16,7 @@ import type { Locale } from "@iaeste/validators/locale";
 import { locales } from "@iaeste/validators/locale";
 
 import type { FilterValues } from "../filters";
+import type { CommitteeOption } from "../leads/committees";
 import type { ContentErrors } from "./validation";
 import { FilterFields } from "../components/FilterFields";
 import { Notice } from "../components/Notice";
@@ -37,6 +38,7 @@ interface Draft {
 interface BroadcastEditorProps {
   initial: Draft;
   userEmail: string;
+  committees: CommitteeOption[];
 }
 
 const deleteModalSlug = "delete-broadcast";
@@ -45,7 +47,11 @@ const fieldError = (message: string | undefined) =>
   message ? <p className="iaeste-field-error">{message}</p> : undefined;
 
 /** Compose a broadcast: content, audience, preview, test and send. */
-export function BroadcastEditor({ initial, userEmail }: BroadcastEditorProps) {
+export function BroadcastEditor({
+  initial,
+  userEmail,
+  committees,
+}: BroadcastEditorProps) {
   const router = useRouter();
   const { openModal } = useModal();
   const [subject, setSubject] = useState(initial.subject);
@@ -203,6 +209,7 @@ export function BroadcastEditor({ initial, userEmail }: BroadcastEditorProps) {
               values={filters}
               onChange={edit(setFilters)}
               showStatus={false}
+              committees={committees}
               idPrefix="audience"
             />
           </section>
@@ -216,6 +223,9 @@ export function BroadcastEditor({ initial, userEmail }: BroadcastEditorProps) {
             recount={recount}
             onAudienceChanged={(count) => {
               setAudience({ status: "ready", count });
+            }}
+            onDraftUnsupported={() => {
+              setDirty(true);
             }}
             busy={saving}
           />

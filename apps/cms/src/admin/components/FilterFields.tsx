@@ -8,6 +8,7 @@ import { leadStatuses } from "@iaeste/validators/lead-admin";
 import { locales } from "@iaeste/validators/locale";
 
 import type { FilterValues } from "../filters";
+import type { CommitteeOption } from "../leads/committees";
 import {
   interestLabels,
   leadStatusLabels,
@@ -25,8 +26,8 @@ const interestOptions = options(leadInterests, interestLabels);
 const studyYearOptions = options(studyYears, studyYearLabels);
 const localeOptions = options(locales, localeLabels);
 
-type ListKey = "status" | "interest" | "studyYear" | "locale";
-type TextKey = "q" | "city" | "university" | "degree";
+type ListKey = "status" | "interest" | "studyYear" | "locale" | "committee";
+type TextKey = "q" | "university" | "degree";
 type DateKey = "createdFrom" | "createdTo";
 
 function selected(value: unknown): string[] {
@@ -59,6 +60,8 @@ interface FilterFieldsProps {
   onChange: (values: FilterValues) => void;
   /** Leads can be filtered by status; broadcasts always go to confirmed. */
   showStatus?: boolean;
+  /** Committees to filter by. Left out for a committee editor. */
+  committees?: CommitteeOption[];
   /** Prefix for field ids, so two forms on one page do not clash. */
   idPrefix: string;
 }
@@ -71,6 +74,7 @@ export function FilterFields({
   values,
   onChange,
   showStatus = true,
+  committees,
   idPrefix,
 }: FilterFieldsProps) {
   const setList = (key: ListKey) => (value: unknown) => {
@@ -126,7 +130,7 @@ export function FilterFields({
       {text("q", "Buscar", "Nombre o email")}
       {showStatus ? list("status", "Estado", statusOptions) : null}
       {list("interest", "Interés", interestOptions)}
-      {text("city", "Ciudad", "Separa varias con comas")}
+      {committees ? list("committee", "Comité", committees) : null}
       {text("university", "Universidad")}
       {text("degree", "Titulación")}
       {list("studyYear", "Curso", studyYearOptions)}

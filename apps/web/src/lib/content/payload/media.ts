@@ -65,6 +65,9 @@ export function mapMedia(
     alt: value.alt ?? "",
     ...(value.credit ? { credit: value.credit } : {}),
     ...(value.caption ? { caption: value.caption } : {}),
+    ...(typeof value.focalX === "number" && typeof value.focalY === "number"
+      ? { focalPoint: { x: value.focalX, y: value.focalY } }
+      : {}),
     ...(Object.keys(sizes).length > 0 ? { sizes } : {}),
   };
 }

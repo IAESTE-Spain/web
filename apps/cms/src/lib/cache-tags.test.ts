@@ -33,6 +33,10 @@ describe("cache tags", () => {
       "tags:3",
       "posts",
     ]);
+    assert.deepEqual(
+      tagsForCollectionChange({ collection: "committee-pages", id: 5 }),
+      ["committee-pages", "committee-pages:5", "committee-sites"],
+    );
   });
 
   it("names globals", () => {

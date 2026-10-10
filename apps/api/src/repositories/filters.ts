@@ -1,5 +1,5 @@
 import type { LeadFilters } from "@iaeste/validators/lead-admin";
-import { cityKey } from "@iaeste/validators/lead-admin";
+import { NO_COMMITTEE } from "@iaeste/validators/lead-admin";
 
 import type { Lead } from "./types";
 
@@ -31,7 +31,7 @@ export function matchesLeadFilters(lead: Lead, filters: LeadFilters): boolean {
     inList(filters.interest, lead.interest) &&
     inList(filters.studyYear, lead.studyYear) &&
     inList(filters.locale, lead.locale) &&
-    inList(filters.city?.map(cityKey), lead.cityKey) &&
+    inList(filters.committee, lead.committee ?? NO_COMMITTEE) &&
     (!filters.university || includes(lead.university, filters.university)) &&
     (!filters.degree || includes(lead.degree, filters.degree)) &&
     (!filters.q ||

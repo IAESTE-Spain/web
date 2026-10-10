@@ -5,6 +5,7 @@ import { ownCommitteeDocument } from "../access/committee";
 import { editorsOnlyField } from "../access/roles";
 import { normaliseSlug } from "../fields/slug";
 import { socialsField } from "../fields/socials";
+import { oneCommitteePerUniversity } from "../fields/universities";
 import { httpsUrl } from "../fields/validators";
 import { slugify } from "../lib/slugify";
 import { referenceDefaults } from "./shared";
@@ -56,8 +57,9 @@ const keepEditorsScoped: CollectionBeforeDeleteHook = async ({ id, req }) => {
 const directoryField = { update: editorsOnlyField };
 
 /**
- * Local committees. They feed the committee map and finder, and the city and
- * university options of the interest form. A committee's own editors may
+ * Local committees. They feed the committee map and finder, and the
+ * university options of the interest form: a lead from one of a committee's
+ * universities goes to the committee's email. A committee's own editors may
  * update its description, universities and contact details.
  */
 export const Committees: CollectionConfig = {
@@ -194,11 +196,57 @@ export const Committees: CollectionConfig = {
       ],
     },
     {
+      name: "logo",
+      type: "group",
+      label: "Logo",
+      access: directoryField,
+      admin: {
+        description:
+          "Lo pone la oficina nacional. Queda mejor en PNG con fondo transparente; no se admite SVG.",
+      },
+      fields: [
+        {
+          name: "onDark",
+          type: "upload",
+          relationTo: "media",
+          label: "Para fondos oscuros",
+          admin: {
+            description:
+              "Versión blanca o clara. Sale en la cabecera y el pie de la web del comité.",
+          },
+        },
+        {
+          name: "onLight",
+          type: "upload",
+          relationTo: "media",
+          label: "Para fondos claros",
+          admin: {
+            description: "Versión azul marino u oscura, para fondos blancos.",
+          },
+        },
+        {
+          name: "icon",
+          type: "upload",
+          relationTo: "media",
+          label: "Icono",
+          admin: {
+            description:
+              "Símbolo cuadrado. Es el icono de la pestaña del navegador.",
+          },
+        },
+      ],
+    },
+    {
       name: "universities",
       type: "array",
       label: "Universidades",
       labels: { singular: "Universidad", plural: "Universidades" },
       minRows: 1,
+      validate: oneCommitteePerUniversity,
+      admin: {
+        description:
+          "Salen en el formulario de interés. Los contactos de estas universidades llegan al correo del comité. Cada universidad solo puede estar en un comité.",
+      },
       fields: [
         {
           type: "row",
@@ -242,7 +290,11 @@ export const Committees: CollectionConfig = {
           name: "email",
           type: "email",
           label: "Correo de contacto",
-          admin: { width: "50%" },
+          admin: {
+            width: "50%",
+            description:
+              "Recibe los contactos del formulario de sus universidades. Si está vacío, van a la oficina nacional.",
+          },
         },
         {
           name: "website",

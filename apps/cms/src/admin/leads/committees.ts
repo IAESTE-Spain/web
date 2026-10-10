@@ -1,25 +1,76 @@
 import type { Payload } from "payload";
 
-import type { User } from "../../payload-types";
+import { NO_COMMITTEE } from "@iaeste/validators/lead-admin";
+
+import type { AdminUser } from "../auth";
+import { committeeOf, isCommitteeEditor } from "../../access/roles";
 
 /**
- * Cities and slugs of the active committees, read through the Local API with
- * the user's own access. The API matches either, ignoring case and accents.
+ * Looks up a committee's slug by id. It throws when the committee does not
+ * exist, so a committee editor is never shown every lead instead.
  */
-export async function activeCommitteeCities(
+export type CommitteeSlugOf = (id: number | string) => Promise<string>;
+
+export const committeeSlugs =
+  (payload: Payload): CommitteeSlugOf =>
+  async (id) =>
+    (
+      await payload.findByID({
+        collection: "committees",
+        id,
+        depth: 0,
+        select: { slug: true },
+        overrideAccess: true,
+      })
+    ).slug;
+
+/**
+ * The committee whose leads `user` may see: their own committee's slug for a
+ * committee editor, null for national staff, who see every lead. The API
+ * trusts the CMS, so every leads view, action and export narrows its query
+ * with this.
+ */
+export async function leadsCommittee(
+  user: AdminUser,
+  slugOf: CommitteeSlugOf,
+): Promise<string | null> {
+  const id = isCommitteeEditor(user) ? committeeOf(user) : null;
+  return id === null ? null : slugOf(id);
+}
+
+/** A committee in a select: slug as the value, city as the label. */
+export interface CommitteeOption {
+  value: string;
+  label: string;
+}
+
+/**
+ * Every committee as a filter option, labelled with its city, after «Sin
+ * comité». Leads keep the committee they were routed to, so inactive
+ * committees are listed too.
+ */
+export async function committeeOptions(
   payload: Payload,
-  user: User,
-): Promise<{ count: number; names: string[] }> {
+): Promise<CommitteeOption[]> {
   const { docs } = await payload.find({
     collection: "committees",
-    where: { active: { equals: true } },
     select: { city: true, slug: true },
+    sort: "city",
     depth: 0,
-    limit: 500,
     pagination: false,
-    overrideAccess: false,
-    user,
+    overrideAccess: true,
   });
-  const names = docs.flatMap((doc) => [doc.city, doc.slug]).filter(Boolean);
-  return { count: docs.length, names: [...new Set(names)] };
+  return [
+    { value: NO_COMMITTEE, label: "Sin comité" },
+    ...docs.map((doc) => ({ value: doc.slug, label: doc.city })),
+  ];
+}
+
+/** How the admin names a lead's committee: its city, or «Sin comité». */
+export function committeeLabel(
+  slug: string | null,
+  options: readonly CommitteeOption[],
+): string {
+  const value = slug ?? NO_COMMITTEE;
+  return options.find((option) => option.value === value)?.label ?? value;
 }

@@ -43,6 +43,10 @@ export const pathnames = {
   // Outcome pages for the links in lead emails; the API redirects here.
   "/confirmed": { es: "/confirmado", en: "/confirmed", ca: "/confirmat" },
   "/unsubscribed": { es: "/baja", en: "/unsubscribed", ca: "/baixa" },
+  // A committee's own pages. Last, so every route above wins over a slug;
+  // the CMS keeps their first segments out of page slugs
+  // (`reservedPageSlugs` in `@iaeste/validators/routes`).
+  "/[slug]": "/[slug]",
 } as const;
 
 export const routing = defineRouting({

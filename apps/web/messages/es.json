@@ -14,7 +14,10 @@
     "moreLinks": "Más",
     "headerCta": "Quiero irme",
     "languageLabel": "Idioma",
-    "switchTo": "Ver en {language}"
+    "switchTo": "Ver en {language}",
+    "siteHomeLabel": "{name}, inicio",
+    "committeeCta": "Apúntate",
+    "nationalSite": "IAESTE España"
   },
   "Nav": {
     "students": "Estudiantes",
@@ -37,7 +40,8 @@
     "organisation": "IAESTE España",
     "follow": "Síguenos",
     "partOf": "Miembro de IAESTE, la red internacional de prácticas técnicas desde 1948.",
-    "rights": "© {year} IAESTE España"
+    "rights": "© {year} IAESTE España",
+    "committeePartOf": "{name} es un comité local de <link>IAESTE España</link>."
   },
   "Common": {
     "readMore": "Leer más",
@@ -72,7 +76,8 @@
     "address": "Dirección",
     "sampleContent": "Contenido de ejemplo",
     "hostOrganisation": "Organización de acogida",
-    "team": "Equipo"
+    "team": "Equipo",
+    "organisedBy": "Organiza {name}"
   },
   "Home": {
     "factsLabel": "IAESTE en cifras",
@@ -110,6 +115,19 @@
     "companies": "Empresas y patrocinio",
     "write": "Escríbenos",
     "channels": "A quién escribir"
+  },
+  "Committee": {
+    "upcomingEvents": "Próximos eventos",
+    "latestPosts": "Últimas noticias",
+    "figures": "{name} en cifras",
+    "contactTitle": "Dónde encontrarnos",
+    "universities": "{count, plural, one {Universidad} other {Universidades}}",
+    "socials": "Redes",
+    "joinCta": "Ver cómo unirte",
+    "formTitle": "Apúntate",
+    "formLead": "Déjanos tus datos y alguien de {name} te escribirá.",
+    "networkExperiences": "Experiencias de toda la red",
+    "photos": "Fotos"
   },
   "Faq": {
     "students": "Estudiantes",
@@ -197,12 +215,10 @@
     "name": "Nombre y apellidos",
     "email": "Correo electrónico",
     "emailHint": "Te enviaremos un enlace para confirmarlo.",
-    "city": "Ciudad donde estudias",
-    "cityPlaceholder": "Elige tu ciudad",
-    "cityOtherOption": "Otra ciudad",
-    "cityOther": "¿Qué ciudad?",
     "university": "Universidad",
-    "universityHint": "Empieza a escribir y elige de la lista, o escríbela entera.",
+    "universityPlaceholder": "Elige tu universidad",
+    "universityOtherOption": "Otra universidad",
+    "universityOther": "¿Qué universidad?",
     "degree": "Qué estudias",
     "degreePlaceholder": "Por ejemplo, Ingeniería Química",
     "studyYear": "Curso",
@@ -224,8 +240,8 @@
       "join_committee": "Unirme a un comité o fundar uno",
       "company": "Acoger a un estudiante en mi empresa"
     },
-    "consent": "Quiero recibir correos de IAESTE España sobre prácticas, plazos y actividades de mi comité. He leído la <link>política de privacidad</link>.",
-    "consentHint": "Puedes darte de baja en cualquier correo.",
+    "newsletterOptOut": "No quiero recibir la newsletter de IAESTE",
+    "privacy": "Lee cómo tratamos tus datos en la <link>política de privacidad</link>. Puedes darte de baja de la newsletter desde cualquier correo.",
     "honeypot": "Deja este campo vacío",
     "optional": "opcional",
     "submit": "Quiero información",
@@ -234,17 +250,16 @@
     "successTitle": "Revisa tu correo",
     "successBody": "Te hemos enviado un enlace a <strong>{email}</strong>. Ábrelo para confirmar tu dirección; hasta entonces no te escribiremos.",
     "successHint": "Si no lo ves en unos minutos, mira en la carpeta de spam o promociones. El enlace caduca en 7 días.",
+    "successOptOutTitle": "Hemos recibido tus datos",
+    "successOptOutBody": "Gracias. Te responderemos en <strong>{email}</strong>. No te enviaremos la newsletter.",
     "successAgain": "Enviar otra respuesta",
     "errors": {
       "nameRequired": "Escribe tu nombre.",
       "emailInvalid": "Escribe un correo válido, como nombre@ejemplo.com.",
-      "cityRequired": "Elige tu ciudad o «Otra ciudad».",
-      "cityOtherRequired": "Dinos en qué ciudad estudias.",
-      "universityRequired": "Escribe tu universidad.",
+      "universityRequired": "Elige tu universidad o escribe cuál es.",
       "degreeRequired": "Escribe qué estudias.",
       "studyYearInvalid": "Elige tu curso.",
       "interestInvalid": "Elige qué te interesa.",
-      "consentRequired": "Para escribirte necesitamos que lo aceptes.",
       "tooLong": "Es demasiado largo. Acórtalo un poco.",
       "rateLimited": "Hemos recibido muchos envíos desde tu conexión. Vuelve a intentarlo en {minutes} minutos.",
       "emailFailed": "No hemos podido enviar el correo a esta dirección. Revísala o prueba con otra.",

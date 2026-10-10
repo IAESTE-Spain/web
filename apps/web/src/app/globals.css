@@ -88,8 +88,12 @@
   }
 }
 
-/* Horizontal rails: hide the scrollbar only where scroll-snap handles it. */
+/* Horizontal rails: a thin scrollbar in the surface's colours. */
 .rail {
   scrollbar-width: thin;
+  scrollbar-color: oklch(0.2 0.05 238 / 0.25) transparent;
+}
+
+.on-night .rail {
   scrollbar-color: oklch(1 0 0 / 0.3) transparent;
 }

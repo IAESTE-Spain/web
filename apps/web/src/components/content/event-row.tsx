@@ -1,24 +1,35 @@
-import { ArrowUpRightIcon, MapPinIcon } from "lucide-react";
-import { getFormatter } from "next-intl/server";
+import { ArrowUpRightIcon, MapPinIcon, UsersIcon } from "lucide-react";
+import { getFormatter, getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
 import { cn } from "@iaeste/ui/lib/utils";
 
 import type { EventItem } from "@/lib/content";
-import { Link } from "@/i18n/navigation";
+import { DocLink } from "./doc-link";
 
 const TIME_ZONE = "Europe/Madrid";
 
+/**
+ * An event in a list. `organiser` names the committee running it, for lists
+ * that mix several; `away` is its URL when it belongs to another site.
+ */
 export async function EventRow({
   event,
   locale,
   past = false,
+  organiser,
+  away,
 }: {
   event: EventItem;
   locale: Locale;
   past?: boolean;
+  organiser?: string;
+  away?: string | null;
 }) {
-  const format = await getFormatter({ locale });
+  const [format, t] = await Promise.all([
+    getFormatter({ locale }),
+    getTranslations({ locale, namespace: "Common" }),
+  ]);
   const start = new Date(event.startsAt);
 
   return (
@@ -44,12 +55,14 @@ export async function EventRow({
       </time>
       <div>
         <h3 className="text-ink text-xl leading-snug font-bold">
-          <Link
-            href={{ pathname: "/events/[slug]", params: { slug: event.slug } }}
+          <DocLink
+            route="/events/[slug]"
+            slug={event.slug}
+            away={away}
             className="group-hover:text-blue-strong after:absolute after:inset-0"
           >
             {event.title}
-          </Link>
+          </DocLink>
         </h3>
         <p className="text-ink-soft mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
           <span className="tabular">
@@ -64,6 +77,12 @@ export async function EventRow({
             <MapPinIcon aria-hidden className="size-4" />
             {[event.place, event.city].filter(Boolean).join(", ")}
           </span>
+          {organiser ? (
+            <span className="inline-flex items-center gap-1.5">
+              <UsersIcon aria-hidden className="size-4" />
+              {t("organisedBy", { name: organiser })}
+            </span>
+          ) : null}
         </p>
       </div>
       <span

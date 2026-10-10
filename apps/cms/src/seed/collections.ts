@@ -196,11 +196,14 @@ export async function seedExamples(payload: Payload, req: PayloadRequest) {
     cardOnline: media.cardPost.id,
   };
 
-  for (const post of [...posts, ...committeePosts]) {
+  for (const post of posts) {
     await seedPost(payload, req, post, covers[post.cover]);
   }
+  for (const post of committeePosts) {
+    await seedPost(payload, req, post, media[post.photo].id);
+  }
   for (const event of committeeEvents) {
-    await seedCommitteeEvent(payload, req, event, media.cardEvent.id);
+    await seedCommitteeEvent(payload, req, event, media[event.photo].id);
   }
 
   const eventTitle = "Ejemplo: evento de prueba";

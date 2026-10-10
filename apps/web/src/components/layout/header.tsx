@@ -1,14 +1,38 @@
-import { useTranslations } from "next-intl";
+import { ArrowUpRightIcon } from "lucide-react";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { Button } from "@iaeste/ui/components/button";
+import { cn } from "@iaeste/ui/lib/utils";
+import { defaultLocale, isLocale } from "@iaeste/validators/locale";
 
+import type { MenuAction, MenuGroup, MenuLink, NavItem } from "./nav";
 import { Link } from "@/i18n/navigation";
-import { Signature } from "../brand/logo";
+import { contentFor } from "@/lib/content";
+import { localizedPath } from "@/lib/routes";
+import { absoluteUrl } from "@/lib/site";
+import { currentSiteKey } from "@/lib/sites/current";
+import { resolveSite } from "@/lib/sites/registry";
+import { SiteMark } from "../brand/logo";
 import { Container } from "../sections/container";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileNav } from "./mobile-nav";
-import { primaryNav } from "./nav";
+import {
+  committeeNav,
+  navLinkClass,
+  primaryNav,
+  programmeNav,
+  secondaryNav,
+  withCommitteePages,
+} from "./nav";
 import { NavLink } from "./nav-link";
+
+/**
+ * The line under the IAESTE wordmark on a committee's site: its name
+ * without the «IAESTE» the wordmark already says, nor «LC».
+ */
+function signatureName(name: string): string {
+  return name.replace(/^IAESTE\s+(LC\s+)?/i, "") || name;
+}
 
 /**
  * Every page opens on a night band, so the header sits on top of it in white.
@@ -16,37 +40,115 @@ import { NavLink } from "./nav-link";
  * starts transparent and gains a backdrop once the page scrolls. The main
  * action is always in it, at every width; the languages move into the menu
  * below `xl`.
+ *
+ * On a committee's site it carries the committee's logo, or its name under
+ * the IAESTE wordmark, links to the committee's pages, the ones it picked
+ * for its menu included, and leads back to the national site, in the bar
+ * and in the menu.
  */
-export function Header() {
-  const t = useTranslations();
+export async function Header() {
+  const [t, requested, site] = await Promise.all([
+    getTranslations(),
+    getLocale(),
+    currentSiteKey().then(resolveSite),
+  ]);
+  const locale = isLocale(requested) ? requested : defaultLocale;
+  const committee = site?.kind === "committee" ? site : null;
+  const committeeSite = committee
+    ? await contentFor(committee.key).getCommitteeSite(locale)
+    : null;
+
+  const internal = (item: NavItem): MenuLink => ({
+    key: item.key,
+    label: t(`Nav.${item.key}`),
+    route: item.href,
+  });
+  const onNational = (item: NavItem): MenuLink => ({
+    key: item.key,
+    label: t(`Nav.${item.key}`),
+    url: absoluteUrl(localizedPath(locale, item.href)),
+  });
+
+  const nationalHome = absoluteUrl(localizedPath(locale, "/"));
+  const primary = committeeSite
+    ? withCommitteePages(committeeNav.map(internal), committeeSite.menu)
+    : primaryNav.map(internal);
+  const more: MenuGroup = committee
+    ? {
+        title: t("Layout.nationalSite"),
+        href: nationalHome,
+        links: programmeNav.map(onNational),
+      }
+    : { title: t("Layout.moreLinks"), links: secondaryNav.map(internal) };
+  const cta: MenuAction = committee
+    ? {
+        label: t("Layout.committeeCta"),
+        href: { pathname: "/get-involved", hash: "info" },
+      }
+    : { label: t("Layout.headerCta"), href: { pathname: "/students" } };
+  const country = committee
+    ? signatureName(committee.name)
+    : t("Layout.country");
+  const mark = {
+    country,
+    logo: committeeSite?.committee.logo?.onDark,
+    name: committee?.name ?? t("Layout.homeLabel"),
+  };
 
   return (
     <header className="site-header on-night sticky top-0 z-40 -mb-(--header-height) h-(--header-height) text-white">
       <Container className="flex h-full items-center justify-between gap-4">
         <Link
           href="/"
-          aria-label={t("Layout.homeLabel")}
+          aria-label={
+            committee
+              ? t("Layout.siteHomeLabel", { name: committee.name })
+              : t("Layout.homeLabel")
+          }
           className="shrink-0 rounded-sm"
         >
-          <Signature country={t("Layout.country")} />
+          <SiteMark {...mark} />
         </Link>
 
         <nav aria-label={t("Layout.mainNav")} className="hidden xl:block">
-          <ul className="flex items-center gap-1">
-            {primaryNav.map((item) => (
-              <li key={item.key}>
-                <NavLink href={item.href}>{t(`Nav.${item.key}`)}</NavLink>
+          <ul
+            className={cn(
+              "flex items-center",
+              committeeSite?.menu.length ? "gap-0" : "gap-1",
+            )}
+          >
+            {primary.map((item) =>
+              "url" in item ? null : (
+                <li key={item.key}>
+                  <NavLink link={item} />
+                </li>
+              ),
+            )}
+            {/* The bar has no room for both a committee's own pages and the
+                national site, which the menu and the footer also link. */}
+            {committee && !committeeSite?.menu.length ? (
+              <li className="ml-2 border-l border-white/20 pl-2">
+                <a
+                  href={nationalHome}
+                  className={cn(
+                    navLinkClass,
+                    "flex items-center gap-1 text-white/80 hover:text-white",
+                  )}
+                >
+                  {t("Layout.nationalSite")}
+                  <ArrowUpRightIcon aria-hidden className="size-4" />
+                </a>
               </li>
-            ))}
+            ) : null}
           </ul>
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
           <LocaleSwitcher className="hidden xl:flex" />
           <Button asChild size="sm">
-            <Link href="/students">{t("Layout.headerCta")}</Link>
+            <Link href={cta.href}>{cta.label}</Link>
           </Button>
-          <MobileNav />
+          <MobileNav mark={mark} primary={primary} more={more} cta={cta} />
         </div>
       </Container>
     </header>

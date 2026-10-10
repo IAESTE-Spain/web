@@ -14,7 +14,7 @@ export interface BroadcastContent {
 
 export type ContentErrors = Partial<Record<keyof BroadcastContent, string>>;
 
-/** "{{name}}, {{city}}, {{university}}", for hints. */
+/** "{{name}}, {{university}}", for hints. */
 export const placeholderList = broadcastPlaceholders
   .map((name) => `{{${name}}}`)
   .join(", ");

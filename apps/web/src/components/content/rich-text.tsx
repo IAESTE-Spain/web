@@ -12,7 +12,7 @@ function InlineNodes({ nodes }: { nodes: Inline[] }) {
         <SmartLink
           key={index}
           href={node.href}
-          className="text-blue-strong decoration-blue-strong/40 hover:decoration-blue-strong font-semibold underline decoration-2 underline-offset-[0.2em] transition-colors"
+          className="text-blue-strong decoration-blue-strong/40 hover:decoration-blue-strong on-night:text-sky on-night:decoration-sky/40 on-night:hover:decoration-sky font-semibold underline decoration-2 underline-offset-[0.2em] transition-colors"
         >
           {node.text}
         </SmartLink>
@@ -21,7 +21,11 @@ function InlineNodes({ nodes }: { nodes: Inline[] }) {
     let element: React.ReactNode = node.text;
     if (node.italic) element = <em>{element}</em>;
     if (node.bold) {
-      element = <strong className="text-ink font-bold">{element}</strong>;
+      element = (
+        <strong className="text-ink on-night:text-white font-bold">
+          {element}
+        </strong>
+      );
     }
     return <span key={index}>{element}</span>;
   });
@@ -43,7 +47,7 @@ export function RichText({
   return (
     <div
       className={cn(
-        "text-ink-soft max-w-prose [&>*+*]:mt-5",
+        "text-ink-soft on-night:text-white/80 max-w-prose [&>*+*]:mt-5",
         size === "lead" ? "text-lead" : "text-[1.0625rem] leading-relaxed",
         className,
       )}
@@ -61,23 +65,34 @@ export function RichText({
               return (
                 <h2
                   key={index}
-                  className="type-display text-display-xs text-ink pt-6"
+                  className="type-display text-display-xs text-ink on-night:text-white pt-6"
                 >
                   {block.text}
                 </h2>
               );
             }
             return block.level === 3 ? (
-              <h3 key={index} className="text-ink pt-3 text-lg font-bold">
+              <h3
+                key={index}
+                className="text-ink on-night:text-white pt-3 text-lg font-bold"
+              >
                 {block.text}
               </h3>
             ) : (
-              <h4 key={index} className="text-ink pt-2 font-bold">
+              <h4
+                key={index}
+                className="text-ink on-night:text-white pt-2 font-bold"
+              >
                 {block.text}
               </h4>
             );
           case "rule":
-            return <hr key={index} className="border-ink/15 my-10" />;
+            return (
+              <hr
+                key={index}
+                className="border-ink/15 on-night:border-white/20 my-10"
+              />
+            );
           case "list": {
             const Tag = block.ordered ? "ol" : "ul";
             return (
@@ -93,7 +108,7 @@ export function RichText({
                     key={itemIndex}
                     className={cn(
                       !block.ordered &&
-                        "before:bg-blue relative pl-6 before:absolute before:top-[0.7em] before:left-0 before:h-0.5 before:w-3",
+                        "before:bg-blue on-night:before:bg-sky relative pl-6 before:absolute before:top-[0.7em] before:left-0 before:h-0.5 before:w-3",
                     )}
                   >
                     <InlineNodes nodes={item} />
@@ -106,11 +121,11 @@ export function RichText({
             return (
               <blockquote
                 key={index}
-                className="type-display border-navy text-display-xs text-navy border-t-2 pt-5"
+                className="type-display border-navy text-display-xs text-navy on-night:border-sky on-night:text-white border-t-2 pt-5"
               >
                 <p>{block.text}</p>
                 {block.cite ? (
-                  <footer className="text-ink-soft mt-3 font-sans text-sm font-semibold tracking-normal normal-case">
+                  <footer className="text-ink-soft on-night:text-white/70 mt-3 font-sans text-sm font-semibold tracking-normal normal-case">
                     {block.cite}
                   </footer>
                 ) : null}
@@ -128,7 +143,7 @@ export function RichText({
                   className="h-auto w-full rounded-lg"
                 />
                 {block.caption ? (
-                  <figcaption className="text-ink-soft mt-2 text-sm">
+                  <figcaption className="text-ink-soft on-night:text-white/70 mt-2 text-sm">
                     {block.caption}
                   </figcaption>
                 ) : null}

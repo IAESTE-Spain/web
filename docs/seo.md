@@ -8,7 +8,9 @@
 - a markdown version at `<page>.md`, also served for `Accept: text/markdown`, linked from the page with `<link rel="alternate" type="text/markdown">` and listed in `/llms.txt`;
 - JSON-LD: `NGO` on every page, `Article` on posts and experiences, `Event` on events, `FAQPage` where questions are listed.
 
-These files are per host: the national site serves them as described here, and a host that names a committee without a published site gets a `robots.txt` that disallows everything, an empty sitemap and 404s from `/llms.txt`, `/md/...` and `/og/...`.
+These files are per host. A committee's site (`lleida.iaeste.es`) publishes the same set for its own pages, with the committee's name where the national site says IAESTE Spain and an `NGO` whose `parentOrganization` is IAESTE Spain. A host that names a committee without a published site gets a `robots.txt` that disallows everything, an empty sitemap and 404s from `/llms.txt`, `/md/...` and `/og/...`.
+
+Every CMS document has one home: its committee's site while that site is published, otherwise the national site. The national site lists the committee posts, events and experiences the national office ticks for iaeste.es, but links them to their home; requesting one on the national host redirects there (307, since a committee's site can be switched off). Each sitemap lists only the documents whose home it is, and a committee's sitemap leaves out the pages only the national site has.
 
 `/sitemap.xml` lists every fixed page and every published CMS document with its alternates. `/robots.txt` points at it and keeps `/api/` and `/md/` out of the index. Old iaeste.es URLs redirect permanently (`apps/web/src/lib/seo/legacy-redirects.ts`).
 
@@ -16,6 +18,12 @@ These files are per host: the national site serves them as described here, and a
 
 ```sh
 pnpm --filter @iaeste/web check:seo https://iaeste.es
+```
+
+For a committee's site add `--committee`, which drops the national-only expectations (the `FAQPage` data and the old iaeste.es redirects):
+
+```sh
+pnpm --filter @iaeste/web check:seo https://lleida.iaeste.es --committee
 ```
 
 The base URL defaults to `http://localhost:3000`. The script (`apps/web/scripts/check-seo.ts`) reads the sitemap and checks every page it lists against the points above: status, title, description, canonical, reciprocal `hreflang`, Open Graph and Twitter tags, JSON-LD structure, the size, type and dimensions of every social card, both markdown routes, `/llms.txt`, and every legacy redirect. It prints one line per problem and exits with 1 if any check fails. Warnings (a description shorter than 50 or longer than 170 characters, a title over 70) do not fail it.

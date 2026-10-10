@@ -66,13 +66,17 @@ describe("saveDraft", () => {
     await saveDraft(api, editor, {
       subject: " Hola {{name}} ",
       body: "Texto",
-      filters: { ...emptyFilters, status: ["pending"], city: "Zaragoza" },
+      filters: {
+        ...emptyFilters,
+        status: ["pending"],
+        committee: ["zaragoza"],
+      },
     });
     assert.equal(calls[0]?.method, "POST");
     assert.deepEqual(calls[0].body, {
       subject: "Hola {{name}}",
       body: "Texto",
-      filters: { city: ["Zaragoza"] },
+      filters: { committee: ["zaragoza"] },
     });
   });
 
@@ -130,6 +134,25 @@ describe("sendBroadcast", () => {
     assert.equal(result.error.code, "recipient_count_changed");
     assert.equal(result.error.actual, 3);
     assert.match(result.error.message, /3 personas, no 2 personas/);
+    assert.match(result.error.message, /No se ha enviado nada/);
+  });
+
+  it("reports a draft stored with filters or placeholders that do not exist", async () => {
+    const { api } = fakeApi(() =>
+      json(
+        {
+          error: "unsupported_draft",
+          filters: ["city"],
+          placeholders: ["city"],
+        },
+        409,
+      ),
+    );
+    const result = await sendBroadcast(api, editor, id, 2);
+    assert.equal(result.ok, false);
+    assert.equal(result.error.code, "unsupported_draft");
+    assert.match(result.error.message, /filtros de destinatarios .*\(city\)/);
+    assert.match(result.error.message, /marcadores .*\(\{\{city\}\}\)/);
     assert.match(result.error.message, /No se ha enviado nada/);
   });
 

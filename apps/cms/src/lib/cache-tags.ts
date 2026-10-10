@@ -16,11 +16,13 @@ export const FULL_PURGE_TAG = "cms";
  * Other collections whose rendered output embeds this collection's data, so
  * their list tags are sent as well. A renamed tag changes every post that
  * shows it; a renamed committee changes the experiences that credit it and
- * the committee's own site, which shows its name and contact details.
+ * the committee's own site, which shows its name and contact details; a
+ * committee page's title and slug appear in its site's menu and links.
  */
 const DEPENDANTS: Partial<Record<string, readonly string[]>> = {
   tags: ["posts"],
   committees: ["experiences", "committee-sites"],
+  "committee-pages": ["committee-sites"],
 };
 
 export const collectionTag = (collection: string): string => collection;

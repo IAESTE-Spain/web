@@ -19,15 +19,19 @@ export const EXCHANGE_STEPS = ["find", "exchange", "go"] as const;
 export async function Exchange({
   exchange,
   locale,
+  tone = "paper-deep",
+  headingId = "exchange-title",
 }: {
   exchange: NonNullable<HomePage["about"]>;
   locale: Locale;
+  tone?: "paper" | "paper-deep";
+  headingId?: string;
 }) {
   const t = await getTranslations({ locale, namespace: "Home" });
   return (
-    <Section tone="paper-deep" aria-labelledby="exchange-title">
+    <Section tone={tone} aria-labelledby={headingId}>
       <SectionHeading
-        id="exchange-title"
+        id={headingId}
         title={exchange.title}
         lead={exchange.lead}
       />

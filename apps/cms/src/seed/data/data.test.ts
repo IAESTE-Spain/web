@@ -1,10 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { reservedPageSlugs } from "@iaeste/validators/routes";
+
+import type { PageCopy } from "./committee-copy";
 import { slugify } from "../../lib/slugify";
 import { translations } from "../localize";
 import { committeeEvents } from "./committee-events";
 import { committeeExperiences } from "./committee-experiences";
+import { committeePages } from "./committee-pages";
 import { committeePosts } from "./committee-posts";
 import { committeeSites } from "./committee-sites";
 import { committees } from "./committees";
@@ -103,32 +107,67 @@ describe("experience seed data", () => {
   });
 });
 
+/**
+ * What a translation must share with the Spanish copy: the sections in the
+ * same order, as many paragraphs, cards and figures in each, and the same
+ * figures, which are not localised.
+ */
+function sectionShapes(page: PageCopy) {
+  return page.sections.map((section) => {
+    switch (section.blockType) {
+      case "figures":
+        return [section.blockType, section.stats.map((stat) => stat.value)];
+      case "imageText":
+        return [section.blockType, section.body.length];
+      case "cards":
+        return [section.blockType, section.items.length];
+      case "carousel":
+        return [section.blockType, section.images.length];
+      case "logos":
+        return [section.blockType, section.logos.map((logo) => logo.url)];
+      default:
+        return [section.blockType];
+    }
+  });
+}
+
 describe("committee site seed data", () => {
   it("belongs to a seeded, active committee", () => {
-    for (const site of committeeSites) {
-      const committee = committees.find((c) => c.slug === site.committeeSlug);
-      assert.ok(committee?.active, site.committeeSlug);
+    for (const { committeeSlug } of [...committeeSites, ...committeePages]) {
+      const committee = committees.find((c) => c.slug === committeeSlug);
+      assert.ok(committee?.active, committeeSlug);
     }
   });
 
-  it("has the same rows and paragraphs in every language", () => {
+  it("has the same sections, rows and paragraphs in every language", () => {
     for (const site of committeeSites) {
       for (const locale of translations) {
-        assert.equal(
-          site[locale].join.volunteer.items.length,
-          site.es.join.volunteer.items.length,
-          site.committeeSlug,
-        );
-        assert.equal(
-          site[locale].about.whoWeAre.body.length,
-          site.es.about.whoWeAre.body.length,
-          site.committeeSlug,
-        );
+        for (const page of ["home", "about", "join"] as const) {
+          assert.deepEqual(
+            sectionShapes(site[locale][page]),
+            sectionShapes(site.es[page]),
+            `${site.committeeSlug} ${page} ${locale}`,
+          );
+        }
+      }
+    }
+    for (const page of committeePages) {
+      for (const locale of translations) {
         assert.deepEqual(
-          site[locale].home.stats.map((stat) => stat.value),
-          site.es.home.stats.map((stat) => stat.value),
-          site.committeeSlug,
+          sectionShapes(page[locale]),
+          sectionShapes(page.es),
+          `${page.es.slug} ${locale}`,
         );
+      }
+    }
+  });
+
+  it("gives committee pages slugs the site does not use itself", () => {
+    for (const page of committeePages) {
+      for (const locale of ["es", ...translations] as const) {
+        const { slug } = page[locale];
+        assert.equal(slugify(slug), slug);
+        assert.ok(!reservedPageSlugs.has(slug), slug);
       }
     }
   });

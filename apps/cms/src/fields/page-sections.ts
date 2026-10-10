@@ -231,6 +231,8 @@ interface CtaBandOptions {
   name?: string;
   label?: string;
   image?: boolean;
+  /** Let the button point at one of the committee's own pages. */
+  committeePages?: boolean;
 }
 
 /** A full-width call to action: heading, text, button and optional photo. */
@@ -238,6 +240,7 @@ export function ctaBandField({
   name = "cta",
   label = "Llamada a la acción",
   image = true,
+  committeePages = false,
 }: CtaBandOptions = {}): GroupField {
   const fields: Field[] = [
     {
@@ -252,7 +255,7 @@ export function ctaBandField({
       label: "Texto",
       localized: true,
     },
-    linkField({ name: "button", label: "Botón" }),
+    linkField({ name: "button", label: "Botón", committeePages }),
   ];
   if (image) {
     fields.push({

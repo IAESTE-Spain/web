@@ -1,7 +1,8 @@
 "use client";
 
+import type { ComponentProps } from "react";
 import { useState } from "react";
-import { ArrowRightIcon, MenuIcon } from "lucide-react";
+import { ArrowRightIcon, ArrowUpRightIcon, MenuIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@iaeste/ui/components/button";
@@ -14,26 +15,67 @@ import {
 } from "@iaeste/ui/components/sheet";
 import { cn } from "@iaeste/ui/lib/utils";
 
+import type { MenuAction, MenuGroup, MenuLink } from "./nav";
 import { Link } from "@/i18n/navigation";
-import { usePathname } from "@/i18n/pathname";
-import { Signature } from "../brand/logo";
+import { SiteMark } from "../brand/logo";
 import { LocaleSwitcher } from "./locale-switcher";
-import { primaryNav, secondaryNav } from "./nav";
+import { siteHref, useIsCurrent } from "./nav-link";
+
+/** A page of this site through the locale-aware `Link`; anything else as a plain anchor. */
+function MenuAnchor({
+  link,
+  className,
+  onClick,
+  current,
+}: {
+  link: MenuLink;
+  className: string;
+  onClick: () => void;
+  current?: boolean;
+}) {
+  if (!("url" in link)) {
+    return (
+      <Link
+        href={siteHref(link)}
+        onClick={onClick}
+        aria-current={current ? "page" : undefined}
+        className={className}
+      >
+        {link.label}
+      </Link>
+    );
+  }
+  return (
+    <a href={link.url} onClick={onClick} className={className}>
+      {link.label}
+    </a>
+  );
+}
 
 /**
- * The menu below `xl`: the six main destinations large, the rest small in
- * two columns, and the main action pinned at the bottom with the languages.
- * Everything fits a 667px screen without scrolling.
+ * The menu below `xl`: the site's main destinations large, a group of
+ * further links small in two columns, and the main action pinned at the
+ * bottom with the languages. Everything fits a 667px screen without
+ * scrolling.
  */
-export function MobileNav() {
+export function MobileNav({
+  mark,
+  primary,
+  more,
+  cta,
+}: {
+  /** The site's mark, as in the header. */
+  mark: ComponentProps<typeof SiteMark>;
+  primary: MenuLink[];
+  more: MenuGroup;
+  cta: MenuAction;
+}) {
   const t = useTranslations();
-  const pathname = usePathname();
+  const isCurrent = useIsCurrent();
   const [open, setOpen] = useState(false);
   const close = () => {
     setOpen(false);
   };
-  const isCurrent = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -54,7 +96,7 @@ export function MobileNav() {
         className="px-gutter gap-0 overflow-y-auto pb-[max(1.5rem,env(safe-area-inset-bottom))]"
       >
         <div className="flex h-(--header-height) shrink-0 items-center">
-          <Signature country={t("Layout.country")} />
+          <SiteMark {...mark} />
         </div>
         <SheetTitle className="sr-only">{t("Layout.menu")}</SheetTitle>
         <SheetDescription className="sr-only">
@@ -63,21 +105,19 @@ export function MobileNav() {
 
         <nav aria-label={t("Layout.mainNav")} className="mt-3">
           <ul className="flex flex-col">
-            {primaryNav.map((item) => {
-              const current = isCurrent(item.href);
+            {primary.map((link) => {
+              const current = isCurrent(link);
               return (
-                <li key={item.key}>
-                  <Link
-                    href={item.href}
+                <li key={link.key}>
+                  <MenuAnchor
+                    link={link}
                     onClick={close}
-                    aria-current={current ? "page" : undefined}
+                    current={current}
                     className={cn(
                       "flex items-center gap-3 py-1.5 text-2xl font-bold tracking-tight transition-colors",
                       current ? "text-sky" : "hover:text-sky text-white",
                     )}
-                  >
-                    {t(`Nav.${item.key}`)}
-                  </Link>
+                  />
                 </li>
               );
             })}
@@ -85,19 +125,26 @@ export function MobileNav() {
         </nav>
 
         <div className="mt-4 border-t border-white/15 pt-3">
-          <p className="text-sky text-sm font-semibold">
-            {t("Layout.moreLinks")}
-          </p>
+          {more.href ? (
+            <a
+              href={more.href}
+              onClick={close}
+              className="text-sky flex w-fit items-center gap-1 text-sm font-semibold transition-colors hover:text-white"
+            >
+              {more.title}
+              <ArrowUpRightIcon aria-hidden className="size-4" />
+            </a>
+          ) : (
+            <p className="text-sky text-sm font-semibold">{more.title}</p>
+          )}
           <ul className="mt-1 grid grid-cols-2 gap-x-6">
-            {secondaryNav.map((item) => (
-              <li key={item.key}>
-                <Link
-                  href={item.href}
+            {more.links.map((link) => (
+              <li key={link.key}>
+                <MenuAnchor
+                  link={link}
                   onClick={close}
                   className="block py-1.5 text-white/75 transition-colors hover:text-white"
-                >
-                  {t(`Nav.${item.key}`)}
-                </Link>
+                />
               </li>
             ))}
           </ul>
@@ -105,8 +152,8 @@ export function MobileNav() {
 
         <div className="mt-auto flex flex-col gap-2 pt-5">
           <Button asChild className="w-full">
-            <Link href="/students" onClick={close}>
-              {t("Layout.headerCta")}
+            <Link href={cta.href} onClick={close}>
+              {cta.label}
               <ArrowRightIcon />
             </Link>
           </Button>

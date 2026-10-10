@@ -32,6 +32,8 @@ export interface Fixtures {
   docs: Record<ScopedSlug, Record<Owner, OwnedDocs>>;
   /** Each committee's site: A's is an unpublished draft, B's is live. */
   sites: { a: number; b: number };
+  /** A published page and a draft for each committee. */
+  pages: { a: OwnedDocs; b: OwnedDocs };
   tag: number;
 }
 
@@ -173,6 +175,38 @@ export const siteHeadings = {
   join: { hero: { heading: "Únete" } },
 };
 
+interface NewPage {
+  title: string;
+  /** Spanish slug; generated from the title when left out. */
+  slug?: string;
+  /** Saved as a draft, never published. */
+  draft?: boolean;
+}
+
+/** Creates a page of the committee's own, published unless `draft`. */
+export async function createPage(
+  payload: Payload,
+  committee: number | null,
+  { title, slug, draft = false }: NewPage,
+  options: RequestOptions,
+): Promise<{ id: number; committee?: unknown }> {
+  return payload.create({
+    collection: "committee-pages",
+    draft,
+    locale: "es",
+    data: {
+      title,
+      slug,
+      // Committee editors get theirs stamped whatever is sent.
+      committee: committee ?? undefined,
+      hero: { heading: title },
+      _status: draft ? "draft" : "published",
+    },
+    depth: 0,
+    ...options,
+  });
+}
+
 interface NewSite {
   /** Saved as a draft, never published. */
   draft?: boolean;
@@ -204,7 +238,7 @@ export async function createSite(
 /**
  * Two committees, a user for every role, and for each owner an image, a team
  * member and, in each editorial collection, a published document and a
- * draft, and a site for each committee.
+ * draft, and for each committee a site, a published page and a draft page.
  */
 export async function seedFixtures(
   payload: Payload,
@@ -293,5 +327,23 @@ export async function seedFixtures(
     b: await createSite(payload, committees.b, { enabled: true }, options),
   };
 
-  return { committees, users, media, docs, sites, tag: tag.id };
+  const pages = {} as Fixtures["pages"];
+  for (const owner of ["a", "b"] as const) {
+    const committee = committees[owner];
+    const published = await createPage(
+      payload,
+      committee,
+      { title: `Página ${owner} publicada` },
+      options,
+    );
+    const draft = await createPage(
+      payload,
+      committee,
+      { title: `Página ${owner} borrador`, draft: true },
+      options,
+    );
+    pages[owner] = { published: published.id, draft: draft.id };
+  }
+
+  return { committees, users, media, docs, sites, pages, tag: tag.id };
 }

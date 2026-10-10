@@ -20,9 +20,11 @@ describe("authorize", () => {
     assert.equal(authorize(administrator, "staff").ok, true);
   });
 
-  it("keeps leads and broadcasts from committee editors", () => {
+  it("lets committee editors see leads, not broadcasts", () => {
     const result = authorize(committeeEditor, "staff");
     assert.equal(!result.ok && result.error.code, "forbidden");
+    assert.equal(authorize(committeeEditor, "leads").ok, true);
+    assert.equal(authorize(editor, "leads").ok, true);
     assert.equal(canDeleteLeads(committeeEditor), false);
   });
 
@@ -33,8 +35,11 @@ describe("authorize", () => {
   });
 
   it("rejects a user without a known role", () => {
-    const result = authorize({ id: 3, email: "x@example.com" }, "staff");
-    assert.equal(!result.ok && result.error.code, "forbidden");
+    const user = { id: 3, email: "x@example.com", committee: 7 };
+    for (const permission of ["leads", "staff"] as const) {
+      const result = authorize(user, permission);
+      assert.equal(!result.ok && result.error.code, "forbidden");
+    }
   });
 
   it("only administrators may delete leads", () => {

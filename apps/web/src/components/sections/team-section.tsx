@@ -2,20 +2,24 @@ import type { TeamMember } from "@/lib/content";
 import { initials, Photo } from "../media/photo";
 import { Section, SectionHeading } from "./section";
 
-/** The people behind IAESTE Spain, in the order set in the CMS. */
+/** The people behind IAESTE Spain or a committee, in the order set in the CMS. */
 export function TeamSection({
   title,
   lead,
   members,
+  tone,
+  headingId = "team-title",
 }: {
   title: string;
   lead?: string;
   members: TeamMember[];
+  tone?: "paper" | "paper-deep";
+  headingId?: string;
 }) {
   if (members.length === 0) return null;
   return (
-    <Section aria-labelledby="team-title">
-      <SectionHeading id="team-title" title={title} lead={lead} size="sm" />
+    <Section tone={tone} aria-labelledby={headingId}>
+      <SectionHeading id={headingId} title={title} lead={lead} size="sm" />
       <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-4">
         {members.map((member) => (
           <li key={member.id}>

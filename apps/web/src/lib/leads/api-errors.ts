@@ -26,16 +26,13 @@ export type LeadApiOutcome =
  * same schema but answers in its default language, so the site shows its own
  * localised message for the field instead of the API's text.
  */
-const fieldMessage: Record<LeadField, LeadFormMessageKey> = {
+const fieldMessage: Partial<Record<LeadField, LeadFormMessageKey>> = {
   name: "nameRequired",
   email: "emailInvalid",
-  city: "cityRequired",
-  cityOther: "cityOtherRequired",
   university: "universityRequired",
   degree: "degreeRequired",
   studyYear: "studyYearInvalid",
   interest: "interestInvalid",
-  consent: "consentRequired",
 };
 
 interface Issue {
@@ -69,9 +66,15 @@ export function leadStateFromApi(
   outcome: LeadApiOutcome,
   {
     email,
+    newsletter,
     values,
     t,
-  }: { email: string; values: LeadFormValues; t: LeadErrorTranslator },
+  }: {
+    email: string;
+    newsletter: boolean;
+    values: LeadFormValues;
+    t: LeadErrorTranslator;
+  },
 ): LeadFormState {
   const failure = (fieldErrors: FieldErrors, formError?: string) =>
     ({ status: "error", fieldErrors, formError, values }) as const;
@@ -79,13 +82,17 @@ export function leadStateFromApi(
   if (outcome.kind === "unreachable") return failure({}, t("unavailable"));
 
   const { status, body } = outcome;
-  if (status >= 200 && status < 300) return { status: "success", email };
+  if (status >= 200 && status < 300) {
+    return { status: "success", email, newsletter };
+  }
 
   if (status === 400) {
     const fieldErrors: FieldErrors = {};
     for (const { path } of issuesOf(body)) {
       const [field] = path;
-      if (isLeadField(field)) fieldErrors[field] ??= t(fieldMessage[field]);
+      if (!isLeadField(field)) continue;
+      const key = fieldMessage[field];
+      if (key) fieldErrors[field] ??= t(key);
     }
     return Object.keys(fieldErrors).length > 0
       ? failure(fieldErrors)

@@ -4,7 +4,12 @@ import { describe, it } from "node:test";
 import type { LeadErrorTranslator } from "./api-errors";
 import { leadStateFromApi } from "./api-errors";
 import { clientIpFromHeaders } from "./client-ip";
-import { cityPrefill, leadFormValues, leadInputFromFormData } from "./form";
+import {
+  groupUniversities,
+  leadFormValues,
+  leadInputFromFormData,
+  universityPrefill,
+} from "./form";
 import { parseUtmCookie, serializeUtm, utmFromSearchParams } from "./utm";
 import { validateLead } from "./validate";
 
@@ -20,13 +25,11 @@ function form(entries: Record<string, string>) {
 const filled = {
   name: " Ana García ",
   email: "Ana@Example.com",
-  city: "Valencia",
-  cityOther: "ignored",
-  university: "UPV",
+  university: "Universitat Politècnica de València",
+  universityOther: "ignored",
   degree: "Ingeniería Química",
   studyYear: "3",
   interest: "go_abroad",
-  consent: "on",
   website: "",
 };
 
@@ -42,7 +45,8 @@ describe("leadInputFromFormData and validateLead", () => {
     assert.equal(result.data.name, "Ana García");
     assert.equal(result.data.locale, "en");
     assert.equal(result.data.utmSource, "instagram");
-    assert.equal(result.data.cityOther, undefined, "only sent for other");
+    assert.equal(result.data.university, "Universitat Politècnica de València");
+    assert.equal(result.data.newsletterOptOut, false);
     assert.equal(result.data.website, undefined);
   });
 
@@ -52,7 +56,6 @@ describe("leadInputFromFormData and validateLead", () => {
         ...filled,
         name: "",
         email: "nope",
-        consent: "",
       }),
       { locale: "es", utm: {} },
     );
@@ -61,18 +64,34 @@ describe("leadInputFromFormData and validateLead", () => {
     assert.deepEqual(result.fieldErrors, {
       name: "nameRequired",
       email: "emailInvalid",
-      consent: "consentRequired",
     });
   });
 
-  it("asks for the city name when the city is another one", () => {
+  it("sends the typed university for another one", () => {
+    const typed = (universityOther: string) =>
+      validateLead(
+        leadInputFromFormData(
+          form({ ...filled, university: "other", universityOther }),
+          { locale: "es", utm: {} },
+        ),
+        t,
+      );
+    const given = typed(" Universidad de Soria ");
+    const empty = typed(" ");
+    assert.ok(given.ok);
+    assert.equal(given.data.university, "Universidad de Soria");
+    assert.ok(!empty.ok);
+    assert.deepEqual(empty.fieldErrors, { university: "universityRequired" });
+  });
+
+  it("reads the newsletter opt-out box", () => {
     const input = leadInputFromFormData(
-      form({ ...filled, city: "other", cityOther: " " }),
+      form({ ...filled, newsletterOptOut: "on" }),
       { locale: "es", utm: {} },
     );
     const result = validateLead(input, t);
-    assert.ok(!result.ok);
-    assert.deepEqual(result.fieldErrors, { cityOther: "cityOtherRequired" });
+    assert.ok(result.ok);
+    assert.equal(result.data.newsletterOptOut, true);
   });
 
   it("keeps what the person typed for the next render", () => {
@@ -80,27 +99,58 @@ describe("leadInputFromFormData and validateLead", () => {
   });
 });
 
-describe("cityPrefill", () => {
-  const cities = ["València", "Zaragoza"];
-  it("selects a committee city regardless of accents", () => {
-    assert.deepEqual(cityPrefill("valencia", cities), {
-      city: "València",
-      cityOther: "",
+describe("groupUniversities", () => {
+  it("groups by city in order, listing each university once", () => {
+    assert.deepEqual(
+      groupUniversities(
+        [
+          {
+            city: "Valencia",
+            universities: ["UPV", "Universitat de València"],
+          },
+          { city: "Alicante", universities: ["Universidad de Alicante"] },
+          { city: "Valencia", universities: ["UPV", "CEU"] },
+          { city: "Soria", universities: [] },
+        ],
+        "es",
+      ),
+      [
+        { city: "Alicante", universities: ["Universidad de Alicante"] },
+        {
+          city: "Valencia",
+          universities: ["CEU", "Universitat de València", "UPV"],
+        },
+      ],
+    );
+  });
+});
+
+describe("universityPrefill", () => {
+  const listed = ["Universitat de Lleida", "Universidad de Zaragoza"];
+  it("selects a listed university regardless of accents and case", () => {
+    assert.deepEqual(universityPrefill("universitat de lleida", listed), {
+      university: "Universitat de Lleida",
+      universityOther: "",
     });
   });
-  it("falls back to another city", () => {
-    assert.deepEqual(cityPrefill(" Soria ", cities), {
-      city: "other",
-      cityOther: "Soria",
+  it("falls back to another university", () => {
+    assert.deepEqual(universityPrefill(" Universidad de Soria ", listed), {
+      university: "other",
+      universityOther: "Universidad de Soria",
     });
   });
   it("ignores an empty name", () => {
-    assert.equal(cityPrefill("  ", cities), null);
+    assert.equal(universityPrefill("  ", listed), null);
   });
 });
 
 describe("leadStateFromApi", () => {
-  const context = { email: "ana@example.com", values: { name: "Ana" }, t };
+  const context = {
+    email: "ana@example.com",
+    newsletter: true,
+    values: { name: "Ana" },
+    t,
+  };
 
   it("treats 202 as success", () => {
     assert.deepEqual(
@@ -108,7 +158,7 @@ describe("leadStateFromApi", () => {
         { kind: "response", status: 202, body: { status: "accepted" } },
         context,
       ),
-      { status: "success", email: "ana@example.com" },
+      { status: "success", email: "ana@example.com", newsletter: true },
     );
   });
 

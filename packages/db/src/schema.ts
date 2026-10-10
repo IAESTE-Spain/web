@@ -24,15 +24,19 @@ export const leads = pgTable(
     id: t.uuid().primaryKey().defaultRandom(),
     email: t.text().notNull().unique(),
     name: t.text().notNull(),
-    city: t.text().notNull(),
-    cityOther: t.text("city_other"),
-    /**
-     * `cityKey()` of the city the person is in (`city_other` when set,
-     * otherwise `city`). Filters and the expansion report group by it, so
-     * "València" and "valencia" count as one city.
-     */
-    cityKey: t.text("city_key").notNull(),
     university: t.text().notNull(),
+    /**
+     * `nameKey()` of `university`. Filters and the report of universities
+     * without a committee group by it, so spellings that differ only in case
+     * or accents count as one university.
+     */
+    universityKey: t.text("university_key").notNull(),
+    /**
+     * Slug of the local committee whose university the person chose, or null
+     * when no active committee lists it. The CMS owns committees, so this is
+     * a plain value rather than a foreign key.
+     */
+    committee: t.text(),
     degree: t.text().notNull(),
     studyYear: t.text("study_year").$type<StudyYear>().notNull(),
     interest: t.text().$type<LeadInterest>().notNull(),
@@ -41,8 +45,12 @@ export const leads = pgTable(
     utmMedium: t.text("utm_medium"),
     utmCampaign: t.text("utm_campaign"),
     status: leadStatus().notNull().default("pending"),
-    /** When and from where marketing consent was last given. */
-    consentAt: t.timestamp("consent_at", { withTimezone: true }).notNull(),
+    /**
+     * When and from where marketing consent was last given. Null when the
+     * person opted out of the newsletter on the form without having given
+     * it before.
+     */
+    consentAt: t.timestamp("consent_at", { withTimezone: true }),
     consentIp: t.text("consent_ip"),
     /**
      * SHA-256 of the opt-in token. The token itself only exists in the
@@ -72,7 +80,8 @@ export const leads = pgTable(
   (table) => [
     index("leads_status_idx").on(table.status),
     index("leads_created_at_idx").on(table.createdAt),
-    index("leads_city_key_idx").on(table.cityKey),
+    index("leads_university_key_idx").on(table.universityKey),
+    index("leads_committee_idx").on(table.committee),
   ],
 );
 

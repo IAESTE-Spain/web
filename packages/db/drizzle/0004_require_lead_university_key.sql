@@ -1,0 +1,1 @@
+ALTER TABLE "leads" ALTER COLUMN "university_key" SET NOT NULL;

@@ -2,6 +2,8 @@ import Image from "next/image";
 
 import { cn } from "@iaeste/ui/lib/utils";
 
+import type { Media } from "@/lib/content";
+
 type Tone = "white" | "navy";
 
 /** The IAESTE emblem, unmodified, in white or IAESTE navy. */
@@ -86,5 +88,35 @@ export function Signature({
         </span>
       </span>
     </span>
+  );
+}
+
+/** Height of a committee's logo where the signature would be, in pixels. */
+const MARK_HEIGHT = 40;
+
+/**
+ * The site's mark in the header and the menu: a committee's own logo for
+ * night surfaces when it has one, otherwise the signature.
+ */
+export function SiteMark({
+  country,
+  logo,
+  name,
+}: {
+  country: string;
+  logo?: Media;
+  /** The committee's name, the logo's text alternative. */
+  name: string;
+}) {
+  if (!logo) return <Signature country={country} />;
+  return (
+    <Image
+      src={logo.url}
+      alt={name}
+      width={Math.round((MARK_HEIGHT * logo.width) / logo.height)}
+      height={MARK_HEIGHT}
+      priority
+      className="h-9 w-auto max-w-[45vw] object-contain object-left sm:h-10"
+    />
   );
 }

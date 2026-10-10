@@ -26,22 +26,13 @@ export const studyYears = [
 ] as const;
 export type StudyYear = (typeof studyYears)[number];
 
-/**
- * Value of `city` when the person's city has no local committee. The city
- * name then goes in `cityOther`, which feeds the expansion report.
- */
-export const OTHER_CITY = "other";
-
 export const leadFormMessageKeys = [
   "nameRequired",
   "emailInvalid",
-  "cityRequired",
-  "cityOtherRequired",
   "universityRequired",
   "degreeRequired",
   "studyYearInvalid",
   "interestInvalid",
-  "consentRequired",
   "tooLong",
 ] as const;
 export type LeadFormMessageKey = (typeof leadFormMessageKeys)[number];

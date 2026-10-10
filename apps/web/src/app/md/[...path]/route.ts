@@ -16,7 +16,8 @@ export async function GET(
   const pathname = `/${path.join("/")}`;
   const match = matchPath(pathname);
   const urlOf = (target: string) => absoluteUrl(target, site?.key);
-  const markdown = site && match ? await renderMarkdown(match, urlOf) : null;
+  const markdown =
+    site && match ? await renderMarkdown(match, urlOf, site.key) : null;
 
   const headers = {
     "Content-Type": "text/markdown; charset=utf-8",

@@ -8,16 +8,13 @@ import {
   findUnknownPlaceholders,
 } from "./broadcast";
 
-const values = { name: "Ana", city: "Soria", university: "UVa" };
+const values = { name: "Ana", university: "UVa" };
 
 describe("placeholders", () => {
   it("fills in known placeholders, with or without spaces", () => {
     assert.equal(
-      applyPlaceholders(
-        "Hola {{name}}, de {{ city }} ({{university}})",
-        values,
-      ),
-      "Hola Ana, de Soria (UVa)",
+      applyPlaceholders("Hola {{name}}, de la {{ university }}", values),
+      "Hola Ana, de la UVa",
     );
   });
 
@@ -31,13 +28,13 @@ describe("placeholders", () => {
   });
 
   it("leaves unknown placeholders alone and reports each once", () => {
-    const text = "{{nombre}} {{name}} {{nombre}} {{email}}";
+    const text = "{{nombre}} {{name}} {{nombre}} {{city}}";
 
     assert.equal(
       applyPlaceholders(text, values),
-      "{{nombre}} Ana {{nombre}} {{email}}",
+      "{{nombre}} Ana {{nombre}} {{city}}",
     );
-    assert.deepEqual(findUnknownPlaceholders(text), ["nombre", "email"]);
+    assert.deepEqual(findUnknownPlaceholders(text), ["nombre", "city"]);
   });
 });
 
@@ -67,9 +64,9 @@ describe("broadcastDraftSchema", () => {
   it("does not let a broadcast target a lead status", () => {
     const filters = broadcastFiltersSchema.parse({
       status: "pending",
-      city: "Soria",
+      committee: "lleida",
     });
 
-    assert.deepEqual(filters, { city: ["Soria"] });
+    assert.deepEqual(filters, { committee: ["lleida"] });
   });
 });

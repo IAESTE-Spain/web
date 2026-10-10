@@ -1,4 +1,5 @@
-import type { Experience, Locale } from "../types";
+import type { CommitteeRef, Experience, Locale } from "../types";
+import { committees } from "./committees";
 import { experiences } from "./experience-seed";
 import { p, rich } from "./helpers";
 
@@ -25,8 +26,20 @@ const ALT_PREFIX: Record<Locale, string> = {
   ca: "Retrat de",
 };
 
-export function experiencesFor(locale: Locale): Experience[] {
+function committeeRef(slug: string | undefined): CommitteeRef | undefined {
+  const committee = committees.find((entry) => entry.slug === slug);
+  return committee ? { slug: committee.slug, name: committee.name } : undefined;
+}
+
+/**
+ * The national office's stories, ticked for iaeste.es like the CMS seed
+ * ticks them, so the ones that name a committee show on both sites.
+ */
+export function experiencesFor(
+  locale: Locale,
+): (Experience & { alsoOnNational: boolean })[] {
   return experiences.map((experience, index) => ({
+    alsoOnNational: true,
     id: `exp-${String(index + 1)}`,
     slug: experience.slug[locale],
     slugs: experience.slug,
@@ -36,6 +49,7 @@ export function experiencesFor(locale: Locale): Experience[] {
     degree: experience.degree?.[locale],
     homeUniversity: experience.homeUniversity,
     committeeSlug: experience.committeeSlug,
+    committee: committeeRef(experience.committeeSlug),
     city: experience.city,
     featured: experience.featured ?? false,
     photo: {

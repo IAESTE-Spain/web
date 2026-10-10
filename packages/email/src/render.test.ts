@@ -79,24 +79,48 @@ describe("renderLeadNotification", () => {
       lead: {
         name: "Ana",
         email: "ana@example.com",
-        city: "other",
-        cityOther: "Soria",
         university: "UVa",
+        committee: null,
         degree: "Agronomía",
         studyYear: "master",
         interest: "join_committee",
         locale: "en",
+        status: "pending",
         utmSource: "instagram",
       },
       returning: false,
       siteUrl,
     });
 
-    assert.equal(email.subject, "Nuevo contacto: Ana (Soria)");
-    assert.match(email.text, /Soria \(sin comité\)/);
+    assert.equal(email.subject, "Nuevo contacto: Ana (UVa)");
+    assert.match(email.text, /Sin comité/);
+    assert.match(email.text, /Pendiente de confirmar/);
     assert.match(email.text, /Máster/);
     assert.match(email.text, /Unirse a un comité/);
     assert.match(email.text, /instagram/);
+  });
+
+  it("names the committee and a newsletter opt-out", async () => {
+    const email = await renderLeadNotification({
+      lead: {
+        name: "Pau",
+        email: "pau@example.com",
+        university: "Universitat de Lleida",
+        committee: "lleida",
+        degree: "Agronomia",
+        studyYear: "2",
+        interest: "go_abroad",
+        locale: "ca",
+        status: "unsubscribed",
+      },
+      returning: false,
+      siteUrl,
+    });
+
+    assert.equal(email.subject, "Nuevo contacto: Pau (Universitat de Lleida)");
+    assert.match(email.text, /lleida/);
+    assert.match(email.text, /ha pedido no recibir la newsletter/);
+    assert.match(email.text, /No quiere recibirla/);
   });
 });
 
@@ -104,8 +128,8 @@ describe("renderBroadcast", () => {
   const input = {
     locale: "es" as const,
     subject: "Novedades, {{name}}",
-    body: "Hola, {{name}}:\nTe esperamos en **{{city}}**.",
-    values: { name: "Ana *<b>*", city: "Soria", university: "UVa" },
+    body: "Hola, {{name}}:\nTe esperamos en **{{university}}**.",
+    values: { name: "Ana *<b>*", university: "UVa" },
     unsubscribeUrl: "https://api.iaeste.example/v1/unsubscribe?token=t",
     siteUrl,
   };
@@ -114,7 +138,7 @@ describe("renderBroadcast", () => {
     const email = await renderBroadcast(input);
 
     assert.equal(email.subject, "Novedades, Ana *<b>*");
-    assert.match(email.html, /<strong[^>]*>Soria<\/strong>/);
+    assert.match(email.html, /<strong[^>]*>UVa<\/strong>/);
     assert.ok(email.html.includes(input.unsubscribeUrl));
     assert.match(email.text, /Darme de baja/);
   });

@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@iaeste/validators/locale";
 import { isLocale } from "@iaeste/validators/locale";
 
+import { SectionList } from "@/components/committee/sections";
 import { FactList } from "@/components/content/fact-list";
 import { Audiences } from "@/components/home/audiences";
 import { Exchange } from "@/components/home/exchange";
@@ -13,7 +14,7 @@ import { HomeHero } from "@/components/home/hero";
 import { Network } from "@/components/home/network";
 import { NextEvent } from "@/components/home/next-event";
 import { CtaBand } from "@/components/sections/cta-band";
-import { content } from "@/lib/content";
+import { siteContent } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/seo/metadata";
 
 interface HomeProps {
@@ -30,12 +31,39 @@ export async function generateMetadata({
 /**
  * The order tells the story a first-time visitor needs: the offer and its
  * proof, how the exchange works, which way in is theirs, the network that
- * makes it real, people who did it, and the ask.
+ * makes it real, people who did it, and the ask. A committee's home has the
+ * same hero, then the sections the committee picked.
  */
 export default async function HomePage({ params }: HomeProps) {
+  const content = await siteContent();
   const { locale } = await params;
   // `/favicon.ico` and other root files that do not exist land here.
   if (!isLocale(locale)) notFound();
+
+  const committeeSite = await content.getCommitteeSite(locale);
+  if (committeeSite) {
+    const [next] = await content.listEvents(locale, { limit: 1 });
+    return (
+      <>
+        <HomeHero
+          hero={committeeSite.home.hero}
+          notice={
+            <NextEvent
+              event={next}
+              locale={locale}
+              className="rise mt-8 [--rise-index:4] lg:mt-10"
+            />
+          }
+        />
+        <SectionList
+          sections={committeeSite.home.sections}
+          site={committeeSite}
+          content={content}
+          locale={locale}
+        />
+      </>
+    );
+  }
 
   const [t, home, featured, committees, events] = await Promise.all([
     getTranslations({ locale, namespace: "Home" }),

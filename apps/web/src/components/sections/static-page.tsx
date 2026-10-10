@@ -23,13 +23,11 @@ export async function StaticPageView({
   page,
   locale,
   children,
-  heroExtra,
   closing,
 }: {
   page: StaticPage;
   locale: Locale;
   children?: ReactNode;
-  heroExtra?: ReactNode;
   closing?: ReactNode;
 }) {
   const t = await getTranslations({ locale, namespace: "Common" });
@@ -48,7 +46,7 @@ export async function StaticPageView({
           ) : undefined
         }
       >
-        {actions.length > 0 || heroExtra ? (
+        {actions.length > 0 ? (
           <Actions>
             {actions.map((cta, index) => (
               <Button
@@ -63,7 +61,6 @@ export async function StaticPageView({
                 </SmartLink>
               </Button>
             ))}
-            {heroExtra}
           </Actions>
         ) : null}
       </PageHero>

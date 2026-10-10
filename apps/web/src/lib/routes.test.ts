@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { reservedPageSlugs } from "@iaeste/validators/routes";
+
+import { pathnames } from "@/i18n/routing";
 import {
   localizedPath,
   matchPath,
@@ -47,9 +50,31 @@ describe("matchPath", () => {
   });
 
   it("rejects paths in the wrong language or unknown", () => {
-    assert.equal(matchPath("/en/experiencias"), null);
+    assert.notEqual(matchPath("/en/experiencias")?.route, "/experiences");
     assert.equal(matchPath("/fr/experiences"), null);
     assert.equal(matchPath("/es/no/existe"), null);
+  });
+
+  it("reads one unknown segment as a committee page", () => {
+    assert.deepEqual(matchPath("/ca/acull-en-practiques"), {
+      locale: "ca",
+      route: "/[slug]",
+      params: { slug: "acull-en-practiques" },
+    });
+  });
+});
+
+describe("reservedPageSlugs", () => {
+  it("holds the first segment of every route in every language", () => {
+    const templates = Object.entries(pathnames).flatMap(([route, entry]) => [
+      route,
+      ...(typeof entry === "string" ? [entry] : Object.values(entry)),
+    ]);
+    for (const template of templates) {
+      const first = template.split("/")[1];
+      if (!first || first.startsWith("[")) continue;
+      assert.ok(reservedPageSlugs.has(first), `${first} is not reserved`);
+    }
   });
 });
 
@@ -82,9 +107,16 @@ describe("routeOfPath", () => {
     assert.equal(routeOfPath("/national/es"), "/");
   });
 
+  it("tells a committee page from a rendered internal route", () => {
+    assert.equal(routeOfPath("/es/acoge-en-practicas"), "/[slug]");
+    assert.equal(routeOfPath("/lleida/es/acoge-en-practicas"), "/[slug]");
+    assert.equal(routeOfPath("/lleida/es/about"), "/about");
+    assert.equal(routeOfPath("/lleida/es/get-involved"), "/get-involved");
+  });
+
   it("returns null for unknown paths", () => {
-    assert.equal(routeOfPath("/es/no-existe"), null);
-    assert.equal(routeOfPath("/national/es/no-existe"), null);
+    assert.equal(routeOfPath("/es/no/existe"), null);
+    assert.equal(routeOfPath("/national/es/no/existe"), null);
     assert.equal(routeOfPath("/"), null);
   });
 });

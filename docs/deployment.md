@@ -184,7 +184,8 @@ Set the real values on the Coolify resource:
   image sets); `apps/api/src/server.ts` refuses to start without it, unlike
   `apps/cms`, where the same variable stays optional and Payload logs
   emails to the console instead
-- `EMAIL_FROM`, `LEADS_NOTIFY_TO` — sender and notification inbox for lead emails
+- `EMAIL_FROM`, `LEADS_NOTIFY_TO` — sender, and the inbox for leads that have no committee with an email
+- `CMS_INTERNAL_URL` — internal address of `apps/cms`, where the API reads each committee's universities and email
 
 The image fixes `API_PORT=3002`.
 
@@ -340,6 +341,33 @@ Point these records at the Coolify server (or its load balancer):
 | `cms.iaeste.es` | A or CNAME | Coolify server |
 | `api.iaeste.es` | A or CNAME | Coolify server |
 
+### Committee sites
+
+A local committee's site is served by the same web resource on
+`<slug>.iaeste.es`, where `<slug>` is the committee's identifier in the CMS
+(`lleida`). The proxy reads the host; nothing is deployed per committee.
+To publish one:
+
+1. In the CMS, under «Red de comités» → «Webs de comités», create the
+   committee's site, write its pages and publish them. Tick «Web
+   activada» once it is ready.
+2. Under «Usuarios», create the committee's accounts with the role
+   «Editor» and their «Comité local» set. They see and edit only that
+   committee's content and site.
+3. Add an A record for `<slug>.iaeste.es` pointing at the Coolify server,
+   like `iaeste.es`.
+4. Add `https://<slug>.iaeste.es` to the web resource's domains in Coolify
+   and redeploy it, so Traefik routes the host and requests its
+   certificate.
+5. Check it: `pnpm --filter @iaeste/web check:seo https://<slug>.iaeste.es
+   --committee`.
+
+A committee host without an active, published site redirects to the
+national committee finder. Turning «Web activada» off has the same effect.
+The committee's posts, events and experiences ticked for iaeste.es are then
+served from the national site; the unticked ones are not shown anywhere
+until the site is back on.
+
 ## Rollback
 
 Open the **Deploy** workflow in GitHub Actions and choose **Run workflow**.
@@ -376,6 +404,7 @@ docker run --rm -d --name iaeste-api --network host \
   -e WEB_PUBLIC_URL=http://localhost:3000 \
   -e EMAIL_FROM="IAESTE Spain <hola@iaeste.es>" \
   -e LEADS_NOTIFY_TO=dev@example.com \
+  -e CMS_INTERNAL_URL=http://localhost:3001 \
   iaeste-spain-api
 curl -fsS http://localhost:3002/health
 

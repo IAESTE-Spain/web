@@ -47,7 +47,7 @@ Cada cuenta tiene uno de estos dos roles. Un editor puede estar además ligado a
 | Rol                     | Puede                                                                                                                                                                                             |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Editor**              | Crear y editar todo el contenido (páginas, noticias, eventos, experiencias, comités, FAQ, equipo, imágenes), preparar y enviar correos a los contactos, y ver la lista de contactos y exportarla. |
-| **Editor de un comité** | Editar la web de su comité y crear noticias, eventos, experiencias, miembros del equipo e imágenes de su comité. No ve el resto del panel (sección 14).                                           |
+| **Editor de un comité** | Editar la web de su comité y crear noticias, eventos, experiencias, miembros del equipo e imágenes de su comité, y ver y exportar los contactos de su comité. No ve el resto del panel (sección 14). |
 | **Administrador**       | Todo lo que puede un editor, y además gestionar cuentas de usuario y borrar contactos por una solicitud de protección de datos.                                                                   |
 
 Nadie fuera de estos dos roles puede entrar al panel. Si necesitas borrar los datos de una persona (por ejemplo, porque lo pide ella misma) y no eres administrador, pide a uno que lo haga.
@@ -58,7 +58,7 @@ El menú de la izquierda agrupa las secciones:
 
 - **Páginas.** Las páginas fijas de la web (Inicio, Quiénes somos, Estudiantes, Empresas, Universidades, Participa, Contacto, Textos legales). Cada una es un documento único: no se crean páginas nuevas de este tipo, se edita la que ya existe.
 - **Contenido.** Lo que sí se crea y se borra libremente: noticias del blog, eventos, experiencias, preguntas frecuentes, equipo, etiquetas del blog e imágenes.
-- **Red de comités.** Los comités locales y sus webs (sección 14).
+- **Red de comités.** Los comités locales, sus webs y sus páginas (sección 14).
 - **Contactos** y **Envíos.** Dos vistas especiales, no son colecciones normales; se explican en las secciones 10 y 11.
 - **Ajustes.** Ajustes del sitio (correos, redes sociales, pie de página, SEO por defecto) y usuarios.
 
@@ -135,7 +135,7 @@ Además de esa casilla, cada experiencia tiene: nombre, estudios, universidad de
 
 ### Comités locales
 
-Cada comité tiene nombre, ciudad, comunidad autónoma, año de fundación (opcional), sus universidades, un correo y web de contacto, redes sociales, una presentación breve (opcional) y las coordenadas de su campus principal para el mapa. Para sacar las coordenadas en Google Maps: clic derecho sobre el punto en el mapa y pulsa las coordenadas que aparecen arriba para copiarlas; la primera cifra es la latitud.
+Cada comité tiene nombre, ciudad, comunidad autónoma, año de fundación (opcional), sus universidades, un correo y web de contacto, redes sociales, una presentación breve (opcional) y las coordenadas de su campus principal para el mapa. Las universidades salen en el formulario de interés, y los contactos de esas universidades llegan al correo del comité (sección 10). Por eso cada universidad solo puede estar en un comité: si añades una que ya está en otro, por nombre o por siglas, el panel no te deja guardar y te dice en cuál está. Para sacar las coordenadas en Google Maps: clic derecho sobre el punto en el mapa y pulsa las coordenadas que aparecen arriba para copiarlas; la primera cifra es la latitud.
 
 La casilla **«Activo»** decide si el comité aparece en el mapa y en el formulario de interés. Desmárcala para ocultarlo temporalmente sin borrarlo, por ejemplo si un comité deja de estar operativo una temporada.
 
@@ -189,15 +189,17 @@ En cuanto publicas un cambio (o lo guardas, si el documento no tiene borrador), 
 
 ## 10. Contactos
 
-**Contactos** es la lista de todas las personas que han rellenado el formulario de interés de la web (estudiantes que quieren ir fuera, gente que quiere unirse a un comité, o empresas). Cada fila muestra su nombre, correo, estado (pendiente de confirmar, confirmado o dado de baja), qué interés marcó, ciudad, universidad, titulación, curso y fecha de alta.
+**Contactos** es la lista de todas las personas que han rellenado el formulario de interés de la web (estudiantes que quieren ir fuera, gente que quiere unirse a un comité, o empresas). Cada fila muestra su nombre, correo, estado (pendiente de confirmar, confirmado o dado de baja), qué interés marcó, universidad, comité, titulación, curso y fecha de alta.
 
-Solo los contactos **confirmados** reciben envíos: han hecho clic en el enlace de confirmación que reciben por correo al rellenar el formulario, es decir, han dado consentimiento explícito.
+**A quién llega cada contacto.** El formulario pregunta la universidad: se elige de la lista de universidades de los comités activos o, con «Otra universidad», se escribe. Si la universidad es de un comité, el aviso del nuevo contacto llega al correo de ese comité y no a la oficina nacional. Si no es de ningún comité, o el comité no tiene correo, llega a la oficina nacional. El comité de cada contacto se decide cuando rellena el formulario: si después se añade una universidad a un comité, los contactos anteriores no cambian.
 
-**Filtros.** Puedes filtrar por estado, interés, ciudad, universidad, titulación, curso, idioma, un texto de búsqueda libre (nombre o correo) y un rango de fechas de alta. Los filtros se combinan entre sí.
+Solo los contactos **confirmados** reciben envíos: han hecho clic en el enlace de confirmación que reciben por correo al rellenar el formulario, es decir, han dado consentimiento explícito. Quien marca «No quiero recibir la newsletter de IAESTE» no recibe ese correo y queda como dado de baja, pero su comité o la oficina nacional reciben igualmente sus datos.
+
+**Filtros.** Puedes filtrar por estado, interés, comité (o «Sin comité»), universidad, titulación, curso, idioma, un texto de búsqueda libre (nombre o correo) y un rango de fechas de alta. Los filtros se combinan entre sí.
 
 **Exportar CSV.** Con el botón «Exportar CSV» descargas la lista tal como está filtrada en ese momento, en un archivo que Excel abre sin problemas de acentos (hasta 50.000 filas).
 
-**Ciudades sin comité.** Al final de la lista hay un panel con las ciudades que tienen contactos pero ningún comité activo cerca. Sirve para decidir dónde tiene sentido abrir el siguiente comité: cuantas más personas confirmadas tenga una ciudad sin cubrir, más urgente es.
+**Universidades sin comité.** Al final de la lista hay un panel con las universidades de los contactos que no tenían comité cuando rellenaron el formulario. Sirve para decidir dónde tiene sentido abrir el siguiente comité: cuantas más personas confirmadas tenga una universidad sin cubrir, más urgente es.
 
 **Borrar un contacto por una solicitud de protección de datos.** Dentro de la ficha de cada persona hay un botón para borrar sus datos por completo (el contacto y su historial de envíos). Solo lo puede usar un administrador; un editor lo ve desactivado. Úsalo únicamente cuando alguien pida que borréis sus datos: no tiene deshacer.
 
@@ -205,12 +207,12 @@ Solo los contactos **confirmados** reciben envíos: han hecho clic en el enlace 
 
 **Envíos** es donde se preparan y mandan los correos a los contactos confirmados. Cada envío pasa por estos pasos:
 
-1. **Escribir el mensaje.** Asunto y texto en markdown (`**negrita**`, `*cursiva*`, `[enlace](https://…)`, listas con `-`; un salto de línea se respeta tal cual). Puedes usar `{{name}}`, `{{city}}` y `{{university}}` para que cada persona reciba el mensaje con su propio nombre, ciudad y universidad. Cualquier otro `{{...}}` da un error al guardar, así que solo se pueden usar esos tres.
-2. **Elegir a quién llega.** Los mismos filtros que en Contactos (interés, ciudad, universidad, titulación, curso, idioma, búsqueda, fechas), pero siempre limitado a contactos confirmados: no hace falta filtrar por estado porque los demás nunca reciben envíos. Sin ningún filtro, llega a todos los confirmados. El panel muestra en todo momento a cuántas personas llegará con los filtros actuales.
+1. **Escribir el mensaje.** Asunto y texto en markdown (`**negrita**`, `*cursiva*`, `[enlace](https://…)`, listas con `-`; un salto de línea se respeta tal cual). Puedes usar `{{name}}` y `{{university}}` para que cada persona reciba el mensaje con su propio nombre y universidad. Cualquier otro `{{...}}` da un error al guardar, así que solo se pueden usar esos dos.
+2. **Elegir a quién llega.** Los mismos filtros que en Contactos (interés, comité, universidad, titulación, curso, idioma, búsqueda, fechas), pero siempre limitado a contactos confirmados: no hace falta filtrar por estado porque los demás nunca reciben envíos. Sin ningún filtro, llega a todos los confirmados. El panel muestra en todo momento a cuántas personas llegará con los filtros actuales.
 3. **Guardar como borrador.** El envío se guarda para retomarlo más tarde; nada se manda todavía.
 4. **Vista previa.** Un panel al lado muestra cómo quedará el correo, con datos de ejemplo en los huecos de `{{...}}`. Puedes cambiar el idioma del pie de página entre español, inglés y catalán para revisarlos: cada persona recibe el correo en el suyo propio.
 5. **Enviarme una prueba.** Manda una copia a tu propio correo, con «[Prueba]» delante del asunto, para verlo tal cual llega a una bandeja de entrada real antes de mandarlo a nadie más.
-6. **Enviar.** Pide una confirmación explícita que muestra el número exacto de personas que lo recibirán en ese momento. Ese número puede haber cambiado desde que abriste el envío, por ejemplo si alguien se dio de baja mientras tanto. El sistema vuelve a comprobarlo justo antes de mandar y avisa si ha cambiado, en vez de mandarlo al número antiguo.
+6. **Enviar.** Pide una confirmación explícita que muestra el número exacto de personas que lo recibirán en ese momento. Ese número puede haber cambiado desde que abriste el envío, por ejemplo si alguien se dio de baja mientras tanto. El sistema vuelve a comprobarlo justo antes de mandar y avisa si ha cambiado, en vez de mandarlo al número antiguo. Tampoco manda un borrador guardado con un filtro o un `{{...}}` que ya no existe, como la ciudad: te avisa, y basta con revisar los destinatarios y el texto, guardar y volver a enviar.
 
 Una vez enviado, un envío no se puede editar ni deshacer. La página del envío enviado muestra un resumen (cuántos se mandaron, cuántos fallaron, cuántos se omitieron porque la persona se dio de baja justo antes) y el registro fila por fila, con el motivo del error cuando lo hay. Si un envío se detiene a medias por un error, se puede reanudar: solo se manda a quien todavía no lo ha recibido, nunca dos veces a la misma persona.
 
@@ -244,7 +246,7 @@ Si dejas estos campos vacíos, la web usa automáticamente el título, el resume
 
 ## 14. Webs de los comités locales
 
-Cada comité local puede tener su propia web, por ejemplo **lleida.iaeste.es**. Tiene su portada, su página de quiénes somos, su página para unirse y sus propias noticias, eventos, experiencias y equipo. Las páginas de estudiantes, empresas, universidades, contacto y preguntas frecuentes son las de la web nacional.
+Cada comité local puede tener su propia web, por ejemplo **lleida.iaeste.es**. Tiene su portada, su página de quiénes somos, su página para unirse, las páginas propias que cree el comité y sus propias noticias, eventos, experiencias y equipo. Las páginas de estudiantes, empresas, universidades, contacto y preguntas frecuentes son las de la web nacional.
 
 ### Para la oficina nacional
 
@@ -252,18 +254,23 @@ Cada comité local puede tener su propia web, por ejemplo **lleida.iaeste.es**. 
 2. Pide a un administrador la cuenta del comité en **Ajustes → Usuarios**, con el rol **Editor** y el comité en **Comité local**.
 3. Cuando los textos estén listos, marca **Web activada** y publica. Desde ese momento la web se ve en la dirección del comité. Para retirarla sin borrarla, desmarca la casilla y vuelve a publicar.
 
+**Logo del comité.** Lo sube la oficina nacional en **Red de comités → Comités locales**, en la ficha del comité: una versión para fondos oscuros (blanca, la de la cabecera y el pie de su web), otra para fondos claros (azul marino) y el icono cuadrado de la pestaña del navegador, mejor en PNG con fondo transparente.
+
 **Qué sale también en iaeste.es.** Las noticias, eventos y experiencias de un comité salen solo en su web. Para que uno salga también en iaeste.es, ábrelo y marca **Mostrar también en iaeste.es** en la barra lateral, que aparece cuando el documento tiene comité. Si el comité aún no tiene web, lo que no tenga la casilla marcada no sale en ningún sitio. El equipo de un comité sale solo en su web.
 
 ### Para los editores de un comité
 
 **Entrar.** El panel es el mismo, **cms.iaeste.es/admin**. Entra con la cuenta que te ha dado la oficina nacional.
 
-**Qué ves.** Solo lo de tu comité. En **Red de comités** están tu web y la ficha de tu comité, donde puedes cambiar la presentación, las universidades, el correo, la web y las redes. En **Contenido** están las noticias, eventos, experiencias, miembros del equipo e imágenes de tu comité. Todo lo que crees queda a nombre de tu comité sin que tengas que elegirlo. Las páginas nacionales, los ajustes, las preguntas frecuentes, los contactos y los envíos no aparecen.
+**Qué ves.** Solo lo de tu comité. En **Red de comités** están tu web, tus páginas y la ficha de tu comité, donde puedes cambiar la presentación, las universidades, el correo, la web y las redes. En **Contenido** están las noticias, eventos, experiencias, miembros del equipo e imágenes de tu comité. Todo lo que crees queda a nombre de tu comité sin que tengas que elegirlo. En **Comunicación → Contactos** están las personas de las universidades de tu comité que han rellenado el formulario de interés: puedes ver su ficha y exportarlas a CSV, pero no borrarlas (si alguien pide que borremos sus datos, avisa a la oficina nacional). Las páginas nacionales, los ajustes, las preguntas frecuentes, los contactos de otros comités y los envíos no aparecen.
 
-**Editar tu web.** Abre tu web en **Webs de comités**. Tiene una pestaña por página, más la de **SEO** (sección 12):
+**Editar tu web.** Abre tu web en **Webs de comités**. Tiene una pestaña por página (**Inicio**, **Quiénes somos** y **Únete**), más la de **SEO** (sección 12). Cada pestaña tiene la cabecera y debajo sus **Secciones**: añade las que quieras, quita las que sobren y ordénalas arrastrándolas. Una web nueva ya trae las secciones habituales de cada página.
 
-- **Inicio.** La cabecera con un botón, una presentación corta del comité, hasta cuatro cifras y la llamada a la acción final.
-- **Quiénes somos.** La cabecera, un texto con imagen sobre el comité y el título de la sección del equipo. Las personas se añaden en **Contenido → Equipo**.
-- **Únete.** La cabecera, qué hace un voluntario en el comité y el texto sobre el formulario para apuntarse.
+- **Las que se rellenan solas:** próximos eventos, últimas noticias, experiencias, equipo, contacto del comité y formulario de interés. Muestran lo que hay en **Contenido** y en la ficha de tu comité; si dejas el título vacío, la web pone el suyo. Las personas del equipo se añaden en **Contenido → Equipo**.
+- **Las que escribes tú:** cifras (hasta cuatro), cómo funciona el intercambio, tarjetas, texto e imagen, carrusel de fotos (de 2 a 12), logos, cita y llamada a la acción.
+- **Diseño.** En texto e imagen eliges si la imagen va a la izquierda o a la derecha, y en texto e imagen, carrusel y cita, fondo claro o azul marino. Los logos van siempre sobre fondo claro. Los colores, letras y tamaños los pone la web.
+- Cada página admite un solo formulario de interés y un solo bloque de cifras.
+
+**Páginas propias.** En **Red de comités → Páginas de comités** crea una página con su título, su cabecera y sus secciones, igual que en tu web. La dirección se genera a partir del título en cada idioma; no puede coincidir con la de una página de la web (empresas, blog, contacto…) ni con la de otra página de tu comité, en ningún idioma, aunque esa página esté en la papelera. Para ponerla en el menú, elígela en **Páginas en el menú**, en la barra lateral de tu web: caben dos, en el orden en que las dejes. Todas las páginas publicadas salen en el pie de la web.
 
 **Publicar.** Funciona como en el resto del panel (sección 8). El panel guarda tus cambios como borrador y la web cambia cuando pulsas **Publicar**. Antes de publicar, revisa los cambios con **Vista previa**, que se abre en la dirección de tu comité, igual que la de tus noticias, eventos y experiencias. Lo que publicas sale en la web de tu comité; si algo sale también en iaeste.es lo decide la oficina nacional. Activar la web, desactivarla o moverla a la papelera también es cosa suya.

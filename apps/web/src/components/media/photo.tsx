@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 
 import { cn } from "@iaeste/ui/lib/utils";
@@ -9,6 +10,8 @@ interface PhotoProps {
   /** Sizes attribute for responsive loading; required with real images. */
   sizes: string;
   className?: string;
+  /** On the frame, e.g. an `aspectRatio` taken from the image. */
+  style?: CSSProperties;
   imageClassName?: string;
   priority?: boolean;
   /** Text for the placeholder when there is no image, e.g. initials. */
@@ -27,6 +30,7 @@ export function Photo({
   image,
   sizes,
   className,
+  style,
   imageClassName,
   priority,
   monogram,
@@ -35,7 +39,7 @@ export function Photo({
 }: PhotoProps) {
   if (image) {
     return (
-      <div className={cn("relative overflow-hidden", className)}>
+      <div className={cn("relative overflow-hidden", className)} style={style}>
         <Image
           src={image.url}
           alt={image.alt}
@@ -43,6 +47,13 @@ export function Photo({
           sizes={sizes}
           priority={priority}
           className={cn("object-cover", imageClassName)}
+          style={
+            image.focalPoint
+              ? {
+                  objectPosition: `${String(image.focalPoint.x)}% ${String(image.focalPoint.y)}%`,
+                }
+              : undefined
+          }
         />
       </div>
     );
@@ -53,6 +64,7 @@ export function Photo({
       role={placeholderLabel ? "img" : undefined}
       aria-label={placeholderLabel}
       aria-hidden={placeholderLabel ? undefined : true}
+      style={style}
       className={cn(
         "relative overflow-hidden",
         tone === "night"

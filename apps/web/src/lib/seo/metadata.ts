@@ -8,7 +8,8 @@ import type { AppPathname } from "@/i18n/routing";
 import type { ResolvedPage } from "@/lib/pages";
 import type { RouteParams } from "@/lib/routes";
 import { resolvePage } from "@/lib/pages";
-import { SITE_NAME } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
+import { currentSiteKey } from "@/lib/sites/current";
 
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 
@@ -54,22 +55,26 @@ export function metadataFor(page: ResolvedPage): Metadata {
     alt: page.title,
   };
   const isArticle = page.kind === "post" || page.kind === "experience";
+  // A document listed on a site that is not its home points search engines
+  // at its home; the page itself redirects there.
+  const canonical =
+    page.home === page.site ? page.path : absoluteUrl(page.path, page.home);
 
   return {
     title:
       page.kind === "home"
-        ? { absolute: `${SITE_NAME} · ${page.title}` }
+        ? { absolute: `${page.siteName} · ${page.title}` }
         : page.title,
     description: page.description,
     alternates: {
-      canonical: page.path,
+      canonical,
       languages,
       types: { "text/markdown": markdownPath(page) },
     },
     openGraph: {
       type: isArticle ? "article" : "website",
       url: page.path,
-      siteName: SITE_NAME,
+      siteName: page.siteName,
       locale: OG_LOCALE[locale],
       alternateLocale: Object.keys(page.alternates)
         .filter((other) => other !== locale)
@@ -103,7 +108,10 @@ export async function generatePageMetadata(
   params: RouteParams = {},
 ): Promise<Metadata> {
   if (!isLocale(locale)) notFound();
-  const page = await resolvePage({ locale, route, params });
+  const page = await resolvePage(
+    { locale, route, params },
+    await currentSiteKey(),
+  );
   if (!page) notFound();
   return metadataFor(page);
 }

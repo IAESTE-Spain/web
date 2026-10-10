@@ -25,6 +25,9 @@ export interface WireMedia {
   url?: Maybe<string>;
   width?: Maybe<number>;
   height?: Maybe<number>;
+  /** Percent from the left and from the top. */
+  focalX?: Maybe<number>;
+  focalY?: Maybe<number>;
   sizes?: Maybe<Partial<Record<string, Maybe<WireMediaSize>>>>;
 }
 
@@ -64,10 +67,12 @@ export type PageKey =
 
 export interface WireLink {
   label?: Maybe<string>;
-  type?: Maybe<"internal" | "external">;
+  /** `committeePage` only in committee sections. */
+  type?: Maybe<"internal" | "external" | "committeePage">;
   /** A `PageKey`; unknown values from newer CMS versions are ignored. */
   page?: Maybe<string>;
   url?: Maybe<string>;
+  committeePage?: Maybe<Relation<WireCommitteePageRef>>;
 }
 
 export interface WireSeo {
@@ -242,11 +247,18 @@ export interface WirePost extends WireDocument {
   body?: Maybe<WireRichText>;
   tags?: Maybe<Relation<WireTag>[]>;
   author?: Maybe<string>;
+  committee?: Maybe<Relation<WireCommittee>>;
 }
 
 export interface WireCommittee {
   id: number | string;
   name?: Maybe<string>;
+  /** Populated at depth 2, when the committee itself is a relation. */
+  logo?: Maybe<{
+    onDark?: Maybe<Relation<WireMedia>>;
+    onLight?: Maybe<Relation<WireMedia>>;
+    icon?: Maybe<Relation<WireMedia>>;
+  }>;
   slug?: Maybe<string>;
   active?: Maybe<boolean>;
   city?: Maybe<string>;
@@ -259,6 +271,7 @@ export interface WireCommittee {
       website?: Maybe<string>;
     }[]
   >;
+  description?: Maybe<string>;
   email?: Maybe<string>;
   website?: Maybe<string>;
   socials?: Maybe<{ platform?: Maybe<string>; url?: Maybe<string> }[]>;
@@ -294,8 +307,84 @@ export interface WireEvent extends WireDocument {
     address?: Maybe<string>;
   }>;
   registrationUrl?: Maybe<string>;
+  committee?: Maybe<Relation<WireCommittee>>;
   cover?: Maybe<Relation<WireMedia>>;
   body?: Maybe<WireRichText>;
+}
+
+/**
+ * A row of a committee page's `sections`: `blockType` says which block it
+ * is, and so which of the fields it has (`apps/cms/AGENTS.md`).
+ */
+export interface WireSectionRow {
+  id?: Maybe<string>;
+  blockType?: Maybe<string>;
+  heading?: Maybe<string>;
+  intro?: Maybe<string>;
+  stats?: Maybe<WireStat[]>;
+  linkLabel?: Maybe<string>;
+  /** Plain text in `ctaBand`, rich text in `imageText`. */
+  body?: Maybe<string | WireRichText>;
+  button?: Maybe<WireLink>;
+  link?: Maybe<WireLink>;
+  image?: Maybe<Relation<WireMedia>>;
+  items?: Maybe<WireItem[]>;
+  imageSide?: Maybe<string>;
+  tone?: Maybe<string>;
+  images?: Maybe<
+    {
+      id?: Maybe<string>;
+      image?: Maybe<Relation<WireMedia>>;
+      caption?: Maybe<string>;
+    }[]
+  >;
+  logos?: Maybe<
+    {
+      id?: Maybe<string>;
+      image?: Maybe<Relation<WireMedia>>;
+      name?: Maybe<string>;
+      url?: Maybe<string>;
+    }[]
+  >;
+  quote?: Maybe<string>;
+  name?: Maybe<string>;
+  role?: Maybe<string>;
+  photo?: Maybe<Relation<WireMedia>>;
+}
+
+/** Home, about or join of a committee site, and every committee page. */
+export interface WireSitePage {
+  hero?: Maybe<WireHero>;
+  sections?: Maybe<WireSectionRow[]>;
+}
+
+/**
+ * A committee page in a relationship: populated, or a bare id when the
+ * reader cannot see it. Only the id is read; the site looks the page up
+ * among the committee's published pages.
+ */
+export interface WireCommitteePageRef {
+  id: number | string;
+}
+
+/** `committee-pages`: a committee's own page. */
+export interface WireCommitteePage extends WireDocument, WireSitePage {
+  title?: Maybe<string>;
+  committee?: Maybe<Relation<WireCommittee>>;
+}
+
+/** `committee-sites`: a committee's own site, one per committee. */
+export interface WireCommitteeSite {
+  id: number | string;
+  committee?: Maybe<Relation<WireCommittee>>;
+  enabled?: Maybe<boolean>;
+  menu?: Maybe<Relation<WireCommitteePageRef>[]>;
+  home?: Maybe<WireSitePage>;
+  about?: Maybe<WireSitePage>;
+  join?: Maybe<WireSitePage>;
+  seo?: Maybe<WireSeo>;
+  updatedAt?: Maybe<string>;
+  createdAt?: Maybe<string>;
 }
 
 export interface WireFaq {

@@ -1,12 +1,18 @@
 import Image from "next/image";
 
-import type { ListSection, LogosSection, PageSection } from "@/lib/content";
+import { cn } from "@iaeste/ui/lib/utils";
+
+import type { LinkedLogo, ListSection, PageSection } from "@/lib/content";
 import { RichText } from "../content/rich-text";
 import { Photo } from "../media/photo";
 import { Container } from "./container";
 import { SectionHeading } from "./section";
 
-function ListBody({ section }: { section: ListSection }) {
+export function ListBody({
+  section,
+}: {
+  section: Pick<ListSection, "style" | "items">;
+}) {
   if (section.style === "steps") {
     return (
       <ol className="flex flex-col gap-7">
@@ -71,25 +77,41 @@ function ListBody({ section }: { section: ListSection }) {
   );
 }
 
-function LogosBody({ section }: { section: LogosSection }) {
-  if (section.logos.length === 0) return null;
+const logoCard = "bg-card shadow-soft relative block aspect-[3/2] rounded-lg";
+
+/** Logos on white cards; a logo with an `href` links to the organisation. */
+export function LogosBody({ logos }: { logos: LinkedLogo[] }) {
+  if (logos.length === 0) return null;
   return (
     <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-      {section.logos.map((logo) => (
-        <li
-          key={logo.url}
-          className="bg-card shadow-soft relative grid aspect-[3/2] place-items-center rounded-lg p-6"
-        >
-          <Image
-            src={logo.url}
-            alt={logo.alt}
-            width={logo.width}
-            height={logo.height}
-            sizes="12rem"
-            className="max-h-full w-auto object-contain"
-          />
-        </li>
-      ))}
+      {logos.map((logo) => {
+        const image = (
+          <span className="absolute inset-6">
+            <Image
+              src={logo.url}
+              alt={logo.alt}
+              fill
+              sizes="12rem"
+              className="object-contain"
+            />
+          </span>
+        );
+        return (
+          <li key={logo.url}>
+            {logo.href ? (
+              <a
+                href={logo.href}
+                rel="noopener"
+                className={cn(logoCard, "hover:shadow-lift transition-shadow")}
+              >
+                {image}
+              </a>
+            ) : (
+              <div className={logoCard}>{image}</div>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -99,7 +121,7 @@ function SectionBody({ section }: { section: PageSection }) {
     case "list":
       return <ListBody section={section} />;
     case "logos":
-      return <LogosBody section={section} />;
+      return <LogosBody logos={section.logos} />;
     default:
       return (
         <>

@@ -3,6 +3,7 @@ import { beforeEach, describe, it } from "node:test";
 
 import {
   createTestApp,
+  LLEIDA_EMAIL,
   NOTIFY_TO,
   postJson,
   tokenFromEmail,
@@ -38,24 +39,66 @@ describe("POST /v1/leads", () => {
     const lead = onlyLead();
     assert.equal(lead.status, "pending");
     assert.equal(lead.email, "ana@example.com");
-    assert.equal(lead.cityKey, "valencia");
+    assert.equal(lead.universityKey, "universitat-politecnica-de-valencia");
+    assert.equal(lead.committee, "valencia");
+    assert.deepEqual(lead.consentAt, t.clock.now());
     assert.equal(lead.consentIp, "203.0.113.9");
     assert.ok(lead.confirmTokenHash);
 
     const [optIn, notice] = t.email.outbox;
     assert.equal(optIn?.to, "ana@example.com");
     assert.match(optIn.subject, /Confirma tu correo/);
-    assert.equal(notice?.to, NOTIFY_TO);
+    assert.equal(notice?.to, NOTIFY_TO, "Valencia has no email");
     assert.equal(notice.replyTo, "ana@example.com");
     assert.match(notice.subject, /Nuevo contacto: Ana García/);
   });
 
-  it("keys a city without a committee by the name typed", async () => {
-    await submit({ ...validLead, city: "other", cityOther: "Soria " });
+  it("tells only the committee about a lead from its university", async () => {
+    await submit({ ...validLead, university: "udl" });
+
+    assert.equal(onlyLead().committee, "lleida");
+    assert.deepEqual(
+      t.email.outbox.map((message) => message.to),
+      ["ana@example.com", LLEIDA_EMAIL],
+    );
+  });
+
+  it("tells the national inbox about a university without a committee", async () => {
+    await submit({ ...validLead, university: "Universidad de Soria " });
 
     const lead = onlyLead();
-    assert.equal(lead.cityOther, "Soria");
-    assert.equal(lead.cityKey, "soria");
+    assert.equal(lead.university, "Universidad de Soria");
+    assert.equal(lead.universityKey, "universidad-de-soria");
+    assert.equal(lead.committee, null);
+    assert.equal(t.email.outbox[1]?.to, NOTIFY_TO);
+  });
+
+  it("stores an opt-out as unsubscribed and sends no opt-in", async () => {
+    await submit({ ...validLead, newsletterOptOut: true });
+
+    const lead = onlyLead();
+    assert.equal(lead.status, "unsubscribed");
+    assert.equal(lead.consentAt, null);
+    assert.equal(lead.confirmTokenHash, null);
+    assert.deepEqual(lead.unsubscribedAt, t.clock.now());
+    const [notice, ...rest] = t.email.outbox;
+    assert.equal(notice?.to, NOTIFY_TO);
+    assert.match(notice.text ?? "", /no recibir la newsletter/);
+    assert.equal(rest.length, 0);
+  });
+
+  it("does not tell the team twice when a concurrent submission stored the address first", async () => {
+    const insert = t.leads.insert.bind(t.leads);
+    t.leads.insert = async (values) => {
+      await insert(values);
+      return undefined;
+    };
+
+    const res = await submit({ ...validLead, newsletterOptOut: true });
+
+    assert.equal(res.status, 202);
+    assert.equal(onlyLead().status, "unsubscribed");
+    assert.equal(t.email.outbox.length, 0, "the other submission told them");
   });
 
   it("rejects an invalid body with the shared error shape", async () => {
@@ -133,6 +176,31 @@ describe("POST /v1/leads", () => {
       const updated = onlyLead();
       assert.equal(updated.status, "confirmed");
       assert.equal(updated.university, "UV");
+      assert.deepEqual(
+        t.email.outbox.map((message) => message.to),
+        [NOTIFY_TO],
+      );
+      assert.match(t.email.outbox[0]?.subject ?? "", /Contacto actualizado/);
+    });
+
+    it("unsubscribes a confirmed lead who opts out, keeping their consent", async () => {
+      await submit(validLead, { "x-forwarded-for": "203.0.113.9" });
+      const consentAt = t.clock.now();
+      await t.leads.update(onlyLead().id, { status: "confirmed" });
+      t.email.clear();
+      t.clock.advance(60_000);
+
+      const res = await submit(
+        { ...validLead, newsletterOptOut: true },
+        { "x-forwarded-for": "198.51.100.7" },
+      );
+
+      assert.equal(res.status, 202);
+      const lead = onlyLead();
+      assert.equal(lead.status, "unsubscribed");
+      assert.deepEqual(lead.unsubscribedAt, t.clock.now());
+      assert.deepEqual(lead.consentAt, consentAt);
+      assert.equal(lead.consentIp, "203.0.113.9");
       assert.deepEqual(
         t.email.outbox.map((message) => message.to),
         [NOTIFY_TO],

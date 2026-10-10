@@ -1,11 +1,14 @@
 import type { Committee } from "../../payload-types";
+import type { ImageSpec } from "../media";
 
 export type CommitteeSeed = Omit<
   Committee,
-  "id" | "generateSlug" | "createdAt" | "updatedAt"
+  "id" | "generateSlug" | "createdAt" | "updatedAt" | "logo"
 > & {
   /** `description` in the other languages; it is written in Spanish. */
   translations?: Record<"en" | "ca", { description: string }>;
+  /** Logo files in the web app's `public/images`. */
+  logo?: Record<keyof NonNullable<Committee["logo"]>, ImageSpec>;
 };
 
 /**
@@ -18,6 +21,16 @@ export type CommitteeSeed = Omit<
  * Coordinates are the campus the committee works from, geocoded with
  * OpenStreetMap Nominatim and rounded to four decimals.
  */
+const lleidaLogo = {
+  committeeSlug: "lleida",
+  credit: "IAESTE LC Lleida",
+  alt: {
+    es: "Logo de IAESTE LC Lleida",
+    en: "IAESTE LC Lleida logo",
+    ca: "Logo d'IAESTE LC Lleida",
+  },
+};
+
 export const committees: CommitteeSeed[] = [
   {
     name: "IAESTE Aragón",
@@ -120,6 +133,20 @@ export const committees: CommitteeSeed[] = [
       { platform: "tiktok", url: "https://www.tiktok.com/@iaeste.lleida" },
       { platform: "x", url: "https://x.com/IAESTELCLleida" },
     ],
+    logo: {
+      onDark: { filename: "lleida-logo-on-dark.png", ...lleidaLogo },
+      onLight: { filename: "lleida-logo-on-light.png", ...lleidaLogo },
+      icon: {
+        filename: "lleida-icon.png",
+        committeeSlug: "lleida",
+        credit: "IAESTE LC Lleida",
+        alt: {
+          es: "Icono de IAESTE LC Lleida",
+          en: "IAESTE LC Lleida icon",
+          ca: "Icona d'IAESTE LC Lleida",
+        },
+      },
+    },
     active: true,
     foundedYear: 2007,
   },

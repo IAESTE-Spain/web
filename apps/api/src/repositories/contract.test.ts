@@ -8,7 +8,7 @@ import type { LeadFilters } from "@iaeste/validators/lead-admin";
 import { createDb } from "@iaeste/db/client";
 import { migrateDatabase } from "@iaeste/db/migrate";
 import { env } from "@iaeste/env/test";
-import { cityKey, leadFiltersSchema } from "@iaeste/validators/lead-admin";
+import { leadFiltersSchema, nameKey } from "@iaeste/validators/lead-admin";
 
 import type { BroadcastRepository, LeadRepository, NewLead } from "./types";
 import {
@@ -81,13 +81,13 @@ if (env.TEST_DATABASE_URL) targets.push(postgresTarget(env.TEST_DATABASE_URL));
 let counter = 0;
 function leadValues(overrides: Partial<NewLead> = {}): NewLead {
   counter += 1;
-  const city = overrides.cityOther ?? overrides.city ?? "Valencia";
+  const university =
+    overrides.university ?? "Universitat Politècnica de València";
   return {
     email: `person${counter}@example.com`,
     name: `Person ${counter}`,
-    city: "Valencia",
-    cityKey: cityKey(city),
-    university: "Universitat Politècnica de València",
+    university,
+    universityKey: nameKey(university),
     degree: "Ingeniería Informática",
     studyYear: "3",
     interest: "go_abroad",
@@ -133,9 +133,15 @@ for (const target of targets) {
 
       it("finds by token and updates", async () => {
         const lead = await leads.insert(
-          leadValues({ confirmTokenHash: "hash-1", status: "pending" }),
+          leadValues({
+            confirmTokenHash: "hash-1",
+            status: "pending",
+            consentAt: null,
+          }),
         );
         assert.ok(lead);
+        assert.equal(lead.consentAt, null);
+        assert.equal(lead.committee, null);
 
         assert.equal(
           (await leads.findByConfirmTokenHash("hash-1"))?.id,
@@ -155,8 +161,7 @@ for (const target of targets) {
         await leads.insert(
           leadValues({
             name: "Bruno",
-            city: "other",
-            cityOther: "Soria",
+            committee: "lleida",
             interest: "company",
           }),
         );
@@ -172,7 +177,16 @@ for (const target of targets) {
 
         assert.deepEqual(await names({}), ["Dani", "Carla_%", "Bruno", "Ana"]);
         assert.deepEqual(await names({ status: "pending" }), ["Ana"]);
-        assert.deepEqual(await names({ city: "SORIA" }), ["Bruno"]);
+        assert.deepEqual(await names({ committee: "lleida" }), ["Bruno"]);
+        assert.deepEqual(await names({ committee: "none" }), [
+          "Dani",
+          "Carla_%",
+          "Ana",
+        ]);
+        assert.equal(
+          (await names({ committee: ["lleida", "none", "zaragoza"] })).length,
+          4,
+        );
         assert.deepEqual(
           await names({ interest: ["company", "join_committee"] }),
           ["Bruno"],
@@ -196,35 +210,50 @@ for (const target of targets) {
         );
       });
 
-      it("rolls up cities, leaving out committee cities", async () => {
-        await leads.insert(leadValues({ city: "other", cityOther: "Soria" }));
+      it("rolls up universities of leads without a committee", async () => {
+        const uva = "Universidad de Valladolid";
+        await leads.insert(leadValues({ university: uva }));
+        await leads.insert(leadValues({ university: uva, status: "pending" }));
         await leads.insert(
-          leadValues({ city: "other", cityOther: "Soria", status: "pending" }),
+          leadValues({ university: "universidad de valladolid" }),
         );
-        await leads.insert(leadValues({ city: "other", cityOther: "soria" }));
-        await leads.insert(leadValues({ city: "other", cityOther: "Cáceres" }));
-        await leads.insert(leadValues({ city: "Valencia" }));
+        await leads.insert(leadValues({ university: "Universidad de Cádiz" }));
+        await leads.insert(
+          leadValues({
+            university: "Universitat de Lleida",
+            committee: "lleida",
+          }),
+        );
 
-        const rows = await leads.cityRollup([], ["valencia"]);
+        const rows = await leads.universityRollup([]);
         assert.deepEqual(
-          rows.map(({ cityKey: key, city, leads: total, confirmed }) => ({
-            key,
-            city,
-            total,
-            confirmed,
-          })),
+          rows.map(
+            ({ universityKey: key, university, leads: total, confirmed }) => ({
+              key,
+              university,
+              total,
+              confirmed,
+            }),
+          ),
           [
-            { key: "soria", city: "Soria", total: 3, confirmed: 2 },
-            { key: "caceres", city: "Cáceres", total: 1, confirmed: 1 },
+            {
+              key: "universidad-de-valladolid",
+              university: uva,
+              total: 3,
+              confirmed: 2,
+            },
+            {
+              key: "universidad-de-cadiz",
+              university: "Universidad de Cádiz",
+              total: 1,
+              confirmed: 1,
+            },
           ],
         );
         assert.ok(rows[0]?.latestAt instanceof Date);
 
-        const confirmedOnly = await leads.cityRollup(["confirmed"], []);
-        assert.equal(
-          confirmedOnly.find((row) => row.cityKey === "soria")?.leads,
-          2,
-        );
+        const confirmedOnly = await leads.universityRollup(["confirmed"]);
+        assert.equal(confirmedOnly[0]?.leads, 2);
       });
 
       it("deletes a lead and its send log", async () => {
@@ -249,11 +278,11 @@ for (const target of targets) {
         const draft = await broadcasts.create({ subject: "S", body: "B" });
         const edited = await broadcasts.updateDraft(draft.id, {
           subject: "S2",
-          filters: filters({ city: "Soria" }),
+          filters: filters({ committee: "lleida" }),
         });
         assert.equal(edited?.subject, "S2");
         assert.equal(edited.body, "B");
-        assert.deepEqual(edited.filters, { city: ["Soria"] });
+        assert.deepEqual(edited.filters, { committee: ["lleida"] });
 
         await broadcasts.claimForSending(draft.id, new Date(), new Date(0));
         assert.equal(
@@ -316,18 +345,14 @@ for (const target of targets) {
           leadValues({ email: "cris@example.com", status: "pending" }),
         );
         await leads.insert(
-          leadValues({
-            email: "dan@example.com",
-            city: "other",
-            cityOther: "Soria",
-          }),
+          leadValues({ email: "dan@example.com", committee: "lleida" }),
         );
         assert.ok(ana);
 
         const draft = await broadcasts.create({
           subject: "S",
           body: "B",
-          filters: filters({ city: "valencia" }),
+          filters: filters({ committee: "none" }),
         });
         await broadcasts.claimForSending(draft.id, new Date(), new Date(0));
         assert.equal(

@@ -5,17 +5,17 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import type { Locale } from "@iaeste/validators/locale";
 import { Button } from "@iaeste/ui/components/button";
 import { Card } from "@iaeste/ui/components/card";
-import { locales } from "@iaeste/validators/locale";
 
 import { RichText } from "@/components/content/rich-text";
 import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { Link } from "@/i18n/navigation";
-import { content, prerenderAtBuild } from "@/lib/content";
+import { contentFor, prerenderAtBuild, siteContent } from "@/lib/content";
 import { loadDetail } from "@/lib/detail";
 import { localizedPath } from "@/lib/routes";
 import { eventJsonLd, JsonLd } from "@/lib/seo/json-ld";
 import { generatePageMetadata } from "@/lib/seo/metadata";
+import { currentSiteKey } from "@/lib/sites/current";
 
 interface PageProps {
   params: Promise<{ locale: Locale; slug: string }>;
@@ -23,29 +23,28 @@ interface PageProps {
 
 const TIME_ZONE = "Europe/Madrid";
 
-export async function generateStaticParams() {
+export async function generateStaticParams({
+  params,
+}: {
+  params: { site: string; locale: Locale };
+}) {
   // With the CMS, documents render on first request (see `prerenderAtBuild`).
   if (!prerenderAtBuild()) return [];
-  const lists = await Promise.all(
-    locales.map(async (locale) =>
-      (await content.listEvents(locale)).map((doc) => ({
-        locale,
-        slug: doc.slug,
-      })),
-    ),
-  );
-  return lists.flat();
+  const docs = await contentFor(params.site).listEvents(params.locale);
+  return docs.map((doc) => ({ slug: doc.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
+  const content = await siteContent();
   const { locale, slug } = await params;
   const doc = await loadDetail("events", locale, slug, content.getEvent);
   return generatePageMetadata(locale, "/events/[slug]", { slug: doc.slug });
 }
 
 export default async function EventPage({ params }: PageProps) {
+  const content = await siteContent();
   const { locale, slug } = await params;
   const doc = await loadDetail("events", locale, slug, content.getEvent);
   const [section, t, format] = await Promise.all([
@@ -124,6 +123,7 @@ export default async function EventPage({ params }: PageProps) {
           doc,
           localizedPath(locale, "/events/[slug]", { slug: doc.slug }),
           locale,
+          await currentSiteKey(),
         )}
       />
     </article>

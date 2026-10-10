@@ -9,7 +9,15 @@
  */
 import type { Locale } from "@iaeste/validators/locale";
 
+import type {
+  CommitteePage,
+  CommitteePageLink,
+  CommitteePageSummary,
+  CommitteeSitePage,
+} from "./committee";
+
 export type { Locale };
+export type * from "./committee";
 
 /** A slug per locale. Slugs are localised in the CMS. */
 export type LocalizedSlugs = Record<Locale, string>;
@@ -37,6 +45,8 @@ export interface Media {
   /** Photographer or source, shown as a caption where the layout allows. */
   credit?: string;
   caption?: string;
+  /** The point to keep in frame when the image is cropped, in percent. */
+  focalPoint?: { x: number; y: number };
   /** Smaller renditions, for places that need a fixed file (social cards). */
   sizes?: Partial<Record<MediaSizeName, MediaSize>>;
 }
@@ -105,6 +115,8 @@ export interface Experience extends BaseDocument {
   degree?: string;
   homeUniversity?: string;
   committeeSlug?: string;
+  /** The person's committee, which also owns the story. */
+  committee?: CommitteeRef;
   startDate?: string;
   endDate?: string;
   quote: string;
@@ -123,6 +135,14 @@ export interface Post extends BaseDocument {
   tags: string[];
   author?: string;
   publishedAt: string;
+  /** The committee that wrote it; none for the national blog. */
+  committee?: CommitteeRef;
+}
+
+/** The committee a document belongs to. */
+export interface CommitteeRef {
+  slug: string;
+  name: string;
 }
 
 export interface EventItem extends BaseDocument {
@@ -136,6 +156,8 @@ export interface EventItem extends BaseDocument {
   registrationUrl?: string;
   cover?: Media;
   body: RichText;
+  /** The committee organising it; none for the national office. */
+  committee?: CommitteeRef;
 }
 
 export interface Committee {
@@ -348,14 +370,71 @@ export interface SiteSettings {
   image?: Media;
 }
 
+/**
+ * Whose content a read returns. The national site shows national documents
+ * plus committee events, experiences and the posts the national office
+ * picks; a committee site shows only that committee's documents.
+ */
+export type SiteScope =
+  { kind: "national" } | { kind: "committee"; slug: string };
+
+/**
+ * A committee's own logo: for navy surfaces, for light ones, and the square
+ * mark for the browser tab. Each is optional.
+ */
+export interface CommitteeLogo {
+  onDark?: Media;
+  onLight?: Media;
+  icon?: Media;
+}
+
+/** A committee as its own site presents it. */
+export interface CommitteeProfile extends Committee {
+  description?: string;
+  socials: SocialLink[];
+  logo?: CommitteeLogo;
+}
+
+/** A committee's site: who it is, and its home, about and join pages. */
+export interface CommitteeSite {
+  id: string;
+  committee: CommitteeProfile;
+  home: CommitteeSitePage;
+  about: CommitteeSitePage;
+  join: CommitteeSitePage;
+  /** Up to two of its own pages for the menu, in menu order. */
+  menu: CommitteePageLink[];
+  seo?: SeoFields;
+  updatedAt: string;
+}
+
 export interface ListOptions {
   limit?: number;
   /** Only documents marked as featured (experiences on the home page). */
   featured?: boolean;
 }
 
-/** Everything the site can ask the content backend for. */
+/**
+ * Everything a site can ask the content backend for. A source is bound to
+ * one `SiteScope`: lists, detail lookups, pages and settings answer for that
+ * site.
+ */
 export interface ContentSource {
+  /** The committee site in scope; null on the national site or when unpublished. */
+  getCommitteeSite: (locale: Locale) => Promise<CommitteeSite | null>;
+  /** Slugs of the committees whose site is published. */
+  listCommitteeSites: () => Promise<string[]>;
+  /**
+   * A page of the committee in scope, by its slug in `locale` or in Spanish;
+   * null on the national site.
+   */
+  getCommitteePage: (
+    locale: Locale,
+    slug: string,
+  ) => Promise<CommitteePage | null>;
+  /** The published pages of the committee in scope; none nationally. */
+  listCommitteePages: (locale: Locale) => Promise<CommitteePageSummary[]>;
+
   getSiteSettings: (locale: Locale) => Promise<SiteSettings>;
   getHomePage: (locale: Locale) => Promise<HomePage>;
   getStaticPage: (key: StaticPageKey, locale: Locale) => Promise<StaticPage>;
@@ -378,5 +457,8 @@ export interface ContentSource {
   listTeam: (locale: Locale) => Promise<TeamMember[]>;
 }
 
-/** Collections with a detail page, keyed by their route segment. */
-export type DetailCollection = "experiences" | "blog" | "events";
+/**
+ * Collections with a detail page, keyed by their route segment; `pages` are
+ * committee pages, at the site's root.
+ */
+export type DetailCollection = "experiences" | "blog" | "events" | "pages";

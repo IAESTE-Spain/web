@@ -8,7 +8,7 @@ import { FaqList } from "@/components/content/faq-list";
 import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { SectionHeading } from "@/components/sections/section";
-import { content } from "@/lib/content";
+import { siteContent } from "@/lib/content";
 import { faqJsonLd, JsonLd } from "@/lib/seo/json-ld";
 import { generatePageMetadata } from "@/lib/seo/metadata";
 
@@ -31,6 +31,7 @@ export async function generateMetadata({
 }
 
 export default async function FaqPage({ params }: PageProps) {
+  const content = await siteContent();
   const { locale } = await params;
   const [page, faqs, t] = await Promise.all([
     content.getStaticPage("faq", locale),

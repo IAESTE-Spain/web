@@ -3,10 +3,11 @@ import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
 
+import { CommitteePageView } from "@/components/committee/page";
 import { FactList } from "@/components/content/fact-list";
 import { StaticPageView } from "@/components/sections/static-page";
 import { TeamSection } from "@/components/sections/team-section";
-import { content } from "@/lib/content";
+import { siteContent } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/seo/metadata";
 
 interface PageProps {
@@ -21,21 +22,39 @@ export async function generateMetadata({
 }
 
 export default async function AboutPage({ params }: PageProps) {
+  const content = await siteContent();
   const { locale } = await params;
+  const committeeSite = await content.getCommitteeSite(locale);
+  if (committeeSite) {
+    return (
+      <CommitteePageView
+        page={committeeSite.about}
+        site={committeeSite}
+        content={content}
+        locale={locale}
+      />
+    );
+  }
+
   const [page, home, team, t] = await Promise.all([
     content.getStaticPage("about", locale),
     content.getHomePage(locale),
     content.listTeam(locale),
-    getTranslations({ locale, namespace: "Common" }),
+    getTranslations({ locale }),
   ]);
+  const showFacts = !page.facts?.length && home.facts.length > 0;
 
   return (
     <StaticPageView page={page} locale={locale}>
-      {page.facts?.length || home.facts.length === 0 ? null : (
-        <FactList facts={home.facts} locale={locale} title={t("figures")} />
-      )}
+      {showFacts ? (
+        <FactList
+          facts={home.facts}
+          locale={locale}
+          title={t("Common.figures")}
+        />
+      ) : null}
       <TeamSection
-        title={page.team?.title ?? t("team")}
+        title={page.team?.title ?? t("Common.team")}
         lead={page.team?.lead}
         members={team}
       />

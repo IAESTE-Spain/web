@@ -30,7 +30,7 @@ Blocks: opt-in emails, confirmation links, broadcast sends. `apps/api` refuses t
 
 ### 3. The notification inbox
 
-- [ ] An address to use for `LEADS_NOTIFY_TO`, the inbox that sees each new lead as it comes in.
+- [ ] An address to use for `LEADS_NOTIFY_TO`, the inbox that sees each new lead whose university has no committee (or whose committee has no email) as it comes in. Leads from a committee's university go to that committee's email in the CMS.
 
 ### 4. Logo masters
 
@@ -81,7 +81,7 @@ This feeds the `Committees` collection in the CMS (`apps/cms/src/collections/Com
 
 Set on each Coolify resource, real values only. Never as Docker build args; see deployment.md's configuration boundary note.
 
-- [ ] `apps/api`: `DATABASE_URL`, `API_PUBLIC_URL`, `CORS_ALLOWED_ORIGINS`, `API_ADMIN_TOKEN`, `WEB_PUBLIC_URL`, `RESEND_API_KEY`, `EMAIL_FROM`, `LEADS_NOTIFY_TO`
+- [ ] `apps/api`: `DATABASE_URL`, `API_PUBLIC_URL`, `CORS_ALLOWED_ORIGINS`, `API_ADMIN_TOKEN`, `WEB_PUBLIC_URL`, `RESEND_API_KEY`, `EMAIL_FROM`, `LEADS_NOTIFY_TO`, `CMS_INTERNAL_URL`
 - [ ] `apps/cms`: `CMS_DATABASE_URL`, `CMS_PAYLOAD_SECRET` (≥32 random bytes), `CMS_PUBLIC_URL`, `CMS_MEDIA_DIR=/data/media`, `CMS_PREVIEW_SECRET`, `CMS_EMAIL_FROM`, `RESEND_API_KEY`, `WEB_PUBLIC_URL`, `WEB_INTERNAL_URL`, `WEB_REVALIDATE_SECRET`, `API_INTERNAL_URL`, `API_ADMIN_TOKEN`
 - [ ] `apps/web`: `WEB_PUBLIC_URL`, `CMS_INTERNAL_URL`, `CMS_PUBLIC_URL`, `WEB_REVALIDATE_SECRET`, `CMS_PREVIEW_SECRET`
 - [ ] `API_ADMIN_TOKEN` matches exactly between `apps/api` and `apps/cms` (the CMS's admin views call the API with it)

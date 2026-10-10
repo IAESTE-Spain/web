@@ -18,11 +18,11 @@ export type { Broadcast, BroadcastRecipient, Lead, NewBroadcast, NewLead };
 
 export type LeadPatch = Partial<Omit<NewLead, "id" | "email" | "createdAt">>;
 
-/** Leads grouped by `cityKey`, for the expansion report. */
-export interface CityRollupRow {
-  cityKey: string;
+/** Leads grouped by `universityKey`, for the expansion report. */
+export interface UniversityRollupRow {
+  universityKey: string;
   /** The most common spelling in the group. */
-  city: string;
+  university: string;
   leads: number;
   confirmed: number;
   latestAt: Date;
@@ -50,13 +50,12 @@ export interface LeadRepository {
   listAll(filters: LeadFilters, limit: number): Promise<Lead[]>;
   count(filters: LeadFilters): Promise<number>;
   /**
-   * Leads per city, most leads first, leaving out `excludeCityKeys`.
-   * `statuses` narrows which leads count; empty means all.
+   * Leads without a committee per university, most leads first. `statuses`
+   * narrows which leads count; empty means all.
    */
-  cityRollup(
+  universityRollup(
     statuses: readonly LeadStatus[],
-    excludeCityKeys: readonly string[],
-  ): Promise<CityRollupRow[]>;
+  ): Promise<UniversityRollupRow[]>;
 }
 
 /** A queued send-log row with what is needed to render its message. */
@@ -66,8 +65,6 @@ export interface QueuedRecipient {
   email: string;
   leadStatus: LeadStatus;
   name: string;
-  city: string;
-  cityOther: string | null;
   university: string;
   locale: Locale;
   unsubscribeToken: string;

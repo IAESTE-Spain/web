@@ -1,18 +1,21 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { content } from "@/lib/content";
+import { NATIONAL_SITE } from "@iaeste/validators/site";
+
+import { contentFor } from "@/lib/content";
 import { localizedPath, matchPath } from "@/lib/routes";
 import { renderLlmsTxt } from "./llms";
 import { renderMarkdown } from "./render";
 import { richTextToMarkdown } from "./rich-text";
 
+const content = contentFor(NATIONAL_SITE);
 const absolute = (path: string) => `https://iaeste.test${path}`;
 
 async function render(path: string) {
   const match = matchPath(path);
   assert.ok(match, `no route for ${path}`);
-  return renderMarkdown(match, absolute);
+  return renderMarkdown(match, absolute, NATIONAL_SITE);
 }
 
 async function renderPage(path: string): Promise<string> {
@@ -110,8 +113,47 @@ describe("renderMarkdown", () => {
     assert.equal(await render("/es/blog/no-existe"), null);
   });
 
+  it("renders a committee's page from its sections", async () => {
+    const match = matchPath("/ca/acull-en-practiques");
+    assert.ok(match);
+    const markdown = await renderMarkdown(match, absolute, "lleida");
+    assert.ok(markdown);
+    assert.ok(markdown.startsWith("# Acull en pràctiques\n"));
+    assert.match(markdown, /\[Envia'ns un correu\]\(mailto:iaeste@udl\.cat\)/);
+    assert.match(markdown, /## Talent internacional, de manera senzilla/);
+    assert.match(markdown, /> Joan Cabós, CEO de Factory Data/);
+    assert.match(
+      markdown,
+      /\[Com funciona per a empreses\]\(https:\/\/iaeste\.test\/ca\/empreses\)/,
+    );
+    assert.match(
+      markdown,
+      /\[Español\]\(https:\/\/iaeste\.test\/es\/acoge-en-practicas\.md\)/,
+    );
+    assert.equal(await renderMarkdown(match, absolute, NATIONAL_SITE), null);
+  });
+
+  it("renders a committee's about page in the order of its sections", async () => {
+    const match = matchPath("/es/sobre-nosotros");
+    assert.ok(match);
+    const markdown = await renderMarkdown(match, absolute, "lleida");
+    assert.ok(markdown);
+    const headings = [...markdown.matchAll(/^## (.+)$/gm)].map(
+      (heading) => heading[1],
+    );
+    assert.deepEqual(headings, [
+      "Un comité de estudiantes de la UdL",
+      "El comité, en fotos",
+      "El equipo",
+      "Con el apoyo de",
+      "Dónde encontrarnos",
+      "Únete al comité",
+    ]);
+    assert.match(markdown, /- \[Alumni UdL\]\(https:\/\/alumni\.udl\.cat\/\)/);
+  });
+
   it("lists every page in llms.txt", async () => {
-    const llms = await renderLlmsTxt(absolute);
+    const llms = await renderLlmsTxt(absolute, NATIONAL_SITE);
     assert.ok(llms.startsWith("# IAESTE Spain\n"));
     assert.ok(llms.includes("https://iaeste.test/es/estudiantes.md"));
     assert.ok(llms.includes("https://iaeste.test/en/students.md"));

@@ -13,15 +13,10 @@ import {
   isCommitteeEditor,
   trashOrAdministrators,
 } from "../access/roles";
+import { ownCommitteePagesOnly } from "../fields/link";
 import { pageFields } from "../fields/page";
-import {
-  ctaBandField,
-  heroField,
-  itemsField,
-  sectionField,
-  statsField,
-  textSectionField,
-} from "../fields/page-sections";
+import { heroField } from "../fields/page-sections";
+import { sectionsField } from "../fields/sections";
 import {
   revalidateCollectionChange,
   revalidateCollectionDelete,
@@ -56,10 +51,9 @@ const nameFromCommittee: FieldHook<
 
 /**
  * One document per local committee with a site of its own at
- * `<slug>.iaeste.es`. The slots mirror the national home, about and join
- * pages so the site renders them with the same components; posts, events,
- * experiences and the team come from their collections, filtered by
- * committee.
+ * `<slug>.iaeste.es`. Home, about and join each have a hero and the sections
+ * the committee picks (`../fields/sections.ts`); posts, events, experiences
+ * and the team come from their collections, filtered by committee.
  */
 export const CommitteeSites: CollectionConfig = {
   slug: "committee-sites",
@@ -127,15 +121,31 @@ export const CommitteeSites: CollectionConfig = {
           "Con la casilla marcada y la web publicada, la web se ve en la dirección del comité, por ejemplo lleida.iaeste.es.",
       },
     },
+    {
+      name: "menu",
+      type: "relationship",
+      relationTo: "committee-pages",
+      hasMany: true,
+      maxRows: 2,
+      label: "Páginas en el menú",
+      filterOptions: ({ data }) => {
+        const committee = committeeIdOf(data as { committee?: unknown });
+        return committee === null
+          ? false
+          : { committee: { equals: committee } };
+      },
+      hooks: { beforeChange: [ownCommitteePagesOnly] },
+      admin: {
+        position: "sidebar",
+        description:
+          "Hasta dos páginas del comité para el menú, en este orden; arrástralas para cambiarlo. Todas las páginas publicadas salen en el pie.",
+      },
+    },
     ...pageFields({
       tracked: [
         { path: "home.hero.heading", label: "título de la portada" },
-        { path: "home.about.heading", label: "presentación" },
         { path: "about.hero.heading", label: "título de quiénes somos" },
-        { path: "about.whoWeAre.body", label: "texto de quiénes somos" },
         { path: "join.hero.heading", label: "título de únete" },
-        { path: "join.volunteer.heading", label: "qué harás" },
-        { path: "join.form.heading", label: "formulario" },
       ],
       tabs: [
         {
@@ -143,21 +153,16 @@ export const CommitteeSites: CollectionConfig = {
           label: "Inicio",
           fields: [
             heroField(),
-            sectionField({
-              name: "about",
-              label: "Presentación",
-              description: "Quiénes sois, en dos o tres frases.",
-              fields: [
-                {
-                  name: "linkLabel",
-                  type: "text",
-                  label: "Texto del enlace a Quiénes somos",
-                  localized: true,
-                },
+            sectionsField({
+              defaultValue: [
+                "figures",
+                "exchange",
+                "upcomingEvents",
+                "experiences",
+                "latestPosts",
+                "ctaBand",
               ],
             }),
-            statsField(),
-            ctaBandField(),
           ],
         },
         {
@@ -165,12 +170,8 @@ export const CommitteeSites: CollectionConfig = {
           label: "Quiénes somos",
           fields: [
             heroField({ primaryCta: false }),
-            textSectionField({ name: "whoWeAre", label: "Quiénes somos" }),
-            sectionField({
-              name: "team",
-              label: "Equipo",
-              description:
-                "Las personas se gestionan en Contenido › Equipo. Aquí salen las de tu comité.",
+            sectionsField({
+              defaultValue: ["imageText", "team", "contact", "ctaBand"],
             }),
           ],
         },
@@ -179,24 +180,7 @@ export const CommitteeSites: CollectionConfig = {
           label: "Únete",
           fields: [
             heroField({ primaryCta: false }),
-            sectionField({
-              name: "volunteer",
-              label: "Qué harás",
-              description: "Qué hace un voluntario en el comité.",
-              fields: [
-                itemsField({
-                  label: "Qué harás",
-                  singular: "Tarea",
-                  maxRows: 6,
-                }),
-              ],
-            }),
-            sectionField({
-              name: "form",
-              label: "Formulario",
-              description:
-                "Título y texto sobre el formulario para apuntarse al comité.",
-            }),
+            sectionsField({ defaultValue: ["cards", "joinForm"] }),
           ],
         },
       ],

@@ -81,6 +81,18 @@ describe("verifyPreviewParams", () => {
 describe("previewPath", () => {
   const base = { collection: "", global: "", id: "", slug: "", exp: 0 };
 
+  it("opens a committee site on its home page", () => {
+    assert.equal(
+      previewPath({
+        ...base,
+        collection: "committee-sites",
+        id: "1",
+        locale: "en",
+      }),
+      "/en",
+    );
+  });
+
   it("maps documents to their localised URL", () => {
     assert.equal(
       previewPath({
@@ -98,6 +110,20 @@ describe("previewPath", () => {
     assert.equal(
       previewPath({ ...base, collection: "posts", locale: "es" }),
       "/es/blog",
+    );
+    assert.equal(
+      previewPath({ ...base, collection: "posts", id: "12", locale: "es" }),
+      "/es/blog/12",
+    );
+    assert.equal(
+      previewPath({
+        ...base,
+        collection: "committee-pages",
+        id: "4",
+        slug: "acull-en-practiques",
+        locale: "ca",
+      }),
+      "/ca/acull-en-practiques",
     );
     assert.equal(
       previewPath({ ...base, global: "unknown", locale: "es" }),

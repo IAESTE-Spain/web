@@ -3,7 +3,6 @@ import { ArrowLeftIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
-import { locales } from "@iaeste/validators/locale";
 
 import { ExperienceCard } from "@/components/content/experience-card";
 import { RichText } from "@/components/content/rich-text";
@@ -12,33 +11,32 @@ import { Container } from "@/components/sections/container";
 import { NightBand } from "@/components/sections/night-band";
 import { Section, SectionHeading } from "@/components/sections/section";
 import { Link } from "@/i18n/navigation";
-import { content, prerenderAtBuild } from "@/lib/content";
+import { contentFor, prerenderAtBuild, siteContent } from "@/lib/content";
 import { loadDetail } from "@/lib/detail";
 import { localizedPath } from "@/lib/routes";
 import { articleJsonLd, JsonLd } from "@/lib/seo/json-ld";
 import { generatePageMetadata } from "@/lib/seo/metadata";
+import { currentSiteKey } from "@/lib/sites/current";
 
 interface PageProps {
   params: Promise<{ locale: Locale; slug: string }>;
 }
 
-export async function generateStaticParams() {
+export async function generateStaticParams({
+  params,
+}: {
+  params: { site: string; locale: Locale };
+}) {
   // With the CMS, documents render on first request (see `prerenderAtBuild`).
   if (!prerenderAtBuild()) return [];
-  const lists = await Promise.all(
-    locales.map(async (locale) =>
-      (await content.listExperiences(locale)).map((doc) => ({
-        locale,
-        slug: doc.slug,
-      })),
-    ),
-  );
-  return lists.flat();
+  const docs = await contentFor(params.site).listExperiences(params.locale);
+  return docs.map((doc) => ({ slug: doc.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
+  const content = await siteContent();
   const { locale, slug } = await params;
   const doc = await loadDetail(
     "experiences",
@@ -52,6 +50,7 @@ export async function generateMetadata({
 }
 
 export default async function ExperiencePage({ params }: PageProps) {
+  const content = await siteContent();
   const { locale, slug } = await params;
   const doc = await loadDetail(
     "experiences",
@@ -173,6 +172,7 @@ export default async function ExperiencePage({ params }: PageProps) {
           doc,
           localizedPath(locale, "/experiences/[slug]", { slug: doc.slug }),
           locale,
+          await currentSiteKey(),
         )}
       />
     </article>

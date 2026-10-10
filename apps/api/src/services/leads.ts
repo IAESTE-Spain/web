@@ -2,9 +2,12 @@ import type { EmailSender } from "@iaeste/email";
 import type { LeadForm } from "@iaeste/validators/lead";
 import type { Locale } from "@iaeste/validators/locale";
 import { renderLeadConfirmation, renderLeadNotification } from "@iaeste/email";
-import { OTHER_CITY } from "@iaeste/validators/lead";
-import { cityKey } from "@iaeste/validators/lead-admin";
+import { nameKey } from "@iaeste/validators/lead-admin";
 
+import type {
+  CommitteeContact,
+  CommitteeDirectory,
+} from "../lib/committee-directory";
 import type { LinkConfig } from "../lib/links";
 import type { Logger } from "../lib/logger";
 import type { Lead, LeadPatch, LeadRepository } from "../repositories/types";
@@ -27,8 +30,9 @@ export type SubmitLeadResult =
        * `ignored`: honeypot filled, nothing stored. `pending`: opt-in email
        * sent. `updated`: already confirmed, details refreshed, no email.
        * `throttled`: pending and emailed moments ago, not emailed again.
+       * `opted_out`: stored as unsubscribed, no opt-in email.
        */
-      outcome: "ignored" | "pending" | "updated" | "throttled";
+      outcome: "ignored" | "pending" | "updated" | "throttled" | "opted_out";
     }
   | { ok: false; error: "email_failed"; detail: string };
 
@@ -42,8 +46,9 @@ export type UnsubscribeResult =
 export interface LeadServiceDependencies {
   leads: LeadRepository;
   email: EmailSender;
+  committees: CommitteeDirectory;
   links: LinkConfig;
-  /** Inbox told about each new lead. */
+  /** Inbox told about leads without a committee that has an email. */
   notifyTo: string;
   logger: Logger;
   now: () => Date;
@@ -52,6 +57,7 @@ export interface LeadServiceDependencies {
 export function createLeadService({
   leads,
   email,
+  committees,
   links,
   notifyTo,
   logger,
@@ -68,8 +74,15 @@ export function createLeadService({
     return email.send({ to: lead.email, ...message });
   }
 
-  /** The team notification is best effort: a failure is logged, not shown. */
-  async function notifyTeam(lead: Lead, returning: boolean) {
+  /**
+   * Tells the lead's committee, or the national inbox when it has none with
+   * an email. Best effort: a failure is logged, not shown.
+   */
+  async function notifyTeam(
+    lead: Lead,
+    committee: CommitteeContact | null,
+    returning: boolean,
+  ) {
     try {
       const message = await renderLeadNotification({
         lead,
@@ -77,7 +90,7 @@ export function createLeadService({
         siteUrl: links.webPublicUrl,
       });
       const result = await email.send({
-        to: notifyTo,
+        to: committee?.email ?? notifyTo,
         replyTo: lead.email,
         ...message,
       });
@@ -110,7 +123,10 @@ export function createLeadService({
     /**
      * Stores a form submission. The email is unique, so a repeat submission
      * updates the existing lead: a pending or unsubscribed lead is (re)sent
-     * the opt-in, a confirmed lead just has its details refreshed.
+     * the opt-in, a confirmed lead just has its details refreshed. A
+     * newsletter opt-out stores or turns any lead unsubscribed instead, with
+     * no opt-in and no new consent. The team hears about every lead except a repeat from one
+     * still pending, which it has already been told about.
      */
     async submit(
       form: LeadForm,
@@ -119,14 +135,12 @@ export function createLeadService({
       if (form.website) return { ok: true, outcome: "ignored" };
 
       const at = now();
-      const cityOther =
-        form.city === OTHER_CITY ? (form.cityOther ?? null) : null;
+      const committee = await committees.forUniversity(form.university);
       const details = {
         name: form.name,
-        city: form.city,
-        cityOther,
-        cityKey: cityKey(cityOther ?? form.city),
         university: form.university,
+        universityKey: nameKey(form.university),
+        committee: committee?.slug ?? null,
         degree: form.degree,
         studyYear: form.studyYear,
         interest: form.interest,
@@ -134,9 +148,43 @@ export function createLeadService({
         utmSource: form.utmSource ?? null,
         utmMedium: form.utmMedium ?? null,
         utmCampaign: form.utmCampaign ?? null,
-        consentAt: at,
-        consentIp: meta.ip ?? null,
       } satisfies LeadPatch;
+      // An opt-out leaves these alone, so a lead that consented before keeps
+      // the proof of it.
+      const consent = { consentAt: at, consentIp: meta.ip ?? null };
+
+      if (form.newsletterOptOut) {
+        const optedOut = {
+          ...details,
+          status: "unsubscribed",
+          unsubscribedAt: at,
+          confirmTokenHash: null,
+          confirmTokenExpiresAt: null,
+        } satisfies LeadPatch;
+        const existing = await leads.findByEmail(form.email);
+        const inserted = existing
+          ? undefined
+          : await leads.insert({
+              email: form.email,
+              ...optedOut,
+              unsubscribeToken: createToken(),
+            });
+        // `insert` returns nothing when a concurrent submission of the same
+        // address got there first; update that one instead.
+        const current =
+          existing ??
+          (inserted ? undefined : await leads.findByEmail(form.email));
+        const lead =
+          inserted ?? (current && (await leads.update(current.id, optedOut)));
+        if (!lead) throw new Error(`Lead ${form.email} vanished while saving.`);
+        // The team has heard of a pending lead already, and of one that a
+        // concurrent submission stored first.
+        const announced = existing ? existing.status === "pending" : !inserted;
+        if (!announced) {
+          await notifyTeam(lead, committee, existing !== undefined);
+        }
+        return { ok: true, outcome: "opted_out" };
+      }
 
       const optIn = freshOptIn(at);
       let existing = await leads.findByEmail(form.email);
@@ -146,6 +194,7 @@ export function createLeadService({
         lead = await leads.insert({
           email: form.email,
           ...details,
+          ...consent,
           ...optIn.patch,
           status: "pending",
           unsubscribeToken: createToken(),
@@ -155,8 +204,8 @@ export function createLeadService({
       }
 
       if (existing?.status === "confirmed") {
-        lead = await leads.update(existing.id, details);
-        if (lead) await notifyTeam(lead, true);
+        lead = await leads.update(existing.id, { ...details, ...consent });
+        if (lead) await notifyTeam(lead, committee, true);
         return { ok: true, outcome: "updated" };
       }
 
@@ -169,6 +218,7 @@ export function createLeadService({
 
         lead = await leads.update(existing.id, {
           ...details,
+          ...consent,
           ...optIn.patch,
           status: "pending",
           unsubscribedAt: null,
@@ -181,7 +231,7 @@ export function createLeadService({
         sendOptIn(lead, optIn.token),
         existing?.status === "pending"
           ? Promise.resolve()
-          : notifyTeam(lead, existing !== undefined),
+          : notifyTeam(lead, committee, existing !== undefined),
       ]);
       if (!sent.ok) {
         logger.error("opt-in email was not sent", {

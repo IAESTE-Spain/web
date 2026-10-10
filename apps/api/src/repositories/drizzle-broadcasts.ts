@@ -111,8 +111,6 @@ export function createDrizzleBroadcastRepository(
           email: broadcastRecipients.email,
           leadStatus: leads.status,
           name: leads.name,
-          city: leads.city,
-          cityOther: leads.cityOther,
           university: leads.university,
           locale: leads.locale,
           unsubscribeToken: leads.unsubscribeToken,

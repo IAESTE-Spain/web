@@ -3,6 +3,7 @@
 import { Column, Heading, Row, Section, Text } from "@react-email/components";
 
 import type { LeadInterest, StudyYear } from "@iaeste/validators/lead";
+import type { LeadStatus } from "@iaeste/validators/lead-admin";
 import type { Locale } from "@iaeste/validators/locale";
 
 import { EmailLayout } from "../components/layout";
@@ -12,13 +13,14 @@ export interface LeadNotificationProps {
   lead: {
     name: string;
     email: string;
-    city: string;
-    cityOther?: string | null;
     university: string;
+    /** Slug of the committee the lead was routed to, if any. */
+    committee: string | null;
     degree: string;
     studyYear: StudyYear;
     interest: LeadInterest;
     locale: Locale;
+    status: LeadStatus;
     utmSource?: string | null;
     utmMedium?: string | null;
     utmCampaign?: string | null;
@@ -32,6 +34,12 @@ const interestLabels: Record<LeadInterest, string> = {
   go_abroad: "Hacer prácticas en el extranjero",
   join_committee: "Unirse a un comité o crear uno",
   company: "Empresa interesada en acoger estudiantes",
+};
+
+const newsletterLabels: Record<LeadStatus, string> = {
+  pending: "Pendiente de confirmar su correo",
+  confirmed: "Suscrito",
+  unsubscribed: "No quiere recibirla",
 };
 
 const localeLabels: Record<Locale, string> = {
@@ -56,8 +64,7 @@ export function leadNotificationSubject({
   lead,
   returning,
 }: Pick<LeadNotificationProps, "lead" | "returning">): string {
-  const city = lead.cityOther ?? lead.city;
-  return `${returning ? "Contacto actualizado" : "Nuevo contacto"}: ${lead.name} (${city})`;
+  return `${returning ? "Contacto actualizado" : "Nuevo contacto"}: ${lead.name} (${lead.university})`;
 }
 
 function Field({ label, value }: { label: string; value: string }) {
@@ -74,16 +81,14 @@ function Field({ label, value }: { label: string; value: string }) {
 }
 
 /**
- * Tells the IAESTE Spain inbox about a lead form submission. Internal, so it
- * is always in Spanish. The lead has not confirmed their address yet.
+ * Tells the inbox of the lead's committee, or the national one, about a lead
+ * form submission. Internal, so it is always in Spanish.
  */
 export function LeadNotificationEmail({
   lead,
   returning,
   siteUrl,
 }: LeadNotificationProps) {
-  const city =
-    lead.cityOther != null ? `${lead.cityOther} (sin comité)` : lead.city;
   const utm = [lead.utmSource, lead.utmMedium, lead.utmCampaign]
     .filter(Boolean)
     .join(" / ");
@@ -100,17 +105,20 @@ export function LeadNotificationEmail({
       <Text style={text}>
         {returning
           ? "Alguien que ya estaba en la lista ha vuelto a rellenar el formulario. Estos son sus datos actuales."
-          : "Alguien ha rellenado el formulario de la web. Recibirá un correo para confirmar su dirección."}
+          : lead.status === "unsubscribed"
+            ? "Alguien ha rellenado el formulario de la web y ha pedido no recibir la newsletter."
+            : "Alguien ha rellenado el formulario de la web. Recibirá un correo para confirmar su dirección."}
       </Text>
       <Section>
         <Field label="Nombre" value={lead.name} />
         <Field label="Correo" value={lead.email} />
-        <Field label="Ciudad" value={city} />
         <Field label="Universidad" value={lead.university} />
+        <Field label="Comité" value={lead.committee ?? "Sin comité"} />
         <Field label="Estudios" value={lead.degree} />
         <Field label="Curso" value={studyYearLabels[lead.studyYear]} />
         <Field label="Interés" value={interestLabels[lead.interest]} />
         <Field label="Idioma" value={localeLabels[lead.locale]} />
+        <Field label="Newsletter" value={newsletterLabels[lead.status]} />
         {utm ? <Field label="Campaña" value={utm} /> : null}
       </Section>
     </EmailLayout>

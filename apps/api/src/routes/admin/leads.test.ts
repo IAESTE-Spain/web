@@ -29,28 +29,25 @@ async function seed(overrides: Partial<LeadFormInput>, confirm = false) {
 
 beforeEach(async () => {
   t = createTestApp();
-  await seed({ name: "Ana", email: "ana@example.com", city: "Valencia" }, true);
+  await seed({ name: "Ana", email: "ana@example.com" }, true);
   await seed({
     name: "Bruno",
     email: "bruno@example.com",
-    city: "other",
-    cityOther: "Soria",
+    university: "Universitat de Lleida",
     interest: "join_committee",
   });
   await seed(
     {
       name: "Carla",
       email: "carla@example.com",
-      city: "other",
-      cityOther: "Soria ",
+      university: "Universidad de Soria",
     },
     true,
   );
   await seed({
     name: "Dani",
     email: "dani@example.com",
-    city: "other",
-    cityOther: "Cáceres",
+    university: "Universidad de Soria ",
     degree: "Ingeniería Civil",
   });
 });
@@ -86,7 +83,7 @@ describe("GET /v1/admin/leads", () => {
     assert.equal("confirmTokenHash" in (body.items[0] ?? {}), false);
   });
 
-  it("filters by status, city, interest, degree and search", async () => {
+  it("filters by status, committee, interest, degree and search", async () => {
     const names = async (query: Record<string, string | string[]>) => {
       const res = await admin().v1.admin.leads.$get({ query });
       const body = await jsonOf(res, 200);
@@ -94,10 +91,10 @@ describe("GET /v1/admin/leads", () => {
     };
 
     assert.deepEqual(await names({ status: "confirmed" }), ["Ana", "Carla"]);
-    assert.deepEqual(await names({ city: "SORIA" }), ["Bruno", "Carla"]);
-    assert.deepEqual(await names({ city: ["valencia", "caceres"] }), [
+    assert.deepEqual(await names({ committee: "none" }), ["Carla", "Dani"]);
+    assert.deepEqual(await names({ committee: ["lleida", "valencia"] }), [
       "Ana",
-      "Dani",
+      "Bruno",
     ]);
     assert.deepEqual(await names({ interest: "join_committee" }), ["Bruno"]);
     assert.deepEqual(await names({ degree: "civil" }), ["Dani"]);
@@ -141,23 +138,24 @@ describe("GET /v1/admin/leads/export.csv", () => {
     assert.match(res.headers.get("content-type") ?? "", /text\/csv/);
     assert.match(res.headers.get("content-disposition") ?? "", /attachment/);
     assert.equal(lines.length, 3);
-    assert.match(lines[0] ?? "", /^id,email,name,city,/);
+    assert.match(lines[0] ?? "", /^id,email,name,university,committee,/);
   });
 });
 
-describe("GET /v1/admin/leads/uncovered-cities", () => {
-  it("groups leads in cities without a committee", async () => {
-    const res = await admin().v1.admin.leads["uncovered-cities"].$get({
-      query: { committee: ["València", "Madrid"] },
+describe("GET /v1/admin/leads/uncovered-universities", () => {
+  it("groups leads without a committee by university", async () => {
+    const res = await admin().v1.admin.leads["uncovered-universities"].$get({
+      query: {},
     });
     const { items } = await jsonOf(res, 200);
 
     assert.deepEqual(
-      items.map(({ city, leads, confirmed }) => ({ city, leads, confirmed })),
-      [
-        { city: "Soria", leads: 2, confirmed: 1 },
-        { city: "Cáceres", leads: 1, confirmed: 0 },
-      ],
+      items.map(({ university, leads, confirmed }) => ({
+        university,
+        leads,
+        confirmed,
+      })),
+      [{ university: "Universidad de Soria", leads: 2, confirmed: 1 }],
     );
   });
 });

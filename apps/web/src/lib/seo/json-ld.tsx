@@ -1,3 +1,5 @@
+import type { SiteKey } from "@iaeste/validators/site";
+
 import type {
   EventItem,
   Experience,
@@ -6,6 +8,7 @@ import type {
   RichText,
   SiteSettings,
 } from "@/lib/content";
+import type { Site } from "@/lib/sites/registry";
 import { absoluteUrl, SITE_NAME } from "@/lib/site";
 
 type Thing = Record<string, unknown>;
@@ -46,15 +49,42 @@ export function plainText(value: RichText): string {
     .join("\n\n");
 }
 
-export function organizationJsonLd(settings: SiteSettings): Thing {
+/**
+ * The organisation behind a site. A committee is its own NGO, part of
+ * IAESTE Spain, which is in turn part of IAESTE.
+ */
+export function organizationJsonLd(settings: SiteSettings, site: Site): Thing {
+  const url = (path: string) => absoluteUrl(path, site.key);
+  const contact = {
+    ...(settings.emails.general ? { email: settings.emails.general } : {}),
+    ...(settings.description ? { description: settings.description } : {}),
+    sameAs: settings.socials.map((social) => social.url),
+  };
+  if (site.kind === "committee") {
+    return {
+      "@context": "https://schema.org",
+      "@type": "NGO",
+      "@id": url("/#organization"),
+      name: site.name,
+      url: url("/"),
+      logo: absoluteUrl("/brand/lockup-navy.svg"),
+      ...contact,
+      parentOrganization: {
+        "@type": "NGO",
+        "@id": absoluteUrl("/#organization"),
+        name: SITE_NAME,
+        url: absoluteUrl("/"),
+      },
+    };
+  }
   return {
     "@context": "https://schema.org",
     "@type": "NGO",
-    "@id": absoluteUrl("/#organization"),
+    "@id": url("/#organization"),
     name: SITE_NAME,
     alternateName: ["IAESTE España", "IAESTE Spain"],
-    url: absoluteUrl("/"),
-    logo: absoluteUrl("/brand/lockup-navy.svg"),
+    url: url("/"),
+    logo: url("/brand/lockup-navy.svg"),
     ...(settings.emails.general ? { email: settings.emails.general } : {}),
     ...(settings.description ? { description: settings.description } : {}),
     ...(settings.office?.lines.length
@@ -71,7 +101,7 @@ export function organizationJsonLd(settings: SiteSettings): Thing {
       name: "IAESTE",
       url: "https://iaeste.org",
     },
-    sameAs: settings.socials.map((social) => social.url),
+    sameAs: contact.sameAs,
   };
 }
 
@@ -79,7 +109,9 @@ export function articleJsonLd(
   doc: Post | Experience,
   path: string,
   locale: string,
+  site: SiteKey,
 ): Thing {
+  const url = (target: string) => absoluteUrl(target, site);
   const image = "person" in doc ? doc.photo : doc.cover;
   return {
     "@context": "https://schema.org",
@@ -89,13 +121,13 @@ export function articleJsonLd(
     inLanguage: locale,
     datePublished: doc.publishedAt,
     dateModified: doc.updatedAt,
-    mainEntityOfPage: absoluteUrl(path),
-    ...(image ? { image: absoluteUrl(image.url) } : {}),
+    mainEntityOfPage: url(path),
+    ...(image ? { image: url(image.url) } : {}),
     author:
       "person" in doc
         ? { "@type": "Person", name: doc.person }
-        : { "@id": absoluteUrl("/#organization") },
-    publisher: { "@id": absoluteUrl("/#organization") },
+        : { "@id": url("/#organization") },
+    publisher: { "@id": url("/#organization") },
   };
 }
 
@@ -103,7 +135,9 @@ export function eventJsonLd(
   event: EventItem,
   path: string,
   locale: string,
+  site: SiteKey,
 ): Thing {
+  const url = (target: string) => absoluteUrl(target, site);
   return {
     "@context": "https://schema.org",
     "@type": "Event",
@@ -117,7 +151,7 @@ export function eventJsonLd(
       ? "https://schema.org/OnlineEventAttendanceMode"
       : "https://schema.org/OfflineEventAttendanceMode",
     location: event.online
-      ? { "@type": "VirtualLocation", url: absoluteUrl(path) }
+      ? { "@type": "VirtualLocation", url: url(path) }
       : {
           "@type": "Place",
           name: event.place,
@@ -127,9 +161,9 @@ export function eventJsonLd(
             addressCountry: "ES",
           },
         },
-    url: absoluteUrl(path),
-    ...(event.cover ? { image: absoluteUrl(event.cover.url) } : {}),
-    organizer: { "@id": absoluteUrl("/#organization") },
+    url: url(path),
+    ...(event.cover ? { image: url(event.cover.url) } : {}),
+    organizer: { "@id": url("/#organization") },
   };
 }
 

@@ -12,7 +12,7 @@ describe("route availability", () => {
     );
   });
 
-  it("gives committee sites exactly the home, about, experiences, blog, events and get-involved pages", () => {
+  it("gives committee sites exactly the home, about, experiences, blog, events, get-involved and own pages", () => {
     const shared = Object.keys(routeAvailability)
       .filter((route) => !isNationalOnly(route as keyof typeof pathnames))
       .sort();
@@ -28,6 +28,7 @@ describe("route availability", () => {
         "/experiences",
         "/experiences/[slug]",
         "/get-involved",
+        "/[slug]",
       ].sort(),
     );
   });
