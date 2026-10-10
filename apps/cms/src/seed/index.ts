@@ -60,8 +60,8 @@ if (email && password) {
   );
 }
 
-await seedGlobals(payload, req);
 await seedCommittees(payload, req);
+await seedGlobals(payload, req);
 await seedFaq(payload, req);
 await seedExperiences(payload, req);
 await seedExamples(payload, req);

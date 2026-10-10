@@ -11,7 +11,7 @@ import { seedMedia } from "./media";
 
 function storedCommitteePage(
   copy: CommitteePageCopy,
-  media?: Record<ImageKey, Media>,
+  media: Record<ImageKey, Media>,
 ) {
   return { title: copy.title, slug: copy.slug, ...storedPage(copy, media) };
 }
@@ -76,7 +76,7 @@ export async function seedCommitteePages(
         req,
         data: {
           ...(withRowIds(
-            storedCommitteePage(page[locale]),
+            storedCommitteePage(page[locale], media),
             stored,
           ) as ReturnType<typeof storedCommitteePage>),
           _status: "published",

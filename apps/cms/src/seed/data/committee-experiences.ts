@@ -1,4 +1,5 @@
 import type { ExperienceSeed } from "./experiences";
+import { IMAGES } from "../media";
 
 /** A testimonial a local committee published itself, shown on its site. */
 export type CommitteeExperienceSeed = Omit<ExperienceSeed, "committeeSlug"> & {
@@ -12,9 +13,7 @@ export type CommitteeExperienceSeed = Omit<ExperienceSeed, "committeeSlug"> & {
 
 /**
  * The hosting company's words from Lleida's page for companies, where the
- * committee published them with the CEO's name. That page has no photo, so
- * the story carries the placeholder the committee's other pages use until
- * the committee uploads one.
+ * committee published them with the CEO's name.
  */
 export const committeeExperiences: CommitteeExperienceSeed[] = [
   {
@@ -23,10 +22,7 @@ export const committeeExperiences: CommitteeExperienceSeed[] = [
     hostCompany: "Factory Data",
     publishedAt: "2026-10-08T09:00:00.000Z",
     alsoOnNational: false,
-    photo: {
-      filename: "placeholder-card-4.jpg",
-      alt: "Fondo decorativo azul marino con el emblema de IAESTE",
-    },
+    photo: IMAGES.lleidaJoanCabos,
     role: {
       es: "CEO de Factory Data, empresa que acogió a un estudiante de IAESTE",
       en: "CEO of Factory Data, which hosted an IAESTE intern",
