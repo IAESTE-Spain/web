@@ -41,7 +41,7 @@
     "follow": "Segueix-nos",
     "partOf": "Membre d'IAESTE, la xarxa internacional de pràctiques tècniques des del 1948.",
     "rights": "© {year} IAESTE Espanya",
-    "committeePartOf": "{name} és un comitè local d'<link>IAESTE Espanya</link>."
+    "committeePartOf": "{name} és un comitè local d''<link>IAESTE Espanya</link>."
   },
   "Common": {
     "readMore": "Llegeix-ne més",
@@ -70,7 +70,7 @@
     "published": "Publicat el {date}",
     "backTo": "Torna a {section}",
     "moreExperiences": "Més experiències",
-    "faqFor": "Preguntes d'{audience}",
+    "faqFor": "Preguntes d''{audience}",
     "email": "Correu",
     "website": "Web",
     "address": "Adreça",
