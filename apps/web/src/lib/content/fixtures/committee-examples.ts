@@ -7,6 +7,7 @@ import type {
   TeamMember,
 } from "../types";
 import type { LocalizedDoc } from "./helpers";
+import { countryName } from "../payload/collections";
 import { committeeEvents } from "./committee-event-seed";
 import { committeeExperiences } from "./committee-experience-seed";
 import { committeePosts } from "./committee-post-seed";
@@ -140,6 +141,8 @@ export function committeeExperiencesFor(locale: Locale): FixtureExperience[] {
     person: story.studentName,
     role: story.role[locale],
     hostOrganisation: story.hostCompany,
+    countryCode: "ES",
+    country: countryName("ES", locale),
     committeeSlug: story.committeeSlug,
     committee: committeeRef(story.committeeSlug),
     photo: {

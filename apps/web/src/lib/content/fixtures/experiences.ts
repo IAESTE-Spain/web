@@ -1,4 +1,5 @@
 import type { CommitteeRef, Experience, Locale } from "../types";
+import { countryName } from "../payload/collections";
 import { committees } from "./committees";
 import { experiences } from "./experience-seed";
 import { p, rich } from "./helpers";
@@ -50,6 +51,9 @@ export function experiencesFor(
     homeUniversity: experience.homeUniversity,
     committeeSlug: experience.committeeSlug,
     committee: committeeRef(experience.committeeSlug),
+    // Volunteering in Spain, as the CMS seed records them.
+    countryCode: "ES",
+    country: countryName("ES", locale),
     city: experience.city,
     featured: experience.featured ?? false,
     photo: {
