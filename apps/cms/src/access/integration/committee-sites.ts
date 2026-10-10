@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { ValidationError } from "payload";
 
 import type { TestCms } from "./cms";
 import { assertForbidden, assertNotFound, committeeOfDoc, idsOf } from "./cms";
@@ -204,6 +205,32 @@ function committeeEditorCases(cms: TestCms): void {
     assert.equal((await stored(siteA())).deletedAt ?? null, null);
   });
 
+  it("puts their own pages in the menu, not another committee's", async () => {
+    const own = cms.fixtures.pages.a.published;
+    const updated = await cms.payload.update({
+      collection: "committee-sites",
+      id: siteA(),
+      draft: true,
+      depth: 0,
+      data: { menu: [own] },
+      ...cms.as("editorA"),
+    });
+    assert.deepEqual(updated.menu, [own]);
+
+    // Validation runs on publish, which is when the menu goes live.
+    await assert.rejects(
+      cms.payload.update({
+        collection: "committee-sites",
+        id: siteA(),
+        data: { menu: [cms.fixtures.pages.b.published] },
+        ...cms.as("editorA"),
+      }),
+      (error) =>
+        error instanceof ValidationError &&
+        error.data.errors.some((field) => field.path === "menu"),
+    );
+  });
+
   it("reads only their site's versions", async () => {
     const { docs } = await cms.payload.findVersions({
       collection: "committee-sites",
@@ -247,6 +274,38 @@ function nationalCases(cms: TestCms): void {
       ...cms.as("national"),
     });
     assert.ok(trashed.deletedAt);
+  });
+
+  it("gives a new site the default sections, in order", async () => {
+    const id = await createSite(
+      cms.payload,
+      await newCommittee(cms),
+      {},
+      cms.system,
+    );
+    const site = await cms.payload.findByID({
+      collection: "committee-sites",
+      id,
+      depth: 0,
+      ...cms.system,
+    });
+    const kinds = (sections: { blockType: string }[] | null | undefined) =>
+      sections?.map((section) => section.blockType);
+    assert.deepEqual(kinds(site.home.sections), [
+      "figures",
+      "exchange",
+      "upcomingEvents",
+      "experiences",
+      "latestPosts",
+      "ctaBand",
+    ]);
+    assert.deepEqual(kinds(site.about.sections), [
+      "imageText",
+      "team",
+      "contact",
+      "ctaBand",
+    ]);
+    assert.deepEqual(kinds(site.join.sections), ["cards", "joinForm"]);
   });
 
   it("is refused a second site for the same committee", async () => {

@@ -8,6 +8,7 @@ import sharp from "sharp";
 import { env } from "@iaeste/env/cms";
 
 import { customViews, navLinks } from "./admin/views";
+import { CommitteePages } from "./collections/CommitteePages";
 import { Committees } from "./collections/Committees";
 import { CommitteeSites } from "./collections/CommitteeSites";
 import { Events } from "./collections/Events";
@@ -82,6 +83,7 @@ export const createConfig = (options: ConfigOptions) =>
       createMedia(options.mediaDir),
       Committees,
       CommitteeSites,
+      CommitteePages,
       Users,
     ],
     globals: [
