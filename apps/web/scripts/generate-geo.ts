@@ -12,9 +12,10 @@
  * - `src/lib/geo/data/spain-outline.json`: simplified for the static SVG map
  *   the server renders on the home page.
  * - `public/geo/spain.json`: fuller detail for the interactive finder map.
- * - `src/lib/geo/data/world.json`: every country, for the experiences map,
- *   from Natural Earth 1:110m plus the small ones only 1:50m has (Malta,
- *   Singapore). Each carries its ISO 3166-1 alpha-2 `code`.
+ * - `public/geo/world.json`: every country, for the interactive experiences
+ *   map, from Natural Earth 1:110m plus the small ones only 1:50m has (Malta,
+ *   Singapore). Each carries its ISO 3166-1 alpha-2 `code`, a `box` to frame
+ *   it and, when it is too small to see at world scale, a `dot`.
  *
  * Run with `pnpm --filter @iaeste/web generate:geo` and commit the result.
  */
@@ -31,7 +32,13 @@ import type {
   Position,
 } from "geojson";
 import type { GeometryObject, Topology } from "topojson-specification";
-import { geoArea, geoIdentity, geoStream } from "d3-geo";
+import {
+  geoArea,
+  geoBounds,
+  geoCentroid,
+  geoIdentity,
+  geoStream,
+} from "d3-geo";
 import { feature, mesh } from "topojson-client";
 import { presimplify, quantile, simplify } from "topojson-simplify";
 
@@ -235,22 +242,78 @@ function alpha2(country: Feature<Geometry, { name: string }>) {
   return region && /^[A-Z]{2}$/.test(region) ? region : undefined;
 }
 
+/**
+ * A ring that crosses the antimeridian jumps from 180 to -180, which a flat
+ * map fills as a band across the whole world. Moving its western half past
+ * 180 keeps it in one piece (Russia's Chukotka, Fiji).
+ */
+function unwrap(geometry: MultiPolygon): MultiPolygon {
+  const crosses = (ring: Position[]) =>
+    ring.some(
+      ([lng = 0], i) => Math.abs(lng - (ring[i - 1]?.[0] ?? lng)) > 180,
+    );
+  return {
+    ...geometry,
+    coordinates: geometry.coordinates.map((polygon) =>
+      polygon.map((ring) =>
+        crosses(ring)
+          ? ring.map(([lng = 0, lat = 0]) => [lng < 0 ? lng + 360 : lng, lat])
+          : ring,
+      ),
+    ),
+  };
+}
+
+/** About 25 000 km², the size of a country a few pixels wide at world scale. */
+const DOT_BELOW = 6e-4;
+
+interface WorldCountry {
+  code?: string;
+  /** [west, south, east, north] of the biggest part, east past 180 when it
+   * crosses the antimeridian. */
+  box?: number[];
+  dot?: number[];
+}
+
 function world(): FeatureCollection {
   const tagged = (scale: string, keep = 1) =>
     countries(keep, scale)
       .filter((country) => country.properties.name !== "Antarctica")
-      .map((country): Feature<MultiPolygon, { code?: string }> => ({
-        type: "Feature",
-        properties: { code: alpha2(country) },
-        geometry: roundGeometry(multiPolygon(country.geometry), 1),
-      }))
-      // Simplifying and rounding can flatten a small island to nothing, or
-      // flip it into a ring that d3 reads as the rest of the globe.
-      .filter((country) => {
-        const area = geoArea(country);
-        return area > 0 && area < 2 * Math.PI;
+      .flatMap((country): Feature<MultiPolygon, WorldCountry>[] => {
+        const geometry = unwrap(
+          roundGeometry(multiPolygon(country.geometry), 2),
+        );
+        const area = geoArea(geometry);
+        // Simplifying and rounding can flatten a small island to nothing, or
+        // flip it into a ring that d3 reads as the rest of the globe.
+        if (area === 0 || area > 2 * Math.PI) return [];
+        // The biggest part frames the country: mainland France, not Guiana.
+        const main = geometry.coordinates
+          .map((coordinates): Polygon => ({ type: "Polygon", coordinates }))
+          .reduce((a, b) => (geoArea(b) > geoArea(a) ? b : a));
+        const [[west, south], [east, north]] = geoBounds(main);
+        const code = alpha2(country);
+        return [
+          {
+            type: "Feature",
+            properties: code
+              ? {
+                  code,
+                  box: round(
+                    [west, south, east < west ? east + 360 : east, north],
+                    1,
+                  ) as number[],
+                  dot:
+                    area < DOT_BELOW
+                      ? (round(geoCentroid(main), 2) as number[])
+                      : undefined,
+                }
+              : {},
+            geometry,
+          },
+        ];
       });
-  const coarse = tagged("110m", 0.35);
+  const coarse = tagged("110m");
   const drawn = new Set(coarse.map((country) => country.properties.code));
   const small = tagged("50m").filter(
     (country) => !drawn.has(country.properties.code),
@@ -281,4 +344,4 @@ function write(file: string, collection: FeatureCollection) {
 }
 
 for (const variant of variants) write(variant.file, build(variant));
-write("src/lib/geo/data/world.json", world());
+write("public/geo/world.json", world());

@@ -133,7 +133,7 @@ Historias en primera persona de quien ha hecho las prácticas. Antes de publicar
 
 Además de esa casilla, cada experiencia tiene: nombre, estudios, universidad de origen, comité local, país y ciudad de destino, empresa o institución, fechas de inicio y fin, una cita destacada (aparece en el carrusel y en las tarjetas), una foto principal, una galería opcional y el texto completo. Marca **«Destacar en la página de inicio»** si quieres que salga en el carrusel de Inicio. Si eliges un comité local, la experiencia sale en la web de ese comité, y en iaeste.es solo si marcas **Mostrar también en iaeste.es** (sección 14).
 
-El país de destino coloca la experiencia en el mapa del mundo de la página Experiencias. Cada país con alguna historia sale coloreado, y al pulsarlo se ven solo las suyas. Cuantas más historias de prácticas fuera de Europa, más países se encienden, así que vale la pena pedírselas a quien vuelve de América, Asia o África.
+El país de destino coloca la experiencia en el mapa del mundo de la página Experiencias. Cada país con alguna historia sale coloreado. El mapa se puede acercar y mover, y la lista de debajo muestra solo las historias de los países que quedan a la vista. Cuantas más historias de prácticas fuera de Europa, más países se encienden, así que vale la pena pedírselas a quien vuelve de América, Asia o África.
 
 ### Comités locales
 

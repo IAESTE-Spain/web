@@ -27,12 +27,3 @@ export function experienceCountries(
     a.name.localeCompare(b.name, locale),
   );
 }
-
-/** The `?country=` filter, when it names one of `countries`. */
-export function selectedCountry(
-  param: string | string[] | undefined,
-  countries: ExperienceCountry[],
-): string | undefined {
-  const code = (Array.isArray(param) ? param[0] : param)?.toUpperCase();
-  return countries.find((country) => country.code === code)?.code;
-}
