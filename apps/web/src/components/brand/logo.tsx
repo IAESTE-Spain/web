@@ -116,7 +116,7 @@ export function SiteMark({
       width={Math.round((MARK_HEIGHT * logo.width) / logo.height)}
       height={MARK_HEIGHT}
       priority
-      className="h-9 w-auto sm:h-10"
+      className="h-9 w-auto max-w-[45vw] object-contain object-left sm:h-10"
     />
   );
 }

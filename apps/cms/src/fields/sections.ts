@@ -140,7 +140,7 @@ function sectionBlocks(): Block[] {
       intro(),
     ]),
     block("exchange", "Cómo funciona el intercambio", [
-      heading(),
+      heading("Sin título, la sección no se muestra."),
       intro(),
       {
         name: "linkLabel",

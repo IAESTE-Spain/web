@@ -1275,6 +1275,9 @@ export interface JoinFormSection {
  * via the `definition` "ExchangeSection".
  */
 export interface ExchangeSection {
+  /**
+   * Sin título, la sección no se muestra.
+   */
   heading?: string | null;
   intro?: string | null;
   linkLabel?: string | null;

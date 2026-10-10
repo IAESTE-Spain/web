@@ -314,13 +314,16 @@ describe("mapCommitteePage", () => {
         hero: { heading: "Col·labora amb IAESTE Lleida", image: photo(1) },
         sections: [{ id: "q", blockType: "quote", quote: "Molt bé." }],
         seo: { title: "Empreses" },
+        committee: { id: 1, slug: "lleida" },
       },
       {
         id: 4,
         slug: { es: "acoge-en-practicas", en: null, ca: "acull-en-practiques" },
       },
       ctx,
+      "lleida",
     );
+    assert.ok(page);
     assert.equal(page.id, "4");
     assert.equal(page.title, "Acull en pràctiques");
     assert.deepEqual(page.slugs, {
@@ -331,6 +334,20 @@ describe("mapCommitteePage", () => {
     assert.equal(page.hero.title, "Col·labora amb IAESTE Lleida");
     assert.equal(page.sections[0]?.kind, "quote");
     assert.equal(page.seo?.title, "Empreses");
+  });
+
+  it("refuses a page of another committee or with no committee", () => {
+    const wire = { id: 5, title: "Partners", slug: "partners" };
+    assert.equal(
+      mapCommitteePage(
+        { ...wire, committee: { id: 2, slug: "madrid" } },
+        undefined,
+        ctx,
+        "lleida",
+      ),
+      null,
+    );
+    assert.equal(mapCommitteePage(wire, undefined, ctx, "lleida"), null);
   });
 
   it("gives an untitled draft its id as the slug", () => {

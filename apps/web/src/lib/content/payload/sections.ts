@@ -240,11 +240,16 @@ export function mapPageSummary(
   };
 }
 
+/** Null for a page of any committee other than `committee`, the host's. */
 export function mapCommitteePage(
   wire: WireCommitteePage,
   slugs: Maybe<WireSlugs>,
   ctx: MapContext,
-): CommitteePage {
+  committee: string,
+): CommitteePage | null {
+  if (!isPopulated(wire.committee) || wire.committee.slug !== committee) {
+    return null;
+  }
   return compact({
     ...mapPageSummary(wire, slugs),
     ...mapSitePage(wire, ctx),

@@ -48,8 +48,8 @@ import {
   mapTeamMember,
 } from "./collections";
 import { mapHome, mapSettings, mapStaticPage, PAGE_GLOBALS } from "./globals";
-import { isPopulated } from "./media";
 import { mapCommitteePage, mapPageSummary } from "./sections";
+import { str } from "./shared";
 import { committeeSettings, mapCommitteeSite, scopeQuery } from "./sites";
 
 /** Upper bound for "all documents" reads (indexes, sitemaps). */
@@ -199,7 +199,7 @@ async function readDetail<C extends DetailCollection, R>(
       locale,
       depth: 1,
     });
-    if (draft && (draft.slug ?? String(draft.id)) === slug) {
+    if (draft && (str(draft.slug) ?? String(draft.id)) === slug) {
       return map(draft, undefined, ctx);
     }
   }
@@ -335,9 +335,7 @@ export function payloadSource(scope: SiteScope): ContentSource {
       locale,
       slug,
       (wire, slugs, ctx) =>
-        isPopulated(wire.committee) && wire.committee.slug === committee
-          ? mapCommitteePage(wire, slugs, { ...ctx, pages })
-          : null,
+        mapCommitteePage(wire, slugs, { ...ctx, pages }, committee),
       { "where[committee.slug][equals]": committee },
     );
   }
