@@ -57,10 +57,21 @@ export type SectionCopy =
       tone?: Tone;
     }
   | {
+      blockType: "carousel";
+      heading: string;
+      images: { image: ImageKey; caption: string }[];
+    }
+  | {
+      blockType: "logos";
+      heading: string;
+      logos: { image: ImageKey; name: string; url: string }[];
+    }
+  | {
       blockType: "quote";
       quote: string;
       name: string;
       role: string;
+      photo?: ImageKey;
       tone?: Tone;
     };
 
