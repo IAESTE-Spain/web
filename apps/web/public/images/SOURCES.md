@@ -26,6 +26,26 @@ icons, the IAESTE Spain logo (already available as vector art under
 descriptions such as "Diverse group of friends having fun smiling outdoor in
 summer day"), and were not reused here.
 
+## IAESTE Lleida
+
+Photographs and supporter logos from IAESTE LC Lleida's own site
+(iaestelleida.cat), used on the committee's site with the committee's
+permission. Photos re-encoded without EXIF data; logos resized to at most
+1200px wide.
+
+| File                               | Source on the committee's site                 |
+| ---------------------------------- | ---------------------------------------------- |
+| `lleida-hero.webp`                 | Home page hero                                 |
+| `lleida-assembly-2024.webp`        | `team/ago-2024.webp`, 2024 general assembly    |
+| `lleida-assembly-dinner-2024.webp` | `team/sopar-ago-2024.webp`, assembly dinner    |
+| `lleida-auction-dinner.webp`       | `team/sopar-subhasta.webp`, auction dinner     |
+| `lleida-auction-zaragoza.webp`     | `team/subhasta-zaragoza.webp`, Zaragoza        |
+| `lleida-joan-cabos.jpg`            | `factory-data/joan.jpeg`, Factory Data's CEO   |
+| `logo-udl.png`                     | `collaborators/udl.png`, Universitat de Lleida |
+| `logo-alumni-udl.png`              | `collaborators/alumni.png`, Alumni UdL         |
+| `logo-diputacio-lleida.png`        | `collaborators/diputacio.png`                  |
+| `logo-paeria.png`                  | `collaborators/ajuntament.png`, la Paeria      |
+
 ## Generated placeholders
 
 Everything named `placeholder-*.jpg` is produced locally by
