@@ -1,0 +1,90 @@
+import type { Payload, PayloadRequest } from "payload";
+
+import type { Media } from "../payload-types";
+import type { CommitteePageCopy } from "./data/committee-pages";
+import type { ImageKey } from "./media";
+import { storedPage } from "./committee-sites";
+import { findCommittee } from "./committees";
+import { committeePages } from "./data/committee-pages";
+import { translations, withRowIds } from "./localize";
+import { seedMedia } from "./media";
+
+function storedCommitteePage(
+  copy: CommitteePageCopy,
+  media?: Record<ImageKey, Media>,
+) {
+  return { title: copy.title, slug: copy.slug, ...storedPage(copy, media) };
+}
+
+/**
+ * The committee pages in `data/committee-pages.ts`, published in every
+ * language. A page whose committee already has one with the same Spanish
+ * slug, even in the trash, is left alone.
+ */
+export async function seedCommitteePages(
+  payload: Payload,
+  req: PayloadRequest,
+) {
+  const media = await seedMedia(payload, req);
+
+  for (const page of committeePages) {
+    const committee = await findCommittee(payload, req, page.committeeSlug);
+    if (!committee) {
+      payload.logger.warn(
+        `Seed: no existe el comité «${page.committeeSlug}»; no se crea «${page.es.title}»`,
+      );
+      continue;
+    }
+
+    const existing = await payload.find({
+      collection: "committee-pages",
+      where: {
+        committee: { equals: committee.id },
+        slug: { equals: page.es.slug },
+      },
+      draft: true,
+      trash: true,
+      limit: 1,
+      req,
+      locale: "es",
+    });
+    if (existing.totalDocs > 0) continue;
+
+    const created = await payload.create({
+      collection: "committee-pages",
+      locale: "es",
+      req,
+      data: {
+        ...storedCommitteePage(page.es, media),
+        committee: committee.id,
+        _status: "published",
+      },
+    });
+    const stored = await payload.findByID({
+      collection: "committee-pages",
+      id: created.id,
+      locale: "es",
+      depth: 0,
+      draft: true,
+      req,
+    });
+    for (const locale of translations) {
+      await payload.update({
+        collection: "committee-pages",
+        id: created.id,
+        locale,
+        req,
+        data: {
+          ...(withRowIds(
+            storedCommitteePage(page[locale]),
+            stored,
+          ) as ReturnType<typeof storedCommitteePage>),
+          _status: "published",
+        },
+      });
+    }
+    payload.logger.info(
+      `Seed: página «${page.es.title}» de ${committee.name} publicada en todos los idiomas`,
+    );
+  }
+}

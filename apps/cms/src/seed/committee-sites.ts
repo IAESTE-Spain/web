@@ -1,6 +1,7 @@
 import type { Payload, PayloadRequest } from "payload";
 
 import type { Media } from "../payload-types";
+import type { PageCopy } from "./data/committee-copy";
 import type { CommitteeSiteCopy } from "./data/committee-sites";
 import type { ImageKey } from "./media";
 import { findCommittee } from "./committees";
@@ -9,48 +10,46 @@ import { translations, withRowIds } from "./localize";
 import { seedMedia } from "./media";
 import { paragraphs } from "./rich-text";
 
-/** The copy in the shape the collection stores, rich text included. */
-function slots(copy: CommitteeSiteCopy) {
+/**
+ * A page's copy as the collection stores it: rich text built and, given the
+ * uploaded images, image keys swapped for their ids. Translations pass no
+ * images, so they keep the Spanish ones.
+ */
+export function storedPage(copy: PageCopy, media?: Record<ImageKey, Media>) {
+  const imageId = (key: ImageKey | undefined) =>
+    key && media ? media[key].id : undefined;
   return {
-    ...copy,
-    about: {
-      ...copy.about,
-      whoWeAre: {
-        ...copy.about.whoWeAre,
-        body: paragraphs(...copy.about.whoWeAre.body),
-      },
-    },
+    hero: { ...copy.hero, image: imageId(copy.hero.image) },
+    sections: copy.sections.map((section) => {
+      switch (section.blockType) {
+        case "imageText":
+          return {
+            ...section,
+            body: paragraphs(...section.body),
+            image: imageId(section.image),
+          };
+        case "ctaBand":
+          return { ...section, image: imageId(section.image) };
+        default:
+          return section;
+      }
+    }),
   };
 }
 
-/** The Spanish slots plus the photos, which are the same in every language. */
-function slotsWithImages(
-  copy: CommitteeSiteCopy,
-  media: Record<ImageKey, Media>,
-) {
-  const { home, about, join } = slots(copy);
+function storedSite(copy: CommitteeSiteCopy, media?: Record<ImageKey, Media>) {
   return {
-    home: {
-      ...home,
-      hero: { ...home.hero, image: media.heroHome.id },
-      cta: { ...home.cta, image: media.heroCta.id },
-    },
-    about: {
-      ...about,
-      hero: { ...about.hero, image: media.heroAbout.id },
-      whoWeAre: { ...about.whoWeAre, image: media.section.id },
-    },
-    join: {
-      ...join,
-      hero: { ...join.hero, image: media.heroStudentsOrJoin.id },
-    },
+    home: storedPage(copy.home, media),
+    about: storedPage(copy.about, media),
+    join: storedPage(copy.join, media),
   };
 }
 
 /**
  * The committee sites in `data/committee-sites.ts`, switched on and
- * published in both languages. A committee that already has a site, even
- * one in the trash, is left alone.
+ * published in every language, with the committee's seeded pages in the
+ * menu. A committee that already has a site, even one in the trash, is left
+ * alone.
  */
 export async function seedCommitteeSites(
   payload: Payload,
@@ -78,12 +77,22 @@ export async function seedCommitteeSites(
     });
     if (existing.totalDocs > 0) continue;
 
+    const pages = await payload.find({
+      collection: "committee-pages",
+      where: { committee: { equals: committee.id } },
+      sort: "createdAt",
+      depth: 0,
+      limit: 2,
+      req,
+      locale: "es",
+    });
     const created = await payload.create({
       collection: "committee-sites",
       locale: "es",
       req,
       data: {
-        ...slotsWithImages(site.es, media),
+        ...storedSite(site.es, media),
+        menu: pages.docs.map((page) => page.id),
         committee: committee.id,
         enabled: true,
         _status: "published",
@@ -104,8 +113,8 @@ export async function seedCommitteeSites(
         locale,
         req,
         data: {
-          ...(withRowIds(slots(site[locale]), stored) as ReturnType<
-            typeof slots
+          ...(withRowIds(storedSite(site[locale]), stored) as ReturnType<
+            typeof storedSite
           >),
           _status: "published",
         },
