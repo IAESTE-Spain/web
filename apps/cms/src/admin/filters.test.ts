@@ -7,7 +7,6 @@ import {
   fromBroadcastFilters,
   parseFilters,
   parsePage,
-  splitCities,
   toBroadcastFilters,
   toQuery,
   toSearchString,
@@ -32,9 +31,11 @@ describe("parseFilters", () => {
       status: ["pending", "archived"],
       locale: "fr",
       studyYear: ["3", "7"],
+      committee: ["lleida", "Lleida City", "none", "lleida"],
       createdTo: "yesterday",
     });
     assert.deepEqual(values.status, ["pending"]);
+    assert.deepEqual(values.committee, ["lleida", "none"]);
     assert.deepEqual(values.locale, []);
     assert.deepEqual(values.studyYear, ["3"]);
     assert.equal(values.createdTo, "");
@@ -55,18 +56,18 @@ describe("parsePage", () => {
 });
 
 describe("toQuery", () => {
-  it("leaves out empty fields and splits cities", () => {
+  it("leaves out empty fields", () => {
     assert.deepEqual(
       toQuery({
         ...emptyFilters,
         status: ["confirmed"],
-        city: "Zaragoza, Huesca ,",
+        committee: ["zaragoza", "none"],
         degree: "  ",
         createdTo: "2026-09-01",
       }),
       {
         status: ["confirmed"],
-        city: ["Zaragoza", "Huesca"],
+        committee: ["zaragoza", "none"],
         createdTo: "2026-09-01",
       },
     );
@@ -84,18 +85,18 @@ describe("toSearchString", () => {
     const values = {
       ...emptyFilters,
       status: ["pending" as const, "confirmed" as const],
-      city: "València",
+      committee: ["valencia"],
       q: "ana",
     };
     const search = toSearchString(values, { page: 2 });
     assert.equal(
       search,
-      "?status=pending&status=confirmed&city=Val%C3%A8ncia&q=ana&page=2",
+      "?status=pending&status=confirmed&committee=valencia&q=ana&page=2",
     );
     const params = new URLSearchParams(search);
     const parsed = parseFilters({
       status: params.getAll("status"),
-      city: params.get("city") ?? undefined,
+      committee: params.getAll("committee"),
       q: params.get("q") ?? undefined,
     });
     assert.deepEqual(parsed, values);
@@ -119,12 +120,11 @@ describe("broadcast filters", () => {
 
   it("reads saved filters back into the form", () => {
     const values = fromBroadcastFilters({
-      city: ["Zaragoza", "Huesca"],
+      committee: ["zaragoza", "none"],
       locale: ["en"],
       q: "ana",
     });
-    assert.equal(values.city, "Zaragoza, Huesca");
+    assert.deepEqual(values.committee, ["zaragoza", "none"]);
     assert.deepEqual(values.locale, ["en"]);
-    assert.deepEqual(splitCities(values.city), ["Zaragoza", "Huesca"]);
   });
 });

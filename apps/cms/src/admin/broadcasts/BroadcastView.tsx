@@ -1,9 +1,10 @@
-import type { AdminViewServerProps } from "payload";
+import type { AdminViewServerProps, Payload } from "payload";
 
 import { getAdminApi } from "../api/server";
 import { AdminPage } from "../components/AdminPage";
 import { Notice } from "../components/Notice";
 import { emptyFilters, fromBroadcastFilters, parsePage } from "../filters";
+import { committeeOptions } from "../leads/committees";
 import { paths } from "../paths";
 import { BroadcastEditor } from "./BroadcastEditor";
 import { BroadcastReport } from "./BroadcastReport";
@@ -23,6 +24,7 @@ export function BroadcastView(props: AdminViewServerProps) {
   const id = broadcastId(props);
   const isNew = id === "new";
   const recipientsPage = parsePage(props.searchParams ?? {});
+  const { payload } = props.initPageResult.req;
 
   return (
     <AdminPage
@@ -35,15 +37,13 @@ export function BroadcastView(props: AdminViewServerProps) {
     >
       {(user) =>
         isNew ? (
-          <BroadcastEditor
-            initial={{ subject: "", body: "", filters: emptyFilters }}
-            userEmail={user.email}
-          />
+          <NewBroadcast payload={payload} userEmail={user.email} />
         ) : (
           <ExistingBroadcast
             id={id}
             userEmail={user.email}
             recipientsPage={recipientsPage}
+            payload={payload}
           />
         )
       }
@@ -51,18 +51,39 @@ export function BroadcastView(props: AdminViewServerProps) {
   );
 }
 
+async function NewBroadcast({
+  payload,
+  userEmail,
+}: {
+  payload: Payload;
+  userEmail: string;
+}) {
+  return (
+    <BroadcastEditor
+      initial={{ subject: "", body: "", filters: emptyFilters }}
+      userEmail={userEmail}
+      committees={await committeeOptions(payload)}
+    />
+  );
+}
+
 interface ExistingBroadcastProps {
   id: string;
   userEmail: string;
   recipientsPage: number;
+  payload: Payload;
 }
 
 async function ExistingBroadcast({
   id,
   userEmail,
   recipientsPage,
+  payload,
 }: ExistingBroadcastProps) {
-  const result = await getBroadcast(getAdminApi(), id);
+  const [result, committees] = await Promise.all([
+    getBroadcast(getAdminApi(), id),
+    committeeOptions(payload),
+  ]);
   if (!result.ok) {
     return (
       <Notice
@@ -92,6 +113,7 @@ async function ExistingBroadcast({
           filters: fromBroadcastFilters(broadcast.filters),
         }}
         userEmail={userEmail}
+        committees={committees}
       />
     );
   }

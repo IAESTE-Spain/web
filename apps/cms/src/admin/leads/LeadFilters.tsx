@@ -6,16 +6,19 @@ import { useRouter } from "next/navigation";
 import { Button } from "@payloadcms/ui";
 
 import type { FilterValues } from "../filters";
+import type { CommitteeOption } from "./committees";
 import { FilterFields } from "../components/FilterFields";
 import { countActive, emptyFilters, toSearchString } from "../filters";
 import { paths } from "../paths";
 
 interface LeadFiltersProps {
   initial: FilterValues;
+  /** For national staff; a committee editor only sees their own. */
+  committees?: CommitteeOption[];
 }
 
 /** The filter form above the leads table. Applying it updates the URL. */
-export function LeadFilters({ initial }: LeadFiltersProps) {
+export function LeadFilters({ initial, committees }: LeadFiltersProps) {
   const router = useRouter();
   const [values, setValues] = useState(initial);
   const [pending, startTransition] = useTransition();
@@ -59,7 +62,12 @@ export function LeadFilters({ initial }: LeadFiltersProps) {
         {active > 0 ? `Filtros (${active})` : "Filtros"}
       </Button>
       <div className="iaeste-filters__body" id="lead-filters">
-        <FilterFields values={values} onChange={setValues} idPrefix="leads" />
+        <FilterFields
+          values={values}
+          onChange={setValues}
+          committees={committees}
+          idPrefix="leads"
+        />
         <div className="iaeste-filters__actions">
           <Button
             type="submit"

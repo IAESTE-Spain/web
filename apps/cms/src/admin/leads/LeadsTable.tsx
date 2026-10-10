@@ -2,6 +2,7 @@ import { Link, Pill } from "@payloadcms/ui";
 
 import type { LeadRecord } from "@iaeste/validators/lead-admin";
 
+import type { CommitteeOption } from "./committees";
 import {
   formatDateTime,
   interestLabels,
@@ -10,14 +11,19 @@ import {
   studyYearLabels,
 } from "../labels";
 import { paths } from "../paths";
+import { committeeLabel } from "./committees";
 
-/** The city people see: the free-text one when they chose "other". */
-export function leadCity(lead: LeadRecord): string {
-  return lead.city === "other" && lead.cityOther ? lead.cityOther : lead.city;
-}
-
-/** The leads table, in Payload's list-view markup. */
-export function LeadsTable({ leads }: { leads: LeadRecord[] }) {
+/**
+ * The leads table, in Payload's list-view markup. The committee column is
+ * for national staff; a committee editor's leads are all their own.
+ */
+export function LeadsTable({
+  leads,
+  committees,
+}: {
+  leads: LeadRecord[];
+  committees?: CommitteeOption[];
+}) {
   return (
     <div className="iaeste-table table">
       <table cellPadding={0} cellSpacing={0}>
@@ -27,8 +33,8 @@ export function LeadsTable({ leads }: { leads: LeadRecord[] }) {
             <th>Email</th>
             <th>Estado</th>
             <th>Interés</th>
-            <th>Ciudad</th>
             <th>Universidad</th>
+            {committees ? <th>Comité</th> : null}
             <th>Titulación</th>
             <th>Curso</th>
             <th>Alta</th>
@@ -49,8 +55,10 @@ export function LeadsTable({ leads }: { leads: LeadRecord[] }) {
                 </Pill>
               </td>
               <td>{interestLabels[lead.interest]}</td>
-              <td>{leadCity(lead)}</td>
               <td>{lead.university}</td>
+              {committees ? (
+                <td>{committeeLabel(lead.committee, committees)}</td>
+              ) : null}
               <td>{lead.degree}</td>
               <td>{studyYearLabels[lead.studyYear]}</td>
               <td className="iaeste-table__nowrap">

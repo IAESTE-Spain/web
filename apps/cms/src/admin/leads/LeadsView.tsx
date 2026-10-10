@@ -16,13 +16,21 @@ import {
 } from "../filters";
 import { formatNumber } from "../labels";
 import { paths } from "../paths";
-import { activeCommitteeCities } from "./committees";
+import { committeeOptions, committeeSlugs, leadsCommittee } from "./committees";
 import { LeadFilters } from "./LeadFilters";
 import { LeadsTable } from "./LeadsTable";
-import { LEADS_PAGE_SIZE, listLeads, listUncoveredCities } from "./service";
-import { UncoveredCities } from "./UncoveredCities";
+import {
+  LEADS_PAGE_SIZE,
+  listLeads,
+  listUncoveredUniversities,
+} from "./service";
+import { UncoveredUniversities } from "./UncoveredUniversities";
 
-/** `/admin/leads`: everyone who filled in the interest form. */
+/**
+ * `/admin/leads`: everyone who filled in the interest form. A committee
+ * editor sees their committee's leads only, without the committee column,
+ * the committee filter or the expansion report.
+ */
 export function LeadsView(props: AdminViewServerProps) {
   const params = props.searchParams ?? {};
   const filters = parseFilters(params);
@@ -31,6 +39,7 @@ export function LeadsView(props: AdminViewServerProps) {
   return (
     <AdminPage
       view={props}
+      permission="leads"
       nav={[{ label: "Contactos" }]}
       path={`${paths.leads}${toSearchString(filters, { page: page > 1 ? page : undefined })}`}
     >
@@ -50,13 +59,13 @@ interface LeadsContentProps {
 
 async function LeadsContent({ user, view, filters, page }: LeadsContentProps) {
   const api = getAdminApi();
-  const committees = await activeCommitteeCities(
-    view.initPageResult.req.payload,
-    user,
-  );
-  const [leads, uncovered] = await Promise.all([
-    listLeads(api, filters, page),
-    listUncoveredCities(api, committees.names),
+  const { payload } = view.initPageResult.req;
+  const committee = await leadsCommittee(user, committeeSlugs(payload));
+  const national = committee === null;
+  const [leads, uncovered, committees] = await Promise.all([
+    listLeads(api, filters, page, committee),
+    national ? listUncoveredUniversities(api) : null,
+    national ? committeeOptions(payload) : undefined,
   ]);
   const filtered = countActive(filters) > 0;
   const exportHref = `${paths.leadsExport}${toSearchString(filters)}`;
@@ -79,11 +88,18 @@ async function LeadsContent({ user, view, filters, page }: LeadsContentProps) {
         }
       />
       <p className="iaeste-view__intro">
-        Personas que han dejado sus datos en el formulario de interés. Solo las
-        confirmadas reciben envíos. El CSV incluye los filtros aplicados.
+        {national
+          ? "Personas que han dejado sus datos en el formulario de interés."
+          : "Personas de las universidades de tu comité que han dejado sus datos en el formulario de interés."}{" "}
+        Solo las confirmadas reciben envíos. El CSV incluye los filtros
+        aplicados.
       </p>
 
-      <LeadFilters key={toSearchString(filters)} initial={filters} />
+      <LeadFilters
+        key={toSearchString(filters)}
+        initial={filters}
+        committees={committees}
+      />
 
       {!leads.ok ? (
         <Notice type="error" title="No se han podido cargar los contactos">
@@ -102,7 +118,7 @@ async function LeadsContent({ user, view, filters, page }: LeadsContentProps) {
             {leads.data.total === 1 ? "contacto" : "contactos"}
             {filtered ? " con estos filtros" : ""}
           </p>
-          <LeadsTable leads={leads.data.items} />
+          <LeadsTable leads={leads.data.items} committees={committees} />
           <Pager
             page={leads.data.page}
             pageSize={LEADS_PAGE_SIZE}
@@ -111,7 +127,7 @@ async function LeadsContent({ user, view, filters, page }: LeadsContentProps) {
         </>
       )}
 
-      <UncoveredCities result={uncovered} committeeCount={committees.count} />
+      {uncovered ? <UncoveredUniversities result={uncovered} /> : null}
     </>
   );
 }

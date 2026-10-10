@@ -66,13 +66,17 @@ describe("saveDraft", () => {
     await saveDraft(api, editor, {
       subject: " Hola {{name}} ",
       body: "Texto",
-      filters: { ...emptyFilters, status: ["pending"], city: "Zaragoza" },
+      filters: {
+        ...emptyFilters,
+        status: ["pending"],
+        committee: ["zaragoza"],
+      },
     });
     assert.equal(calls[0]?.method, "POST");
     assert.deepEqual(calls[0].body, {
       subject: "Hola {{name}}",
       body: "Texto",
-      filters: { city: ["Zaragoza"] },
+      filters: { committee: ["zaragoza"] },
     });
   });
 
