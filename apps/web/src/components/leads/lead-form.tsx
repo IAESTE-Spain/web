@@ -10,6 +10,7 @@ import type {
   LeadInterest,
 } from "@iaeste/validators/lead-options";
 import { Button } from "@iaeste/ui/components/button";
+import { Input } from "@iaeste/ui/components/input";
 import { leadInterests, studyYears } from "@iaeste/validators/lead-options";
 
 import type {
@@ -28,13 +29,7 @@ import {
   OTHER_UNIVERSITY,
   universityPrefill,
 } from "@/lib/leads/form";
-import {
-  describedBy,
-  Field,
-  FieldError,
-  NativeSelect,
-  TextInput,
-} from "./fields";
+import { describedBy, Field, FieldError, NativeSelect } from "./fields";
 import { LeadSuccess } from "./lead-success";
 import { LEAD_PREFILL_EVENT } from "./prefill";
 
@@ -242,7 +237,7 @@ export function LeadForm({
       </p>
 
       <Field id={fieldId("name")} label={t("name")} error={errors.name}>
-        <TextInput
+        <Input
           {...control("name")}
           autoComplete="name"
           defaultValue={values.name}
@@ -256,7 +251,7 @@ export function LeadForm({
         hint={t("emailHint")}
         error={errors.email}
       >
-        <TextInput
+        <Input
           {...control("email", true)}
           type="email"
           inputMode="email"
@@ -298,7 +293,7 @@ export function LeadForm({
           also works before JavaScript loads. */}
       <div data-university-other className="hidden flex-col sm:col-span-2">
         <Field id={fieldId("universityOther")} label={t("universityOther")}>
-          <TextInput
+          <Input
             {...control("universityOther")}
             autoComplete="organization"
             defaultValue={values.universityOther ?? prefill?.universityOther}
@@ -308,7 +303,7 @@ export function LeadForm({
       </div>
 
       <Field id={fieldId("degree")} label={t("degree")} error={errors.degree}>
-        <TextInput
+        <Input
           {...control("degree")}
           placeholder={t("degreePlaceholder")}
           defaultValue={values.degree}
