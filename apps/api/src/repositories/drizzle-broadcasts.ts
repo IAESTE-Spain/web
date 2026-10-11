@@ -44,7 +44,8 @@ export function createDrizzleBroadcastRepository(
     async updateDraft(id, patch) {
       const [row] = await db
         .update(broadcasts)
-        .set(patch)
+        // Drizzle refuses an empty SET, and an empty patch is a valid PATCH.
+        .set({ updatedAt: new Date(), ...patch })
         .where(isDraft(id))
         .returning();
       return row;
