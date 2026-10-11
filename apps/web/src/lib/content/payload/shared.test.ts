@@ -120,6 +120,10 @@ describe("absoluteMediaUrl", () => {
       "https://cdn.test/a.webp",
     );
   });
+
+  it("keeps the URL as it is without an origin", () => {
+    assert.equal(absoluteMediaUrl("/images/a.jpg", ""), "/images/a.jpg");
+  });
 });
 
 describe("compact", () => {

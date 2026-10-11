@@ -1,9 +1,10 @@
 import type { Payload, PayloadRequest } from "payload";
 
+import type { CommitteeSeed } from "@iaeste/content-seed/committees";
+import type { ImageSpec } from "@iaeste/content-seed/images";
+import { committees } from "@iaeste/content-seed/committees";
+
 import type { Committee } from "../payload-types";
-import type { CommitteeSeed } from "./data/committees";
-import type { ImageSpec } from "./media";
-import { committees } from "./data/committees";
 import { translations } from "./localize";
 import { uploadImage } from "./media";
 
@@ -35,7 +36,7 @@ async function seedLogo(
 }
 
 /**
- * Local committees from public sources (`data/committees.md`). Creates the
+ * Local committees from public sources (`packages/content-seed/src/committees.md`). Creates the
  * ones that are missing and never overwrites a committee an editor has
  * already entered for that city, apart from filling in a missing logo.
  */

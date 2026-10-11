@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { APIError, ValidationError } from "payload";
 
+import { paragraphs } from "@iaeste/content-seed/rich-text";
+
 import type { TestCms } from "./cms";
 import { authorize } from "../../admin/auth";
 import { committeeSlugs, leadsCommittee } from "../../admin/leads/committees";
-import { paragraphs } from "../../seed/rich-text";
 import { assertForbidden, committeeOfDoc, idsOf } from "./cms";
 
 /**

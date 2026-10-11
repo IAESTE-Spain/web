@@ -18,21 +18,16 @@ import {
   teamFor,
 } from "./committee-examples";
 import { committeePagesFor, committeeSitesFor } from "./committee-sites";
-import { committees } from "./committees";
+import { committeesFor } from "./committees";
 import { eventsFor } from "./events";
 import { experiencesFor } from "./experiences";
 import { faqsFor } from "./faqs";
-import { pagesCa } from "./pages-ca";
-import { pagesEn } from "./pages-en";
-import { pagesEs } from "./pages-es";
 import { postsFor } from "./posts";
-import { homeFor, settingsFor } from "./site";
+import { homeFor, settingsFor, staticPageFor } from "./site";
 
 function limit<T>(items: T[], options?: ListOptions): T[] {
   return options?.limit === undefined ? items : items.slice(0, options.limit);
 }
-
-const pages = { es: pagesEs, en: pagesEn, ca: pagesCa };
 
 interface Owned {
   committee?: CommitteeRef;
@@ -169,11 +164,7 @@ export function fixtureSource(scope: SiteScope): ContentSource {
       ) {
         return Promise.resolve(committeeStaticPage(requireSite(locale), key));
       }
-      return Promise.resolve({
-        key,
-        updatedAt: "2026-09-24",
-        ...pages[locale][key],
-      });
+      return Promise.resolve(staticPageFor(key, locale));
     },
 
     listExperiences: (locale, options) =>
@@ -198,9 +189,9 @@ export function fixtureSource(scope: SiteScope): ContentSource {
     getEvent: (locale, slug) =>
       Promise.resolve(events(locale).find((e) => e.slug === slug) ?? null),
 
-    listCommittees: () =>
+    listCommittees: (locale) =>
       Promise.resolve(
-        committees
+        committeesFor(locale)
           .filter((committee) => committee.active)
           .sort((a, b) => a.city.localeCompare(b.city, "es")),
       ),

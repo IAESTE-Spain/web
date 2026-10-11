@@ -1,11 +1,12 @@
 /**
- * The shape of committee site and committee page copy in the seed: a hero
- * and sections in page order, as `src/fields/sections.ts` stores them, with
+ * The shape of committee site and committee page copy: a hero and sections
+ * in page order, as the CMS's `src/fields/sections.ts` stores them, with
  * rich text as one string per paragraph and images by their key in
- * `../media.ts`.
+ * `images.ts`.
  */
 
-import type { ImageKey } from "../media";
+import type { ImageKey } from "./images";
+import { paragraphs } from "./rich-text";
 
 export interface Link {
   label: string;
@@ -84,4 +85,50 @@ export interface PageCopy {
     image?: ImageKey;
   };
   sections: SectionCopy[];
+}
+
+/**
+ * A page's copy as the CMS stores it: rich text built and each image key
+ * swapped for what `image` returns, an upload's id in the CMS seed and the
+ * media document in the web fixtures. Translations leave optional images
+ * unnamed, so they keep the Spanish ones.
+ */
+export function sitePage<T>(copy: PageCopy, image: (key: ImageKey) => T) {
+  const optional = (key: ImageKey | undefined) =>
+    key ? image(key) : undefined;
+  return {
+    hero: { ...copy.hero, image: optional(copy.hero.image) },
+    sections: copy.sections.map((section) => {
+      switch (section.blockType) {
+        case "imageText":
+          return {
+            ...section,
+            body: paragraphs(...section.body),
+            image: optional(section.image),
+          };
+        case "ctaBand":
+          return { ...section, image: optional(section.image) };
+        case "carousel":
+          return {
+            ...section,
+            images: section.images.map((row) => ({
+              ...row,
+              image: image(row.image),
+            })),
+          };
+        case "logos":
+          return {
+            ...section,
+            logos: section.logos.map((row) => ({
+              ...row,
+              image: image(row.image),
+            })),
+          };
+        case "quote":
+          return { ...section, photo: optional(section.photo) };
+        default:
+          return section;
+      }
+    }),
+  };
 }

@@ -1,6 +1,6 @@
 # Local committees
 
-What the site's committee map shows and why. Full evidence per row, with links and post dates, is in `apps/cms/src/seed/data/committees.md`; the data itself is `committees.ts` next to it.
+What the site's committee map shows and why. Full evidence per row, with links and post dates, is in `packages/content-seed/src/committees.md`; the data itself is `committees.ts` next to it.
 
 ## Active (public activity dated 2024 or later)
 

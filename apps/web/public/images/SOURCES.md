@@ -64,7 +64,7 @@ finished photography. Re-run the script to regenerate all of them.
 | --------------------------- | --------------------------------------------- |
 | `placeholder-hero-1.jpg`    | Home page hero band                           |
 | `placeholder-hero-2.jpg`    | Home page closing call-to-action band         |
-| `placeholder-hero-3.jpg`    | About and privacy page heroes                 |
+| `placeholder-hero-3.jpg`    | About page hero                               |
 | `placeholder-hero-4.jpg`    | Students and get-involved page heroes         |
 | `placeholder-hero-5.jpg`    | Companies and universities page heroes        |
 | `placeholder-card-1.jpg`    | Blog post cover ("How the exchange works")    |
@@ -75,7 +75,9 @@ finished photography. Re-run the script to regenerate all of them.
 
 ## CMS seed
 
-`apps/cms/src/seed/media.ts` uploads the generated placeholders above as
-`media` documents and attaches them to the seeded pages and example content,
-so a freshly seeded CMS shows images too. The six portraits are uploaded
-only for the testimonials they came with.
+`packages/content-seed/src/images.ts` lists the images the starting content
+uses; the six portraits are listed with their testimonials in
+`experiences.ts` next to it. `apps/cms/src/seed/media.ts` uploads them as
+`media` documents and attaches them to the seeded pages and content, and the
+web fixtures link to the same files, so a freshly seeded CMS and the fixture
+content show the same pictures.

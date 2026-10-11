@@ -1,4 +1,4 @@
-import type { PhotoKey } from "./committee-sites";
+import type { ImageKey } from "./images";
 
 interface Localized<T> {
   es: T;
@@ -13,7 +13,7 @@ export interface CommitteeEventSeed {
   /** ISO date with the Spanish offset of that day. */
   startsAt: string;
   /** Cover, one of the committee's own photos. */
-  photo: PhotoKey;
+  photo: ImageKey;
   city: string;
   title: Localized<string>;
   slug: Localized<string>;
@@ -50,7 +50,7 @@ export const committeeEvents: CommitteeEventSeed[] = [
   {
     committeeSlug: "lleida",
     startsAt: "2025-11-14T19:00:00+01:00",
-    photo: "assembly",
+    photo: "lleidaAssembly",
     city: "Lleida",
     title: {
       es: "Asamblea general de IAESTE Lleida 2025",
@@ -73,7 +73,7 @@ export const committeeEvents: CommitteeEventSeed[] = [
   {
     committeeSlug: "lleida",
     startsAt: "2026-10-01T13:00:00+02:00",
-    photo: "assemblyDinner",
+    photo: "lleidaAssemblyDinner",
     city: "Lleida",
     title: {
       es: "Sesión informativa en la EPS",
@@ -113,7 +113,7 @@ export const committeeEvents: CommitteeEventSeed[] = [
   {
     committeeSlug: "lleida",
     startsAt: "2026-10-07T19:00:00+02:00",
-    photo: "assembly",
+    photo: "lleidaAssembly",
     city: "Lleida",
     title: {
       es: "Asamblea general de IAESTE Lleida 2026",

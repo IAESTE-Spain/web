@@ -4,8 +4,8 @@
  * `NODE_ENV=production`.
  *
  * Creates the first administrator from `CMS_SEED_ADMIN_EMAIL` and
- * `CMS_SEED_ADMIN_PASSWORD`, then the site's content: the local committees
- * (`data/committees.md`), the page copy, the questions, the blog posts, the
+ * `CMS_SEED_ADMIN_PASSWORD`, then the content in `@iaeste/content-seed`: the
+ * local committees, the page copy, the questions, the blog posts, the
  * volunteer testimonials, the site settings, and the old legal texts as a
  * draft awaiting legal review. Lleida gets a committee site with a page of
  * its own for companies, its own posts, events and a company testimonial.

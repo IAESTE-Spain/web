@@ -3,11 +3,7 @@ import { locales } from "@iaeste/validators/locale";
 import type { Block, Inline, Locale, RichText } from "../types";
 
 /** A value written once per locale. */
-export type Localized<T> = Record<Locale, T>;
-
-export function pick<T>(value: Localized<T>, locale: Locale): T {
-  return value[locale];
-}
+type Localized<T> = Record<Locale, T>;
 
 type Part = string | { text: string; href: string };
 

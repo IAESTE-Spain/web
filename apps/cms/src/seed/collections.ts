@@ -1,17 +1,17 @@
 import type { Payload, PayloadRequest } from "payload";
 
+import type { CommitteeEventSeed } from "@iaeste/content-seed/committee-events";
+import type { CommitteePostSeed } from "@iaeste/content-seed/committee-posts";
+import type { PostBlock, PostSeed } from "@iaeste/content-seed/posts";
 import type { Locale } from "@iaeste/validators/locale";
+import { committeeEvents } from "@iaeste/content-seed/committee-events";
+import { committeePosts } from "@iaeste/content-seed/committee-posts";
+import { posts } from "@iaeste/content-seed/posts";
+import { h, p, paragraphs, richText, ul } from "@iaeste/content-seed/rich-text";
 
-import type { CommitteeEventSeed } from "./data/committee-events";
-import type { CommitteePostSeed } from "./data/committee-posts";
-import type { PostBlock, PostSeed } from "./data/post-seed";
 import { findCommittee } from "./committees";
-import { committeeEvents } from "./data/committee-events";
-import { committeePosts } from "./data/committee-posts";
-import { posts } from "./data/posts";
 import { translations } from "./localize";
 import { seedMedia } from "./media";
-import { h, p, paragraphs, richText, ul } from "./rich-text";
 
 const EXAMPLE_NOTE =
   "Contenido de ejemplo para desarrollo. No describe hechos reales.";
@@ -187,15 +187,8 @@ async function seedCommitteeEvent(
  */
 export async function seedPosts(payload: Payload, req: PayloadRequest) {
   const media = await seedMedia(payload, req);
-  const covers = {
-    cardPost: media.cardPost.id,
-    cardEvent: media.cardEvent.id,
-    cardExample: media.cardExample.id,
-    cardOnline: media.cardPost.id,
-  };
-
   for (const post of posts) {
-    await seedPost(payload, req, post, covers[post.cover]);
+    await seedPost(payload, req, post, media[post.cover].id);
   }
   for (const post of committeePosts) {
     await seedPost(payload, req, post, media[post.photo].id);

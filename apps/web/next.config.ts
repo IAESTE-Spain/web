@@ -49,6 +49,7 @@ const nextConfig: NextConfig = {
   // Workspace packages ship TypeScript source.
   transpilePackages: [
     "@iaeste/api-client",
+    "@iaeste/content-seed",
     "@iaeste/env",
     "@iaeste/ui",
     "@iaeste/validators",

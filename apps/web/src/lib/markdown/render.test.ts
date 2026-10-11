@@ -106,7 +106,7 @@ describe("renderMarkdown", () => {
 
   it("links internal content routes to their localised public URL", async () => {
     const markdown = await renderPage("/es/estudiantes");
-    assert.match(markdown, /\(https:\/\/iaeste\.test\/es\/comites\)/);
+    assert.match(markdown, /\(https:\/\/iaeste\.test\/es\/estudiantes#info\)/);
   });
 
   it("returns null for content that does not exist", async () => {

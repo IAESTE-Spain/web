@@ -4,20 +4,21 @@ Operational rules for coding agents working in this repository. `README.md` expl
 
 ## Layout
 
-| Path                  | What it is                                                                                            |
-| --------------------- | ----------------------------------------------------------------------------------------------------- |
-| `apps/web`            | Public site. Next.js 16, next-intl (`es` default, `en`, `ca`), Tailwind v4. See `apps/web/AGENTS.md`. |
-| `apps/cms`            | Payload 3 on Next.js 16. Own database `iaeste_cms`. See `apps/cms/AGENTS.md`.                         |
-| `apps/api`            | Hono on Node. Own database `iaeste_app`. The only code that touches it.                               |
-| `packages/api-client` | `createApiClient(baseUrl)`: typed Hono RPC client for `apps/api`.                                     |
-| `packages/db`         | Drizzle schema, client and migrations for the API database.                                           |
-| `packages/email`      | React Email templates and the Resend sender. Used by `apps/api`.                                      |
-| `packages/env`        | t3-env schemas, one per app. The only place that reads `process.env`.                                 |
-| `packages/ui`         | shadcn/ui components and `theme.css` (design tokens).                                                 |
-| `packages/validators` | Zod v4 schemas shared by web and API, plus the locale list.                                           |
-| `tooling/eslint`      | Flat ESLint config: `base`, `react`, `nextjs`.                                                        |
-| `tooling/prettier`    | Prettier config with import sorting and Tailwind class sorting.                                       |
-| `tooling/typescript`  | `base.json`, `internal-package.json`, `nextjs.json`, `react-library.json`.                            |
+| Path                    | What it is                                                                                            |
+| ----------------------- | ----------------------------------------------------------------------------------------------------- |
+| `apps/web`              | Public site. Next.js 16, next-intl (`es` default, `en`, `ca`), Tailwind v4. See `apps/web/AGENTS.md`. |
+| `apps/cms`              | Payload 3 on Next.js 16. Own database `iaeste_cms`. See `apps/cms/AGENTS.md`.                         |
+| `apps/api`              | Hono on Node. Own database `iaeste_app`. The only code that touches it.                               |
+| `packages/api-client`   | `createApiClient(baseUrl)`: typed Hono RPC client for `apps/api`.                                     |
+| `packages/content-seed` | The site's starting content in every language: the CMS seed writes it, the web fixtures serve it.     |
+| `packages/db`           | Drizzle schema, client and migrations for the API database.                                           |
+| `packages/email`        | React Email templates and the Resend sender. Used by `apps/api`.                                      |
+| `packages/env`          | t3-env schemas, one per app. The only place that reads `process.env`.                                 |
+| `packages/ui`           | shadcn/ui components and `theme.css` (design tokens).                                                 |
+| `packages/validators`   | Zod v4 schemas shared by web and API, plus the locale list.                                           |
+| `tooling/eslint`        | Flat ESLint config: `base`, `react`, `nextjs`.                                                        |
+| `tooling/prettier`      | Prettier config with import sorting and Tailwind class sorting.                                       |
+| `tooling/typescript`    | `base.json`, `internal-package.json`, `nextjs.json`, `react-library.json`.                            |
 
 Workspace packages are consumed as TypeScript source. They have no build step; the apps compile them.
 
@@ -37,18 +38,19 @@ Scope to one workspace while iterating: `pnpm --filter @iaeste/validators test`,
 
 ## Where things live
 
-| Need                                      | Import from                                                      |
-| ----------------------------------------- | ---------------------------------------------------------------- |
-| Configuration for an app                  | `@iaeste/env/web`, `@iaeste/env/cms`, `@iaeste/env/api`          |
-| Lead form shape and rules                 | `@iaeste/validators/lead` (`createLeadFormSchema`)               |
-| Supported locales                         | `@iaeste/validators/locale`                                      |
-| The site's own first path segments        | `@iaeste/validators/routes` (`reservedPageSlugs`)                |
-| Calling the API                           | `@iaeste/api-client` (`createApiClient`)                         |
-| UI primitives                             | `@iaeste/ui/components/<name>`, `cn` from `@iaeste/ui/lib/utils` |
-| API database schema/client                | `@iaeste/db/schema`, `@iaeste/db/client` (apps/api only)         |
-| Admin and email-link API                  | `docs/api.md`                                                    |
-| SEO surface and its checks                | `docs/seo.md`                                                    |
-| Editor guides (PDF) and their screenshots | `docs/guias` (see its README)                                    |
+| Need                                      | Import from                                                       |
+| ----------------------------------------- | ----------------------------------------------------------------- |
+| Configuration for an app                  | `@iaeste/env/web`, `@iaeste/env/cms`, `@iaeste/env/api`           |
+| Lead form shape and rules                 | `@iaeste/validators/lead` (`createLeadFormSchema`)                |
+| Supported locales                         | `@iaeste/validators/locale`                                       |
+| The site's own first path segments        | `@iaeste/validators/routes` (`reservedPageSlugs`)                 |
+| Calling the API                           | `@iaeste/api-client` (`createApiClient`)                          |
+| UI primitives                             | `@iaeste/ui/components/<name>`, `cn` from `@iaeste/ui/lib/utils`  |
+| API database schema/client                | `@iaeste/db/schema`, `@iaeste/db/client` (apps/api only)          |
+| Admin and email-link API                  | `docs/api.md`                                                     |
+| SEO surface and its checks                | `docs/seo.md`                                                     |
+| Editor guides (PDF) and their screenshots | `docs/guias` (see its README)                                     |
+| Starting content (seed and fixtures)      | `@iaeste/content-seed`, `docs/knowledge/site/where-copy-lives.md` |
 
 ## Rules
 

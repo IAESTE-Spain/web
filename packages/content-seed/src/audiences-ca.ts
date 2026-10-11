@@ -1,11 +1,11 @@
 import type { PageCopy } from "./pages-es";
-import { p, richText, ul } from "../rich-text";
 import {
   committeesLink,
   contactLink,
   figures,
   interestForm,
 } from "./page-parts";
+import { p, richText, ul } from "./rich-text";
 
 /** Students, companies and universities pages, in Catalan. See `pages-ca.ts`. */
 export const audiencesCa = {

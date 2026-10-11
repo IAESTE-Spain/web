@@ -11,8 +11,13 @@ const SIZE_NAMES: readonly MediaSizeName[] = [
 /** Largest first: the rendition handed to the image optimiser. */
 const SOURCE_PREFERENCE: readonly MediaSizeName[] = ["hero", "wide"];
 
-/** Makes a CMS file URL (`/api/media/file/a.webp`) absolute on `origin`. */
+/**
+ * Makes a CMS file URL (`/api/media/file/a.webp`) absolute on `origin`.
+ * Without an origin the URL stays as it is: the fixtures' files are served
+ * by the site itself.
+ */
 export function absoluteMediaUrl(url: string, origin: string): string {
+  if (!origin) return url;
   return new URL(url, `${origin.replace(/\/+$/, "")}/`).toString();
 }
 

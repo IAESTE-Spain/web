@@ -1,22 +1,22 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import type { PageCopy } from "@iaeste/content-seed/committee-copy";
+import { committeeEvents } from "@iaeste/content-seed/committee-events";
+import { committeeExperiences } from "@iaeste/content-seed/committee-experiences";
+import { committeePages } from "@iaeste/content-seed/committee-pages";
+import { committeePosts } from "@iaeste/content-seed/committee-posts";
+import { committeeSites } from "@iaeste/content-seed/committee-sites";
+import { committees } from "@iaeste/content-seed/committees";
+import { experiences } from "@iaeste/content-seed/experiences";
+import { faqs } from "@iaeste/content-seed/faq";
+import { pagesCa } from "@iaeste/content-seed/pages-ca";
+import { pagesEn } from "@iaeste/content-seed/pages-en";
+import { pagesEs } from "@iaeste/content-seed/pages-es";
 import { reservedPageSlugs } from "@iaeste/validators/routes";
 
-import type { PageCopy } from "./committee-copy";
-import { slugify } from "../../lib/slugify";
-import { translations } from "../localize";
-import { committeeEvents } from "./committee-events";
-import { committeeExperiences } from "./committee-experiences";
-import { committeePages } from "./committee-pages";
-import { committeePosts } from "./committee-posts";
-import { committeeSites } from "./committee-sites";
-import { committees } from "./committees";
-import { experiences } from "./experiences";
-import { faqs } from "./faq";
-import { pagesCa } from "./pages-ca";
-import { pagesEn } from "./pages-en";
-import { pagesEs } from "./pages-es";
+import { slugify } from "../lib/slugify";
+import { translations } from "./localize";
 
 describe("committee seed data", () => {
   it("uses the slug the admin would generate from the city", () => {

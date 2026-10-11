@@ -1,19 +1,10 @@
-import type { Locale } from "../types";
-import type { ExperienceSeed } from "./experience-seed";
+import type { ExperienceSeed } from "./experiences";
+import { IMAGES } from "./images";
 
 /** A testimonial a local committee published itself, shown on its site. */
-export type CommitteeExperienceSeed = Omit<
-  ExperienceSeed,
-  "committeeSlug" | "photo"
-> & {
+export type CommitteeExperienceSeed = Omit<ExperienceSeed, "committeeSlug"> & {
   /** Slug of a committee in `committees.ts`. */
   committeeSlug: string;
-  photo: {
-    filename: string;
-    width: number;
-    height: number;
-    alt: Record<Locale, string>;
-  };
   hostCompany?: string;
   publishedAt: string;
   /** Also listed on iaeste.es. */
@@ -22,7 +13,7 @@ export type CommitteeExperienceSeed = Omit<
 
 /**
  * The hosting company's words from Lleida's page for companies, where the
- * committee published them with the CEO's name and photo.
+ * committee published them with the CEO's name.
  */
 export const committeeExperiences: CommitteeExperienceSeed[] = [
   {
@@ -31,16 +22,7 @@ export const committeeExperiences: CommitteeExperienceSeed[] = [
     hostCompany: "Factory Data",
     publishedAt: "2026-10-08T09:00:00.000Z",
     alsoOnNational: false,
-    photo: {
-      filename: "lleida-joan-cabos.jpg",
-      width: 800,
-      height: 800,
-      alt: {
-        es: "Joan Cabós, CEO de Factory Data",
-        en: "Joan Cabós, CEO of Factory Data",
-        ca: "Joan Cabós, CEO de Factory Data",
-      },
-    },
+    photo: IMAGES.lleidaJoanCabos,
     role: {
       es: "CEO de Factory Data, empresa que acogió a un estudiante de IAESTE",
       en: "CEO of Factory Data, which hosted an IAESTE intern",

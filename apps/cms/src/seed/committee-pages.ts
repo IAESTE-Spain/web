@@ -1,11 +1,12 @@
 import type { Payload, PayloadRequest } from "payload";
 
+import type { CommitteePageCopy } from "@iaeste/content-seed/committee-pages";
+import type { ImageKey } from "@iaeste/content-seed/images";
+import { sitePage } from "@iaeste/content-seed/committee-copy";
+import { committeePages } from "@iaeste/content-seed/committee-pages";
+
 import type { Media } from "../payload-types";
-import type { CommitteePageCopy } from "./data/committee-pages";
-import type { ImageKey } from "./media";
-import { storedPage } from "./committee-sites";
 import { findCommittee } from "./committees";
-import { committeePages } from "./data/committee-pages";
 import { translations, withRowIds } from "./localize";
 import { seedMedia } from "./media";
 
@@ -13,11 +14,15 @@ function storedCommitteePage(
   copy: CommitteePageCopy,
   media: Record<ImageKey, Media>,
 ) {
-  return { title: copy.title, slug: copy.slug, ...storedPage(copy, media) };
+  return {
+    title: copy.title,
+    slug: copy.slug,
+    ...sitePage(copy, (key) => media[key].id),
+  };
 }
 
 /**
- * The committee pages in `data/committee-pages.ts`, published in every
+ * The committee pages in `@iaeste/content-seed/committee-pages`, published in every
  * language. A page whose committee already has one with the same Spanish
  * slug, even in the trash, is left alone.
  */
