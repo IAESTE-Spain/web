@@ -81,7 +81,7 @@ Cuando cambia una pantalla del panel, rehaz las capturas de las guías que la en
 
    Usa el puerto de Postgres de tu `.env`. Si la copia corre a la vez que otra, cambia también los puertos (ver «Several copies at once» en [`local-development.md`](../local-development.md)).
 
-2. Crea las bases de datos, aplica las migraciones y carga el contenido de ejemplo:
+2. Crea las bases de datos vacías, aplica las migraciones y carga el contenido de ejemplo. No las copies de otra base (`createdb -T`): el control de seguridad compara la cuenta del administrador y no distinguiría la copia del original.
 
    ```sh
    docker compose exec postgres createdb -U iaeste iaeste_app_guias

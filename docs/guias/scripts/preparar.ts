@@ -157,13 +157,15 @@ export async function prepararContactos(): Promise<void> {
           `El formulario rechazó a ${name}: ${respuesta.status} ${await respuesta.text()}`,
         );
       }
-    }
-    const [sonda] = await sql<{ updated_at: Date }[]>`
-      select updated_at from leads where email = ${SONDA}`;
-    if (!sonda || sonda.updated_at < antes) {
-      throw new Error(
-        `No se hacen capturas: la API de ${API} no usa la base ${base(db.DATABASE_URL)}. Ver docs/guias/README.md.`,
-      );
+      // The probe is the first contact, so another copy's API gets at most this one.
+      if (email !== SONDA) continue;
+      const [sonda] = await sql<{ updated_at: Date }[]>`
+        select updated_at from leads where email = ${SONDA}`;
+      if (!sonda || sonda.updated_at < antes) {
+        throw new Error(
+          `No se hacen capturas: la API de ${API} no usa la base ${base(db.DATABASE_URL)}, o la última ejecución se cortó hace menos de un minuto (espera y repite). Ver docs/guias/README.md.`,
+        );
+      }
     }
     await sql`update leads set status = 'confirmed', confirmed_at = now()
       where email like '%@example.com' and email <> 'pablo@example.com' and status = 'pending'`;
