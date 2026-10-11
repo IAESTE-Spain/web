@@ -25,7 +25,11 @@ export interface LeadNotificationProps {
     utmMedium?: string | null;
     utmCampaign?: string | null;
   };
-  /** The address had already filled in the form before. */
+  /**
+   * The address had already filled in the form before. A returning lead that
+   * is `confirmed`, or `unsubscribed` because the newsletter box was unticked,
+   * is what was submitted: the stored contact was left as it was.
+   */
   returning: boolean;
   siteUrl: string;
 }
@@ -105,11 +109,13 @@ export function LeadNotificationEmail({
       <Text style={text}>
         {returning && lead.status === "confirmed"
           ? "Alguien que ya está suscrito ha vuelto a rellenar el formulario con estos datos. El contacto guardado no ha cambiado."
-          : returning
-            ? "Alguien que ya estaba en la lista ha vuelto a rellenar el formulario. Estos son sus datos actuales."
-            : lead.status === "unsubscribed"
-              ? "Alguien ha rellenado el formulario de la web y ha pedido no recibir la newsletter."
-              : "Alguien ha rellenado el formulario de la web. Recibirá un correo para confirmar su dirección."}
+          : returning && lead.status === "unsubscribed"
+            ? "Alguien ha vuelto a rellenar el formulario con una dirección que ya estaba en la lista y ha pedido no recibir la newsletter. El contacto guardado no ha cambiado."
+            : returning
+              ? "Alguien que ya estaba en la lista ha vuelto a rellenar el formulario. Estos son sus datos actuales."
+              : lead.status === "unsubscribed"
+                ? "Alguien ha rellenado el formulario de la web y ha pedido no recibir la newsletter."
+                : "Alguien ha rellenado el formulario de la web. Recibirá un correo para confirmar su dirección."}
       </Text>
       <Section>
         <Field label="Nombre" value={lead.name} />

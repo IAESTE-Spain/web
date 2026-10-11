@@ -29,7 +29,7 @@ When the address already exists:
 - `confirmed`: nothing stored changes and no opt-in is sent, because anyone can submit any address. The committee of the submitted university, or `LEADS_NOTIFY_TO`, gets a "Contacto actualizado" email with the submitted details, at most once a minute per address.
 - `unsubscribed`: the lead goes back to `pending` and gets a new opt-in. Submitting the form is fresh consent.
 
-`newsletterOptOut: true` is the form's "No quiero recibir la newsletter" box. The lead is stored, or turned, `unsubscribed`, whatever its status was, and gets no opt-in email. A new lead gets a null `consentAt`; a known one keeps the `consentAt` and `consentIp` of the consent it gave before. The team is told about it as usual.
+`newsletterOptOut: true` is the form's "No quiero recibir la newsletter" box. No opt-in email is sent. A new address is stored `unsubscribed`, with a null `consentAt`, and the team is told about it as usual. A known address is left exactly as it is, whatever its status: status, details, consent and links. Anyone can submit any address, so the form cannot unsubscribe someone or rewrite their details. The committee of the submitted university, or `LEADS_NOTIFY_TO`, gets a "Contacto actualizado" email with the submitted details instead, at most once a minute per address.
 
 ### Committees
 
