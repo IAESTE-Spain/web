@@ -25,7 +25,9 @@ export function homeSiteOf(
 
 /**
  * The absolute URL of a document whose home is another site, for links
- * that leave the current one; null when it lives on `current`.
+ * that leave the current one; null when it lives on `current`. A committee's
+ * documents stay on its own host even before its site is published, so a
+ * preview there keeps its links and Draft Mode.
  */
 export function crossSiteUrl(
   doc: { slug: string; committee?: CommitteeRef },
@@ -34,6 +36,7 @@ export function crossSiteUrl(
   current: SiteKey,
   liveSites: readonly SiteKey[],
 ): string | null {
+  if (doc.committee?.slug === current) return null;
   const home = homeSiteOf(doc, liveSites);
   if (home === current) return null;
   return absoluteUrl(localizedPath(locale, route, { slug: doc.slug }), home);
