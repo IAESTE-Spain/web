@@ -103,6 +103,8 @@ export const committeePageSlug: TextFieldSingleValidation = async (
 ) => {
   const base = text(value, options);
   if (base !== true) return base;
+  // Form state recomputes on every keystroke; the queries wait for the save.
+  if (options.event === "onChange") return true;
 
   const { data, id, req } = options;
   const committee = committeeIdOf(data);

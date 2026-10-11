@@ -113,9 +113,10 @@ export function FilterFields({
 
   const date = (key: DateKey, label: string) => (
     <div className="field-type date iaeste-filters__date">
-      <FieldLabel label={label} path={`${idPrefix}-${key}`} />
+      <FieldLabel label={label} htmlFor={`field-${idPrefix}-${key}`} />
       <DatePicker
-        id={`${idPrefix}-${key}`}
+        // `id` would land on the wrapper; the label needs it on the input.
+        overrides={{ id: `field-${idPrefix}-${key}` }}
         pickerAppearance="dayOnly"
         displayFormat="d MMM yyyy"
         placeholder="Elige una fecha"

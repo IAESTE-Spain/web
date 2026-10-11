@@ -12,7 +12,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
  *   collection | global   which document type (exactly one is present)
  *   id                    document id (collections only)
  *   slug                  document slug in `locale`, may be empty for drafts
- *   locale                `es` or `en`
+ *   locale                `es`, `en` or `ca`
  *   exp                   expiry, Unix time in seconds
  *   sig                   hex HMAC-SHA256 of the canonical string
  *

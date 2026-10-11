@@ -1,4 +1,5 @@
 import type { AdminViewServerProps } from "payload";
+import { redirect } from "next/navigation";
 import { Button } from "@payloadcms/ui";
 
 import { getAdminApi } from "../api/server";
@@ -23,6 +24,11 @@ export function BroadcastsView(props: AdminViewServerProps) {
 
 async function BroadcastsContent({ page }: { page: number }) {
   const result = await listBroadcasts(getAdminApi(), page);
+  if (result.ok && result.data.items.length === 0 && result.data.total > 0) {
+    // A page past the end, say after a draft was deleted: go to the last.
+    const last = Math.ceil(result.data.total / BROADCASTS_PAGE_SIZE);
+    redirect(last > 1 ? `${paths.broadcasts}?page=${last}` : paths.broadcasts);
+  }
 
   return (
     <>
