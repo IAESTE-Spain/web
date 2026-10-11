@@ -1,4 +1,5 @@
 import type { AdminViewServerProps } from "payload";
+import { redirect } from "next/navigation";
 import { Button } from "@payloadcms/ui";
 
 import type { User } from "../../payload-types";
@@ -67,6 +68,13 @@ async function LeadsContent({ user, view, filters, page }: LeadsContentProps) {
     national ? listUncoveredUniversities(api) : null,
     national ? committeeOptions(payload) : undefined,
   ]);
+  if (leads.ok && leads.data.items.length === 0 && leads.data.total > 0) {
+    // A page past the end, say after contacts were erased: go to the last.
+    const last = Math.ceil(leads.data.total / LEADS_PAGE_SIZE);
+    redirect(
+      `${paths.leads}${toSearchString(filters, { page: last > 1 ? last : undefined })}`,
+    );
+  }
   const filtered = countActive(filters) > 0;
   const exportHref = `${paths.leadsExport}${toSearchString(filters)}`;
 
