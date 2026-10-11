@@ -25,7 +25,7 @@ Cómo entrar, dónde está cada cosa y cómo se publica un cambio.
 
 Abre **cms.iaeste.es/admin**. Escribe tu **Correo electrónico** y tu **Contraseña** y pulsa **Iniciar sesión**.
 
-> **Importante.** El enlace **¿Olvidaste tu contraseña?** todavía no envía el correo. Si olvidas la contraseña, pide a un administrador que te ponga una nueva. Tras 5 intentos fallidos, la cuenta se bloquea 10 minutos.
+> Si olvidas la contraseña, pulsa **¿Olvidaste tu contraseña?** y escribe tu correo. Te llega un enlace para elegir otra; caduca en una hora. Tras 5 intentos fallidos, la cuenta se bloquea 10 minutos.
 
 ![](../capturas/01-primeros-pasos/01-entrar.png)
 
@@ -101,8 +101,6 @@ El recuadro **Textos por idioma**, a la derecha de cada documento, dice qué cam
 ## Cambia tu contraseña
 
 Pulsa el círculo de tu cuenta, arriba a la derecha. Pulsa **Cambiar contraseña**, escribe la nueva dos veces y pulsa **Guardar**.
-
-> Si un administrador te ha creado la cuenta, cambia la contraseña la primera vez que entres.
 
 ![](../capturas/01-primeros-pasos/07-cuenta.png)
 

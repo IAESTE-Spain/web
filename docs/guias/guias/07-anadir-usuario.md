@@ -49,7 +49,7 @@ Pulsa **Crear**, junto al título **Usuarios**.
 2. Escribe una contraseña en **Nueva Contraseña**.
 3. Repítela en **Confirmar Contraseña**.
 
-> Usa una contraseña de al menos 12 caracteres.
+> Usa al menos 12 caracteres. La persona no necesita esta contraseña: le llega un correo para elegir la suya.
 
 ![](../capturas/07-anadir-usuario/03-correo.png)
 
@@ -107,11 +107,11 @@ Sale el aviso **Usuario se creó correctamente**, abajo a la derecha.
 <!-- _class: ancho -->
 <!-- _header: Paso 8 -->
 
-## Envía los datos a la persona
+## La persona recibe un correo
 
-La cuenta sale en **Usuarios**. Envía a la persona su correo y su contraseña por un mensaje privado, no en un grupo.
+La cuenta sale en **Usuarios**. A la persona le llega un correo con un enlace para elegir su contraseña. El enlace caduca en 7 días.
 
-> Pídele que cambie la contraseña la primera vez que entre (guía 01, paso 7).
+> Si no le llega o el enlace ha caducado, dile que pulse **¿Olvidaste tu contraseña?** en la pantalla de acceso.
 
 ![](../capturas/07-anadir-usuario/08-lista.png)
 

@@ -5,6 +5,7 @@ import {
   administratorsOnlyField,
   administratorsOrSelf,
 } from "../access/roles";
+import { inviteNewUser } from "../hooks/invite";
 
 export const Users: CollectionConfig = {
   slug: "users",
@@ -26,6 +27,9 @@ export const Users: CollectionConfig = {
     create: administratorsOnly,
     update: administratorsOrSelf,
     delete: administratorsOnly,
+  },
+  hooks: {
+    afterChange: [inviteNewUser],
   },
   fields: [
     {
