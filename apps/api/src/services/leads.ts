@@ -69,7 +69,7 @@ export function createLeadService({
     const message = await renderLeadConfirmation({
       locale: lead.locale,
       name: lead.name,
-      confirmUrl: confirmUrl(links, token),
+      confirmUrl: confirmUrl(links, lead.locale, token),
       expiresInDays: CONFIRM_TOKEN_TTL_DAYS,
       siteUrl: links.webPublicUrl,
     });
@@ -260,7 +260,13 @@ export function createLeadService({
       return { ok: true, outcome: "pending" };
     },
 
-    /** Follows an opt-in link. Following it twice is fine. */
+    /** The language of the lead an opt-in token belongs to. Changes nothing. */
+    async confirmTokenLocale(token: string): Promise<Locale | undefined> {
+      if (!isTokenShaped(token)) return undefined;
+      return (await leads.findByConfirmTokenHash(hashToken(token)))?.locale;
+    },
+
+    /** Confirms the lead an opt-in token belongs to. Doing it twice is fine. */
     async confirm(token: string): Promise<ConfirmLeadResult> {
       if (!isTokenShaped(token)) return { ok: false, error: "invalid" };
 
@@ -281,7 +287,16 @@ export function createLeadService({
       return { ok: true, locale: lead.locale };
     },
 
-    /** Follows an unsubscribe link. Idempotent. */
+    /**
+     * The language of the lead an unsubscribe token belongs to. Changes
+     * nothing.
+     */
+    async unsubscribeTokenLocale(token: string): Promise<Locale | undefined> {
+      if (!isTokenShaped(token)) return undefined;
+      return (await leads.findByUnsubscribeToken(token))?.locale;
+    },
+
+    /** Unsubscribes the lead a token belongs to. Idempotent. */
     async unsubscribe(token: string): Promise<UnsubscribeResult> {
       if (!isTokenShaped(token)) return { ok: false, error: "invalid" };
 

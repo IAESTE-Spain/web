@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@iaeste/ui/components/button";
@@ -10,7 +11,7 @@ import { Container } from "./container";
 import { NightBand } from "./night-band";
 
 /**
- * A short full-screen message after following a link from an email: what
+ * A short full-screen message for a link from an email: what it does or what
  * happened, and where to go next.
  */
 export function Outcome({
@@ -18,11 +19,14 @@ export function Outcome({
   title,
   body,
   action,
+  children,
 }: {
   icon: LucideIcon;
   title: string;
   body: string;
   action?: { label: string; href: StaticPathname };
+  /** Goes first in the row of buttons, such as a form with its own button. */
+  children?: ReactNode;
 }) {
   const t = useTranslations("Outcome");
   return (
@@ -36,6 +40,7 @@ export function Outcome({
         </h1>
         <p className="text-lead mt-5 max-w-xl text-white/80">{body}</p>
         <Actions className="mt-9">
+          {children}
           {action ? (
             <Button asChild size="lg">
               <Link href={action.href}>{action.label}</Link>

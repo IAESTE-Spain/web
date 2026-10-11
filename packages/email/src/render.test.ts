@@ -10,7 +10,7 @@ import {
 } from "./render";
 
 const siteUrl = "https://iaeste.example";
-const confirmUrl = "https://api.iaeste.example/v1/leads/confirm?token=abc";
+const confirmUrl = "https://iaeste.example/es/confirmado?token=abc";
 
 describe("renderLeadConfirmation", () => {
   it("renders the opt-in in every language", async () => {
@@ -152,7 +152,7 @@ describe("renderBroadcast", () => {
     subject: "Novedades, {{name}}",
     body: "Hola, {{name}}:\nTe esperamos en **{{university}}**.",
     values: { name: "Ana *<b>*", university: "UVa" },
-    unsubscribeUrl: "https://api.iaeste.example/v1/unsubscribe?token=t",
+    unsubscribeUrl: "https://iaeste.example/es/baja?token=t",
     siteUrl,
   };
 

@@ -10,6 +10,7 @@ import {
   API_URL,
   createTestApp,
   jsonOf,
+  WEB_URL,
 } from "../../test-support/app";
 
 let t = createTestApp();
@@ -172,7 +173,16 @@ describe("POST /v1/admin/broadcasts/:id/send", () => {
       ana.headers["List-Unsubscribe-Post"],
       "List-Unsubscribe=One-Click",
     );
-    assert.match(byRecipient.get("bea@example.com")?.text ?? "", /Unsubscribe/);
+    assert.ok(
+      ana.html.includes(`${WEB_URL}/es/baja?token=${"ana".padEnd(43, "x")}`),
+    );
+    assert.ok(
+      byRecipient
+        .get("bea@example.com")
+        ?.html.includes(
+          `${WEB_URL}/en/unsubscribed?token=${"bea".padEnd(43, "x")}`,
+        ),
+    );
   });
 
   it("never sends the same broadcast twice", async () => {

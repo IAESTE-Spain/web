@@ -172,9 +172,9 @@ schema.
 Set the real values on the Coolify resource:
 
 - `DATABASE_URL` — the `iaeste_app` database
-- `API_PUBLIC_URL` — public origin, used in confirmation and unsubscribe links
+- `API_PUBLIC_URL` — public origin, used in the one-click `List-Unsubscribe` header of broadcasts
 - `API_ADMIN_TOKEN` — bearer token for `/v1/admin/*`, shared only with `apps/cms`
-- `WEB_PUBLIC_URL` — public site origin, for links in emails
+- `WEB_PUBLIC_URL` — public site origin, for links in emails, including the confirmation and unsubscribe pages
 - `RESEND_API_KEY` — **required** when `NODE_ENV=production` (which the
   image sets); `apps/api/src/server.ts` refuses to start without it, unlike
   `apps/cms`, where the same variable stays optional and Payload logs

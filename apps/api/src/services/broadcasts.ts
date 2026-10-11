@@ -22,7 +22,7 @@ import type {
   QueuedRecipient,
   RecipientOutcome,
 } from "../repositories/types";
-import { unsubscribeUrl } from "../lib/links";
+import { oneClickUnsubscribeUrl, unsubscribeUrl } from "../lib/links";
 
 /** Recipients rendered and handed to the provider per round. */
 const SEND_ROUND_SIZE = 500;
@@ -132,19 +132,19 @@ export function createBroadcastService({
 
     const messages = await Promise.all(
       deliverable.map(async (recipient) => {
-        const url = unsubscribeUrl(links, recipient.unsubscribeToken);
+        const token = recipient.unsubscribeToken;
         const rendered = await renderBroadcast({
           locale: recipient.locale,
           subject: broadcast.subject,
           body: broadcast.body,
           values: valuesFor(recipient),
-          unsubscribeUrl: url,
+          unsubscribeUrl: unsubscribeUrl(links, recipient.locale, token),
           siteUrl: links.webPublicUrl,
         });
         return {
           to: recipient.email,
           ...rendered,
-          headers: unsubscribeHeaders(url),
+          headers: unsubscribeHeaders(oneClickUnsubscribeUrl(links, token)),
         };
       }),
     );
@@ -211,7 +211,7 @@ export function createBroadcastService({
       return renderBroadcast({
         ...input,
         values: sampleValues,
-        unsubscribeUrl: unsubscribeUrl(links, "preview"),
+        unsubscribeUrl: unsubscribeUrl(links, input.locale, "preview"),
         siteUrl: links.webPublicUrl,
       });
     },
@@ -222,20 +222,19 @@ export function createBroadcastService({
       if (!broadcast)
         return { ok: false as const, error: "not_found" as const };
 
-      const url = unsubscribeUrl(links, "test");
       const rendered = await renderBroadcast({
         locale,
         subject: broadcast.subject,
         body: broadcast.body,
         values: sampleValues,
-        unsubscribeUrl: url,
+        unsubscribeUrl: unsubscribeUrl(links, locale, "test"),
         siteUrl: links.webPublicUrl,
       });
       const result = await email.send({
         to,
         ...rendered,
         subject: `${testSubjectPrefix[locale]} ${rendered.subject}`,
-        headers: unsubscribeHeaders(url),
+        headers: unsubscribeHeaders(oneClickUnsubscribeUrl(links, "test")),
       });
       return result.ok
         ? { ok: true as const, messageId: result.id }

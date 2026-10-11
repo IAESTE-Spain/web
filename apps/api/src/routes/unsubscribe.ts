@@ -5,7 +5,7 @@ import { defaultLocale } from "@iaeste/validators/locale";
 
 import type { LinkConfig } from "../lib/links";
 import type { LeadService } from "../services/leads";
-import { webResultUrl } from "../lib/links";
+import { unsubscribeUrl } from "../lib/links";
 import { validate } from "../lib/validate";
 
 export interface UnsubscribeRouteDependencies {
@@ -16,13 +16,14 @@ export interface UnsubscribeRouteDependencies {
 const tokenQuerySchema = z.object({ token: z.string().max(200).default("") });
 
 /**
- * Unsubscribe links from broadcasts.
+ * Unsubscribing from broadcasts.
  *
- * - `POST` is the RFC 8058 one-click endpoint named in `List-Unsubscribe`:
- *   mail clients post `List-Unsubscribe=One-Click` to it and read only the
- *   status code.
- * - `GET` is the footer link a person clicks. It unsubscribes and redirects
- *   to the website, which shows the result.
+ * - `POST` unsubscribes. It is the RFC 8058 one-click endpoint named in
+ *   `List-Unsubscribe`: mail clients post `List-Unsubscribe=One-Click` to it
+ *   and read only the status code. The website's unsubscribe page calls it
+ *   too, when the person presses its button.
+ * - `GET` only sends the browser to that page, so a mail scanner that opens
+ *   the link unsubscribes nobody.
  */
 export function createUnsubscribeRoutes({
   leadService,
@@ -36,15 +37,9 @@ export function createUnsubscribeRoutes({
         : c.json({ error: "invalid_token" as const }, 404);
     })
     .get("/", validate("query", tokenQuerySchema), async (c) => {
-      const result = await leadService.unsubscribe(c.req.valid("query").token);
-      return c.redirect(
-        webResultUrl(
-          links,
-          "unsubscribed",
-          result.ok ? result.locale : defaultLocale,
-          result.ok ? "unsubscribed" : "invalid",
-        ),
-        303,
-      );
+      const { token } = c.req.valid("query");
+      const locale =
+        (await leadService.unsubscribeTokenLocale(token)) ?? defaultLocale;
+      return c.redirect(unsubscribeUrl(links, locale, token), 303);
     });
 }

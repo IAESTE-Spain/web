@@ -276,52 +276,72 @@ describe("POST /v1/leads", () => {
   });
 });
 
-describe("GET /v1/leads/confirm", () => {
+describe("/v1/leads/confirm", () => {
   async function submitAndGetToken() {
     await submit({ ...validLead, locale: "en" });
     const optIn = t.email.outbox[0];
     assert.ok(optIn?.text);
-    return tokenFromEmail(optIn.text, "/v1/leads/confirm");
+    return tokenFromEmail(optIn.text, "/en/confirmed");
   }
 
-  it("confirms the lead and redirects to the site in its language", async () => {
+  const confirm = (token: string) =>
+    t.app.request(`/v1/leads/confirm?token=${token}`, { method: "POST" });
+
+  it("links the opt-in to the website page, which GET and HEAD only lead to", async () => {
     const token = await submitAndGetToken();
 
-    const res = await t.app.request(`/v1/leads/confirm?token=${token}`);
+    for (const method of ["GET", "HEAD"]) {
+      const res = await t.app.request(`/v1/leads/confirm?token=${token}`, {
+        method,
+      });
 
-    assert.equal(res.status, 303);
+      assert.equal(res.status, 303, method);
+      assert.equal(
+        res.headers.get("location"),
+        `${WEB_URL}/en/confirmed?token=${token}`,
+      );
+    }
+    assert.equal(onlyLead().status, "pending");
+  });
+
+  it("leads an unknown token to the page in the default language", async () => {
+    const res = await t.app.request("/v1/leads/confirm?token=nope");
+
     assert.equal(
       res.headers.get("location"),
-      `${WEB_URL}/en/confirmed?result=confirmed`,
+      `${WEB_URL}/es/confirmado?token=nope`,
     );
+  });
+
+  it("confirms the lead on POST, and again without harm", async () => {
+    const token = await submitAndGetToken();
+
+    const res = await confirm(token);
+
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), { status: "confirmed", locale: "en" });
     const lead = onlyLead();
     assert.equal(lead.status, "confirmed");
     assert.deepEqual(lead.confirmedAt, t.clock.now());
-
-    const again = await t.app.request(`/v1/leads/confirm?token=${token}`);
-    assert.match(again.headers.get("location") ?? "", /result=confirmed/);
+    assert.equal((await confirm(token)).status, 200);
   });
 
   it("refuses an expired link", async () => {
     const token = await submitAndGetToken();
     t.clock.advance(8 * 24 * 60 * 60 * 1000);
 
-    const res = await t.app.request(`/v1/leads/confirm?token=${token}`);
+    const res = await confirm(token);
 
-    assert.equal(
-      res.headers.get("location"),
-      `${WEB_URL}/en/confirmed?result=expired`,
-    );
+    assert.equal(res.status, 410);
+    assert.deepEqual(await res.json(), { error: "expired", locale: "en" });
     assert.equal(onlyLead().status, "pending");
   });
 
   it("refuses an unknown or malformed token", async () => {
     for (const token of ["", "nope", "A".repeat(43)]) {
-      const res = await t.app.request(`/v1/leads/confirm?token=${token}`);
-      assert.equal(
-        res.headers.get("location"),
-        `${WEB_URL}/es/confirmado?result=invalid`,
-      );
+      const res = await confirm(token);
+      assert.equal(res.status, 404);
+      assert.deepEqual(await res.json(), { error: "invalid" });
     }
   });
 
@@ -330,9 +350,10 @@ describe("GET /v1/leads/confirm", () => {
     const lead = onlyLead();
     await t.leads.update(lead.id, { status: "unsubscribed" });
 
-    const res = await t.app.request(`/v1/leads/confirm?token=${token}`);
+    const res = await confirm(token);
 
-    assert.match(res.headers.get("location") ?? "", /result=invalid/);
+    assert.equal(res.status, 404);
+    assert.deepEqual(await res.json(), { error: "invalid", locale: "en" });
     assert.equal(onlyLead().status, "unsubscribed");
   });
 });
@@ -363,19 +384,24 @@ describe("/v1/unsubscribe", () => {
     assert.deepEqual(updated.unsubscribedAt, t.clock.now());
   });
 
-  it("unsubscribes from the footer link and redirects", async () => {
-    const lead = await confirmedLead();
+  it("only leads GET and HEAD to the website page in the lead's language", async () => {
+    await submit({ ...validLead, locale: "ca" });
+    const lead = onlyLead();
+    await t.leads.update(lead.id, { status: "confirmed" });
 
-    const res = await t.app.request(
-      `/v1/unsubscribe?token=${lead.unsubscribeToken}`,
-    );
+    for (const method of ["GET", "HEAD"]) {
+      const res = await t.app.request(
+        `/v1/unsubscribe?token=${lead.unsubscribeToken}`,
+        { method },
+      );
 
-    assert.equal(res.status, 303);
-    assert.equal(
-      res.headers.get("location"),
-      `${WEB_URL}/es/baja?result=unsubscribed`,
-    );
-    assert.equal(onlyLead().status, "unsubscribed");
+      assert.equal(res.status, 303, method);
+      assert.equal(
+        res.headers.get("location"),
+        `${WEB_URL}/ca/baixa?token=${lead.unsubscribeToken}`,
+      );
+    }
+    assert.equal(onlyLead().status, "confirmed");
   });
 
   it("reports an unknown token", async () => {
@@ -385,9 +411,6 @@ describe("/v1/unsubscribe", () => {
     const get = await t.app.request("/v1/unsubscribe?token=nope");
 
     assert.equal(post.status, 404);
-    assert.equal(
-      get.headers.get("location"),
-      `${WEB_URL}/es/baja?result=invalid`,
-    );
+    assert.equal(get.headers.get("location"), `${WEB_URL}/es/baja?token=nope`);
   });
 });

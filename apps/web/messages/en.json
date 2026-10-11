@@ -169,6 +169,24 @@
       "title": "We could not unsubscribe you",
       "body": "This link is not valid. If you keep receiving emails, write to us and we will sort it out."
     },
+    "confirmPrompt": {
+      "title": "Confirm your subscription",
+      "body": "Press the button and we will let you know about new calls, internship offers and IAESTE activities.",
+      "action": "Confirm subscription"
+    },
+    "confirmFailed": {
+      "title": "We could not confirm your subscription",
+      "body": "Something went wrong on our side. Open the link in the email again in a few minutes."
+    },
+    "unsubscribePrompt": {
+      "title": "Unsubscribe from our emails?",
+      "body": "Press the button and we will stop sending you IAESTE emails.",
+      "action": "Unsubscribe"
+    },
+    "unsubscribeFailed": {
+      "title": "We could not unsubscribe you",
+      "body": "Something went wrong on our side. Open the link in the email again in a few minutes."
+    },
     "home": "Go to the home page",
     "retry": "Start again",
     "contact": "Write to us",
