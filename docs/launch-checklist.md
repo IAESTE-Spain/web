@@ -83,7 +83,7 @@ Set on each Coolify resource, real values only. Never as Docker build args; see 
 
 - [ ] `apps/api`: `DATABASE_URL`, `API_PUBLIC_URL`, `CORS_ALLOWED_ORIGINS`, `API_ADMIN_TOKEN`, `WEB_PUBLIC_URL`, `RESEND_API_KEY`, `EMAIL_FROM`, `LEADS_NOTIFY_TO`, `CMS_INTERNAL_URL`
 - [ ] `apps/cms`: `CMS_DATABASE_URL`, `CMS_PAYLOAD_SECRET` (≥32 random bytes), `CMS_PUBLIC_URL`, `CMS_MEDIA_DIR=/data/media`, `CMS_PREVIEW_SECRET`, `CMS_EMAIL_FROM`, `RESEND_API_KEY`, `WEB_PUBLIC_URL`, `WEB_INTERNAL_URL`, `WEB_REVALIDATE_SECRET`, `API_INTERNAL_URL`, `API_ADMIN_TOKEN`
-- [ ] `apps/web`: `WEB_PUBLIC_URL`, `CMS_INTERNAL_URL`, `CMS_PUBLIC_URL`, `WEB_REVALIDATE_SECRET`, `CMS_PREVIEW_SECRET`
+- [ ] `apps/web`: `WEB_PUBLIC_URL`, `CMS_INTERNAL_URL`, `CMS_PUBLIC_URL`, `WEB_REVALIDATE_SECRET`, `CMS_PREVIEW_SECRET`, `API_INTERNAL_URL`
 - [ ] `API_ADMIN_TOKEN` matches exactly between `apps/api` and `apps/cms` (the CMS's admin views call the API with it)
 - [ ] `WEB_REVALIDATE_SECRET` and `CMS_PREVIEW_SECRET` each match exactly between `apps/web` and `apps/cms`
 - [ ] Verify uid 1001 can create, read and delete files on the mounted `/data/media` volume before inviting editors

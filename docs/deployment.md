@@ -137,6 +137,7 @@ Set the rest on the Coolify resource:
 
 - `WEB_PUBLIC_URL` — canonical public origin, e.g. `https://iaeste.es`
 - `CMS_INTERNAL_URL` — internal address of `apps/cms`, e.g. `http://iaeste-cms:3001`
+- `API_INTERNAL_URL` — internal address of `apps/api`, e.g. `http://iaeste-api:3002`, where the lead form posts
 - `CMS_PUBLIC_URL` — `https://cms.iaeste.es`, for `next/image` media URLs
 - `WEB_REVALIDATE_SECRET`, `CMS_PREVIEW_SECRET` — shared with `apps/cms`
 - `WEB_NOINDEX` — `true` on a provisional or staging deployment: robots.txt
@@ -328,7 +329,8 @@ Keep both databases on Coolify's managed network rather than exposing
 PostgreSQL publicly. Give the CMS resource a `/data/media` persistent
 volume and a stable `iaeste-cms` network alias, since `apps/web` reaches
 it at `http://iaeste-cms:3001`; give the API resource a stable
-`iaeste-api` alias the same way, for `apps/cms`'s admin views.
+`iaeste-api` alias the same way, for `apps/cms`'s admin views and
+`apps/web`'s lead form.
 
 ### DNS
 
@@ -427,6 +429,7 @@ docker run --rm -d --name iaeste-web --network host \
   -e CMS_PUBLIC_URL=http://localhost:3001 \
   -e WEB_REVALIDATE_SECRET=dev-revalidate-secret-change-me-000000 \
   -e CMS_PREVIEW_SECRET=dev-preview-secret-change-me-0000000000 \
+  -e API_INTERNAL_URL=http://localhost:3002 \
   iaeste-spain-web
 curl -fsS http://localhost:3000/es
 ```

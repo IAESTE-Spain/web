@@ -22,7 +22,7 @@ async function postLead(
   lead: LeadForm,
   ip: string | undefined,
 ): Promise<LeadApiOutcome> {
-  const api = createApiClient(env.API_INTERNAL_URL ?? env.NEXT_PUBLIC_API_URL);
+  const api = createApiClient(env.API_INTERNAL_URL);
   try {
     const response = await api.v1.leads.$post(
       { json: lead },
