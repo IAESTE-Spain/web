@@ -180,7 +180,7 @@ Tag the site's cached reads with these strings (`src/lib/cache-tags.ts`):
 | `global:<slug>` (`global:home`, `global:site-settings`, …)                                                                            | That global was published or saved.                                                                                 |
 | `cms`                                                                                                                                 | A media file or its alt text changed. Add `cms` to every CMS read so this purges everything.                        |
 
-Also sent: a change to `tags` sends `posts`; a change to `committees` sends `experiences` and `committee-sites`; a change to `committee-pages` sends `committee-sites`, whose menu shows page titles. Draft saves and autosaves of unpublished documents send nothing. The first draft saved on top of a published document sends an `unpublish`, which only causes a harmless refetch. Nothing is sent when a save passes `context.skipRevalidation`.
+Also sent: a change to `tags` sends `posts`; a change to `committees` sends `posts`, `events`, `experiences` and `committee-sites`; a change to `committee-pages` sends `committee-sites`, whose menu shows page titles. Draft saves and autosaves of unpublished documents send nothing. The first draft saved on top of a published document sends an `unpublish`, which only causes a harmless refetch. Nothing is sent when a save passes `context.skipRevalidation`.
 
 ## Draft preview
 
