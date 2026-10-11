@@ -25,8 +25,8 @@ Timestamps are ISO 8601 strings in UTC.
 
 When the address already exists:
 
-- `pending`: details are updated and the opt-in is sent again with a new link, unless the last submission was under a minute ago.
-- `confirmed`: details are updated, no opt-in, and the team gets a "Contacto actualizado" email.
+- `pending`: details are updated and the opt-in is sent again with a new link, unless the last submission was under a minute ago and its opt-in went out.
+- `confirmed`: nothing stored changes and no opt-in is sent, because anyone can submit any address. The committee of the submitted university, or `LEADS_NOTIFY_TO`, gets a "Contacto actualizado" email with the submitted details, at most once a minute per address.
 - `unsubscribed`: the lead goes back to `pending` and gets a new opt-in. Submitting the form is fresh consent.
 
 `newsletterOptOut: true` is the form's "No quiero recibir la newsletter" box. The lead is stored, or turned, `unsubscribed`, whatever its status was, and gets no opt-in email. A new lead gets a null `consentAt`; a known one keeps the `consentAt` and `consentIp` of the consent it gave before. The team is told about it as usual.

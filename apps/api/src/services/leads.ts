@@ -18,18 +18,19 @@ import { createToken, hashToken, isTokenShaped } from "../lib/tokens";
 export const CONFIRM_TOKEN_TTL_DAYS = 7;
 
 /**
- * A pending lead who submits again within this window does not get another
- * opt-in email. Stops the form being used to flood someone's inbox.
+ * A known address that submits again within this window gets no email: no
+ * second opt-in for a pending lead, no second team notification for a
+ * confirmed one. Stops the form being used to flood an inbox.
  */
-export const OPT_IN_RESEND_COOLDOWN_MS = 60_000;
+export const RESUBMIT_COOLDOWN_MS = 60_000;
 
 export type SubmitLeadResult =
   | {
       ok: true;
       /**
        * `ignored`: honeypot filled, nothing stored. `pending`: opt-in email
-       * sent. `updated`: already confirmed, details refreshed, no email.
-       * `throttled`: pending and emailed moments ago, not emailed again.
+       * sent. `updated`: already confirmed, lead unchanged, team told.
+       * `throttled`: submitted moments ago, nothing sent again.
        * `opted_out`: stored as unsubscribed, no opt-in email.
        */
       outcome: "ignored" | "pending" | "updated" | "throttled" | "opted_out";
@@ -123,10 +124,11 @@ export function createLeadService({
     /**
      * Stores a form submission. The email is unique, so a repeat submission
      * updates the existing lead: a pending or unsubscribed lead is (re)sent
-     * the opt-in, a confirmed lead just has its details refreshed. A
-     * newsletter opt-out stores or turns any lead unsubscribed instead, with
-     * no opt-in and no new consent. The team hears about every lead except a repeat from one
-     * still pending, which it has already been told about.
+     * the opt-in. A confirmed lead is left as it is, and the team is sent
+     * what was submitted. A newsletter opt-out stores or turns any lead
+     * unsubscribed instead, with no opt-in and no new consent. The team
+     * hears about every lead except a repeat from one still pending, which it
+     * has already been told about.
      */
     async submit(
       form: LeadForm,
@@ -203,17 +205,26 @@ export function createLeadService({
         existing = lead ? undefined : await leads.findByEmail(form.email);
       }
 
+      const recentlySubmitted =
+        existing !== undefined &&
+        at.getTime() - existing.updatedAt.getTime() < RESUBMIT_COOLDOWN_MS;
+
       if (existing?.status === "confirmed") {
-        lead = await leads.update(existing.id, { ...details, ...consent });
-        if (lead) await notifyTeam(lead, committee, true);
+        // Anyone can submit any address, so the form never rewrites a
+        // confirmed lead's name, language or committee. The team gets the
+        // submitted details instead; touching the lead starts the cooldown.
+        if (recentlySubmitted) return { ok: true, outcome: "throttled" };
+        await leads.update(existing.id, {});
+        await notifyTeam({ ...existing, ...details }, committee, true);
         return { ok: true, outcome: "updated" };
       }
 
       if (existing) {
+        // A pending lead without a token was not emailed: its opt-in failed.
         const recentlyEmailed =
+          recentlySubmitted &&
           existing.status === "pending" &&
-          at.getTime() - existing.updatedAt.getTime() <
-            OPT_IN_RESEND_COOLDOWN_MS;
+          existing.confirmTokenHash !== null;
         if (recentlyEmailed) return { ok: true, outcome: "throttled" };
 
         lead = await leads.update(existing.id, {
@@ -237,6 +248,10 @@ export function createLeadService({
         logger.error("opt-in email was not sent", {
           leadId: lead.id,
           error: sent.error,
+        });
+        await leads.update(lead.id, {
+          confirmTokenHash: null,
+          confirmTokenExpiresAt: null,
         });
         return { ok: false, error: "email_failed", detail: sent.error };
       }

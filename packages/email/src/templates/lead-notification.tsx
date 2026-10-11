@@ -103,11 +103,13 @@ export function LeadNotificationEmail({
         {returning ? "Contacto actualizado" : "Nuevo contacto"}
       </Heading>
       <Text style={text}>
-        {returning
-          ? "Alguien que ya estaba en la lista ha vuelto a rellenar el formulario. Estos son sus datos actuales."
-          : lead.status === "unsubscribed"
-            ? "Alguien ha rellenado el formulario de la web y ha pedido no recibir la newsletter."
-            : "Alguien ha rellenado el formulario de la web. Recibirá un correo para confirmar su dirección."}
+        {returning && lead.status === "confirmed"
+          ? "Alguien que ya está suscrito ha vuelto a rellenar el formulario con estos datos. El contacto guardado no ha cambiado."
+          : returning
+            ? "Alguien que ya estaba en la lista ha vuelto a rellenar el formulario. Estos son sus datos actuales."
+            : lead.status === "unsubscribed"
+              ? "Alguien ha rellenado el formulario de la web y ha pedido no recibir la newsletter."
+              : "Alguien ha rellenado el formulario de la web. Recibirá un correo para confirmar su dirección."}
       </Text>
       <Section>
         <Field label="Nombre" value={lead.name} />
