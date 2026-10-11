@@ -4,9 +4,15 @@ import { describe, it } from "node:test";
 import type { BroadcastRecord } from "@iaeste/validators/broadcast";
 
 import { emptyFilters } from "../filters";
-import { editor, fakeApi, json } from "../test-support/fake-api";
+import {
+  committeeEditor,
+  editor,
+  fakeApi,
+  json,
+} from "../test-support/fake-api";
 import {
   countAudience,
+  deleteDraft,
   previewContent,
   saveDraft,
   sendBroadcast,
@@ -29,21 +35,32 @@ const broadcast: BroadcastRecord = {
   sentAt: "2026-09-24T10:00:01.000Z",
 };
 
-describe("every broadcast action needs a signed-in user", () => {
-  it("never reaches the API without one", async () => {
-    const { api, calls } = fakeApi(() => json({}));
-    const results = await Promise.all([
-      saveDraft(api, null, { subject: "a", body: "b", filters: emptyFilters }),
-      countAudience(api, null, emptyFilters),
-      previewContent(api, null, { subject: "a", body: "b", locale: "es" }),
-      sendTest(api, null, id, "es"),
-      sendBroadcast(api, null, id, 2),
-    ]);
-    for (const result of results) {
-      assert.equal(!result.ok && result.error.code, "unauthenticated");
-    }
-    assert.equal(calls.length, 0);
-  });
+describe("every broadcast action is for national staff", () => {
+  const callers = [
+    { who: "an anonymous caller", user: null, code: "unauthenticated" },
+    { who: "a committee editor", user: committeeEditor, code: "forbidden" },
+  ] as const;
+  for (const { who, user, code } of callers) {
+    it(`never reaches the API for ${who}`, async () => {
+      const { api, calls } = fakeApi(() => json({}));
+      const results = await Promise.all([
+        saveDraft(api, user, {
+          subject: "a",
+          body: "b",
+          filters: emptyFilters,
+        }),
+        deleteDraft(api, user, id),
+        countAudience(api, user, emptyFilters),
+        previewContent(api, user, { subject: "a", body: "b", locale: "es" }),
+        sendTest(api, user, id, "es"),
+        sendBroadcast(api, user, id, 2),
+      ]);
+      for (const result of results) {
+        assert.equal(!result.ok && result.error.code, code);
+      }
+      assert.equal(calls.length, 0);
+    });
+  }
 });
 
 describe("saveDraft", () => {
