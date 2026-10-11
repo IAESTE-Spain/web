@@ -86,4 +86,11 @@ describe("committee page slugs", () => {
       "string",
     );
   });
+
+  it("waits for the save to query the database", async () => {
+    const { queries, options } = setup([2]);
+    const onChange = { ...options, event: "onChange" } as const;
+    assert.equal(await committeePageSlug("host-an-intern", onChange), true);
+    assert.equal(queries.length, 0);
+  });
 });
