@@ -1,7 +1,7 @@
 "use client";
 
 import type { ChangeEvent } from "react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Button,
@@ -43,8 +43,29 @@ interface BroadcastEditorProps {
 
 const deleteModalSlug = "delete-broadcast";
 
-const fieldError = (message: string | undefined) =>
-  message ? <p className="iaeste-field-error">{message}</p> : undefined;
+/**
+ * The error under a field, announced and linked to its input. Payload's
+ * TextInput and TextareaInput pass no aria attributes through, so they are
+ * set on the rendered element.
+ */
+function useFieldError(path: string, message: string | undefined) {
+  useEffect(() => {
+    const input = document.getElementById(`field-${path}`);
+    if (!input) return;
+    if (message) {
+      input.setAttribute("aria-invalid", "true");
+      input.setAttribute("aria-describedby", `${path}-error`);
+    } else {
+      input.removeAttribute("aria-invalid");
+      input.removeAttribute("aria-describedby");
+    }
+  }, [path, message]);
+  return message ? (
+    <p id={`${path}-error`} className="iaeste-field-error" role="alert">
+      {message}
+    </p>
+  ) : undefined;
+}
 
 /** Compose a broadcast: content, audience, preview, test and send. */
 export function BroadcastEditor({
@@ -67,6 +88,8 @@ export function BroadcastEditor({
   const id = useRef(initial.id);
   const [savedId, setSavedId] = useState(initial.id);
 
+  const subjectError = useFieldError("broadcast-subject", errors.subject);
+  const bodyError = useFieldError("broadcast-body", errors.body);
   const { audience, recount, setAudience } = useAudience(filters);
   const preview = usePreview(subject, body, locale);
 
@@ -169,7 +192,7 @@ export function BroadcastEditor({
                 edit(setSubject)(event.target.value);
               }}
               showError={Boolean(errors.subject)}
-              Error={fieldError(errors.subject)}
+              Error={subjectError}
             />
             <TextareaInput
               path="broadcast-body"
@@ -181,7 +204,7 @@ export function BroadcastEditor({
                 edit(setBody)(event.target.value);
               }}
               showError={Boolean(errors.body)}
-              Error={fieldError(errors.body)}
+              Error={bodyError}
               description={`Markdown: **negrita**, *cursiva*, [enlace](https://…), listas con «-». Un salto de línea se respeta. Puedes usar ${placeholderList} para personalizarlo.`}
             />
           </section>

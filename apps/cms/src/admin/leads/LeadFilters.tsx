@@ -54,7 +54,10 @@ export function LeadFilters({ initial, committees }: LeadFiltersProps) {
         size="medium"
         margin={false}
         className="iaeste-filters__toggle"
-        aria-label={open ? "Ocultar filtros" : "Mostrar filtros"}
+        extraButtonProps={{
+          "aria-expanded": open,
+          "aria-controls": "lead-filters",
+        }}
         onClick={() => {
           setOpen(!open);
         }}
