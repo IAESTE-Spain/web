@@ -87,6 +87,9 @@ export function BroadcastEditor({
   // state is for rendering.
   const id = useRef(initial.id);
   const [savedId, setSavedId] = useState(initial.id);
+  // Counts edits, so a save does not mark as saved what was typed while it
+  // was on its way.
+  const revision = useRef(0);
 
   const subjectError = useFieldError("broadcast-subject", errors.subject);
   const bodyError = useFieldError("broadcast-body", errors.body);
@@ -97,6 +100,7 @@ export function BroadcastEditor({
     <T,>(set: (value: T) => void) =>
     (value: T) => {
       set(value);
+      revision.current += 1;
       setDirty(true);
     };
 
@@ -105,6 +109,7 @@ export function BroadcastEditor({
     if (id.current && !dirty) return id.current;
     setSaving(true);
     setProblem(null);
+    const savingRevision = revision.current;
     try {
       const result = await saveDraftAction({
         ...(id.current ? { id: id.current } : {}),
@@ -118,12 +123,14 @@ export function BroadcastEditor({
         return null;
       }
       setErrors({});
-      setDirty(false);
+      if (revision.current === savingRevision) setDirty(false);
       const created = !id.current;
       id.current = result.data.id;
       setSavedId(result.data.id);
       if (created) {
-        router.replace(paths.broadcast(result.data.id));
+        // Only the address changes: navigating would render the draft's page,
+        // which mounts a new editor and drops what is typed or being sent.
+        window.history.replaceState(null, "", paths.broadcast(result.data.id));
       }
       return result.data.id;
     } finally {
@@ -151,7 +158,7 @@ export function BroadcastEditor({
     <>
       <header className="iaeste-view__header">
         <h1 className="iaeste-view__title">
-          {initial.id ? "Editar envío" : "Nuevo envío"}
+          {savedId ? "Editar envío" : "Nuevo envío"}
         </h1>
         <div className="iaeste-actions">
           {savedId ? (
