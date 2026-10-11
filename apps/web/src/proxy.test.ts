@@ -105,6 +105,11 @@ describe("proxy on a committee host", () => {
     assert.equal(rewrite?.pathname, "/lleida/es/blog");
   });
 
+  it("passes a slug with malformed percent-encoding on to the page", () => {
+    const rewrite = rewriteOf(proxy(request(committee, "/es/blog/%E0")));
+    assert.equal(rewrite?.pathname, "/lleida/es/blog/%E0");
+  });
+
   it("leaves markdown requests for unknown paths to the handler", () => {
     const rewrite = rewriteOf(proxy(request(committee, "/es/foo.md")));
     assert.equal(rewrite?.pathname, "/md/es/foo");
