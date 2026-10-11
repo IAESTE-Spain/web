@@ -2,22 +2,24 @@
 
 Guías paso a paso, con capturas, para hacer las tareas habituales en el panel de contenidos (cms.iaeste.es). Cada guía es un PDF de diapositivas: un paso por página.
 
-| Guía                                                                        | Para                                         |
-| --------------------------------------------------------------------------- | -------------------------------------------- |
-| [01 · Primeros pasos en el panel](pdf/01-primeros-pasos.pdf)                | Todas las personas con cuenta                |
-| [02 · Publicar una noticia](pdf/02-publicar-noticia.pdf)                    | Oficina nacional y editores de comité        |
-| [03 · Crear un evento](pdf/03-crear-evento.pdf)                             | Oficina nacional y editores de comité        |
-| [04 · Publicar una experiencia](pdf/04-publicar-experiencia.pdf)            | Oficina nacional y editores de comité        |
-| [05 · Editar una página de iaeste.es](pdf/05-editar-pagina.pdf)             | Oficina nacional                             |
-| [06 · Preguntas frecuentes y equipo](pdf/06-preguntas-y-equipo.pdf)         | Oficina nacional; el equipo, también comités |
-| [07 · Añadir una persona al panel](pdf/07-anadir-usuario.pdf)               | Administradores                              |
-| [08 · Dar de alta un comité local](pdf/08-alta-comite.pdf)                  | Oficina nacional                             |
-| [09 · Crear la web de un comité](pdf/09-crear-web-comite.pdf)               | Oficina nacional                             |
-| [10 · Editar la web de tu comité](pdf/10-editar-web-comite.pdf)             | Editores de comité                           |
-| [11 · Crear una página de tu comité](pdf/11-pagina-comite.pdf)              | Editores de comité                           |
-| [12 · Mostrar en iaeste.es lo de un comité](pdf/12-comite-en-iaeste-es.pdf) | Oficina nacional                             |
-| [13 · Ver y exportar contactos](pdf/13-contactos.pdf)                       | Oficina nacional y editores de comité        |
-| [14 · Enviar un correo a los contactos](pdf/14-enviar-correo.pdf)           | Oficina nacional                             |
+Los PDF no se guardan en el repositorio. Se generan con `pnpm --filter @iaeste/guias pdf` (ver abajo), quedan en `pdf/` y se reparten aparte. La tabla enlaza el texto de cada guía.
+
+| Guía                                                                         | Para                                         |
+| ---------------------------------------------------------------------------- | -------------------------------------------- |
+| [01 · Primeros pasos en el panel](guias/01-primeros-pasos.md)                | Todas las personas con cuenta                |
+| [02 · Publicar una noticia](guias/02-publicar-noticia.md)                    | Oficina nacional y editores de comité        |
+| [03 · Crear un evento](guias/03-crear-evento.md)                             | Oficina nacional y editores de comité        |
+| [04 · Publicar una experiencia](guias/04-publicar-experiencia.md)            | Oficina nacional y editores de comité        |
+| [05 · Editar una página de iaeste.es](guias/05-editar-pagina.md)             | Oficina nacional                             |
+| [06 · Preguntas frecuentes y equipo](guias/06-preguntas-y-equipo.md)         | Oficina nacional; el equipo, también comités |
+| [07 · Añadir una persona al panel](guias/07-anadir-usuario.md)               | Administradores                              |
+| [08 · Dar de alta un comité local](guias/08-alta-comite.md)                  | Oficina nacional                             |
+| [09 · Crear la web de un comité](guias/09-crear-web-comite.md)               | Oficina nacional                             |
+| [10 · Editar la web de tu comité](guias/10-editar-web-comite.md)             | Editores de comité                           |
+| [11 · Crear una página de tu comité](guias/11-pagina-comite.md)              | Editores de comité                           |
+| [12 · Mostrar en iaeste.es lo de un comité](guias/12-comite-en-iaeste-es.md) | Oficina nacional                             |
+| [13 · Ver y exportar contactos](guias/13-contactos.md)                       | Oficina nacional y editores de comité        |
+| [14 · Enviar un correo a los contactos](guias/14-enviar-correo.md)           | Oficina nacional                             |
 
 La referencia completa del panel, en texto, está en [`guia-marketing.md`](../guia-marketing.md).
 
@@ -27,7 +29,7 @@ La referencia completa del panel, en texto, está en [`guia-marketing.md`](../gu
 - `tema/iaeste.css`: el diseño de las diapositivas (letra Geist, colores de IAESTE).
 - `capturas/NN-nombre/`: las capturas de cada guía. Las hace `scripts/capturas.ts` con Playwright: no se editan a mano.
 - `scripts/guias/NN-nombre.ts`: el recorrido de cada guía por el panel. Entra con una cuenta, rellena los campos, guarda y hace una captura por paso, con los recuadros azules.
-- `pdf/`: los PDF. Se generan a partir de lo anterior.
+- `pdf/`: los PDF. Se generan a partir de lo anterior y no se suben (`pdf/` está en `.gitignore`).
 
 Hace falta Google Chrome instalado: Playwright y Marp lo usan. El tema carga la letra de Google Fonts, así que generar los PDF necesita conexión.
 
@@ -39,7 +41,7 @@ Edita `guias/NN-nombre.md` y genera los PDF:
 pnpm --filter @iaeste/guias pdf
 ```
 
-Sube el `.md` y el PDF en el mismo cambio. Una diapositiva de paso tiene esta forma:
+Sube solo el `.md`. Una diapositiva de paso tiene esta forma:
 
 ```md
 ---
@@ -103,7 +105,7 @@ Cuando cambia una pantalla del panel, rehaz las capturas de las guías que la en
 
 Cada recorrido borra primero lo que creó la vez anterior, así que se puede repetir sin volver a cargar el contenido. Antes de las guías, el script rellena la lista de contactos a través del formulario de la web y los confirma.
 
-Revisa los PDF antes de subirlos: si una pantalla ha cambiado, puede que el texto de algún paso ya no coincida.
+Revisa los PDF antes de subir las capturas: si una pantalla ha cambiado, puede que el texto de algún paso ya no coincida.
 
 ## Añadir una guía
 

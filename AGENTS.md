@@ -69,7 +69,7 @@ CI fails when the committed Payload types or import map are stale.
 
 **Declare what you import.** Every workspace lists its own dependencies. Shared versions go in the `catalog:` in `pnpm-workspace.yaml`. All `payload` and `@payloadcms/*` packages stay on one exact version.
 
-**Keep the editor guides in step with the admin.** `docs/guias` holds step-by-step PDFs whose screenshots are taken by Playwright. When a change alters a CMS screen or label that a guide shows, rerun that guide's screenshots and rebuild its PDF (`docs/guias/README.md`), and fix the guide's text if the steps changed.
+**Keep the editor guides in step with the admin.** `docs/guias` holds step-by-step PDFs whose screenshots are taken by Playwright. When a change alters a CMS screen or label that a guide shows, rerun that guide's screenshots and check its rebuilt PDF (`docs/guias/README.md`; the PDFs are build output and not committed), and fix the guide's text if the steps changed.
 
 **Keep files short.** ESLint warns above 450 lines and errors above 900 (blank lines and comments excluded). Split the file rather than raising the limit or disabling the rule.
 
