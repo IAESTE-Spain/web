@@ -6,6 +6,7 @@ import { cn } from "@iaeste/ui/lib/utils";
 
 import type { EventItem } from "@/lib/content";
 import { Link } from "@/i18n/navigation";
+import { isUpcoming } from "@/lib/content/sort";
 
 /**
  * One line announcing the next event, if there is one. It sits inside the
@@ -20,7 +21,7 @@ export async function NextEvent({
   locale: Locale;
   className?: string;
 }) {
-  if (!event || event.startsAt < new Date().toISOString()) return null;
+  if (!event || !isUpcoming(event)) return null;
   const [t, format] = await Promise.all([
     getTranslations({ locale, namespace: "Common" }),
     getFormatter({ locale }),
