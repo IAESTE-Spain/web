@@ -60,9 +60,14 @@ export const enviarCorreo: Guia = {
 
     const interes = campoPorEtiqueta(page, "Interés");
     await interes.locator(".rs__control").click();
+    // The recipient count comes back from a server action after the filter changes.
+    const recuento = page.waitForResponse(
+      (r) => r.request().headers()["next-action"] !== undefined,
+    );
     await page.locator(".rs__option").first().click();
+    await recuento;
     const destinatarios = tarjeta(page, "Destinatarios");
-    await page.waitForTimeout(800);
+    await destinatarios.getByText("actualizando").waitFor({ state: "hidden" });
     await captura(page, id, "04-destinatarios", {
       marcas: [destinatarios.getByText("Llegará a").first(), interes],
       recorte: destinatarios,
@@ -87,7 +92,7 @@ export const enviarCorreo: Guia = {
     await vista.getByRole("button", { name: "Español" }).click();
     const probar = tarjeta(page, "Probar y enviar");
     await boton(page, "Enviarme una prueba").click();
-    await page.waitForTimeout(1500);
+    await page.getByText(/Prueba enviada a/).waitFor();
     await captura(page, id, "07-prueba", {
       marcas: [boton(page, "Enviarme una prueba")],
       recorte: probar,

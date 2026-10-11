@@ -42,7 +42,7 @@ En el menú, pulsa **Webs de comités** y pulsa el nombre de tu web.
 ## Cambia la cabecera
 
 1. Cada pestaña es una página: **Inicio**, **Quiénes somos** y **Únete**.
-2. Arriba está la **Cabecera**: antetítulo, título, subtítulo, imagen de fondo y botón.
+2. Arriba está la **Cabecera**: antetítulo, título, subtítulo e imagen de fondo. En **Inicio** tiene también un botón.
 
 ![](../capturas/10-editar-web-comite/03-cabecera.png)
 

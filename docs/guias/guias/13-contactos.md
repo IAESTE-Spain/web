@@ -44,7 +44,9 @@ Son las personas que han rellenado el formulario de interés de la web. **Estado
 
 ## Filtra la lista
 
-Elige los filtros: estado, interés, comité, universidad, titulación, curso, idioma o fechas. Pulsa **Aplicar filtros**.
+Elige los filtros: estado, interés, universidad, titulación, curso, idioma o fechas. Pulsa **Aplicar filtros**.
+
+> El filtro **Comité** solo lo ve la oficina nacional.
 
 ![](../capturas/13-contactos/03-filtros.png)
 
@@ -67,6 +69,8 @@ Pulsa **Exportar CSV**. Descarga la lista tal como está filtrada. Se abre con E
 ## Universidades sin comité
 
 Al final de la lista, **Universidades sin comité** muestra las universidades de los contactos que no tenían comité. Sirve para decidir dónde abrir el siguiente.
+
+> Solo lo ve la oficina nacional.
 
 ![](../capturas/13-contactos/05-sin-comite.png)
 

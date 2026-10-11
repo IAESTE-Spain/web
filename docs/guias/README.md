@@ -61,7 +61,12 @@ Cómo se escriben: una acción por paso, frases cortas que dicen qué pulsar o e
 
 ## Rehacer las capturas
 
-Cuando cambia una pantalla del panel, rehaz las capturas de las guías que la enseñan. El recorrido crea, publica y borra contenido, así que se hace contra una copia local con bases de datos propias. El script se niega a funcionar si el CMS no está en `localhost` o si las dos bases de datos no terminan en `_guias`.
+Cuando cambia una pantalla del panel, rehaz las capturas de las guías que la enseñan. El recorrido crea, publica y borra contenido y manda un correo de prueba, así que se hace contra una copia local con bases de datos propias. El script no empieza si:
+
+- el CMS, la API o la web no están en `localhost`;
+- alguna de las dos bases de datos no termina en `_guias`;
+- `RESEND_API_KEY` tiene valor;
+- el CMS o la API que responden en esos puertos usan otra base de datos (por ejemplo, porque otra copia del repositorio ya ocupa los puertos).
 
 1. Usa una copia aparte del repositorio (por ejemplo, un `git worktree`) con su propio `.env`, o cambia temporalmente en tu `.env`:
 

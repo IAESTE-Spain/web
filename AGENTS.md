@@ -56,7 +56,7 @@ Scope to one workspace while iterating: `pnpm --filter @iaeste/validators test`,
 
 **Validation lives in `@iaeste/validators`.** Define a schema once and import it on both sides. The API re-validates every request; the client-side check is a convenience, not the boundary. Localised messages come from passing a translator to the schema factory. Never fork a schema to change its messages.
 
-**Only `apps/api` touches the API database.** Importing `@iaeste/db` from anywhere except `apps/api` and `packages/db` is a lint error. The web app and the CMS go through `@iaeste/api-client`. The CMS uses its own database through Payload and never reads `iaeste_app`.
+**Only `apps/api` touches the API database.** Importing `@iaeste/db` from anywhere except `apps/api` and `packages/db` is a lint error. The web app and the CMS go through `@iaeste/api-client`. The CMS uses its own database through Payload and never reads `iaeste_app`. The one exception is `docs/guias/scripts/preparar.ts`, which runs only against local `*_guias` copies: it confirms its test contacts and deletes its test broadcast with SQL, because the API has no endpoint for either, and reads the CMS users table to check it is talking to the right CMS.
 
 **Generated files are never edited by hand.** Regenerate them instead:
 

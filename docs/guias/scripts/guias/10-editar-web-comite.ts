@@ -7,7 +7,6 @@ import {
   campo,
   campoPorEtiqueta,
   captura,
-  esperarAutoguardado,
   ir,
   pestana,
 } from "../marcar";
@@ -105,7 +104,6 @@ export const editarWebComite: Guia = {
     await pestana(page, "Inicio");
 
     await page.mouse.wheel(0, -3000);
-    await esperarAutoguardado(page);
     const vista = await abrirVistaPrevia(page);
     await captura(vista, id, "08-vista-previa");
     await vista.close();

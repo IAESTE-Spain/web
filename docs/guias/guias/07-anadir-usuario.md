@@ -76,7 +76,7 @@ Escribe el **Nombre**. En **Rol**, elige:
 
 Si la cuenta es de un comité, elígelo en **Comité local**. Déjalo vacío para la oficina nacional.
 
-> Con un comité, la persona solo ve y edita el contenido de ese comité.
+> **Comité local** solo sale con el rol **Editor**. Con un comité, la persona solo ve y edita el contenido de ese comité.
 
 ![](../capturas/07-anadir-usuario/05-comite.png)
 

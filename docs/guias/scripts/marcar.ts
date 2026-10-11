@@ -13,7 +13,7 @@ const CAPTURAS = path.resolve(import.meta.dirname, "../capturas");
 export type Cuenta = "admin" | "lleida";
 
 /** The seed gives the Lleida editor the same password as the administrator. */
-function credenciales(cuenta: Cuenta) {
+export function credenciales(cuenta: Cuenta) {
   const email = env.CMS_SEED_ADMIN_EMAIL;
   const password = env.CMS_SEED_ADMIN_PASSWORD;
   if (!email || !password) {
@@ -237,16 +237,6 @@ export function boton(page: Page, texto: string): Locator {
     .first();
 }
 
-/** Opens a select field and picks an option, leaving the menu closed. */
-export async function elegir(
-  page: Page,
-  ruta: string,
-  opcion: string,
-): Promise<void> {
-  await abrirSelect(page, ruta);
-  await page.locator(".rs__option").filter({ hasText: opcion }).first().click();
-}
-
 /** Opens a select field and returns its option list, fully in view. */
 export async function abrirSelect(page: Page, ruta: string): Promise<Locator> {
   // Room under the last fields, so an open list never runs off the screen.
@@ -321,7 +311,7 @@ export async function borrarBorradoresVacios(
   const estado = await page.evaluate(
     async (url) =>
       (await fetch(url, { method: "DELETE", credentials: "include" })).status,
-    `${CMS}/api/${coleccion}?where[title][exists]=false&trash=true&draft=true`,
+    `${CMS}/api/${coleccion}?where[title][exists]=false&trash=true`,
   );
   if (estado >= 400)
     throw new Error(`No se pudo limpiar ${coleccion}: ${estado}`);

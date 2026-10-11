@@ -1,6 +1,7 @@
 import type { Guia } from "./index";
 import {
   abrirPanel,
+  barra,
   botonesBarra,
   campo,
   captura,
@@ -37,9 +38,11 @@ export const comiteEnIaesteEs: Guia = {
       margen: 40,
     });
 
-    // Leave the post as seeded.
+    // Publish the post as seeded again, so no newer draft is left behind.
     await casilla.locator("input").uncheck();
     await esperarAutoguardado(page);
+    await page.locator("#action-save").click();
+    await barra(page).getByText("Publicado").waitFor();
     await page.context().close();
   },
 };

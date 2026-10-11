@@ -21,7 +21,6 @@ export const paginaComite: Guia = {
   async capturar(browser) {
     const admin = await abrirPanel(browser, "admin");
     await borrarSiExiste(admin, "committee-pages", "title", TITULO);
-    await borrarSiExiste(admin, "committee-pages", "title", "Blog");
     await borrarBorradoresVacios(admin, "committee-pages");
     await admin.context().close();
 

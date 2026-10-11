@@ -14,7 +14,7 @@ const elegidas = guias.filter(
 if (!elegidas.length)
   throw new Error(`Ninguna guía empieza por ${filtro.join(", ")}`);
 
-comprobarEntorno();
+await comprobarEntorno();
 await prepararContactos();
 
 const browser = await chromium.launch({ channel: "chrome" });

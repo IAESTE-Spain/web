@@ -116,9 +116,9 @@ Escribe los detalles en **Texto**. Pulsa **Publicar cambios**.
 
 ## El evento sale en la web
 
-Los eventos con fecha futura salen solos en la portada, en **Próximos eventos**.
+En la web de un comité, los eventos con fecha futura salen solos en la portada, en **Próximos eventos**. En iaeste.es, el siguiente evento sale en la portada como **Próximo evento**.
 
-> Un evento de un comité sale en la web del comité. En iaeste.es sale solo si la oficina nacional marca **Mostrar también en iaeste.es** (guía 12).
+> Un evento de un comité sale en iaeste.es solo si la oficina nacional marca **Mostrar también en iaeste.es** (guía 12).
 
 ![](../capturas/03-crear-evento/09-en-la-web.png)
 
@@ -128,6 +128,6 @@ Los eventos con fecha futura salen solos en la portada, en **Próximos eventos**
 
 ## Listo
 
-Cuando pase la fecha, el evento deja de salir en **Próximos eventos**. No hace falta borrarlo.
+Cuando pase la fecha, el evento deja de salir en la portada. No hace falta borrarlo.
 
 Siguiente guía: **04 · Publicar una experiencia**.

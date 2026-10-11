@@ -43,7 +43,7 @@ Pulsa **Crear**, junto al título **Preguntas frecuentes**.
 ## Escribe la pregunta y la respuesta
 
 1. Escribe la **Pregunta** y la **Respuesta**.
-2. En **Sección**, elige en qué página sale: **Estudiantes**, **Empresas**, **Universidades** o **General**.
+2. En **Sección**, elige **Estudiantes**, **Empresas** o **Universidades** para que salga también en esa página. Todas, también las de **General**, salen en la página de preguntas frecuentes.
 
 Pulsa **Guardar**.
 

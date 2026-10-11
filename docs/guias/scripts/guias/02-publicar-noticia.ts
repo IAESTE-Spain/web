@@ -18,7 +18,7 @@ import {
 
 const id = "02-publicar-noticia";
 const TITULO = "Sesión informativa sobre las prácticas de verano";
-export const FOTO = path.resolve(
+const FOTO = path.resolve(
   import.meta.dirname,
   "../../../../apps/web/public/images/lleida-assembly-2024.webp",
 );

@@ -121,6 +121,8 @@ export const altaComite: Guia = {
       recorte: [mensaje, universidades],
       margen: 32,
     });
+    // Other guides open committee lists; keep them as seeded.
+    await borrarSiExiste(page, "committees", "name", NOMBRE);
     await page.context().close();
   },
 };

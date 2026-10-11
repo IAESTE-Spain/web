@@ -109,7 +109,7 @@ En **Etiquetas**, elige uno o varios temas.
 
 Si la noticia es de un comité, elígelo en **Comité local**. Déjalo vacío si es de la oficina nacional.
 
-> Con una cuenta de comité no ves este campo: la noticia queda a nombre de tu comité y sale en su web.
+> Una noticia con comité sale en la web del comité. En iaeste.es sale solo si la oficina nacional marca **Mostrar también en iaeste.es** (guía 12). Con una cuenta de comité no ves este campo: la noticia queda a nombre de tu comité.
 
 ![](../capturas/02-publicar-noticia/08-comite.png)
 

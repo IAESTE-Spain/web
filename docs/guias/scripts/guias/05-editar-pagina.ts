@@ -7,6 +7,7 @@ import {
   campo,
   captura,
   capturaMenu,
+  CMS,
   esperarAutoguardado,
   ir,
   pestana,
@@ -35,7 +36,17 @@ export const editarPagina: Guia = {
     const titulo = campo(page, "hero.heading")
       .locator("input, textarea")
       .first();
-    const original = await titulo.inputValue();
+    // The published heading, not the draft an interrupted run may have left.
+    const original = await page.evaluate(async (cms) => {
+      const respuesta = await fetch(
+        `${cms}/api/globals/home?locale=es&depth=0`,
+        {
+          credentials: "include",
+        },
+      );
+      return ((await respuesta.json()) as { hero: { heading: string } }).hero
+        .heading;
+    }, CMS);
     await titulo.fill(NUEVO);
     await captura(page, id, "03-cabecera", {
       marcas: [campo(page, "hero.heading")],
