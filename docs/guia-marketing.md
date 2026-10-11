@@ -2,6 +2,8 @@
 
 Esta guía es para el equipo de marketing de IAESTE Spain. Explica cómo editar la web desde el panel, sin necesitar código ni ayuda técnica para el día a día. Si algo de aquí no cuadra con lo que ves en pantalla, consulta el apartado final antes de tocar nada que no entiendas.
 
+Para las tareas más habituales hay guías paso a paso con capturas, en PDF, en [`docs/guias`](guias/README.md).
+
 ## Índice
 
 1. [Entrar en el panel](#1-entrar-en-el-panel)

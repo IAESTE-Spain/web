@@ -19,6 +19,10 @@
 **/.cache
 *.tsbuildinfo
 
+# editor guides: screenshots and PDFs no image uses
+docs/guias/capturas
+docs/guias/pdf
+
 # env files — never bake real secrets into a layer. `.env.example` is the
 # exception: it carries only non-secret placeholders (the same ones CI
 # builds with), and the Dockerfiles copy it in as `.env` so `next build` has

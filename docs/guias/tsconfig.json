@@ -1,0 +1,8 @@
+{
+  "extends": "@iaeste/tsconfig/internal-package.json",
+  "compilerOptions": {
+    // Callbacks passed to page.evaluate run in the browser.
+    "lib": ["ES2023", "DOM", "DOM.Iterable"]
+  },
+  "include": ["."]
+}

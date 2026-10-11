@@ -2,6 +2,7 @@ packages:
   - apps/*
   - packages/*
   - tooling/*
+  - docs/guias
 
 # Dependencies allowed to run install scripts. Anything not listed here is
 # blocked; add an entry only after checking what the script does.
