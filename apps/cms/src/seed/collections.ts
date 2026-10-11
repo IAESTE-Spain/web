@@ -183,11 +183,9 @@ async function seedCommitteeEvent(
 
 /**
  * The blog posts and the local committees' posts and events, in every
- * language, plus one entry titled «Ejemplo» for national events and the
- * team, which have no real content yet. Questions and experiences are
- * seeded from `content.ts`.
+ * language. Questions and experiences are seeded from `content.ts`.
  */
-export async function seedExamples(payload: Payload, req: PayloadRequest) {
+export async function seedPosts(payload: Payload, req: PayloadRequest) {
   const media = await seedMedia(payload, req);
   const covers = {
     cardPost: media.cardPost.id,
@@ -205,6 +203,16 @@ export async function seedExamples(payload: Payload, req: PayloadRequest) {
   for (const event of committeeEvents) {
     await seedCommitteeEvent(payload, req, event, media[event.photo].id);
   }
+  payload.logger.info("Seed: blog y eventos de los comités listos");
+}
+
+/**
+ * One entry titled «Ejemplo» for national events and the team, which have
+ * no real content yet. The event is published and shows on the national
+ * home page, so only a local database gets them.
+ */
+export async function seedExamples(payload: Payload, req: PayloadRequest) {
+  const media = await seedMedia(payload, req);
 
   const eventTitle = "Ejemplo: evento de prueba";
   if (!(await exists(payload, req, "events", "title", eventTitle))) {
@@ -241,5 +249,5 @@ export async function seedExamples(payload: Payload, req: PayloadRequest) {
     });
   }
 
-  payload.logger.info("Seed: blog y contenido de ejemplo listos");
+  payload.logger.info("Seed: contenido de ejemplo listo");
 }
