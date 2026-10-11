@@ -2,7 +2,8 @@ import { resendAdapter } from "@payloadcms/email-resend";
 
 /**
  * Resend when an API key is set. Without one, Payload's console adapter logs
- * each email's recipient and subject and sends nothing.
+ * each email's recipient and subject and sends nothing; in production the
+ * CMS refuses to start (`onInit` in `payload.config.ts`).
  */
 export function emailAdapter(
   apiKey: string | undefined,
