@@ -73,7 +73,14 @@ export function createApp(options: AppOptions) {
 
   const app = new Hono();
 
-  if (options.logRequests ?? true) app.use(requestLogger());
+  if (options.logRequests ?? true) {
+    // Query strings carry opt-in and unsubscribe tokens and admin searches.
+    app.use(
+      requestLogger((line) => {
+        console.log(line.replace(/\?\S*/, ""));
+      }),
+    );
+  }
   app.use(secureHeaders());
   app.use(
     "/v1/*",

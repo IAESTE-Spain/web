@@ -176,7 +176,7 @@ export function createLeadService({
           (inserted ? undefined : await leads.findByEmail(form.email));
         const lead =
           inserted ?? (current && (await leads.update(current.id, optedOut)));
-        if (!lead) throw new Error(`Lead ${form.email} vanished while saving.`);
+        if (!lead) throw new Error("A lead vanished while saving.");
         // The team has heard of a pending lead already, and of one that a
         // concurrent submission stored first.
         const announced = existing ? existing.status === "pending" : !inserted;
@@ -225,7 +225,7 @@ export function createLeadService({
         });
       }
 
-      if (!lead) throw new Error(`Lead ${form.email} vanished while saving.`);
+      if (!lead) throw new Error("A lead vanished while saving.");
 
       const [sent] = await Promise.all([
         sendOptIn(lead, optIn.token),
