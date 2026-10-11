@@ -82,7 +82,6 @@ export const broadcastDraftSchema = z.object({
   body,
   filters: broadcastFiltersSchema.default({}),
 });
-export type BroadcastDraftInput = z.input<typeof broadcastDraftSchema>;
 export type BroadcastDraft = z.output<typeof broadcastDraftSchema>;
 
 /** `PATCH /v1/admin/broadcasts/:id`: change a draft. Omitted fields stay. */
@@ -91,7 +90,6 @@ export const broadcastUpdateSchema = z.object({
   body: body.optional(),
   filters: broadcastFiltersSchema.optional(),
 });
-export type BroadcastUpdateInput = z.input<typeof broadcastUpdateSchema>;
 export type BroadcastUpdate = z.output<typeof broadcastUpdateSchema>;
 
 /** `POST /v1/admin/broadcasts/audience`: how many people a filter reaches. */
@@ -132,6 +130,12 @@ export const broadcastStatuses = [
   "failed",
 ] as const;
 export type BroadcastStatus = (typeof broadcastStatuses)[number];
+
+/**
+ * A `sending` broadcast whose `updatedAt` has not moved for this long is
+ * assumed to belong to a crashed process and may be resumed.
+ */
+export const STALE_SEND_MS = 10 * 60 * 1000;
 
 export const broadcastRecipientStatuses = [
   "queued",

@@ -4,7 +4,6 @@
   "version": "0.0.0",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
     "./broadcast": "./src/broadcast.ts",
     "./lead": "./src/lead.ts",
     "./lead-admin": "./src/lead-admin.ts",

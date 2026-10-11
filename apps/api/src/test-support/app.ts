@@ -75,7 +75,6 @@ export function createTestApp(overrides: Partial<AppOptions> = {}) {
   const broadcasts = createMemoryBroadcastRepository(store, clock.now);
 
   const app = createApp({
-    corsOrigins: [WEB_URL],
     logRequests: false,
     adminToken: ADMIN_TOKEN,
     links: { apiPublicUrl: API_URL, webPublicUrl: WEB_URL },

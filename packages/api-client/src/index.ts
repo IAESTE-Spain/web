@@ -8,7 +8,7 @@ import type { AppType } from "@iaeste/api";
  * the Hono routes, so there is nothing to regenerate when the API changes.
  *
  * @example
- *   const api = createApiClient(env.NEXT_PUBLIC_API_URL);
+ *   const api = createApiClient(env.API_INTERNAL_URL);
  *   const res = await api.v1.leads.$post({ json: lead });
  */
 export function createApiClient(

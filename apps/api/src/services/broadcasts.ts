@@ -10,6 +10,7 @@ import { renderBroadcast, unsubscribeHeaders } from "@iaeste/email";
 import {
   broadcastFiltersSchema,
   findUnknownPlaceholders,
+  STALE_SEND_MS,
 } from "@iaeste/validators/broadcast";
 
 import type { LinkConfig } from "../lib/links";
@@ -26,26 +27,10 @@ import { unsubscribeUrl } from "../lib/links";
 /** Recipients rendered and handed to the provider per round. */
 const SEND_ROUND_SIZE = 500;
 
-/**
- * A `sending` broadcast whose counters have not moved for this long is
- * assumed to belong to a crashed process and may be resumed.
- */
-export const STALE_SEND_MS = 10 * 60 * 1000;
-
 /** Placeholder values for previews and test sends. */
-export const sampleValues: Record<Locale, BroadcastPlaceholderValues> = {
-  es: {
-    name: "Ana García",
-    university: "Universitat Politècnica de València",
-  },
-  en: {
-    name: "Ana García",
-    university: "Universitat Politècnica de València",
-  },
-  ca: {
-    name: "Ana García",
-    university: "Universitat Politècnica de València",
-  },
+const sampleValues: BroadcastPlaceholderValues = {
+  name: "Ana García",
+  university: "Universitat Politècnica de València",
 };
 
 const testSubjectPrefix: Record<Locale, string> = {
@@ -168,8 +153,14 @@ export function createBroadcastService({
       idempotencyKey: `broadcast-${broadcast.id}`,
     });
     const sentAt = now();
-    deliverable.forEach((recipient, index) => {
+    let batchError: string | undefined;
+    for (const [index, recipient] of deliverable.entries()) {
       const result = results[index];
+      // Stays queued, so resuming the broadcast sends it again.
+      if (result?.ok === false && result.retryable) {
+        batchError = result.error;
+        continue;
+      }
       outcomes.push(
         result?.ok
           ? {
@@ -184,10 +175,13 @@ export function createBroadcastService({
               error: result?.error ?? "no result from the mail provider",
             },
       );
-    });
+    }
 
     await broadcasts.recordOutcomes(outcomes);
     await broadcasts.refreshCounts(broadcast.id);
+    if (batchError !== undefined) {
+      throw new Error(`The mail provider did not take a batch: ${batchError}`);
+    }
   }
 
   return {
@@ -216,7 +210,7 @@ export function createBroadcastService({
     preview(input: { subject: string; body: string; locale: Locale }) {
       return renderBroadcast({
         ...input,
-        values: sampleValues[input.locale],
+        values: sampleValues,
         unsubscribeUrl: unsubscribeUrl(links, "preview"),
         siteUrl: links.webPublicUrl,
       });
@@ -233,7 +227,7 @@ export function createBroadcastService({
         locale,
         subject: broadcast.subject,
         body: broadcast.body,
-        values: sampleValues[locale],
+        values: sampleValues,
         unsubscribeUrl: url,
         siteUrl: links.webPublicUrl,
       });
@@ -303,15 +297,21 @@ export function createBroadcastService({
       }
 
       try {
-        if (previous === "draft") {
-          await broadcasts.snapshotRecipients(id, broadcast.filters);
+        // Re-read after the claim: an edit that landed before it must be what
+        // goes out, and nothing can edit the broadcast once it is `sending`.
+        const claimed = await broadcasts.get(id);
+        if (!claimed)
+          throw new Error("The broadcast disappeared while sending.");
+        // A send that stopped before its audience was copied has an empty log.
+        if (claimed.recipientCount === 0) {
+          await broadcasts.snapshotRecipients(id, claimed.filters);
         }
         await broadcasts.refreshCounts(id);
 
         for (;;) {
           const round = await broadcasts.nextQueued(id, SEND_ROUND_SIZE);
           if (round.length === 0) break;
-          await sendRound(broadcast, round);
+          await sendRound(claimed, round);
         }
 
         const finished = await broadcasts.finish(id, {

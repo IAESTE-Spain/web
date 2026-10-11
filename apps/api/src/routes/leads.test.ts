@@ -144,6 +144,22 @@ describe("POST /v1/leads", () => {
     assert.equal(onlyLead().status, "pending");
   });
 
+  it("sends the opt-in when the visitor retries after it failed", async () => {
+    t.email.failFor("ana@example.com", "mailbox unavailable");
+    assert.equal((await submit()).status, 502);
+    assert.equal(onlyLead().confirmTokenHash, null);
+    t.email.clear();
+
+    const res = await submit();
+
+    assert.equal(res.status, 202);
+    assert.deepEqual(
+      t.email.outbox.map((message) => message.to),
+      ["ana@example.com"],
+    );
+    assert.ok(onlyLead().confirmTokenHash);
+  });
+
   describe("when the address is already known", () => {
     it("resends the opt-in to a pending lead, but not twice in a minute", async () => {
       await submit();
@@ -164,23 +180,39 @@ describe("POST /v1/leads", () => {
       );
     });
 
-    it("updates a confirmed lead without another opt-in", async () => {
+    it("leaves a confirmed lead as it is and tells the team what was submitted", async () => {
       await submit();
-      const lead = onlyLead();
-      await t.leads.update(lead.id, { status: "confirmed" });
+      const confirmed = await t.leads.update(onlyLead().id, {
+        status: "confirmed",
+      });
       t.email.clear();
+      t.clock.advance(61_000);
+      const changed = {
+        ...validLead,
+        name: "Otra Persona",
+        university: "UdL",
+        locale: "en",
+      };
 
-      const res = await submit({ ...validLead, university: "UV" });
+      const res = await submit(changed, { "x-forwarded-for": "198.51.100.7" });
 
       assert.equal(res.status, 202);
-      const updated = onlyLead();
-      assert.equal(updated.status, "confirmed");
-      assert.equal(updated.university, "UV");
+      const stored = onlyLead();
       assert.deepEqual(
-        t.email.outbox.map((message) => message.to),
-        [NOTIFY_TO],
+        { ...stored, updatedAt: confirmed?.updatedAt },
+        confirmed,
       );
-      assert.match(t.email.outbox[0]?.subject ?? "", /Contacto actualizado/);
+      const [notice, ...rest] = t.email.outbox;
+      assert.equal(notice?.to, LLEIDA_EMAIL, "the submitted university's");
+      assert.match(
+        notice.subject,
+        /Contacto actualizado: Otra Persona \(UdL\)/,
+      );
+      assert.match(notice.text ?? "", /no ha cambiado/);
+      assert.equal(rest.length, 0, "no opt-in");
+
+      await submit(changed);
+      assert.equal(t.email.outbox.length, 1, "not told again within a minute");
     });
 
     it("unsubscribes a confirmed lead who opts out, keeping their consent", async () => {

@@ -1,7 +1,5 @@
 import type { BroadcastRecord } from "@iaeste/validators/broadcast";
-
-/** The API lets a send stuck this long in `sending` be resumed. */
-const STALE_AFTER_MS = 10 * 60 * 1000;
+import { STALE_SEND_MS } from "@iaeste/validators/broadcast";
 
 /** Failed, or stuck in `sending` for longer than the API allows. */
 export function canResume(
@@ -9,6 +7,6 @@ export function canResume(
   now: number = Date.now(),
 ): boolean {
   if (broadcast.status === "failed") return true;
-  if (broadcast.status !== "sending" || !broadcast.sendStartedAt) return false;
-  return now - new Date(broadcast.sendStartedAt).getTime() >= STALE_AFTER_MS;
+  if (broadcast.status !== "sending") return false;
+  return now - new Date(broadcast.updatedAt).getTime() >= STALE_SEND_MS;
 }

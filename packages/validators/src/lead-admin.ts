@@ -49,7 +49,6 @@ export type LeadFilters = z.output<typeof leadFiltersSchema>;
 export const leadListQuerySchema = leadFiltersSchema.extend(
   paginationSchema.shape,
 );
-export type LeadListQuery = z.output<typeof leadListQuerySchema>;
 
 /** One lead as the admin endpoints return it. Timestamps are ISO 8601. */
 export const leadRecordSchema = z.object({
@@ -81,9 +80,6 @@ export type LeadRecord = z.output<typeof leadRecordSchema>;
 export const uncoveredUniversitiesQuerySchema = z.object({
   status: oneOrMany(z.enum(leadStatuses)).optional(),
 });
-export type UncoveredUniversitiesQuery = z.output<
-  typeof uncoveredUniversitiesQuerySchema
->;
 
 /**
  * One university with leads but no committee, for expansion planning. Only
