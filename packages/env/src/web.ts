@@ -38,13 +38,8 @@ export const env = createEnv({
      */
     WEB_NOINDEX: z.stringbool().default(false),
   },
-  client: {
-    /** Public API origin the browser posts forms to. */
-    NEXT_PUBLIC_API_URL: z.url(),
-  },
   experimental__runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,
-    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
   },
   emptyStringAsUndefined: true,
   skipValidation,

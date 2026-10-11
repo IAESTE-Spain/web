@@ -17,16 +17,5 @@ export const nodeEnv = z
 /** A shared secret. 32 characters is the floor, e.g. `openssl rand -hex 32`. */
 export const secret = z.string().min(32);
 
-/** A comma-separated list of origins, e.g. `https://iaeste.es,https://cms.iaeste.es`. */
-export const originList = z
-  .string()
-  .transform((value) =>
-    value
-      .split(",")
-      .map((origin) => origin.trim())
-      .filter(Boolean),
-  )
-  .pipe(z.array(z.url()).min(1));
-
 /** A sender such as `IAESTE Spain <hola@iaeste.es>` or a bare address. */
 export const sender = z.string().min(3);

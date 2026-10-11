@@ -1,5 +1,4 @@
 import { Hono } from "hono";
-import { cors } from "hono/cors";
 import { logger as requestLogger } from "hono/logger";
 import { secureHeaders } from "hono/secure-headers";
 
@@ -20,8 +19,6 @@ import { createBroadcastService } from "./services/broadcasts";
 import { createLeadService } from "./services/leads";
 
 export interface AppOptions {
-  /** Browser origins allowed to call `/v1/*`. */
-  corsOrigins: string[];
   /** Log each request. Off in tests. */
   logRequests?: boolean;
   /** Bearer token for `/v1/admin/*`. */
@@ -82,14 +79,6 @@ export function createApp(options: AppOptions) {
     );
   }
   app.use(secureHeaders());
-  app.use(
-    "/v1/*",
-    cors({
-      origin: options.corsOrigins,
-      allowMethods: ["GET", "POST", "OPTIONS"],
-      maxAge: 600,
-    }),
-  );
 
   app.notFound((c) => c.json({ error: "not_found" as const }, 404));
   app.onError((error, c) => {
