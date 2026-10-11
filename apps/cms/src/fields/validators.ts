@@ -33,7 +33,7 @@ export const webOrMailUrl = urlValidator(
 export const endsAfterStart: DateFieldValidation = (value, options) => {
   const base = date(value, options);
   if (base !== true) return base;
-  const { startsAt } = (options.siblingData ?? {}) as { startsAt?: unknown };
+  const { startsAt } = options.siblingData as { startsAt?: unknown };
   if (!value || (typeof startsAt !== "string" && !(startsAt instanceof Date))) {
     return true;
   }

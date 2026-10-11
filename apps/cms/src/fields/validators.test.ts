@@ -17,12 +17,10 @@ const withStart = (start: unknown) =>
   }) as unknown as Options;
 
 describe("endsAfterStart", () => {
-  it("refuses an end before the start", () => {
+  it("refuses an end before the start", async () => {
     const end = new Date("2026-11-05T16:59:00.000Z");
-    assert.match(
-      String(endsAfterStart(end, withStart(startsAt))),
-      /Termina antes de empezar/,
-    );
+    const result = await endsAfterStart(end, withStart(startsAt));
+    assert.match(String(result), /Termina antes de empezar/);
   });
 
   it("accepts an end at or after the start, or no end", () => {
