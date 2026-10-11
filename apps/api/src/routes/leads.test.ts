@@ -215,29 +215,46 @@ describe("POST /v1/leads", () => {
       assert.equal(t.email.outbox.length, 1, "not told again within a minute");
     });
 
-    it("unsubscribes a confirmed lead who opts out, keeping their consent", async () => {
-      await submit(validLead, { "x-forwarded-for": "203.0.113.9" });
-      const consentAt = t.clock.now();
-      await t.leads.update(onlyLead().id, { status: "confirmed" });
-      t.email.clear();
-      t.clock.advance(60_000);
+    it("never changes a known lead from an opt-out, and tells the team at most once a minute", async () => {
+      for (const status of ["pending", "confirmed", "unsubscribed"] as const) {
+        t = createTestApp();
+        await submit(validLead, { "x-forwarded-for": "203.0.113.9" });
+        const before = await t.leads.update(onlyLead().id, { status });
+        assert.ok(before);
+        t.email.clear();
+        t.clock.advance(61_000);
+        const optOut = {
+          ...validLead,
+          name: "Otra Persona",
+          university: "UdL",
+          locale: "en",
+          newsletterOptOut: true,
+        };
 
-      const res = await submit(
-        { ...validLead, newsletterOptOut: true },
-        { "x-forwarded-for": "198.51.100.7" },
-      );
+        const res = await submit(optOut, { "x-forwarded-for": "198.51.100.7" });
 
-      assert.equal(res.status, 202);
-      const lead = onlyLead();
-      assert.equal(lead.status, "unsubscribed");
-      assert.deepEqual(lead.unsubscribedAt, t.clock.now());
-      assert.deepEqual(lead.consentAt, consentAt);
-      assert.equal(lead.consentIp, "203.0.113.9");
-      assert.deepEqual(
-        t.email.outbox.map((message) => message.to),
-        [NOTIFY_TO],
-      );
-      assert.match(t.email.outbox[0]?.subject ?? "", /Contacto actualizado/);
+        assert.equal(res.status, 202);
+        const stored = onlyLead();
+        assert.ok(stored.updatedAt > before.updatedAt, "cooldown started");
+        assert.deepEqual(
+          { ...stored, updatedAt: before.updatedAt },
+          before,
+          status,
+        );
+        const [notice, ...rest] = t.email.outbox;
+        assert.equal(notice?.to, LLEIDA_EMAIL, "the submitted university's");
+        assert.match(notice.subject, /Contacto actualizado: Otra Persona/);
+        assert.match(notice.text ?? "", /no recibir la newsletter/);
+        assert.match(notice.text ?? "", /no ha cambiado/);
+        assert.equal(rest.length, 0, "no opt-in");
+
+        await submit(optOut);
+        assert.equal(
+          t.email.outbox.length,
+          1,
+          "not told again within a minute",
+        );
+      }
     });
 
     it("puts an unsubscribed lead back through the opt-in", async () => {
@@ -259,52 +276,72 @@ describe("POST /v1/leads", () => {
   });
 });
 
-describe("GET /v1/leads/confirm", () => {
+describe("/v1/leads/confirm", () => {
   async function submitAndGetToken() {
     await submit({ ...validLead, locale: "en" });
     const optIn = t.email.outbox[0];
     assert.ok(optIn?.text);
-    return tokenFromEmail(optIn.text, "/v1/leads/confirm");
+    return tokenFromEmail(optIn.text, "/en/confirmed");
   }
 
-  it("confirms the lead and redirects to the site in its language", async () => {
+  const confirm = (token: string) =>
+    t.app.request(`/v1/leads/confirm?token=${token}`, { method: "POST" });
+
+  it("links the opt-in to the website page, which GET and HEAD only lead to", async () => {
     const token = await submitAndGetToken();
 
-    const res = await t.app.request(`/v1/leads/confirm?token=${token}`);
+    for (const method of ["GET", "HEAD"]) {
+      const res = await t.app.request(`/v1/leads/confirm?token=${token}`, {
+        method,
+      });
 
-    assert.equal(res.status, 303);
+      assert.equal(res.status, 303, method);
+      assert.equal(
+        res.headers.get("location"),
+        `${WEB_URL}/en/confirmed?token=${token}`,
+      );
+    }
+    assert.equal(onlyLead().status, "pending");
+  });
+
+  it("leads an unknown token to the page in the default language", async () => {
+    const res = await t.app.request("/v1/leads/confirm?token=nope");
+
     assert.equal(
       res.headers.get("location"),
-      `${WEB_URL}/en/confirmed?result=confirmed`,
+      `${WEB_URL}/es/confirmado?token=nope`,
     );
+  });
+
+  it("confirms the lead on POST, and again without harm", async () => {
+    const token = await submitAndGetToken();
+
+    const res = await confirm(token);
+
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), { status: "confirmed", locale: "en" });
     const lead = onlyLead();
     assert.equal(lead.status, "confirmed");
     assert.deepEqual(lead.confirmedAt, t.clock.now());
-
-    const again = await t.app.request(`/v1/leads/confirm?token=${token}`);
-    assert.match(again.headers.get("location") ?? "", /result=confirmed/);
+    assert.equal((await confirm(token)).status, 200);
   });
 
   it("refuses an expired link", async () => {
     const token = await submitAndGetToken();
     t.clock.advance(8 * 24 * 60 * 60 * 1000);
 
-    const res = await t.app.request(`/v1/leads/confirm?token=${token}`);
+    const res = await confirm(token);
 
-    assert.equal(
-      res.headers.get("location"),
-      `${WEB_URL}/en/confirmed?result=expired`,
-    );
+    assert.equal(res.status, 410);
+    assert.deepEqual(await res.json(), { error: "expired", locale: "en" });
     assert.equal(onlyLead().status, "pending");
   });
 
   it("refuses an unknown or malformed token", async () => {
     for (const token of ["", "nope", "A".repeat(43)]) {
-      const res = await t.app.request(`/v1/leads/confirm?token=${token}`);
-      assert.equal(
-        res.headers.get("location"),
-        `${WEB_URL}/es/confirmado?result=invalid`,
-      );
+      const res = await confirm(token);
+      assert.equal(res.status, 404);
+      assert.deepEqual(await res.json(), { error: "invalid" });
     }
   });
 
@@ -313,9 +350,10 @@ describe("GET /v1/leads/confirm", () => {
     const lead = onlyLead();
     await t.leads.update(lead.id, { status: "unsubscribed" });
 
-    const res = await t.app.request(`/v1/leads/confirm?token=${token}`);
+    const res = await confirm(token);
 
-    assert.match(res.headers.get("location") ?? "", /result=invalid/);
+    assert.equal(res.status, 404);
+    assert.deepEqual(await res.json(), { error: "invalid", locale: "en" });
     assert.equal(onlyLead().status, "unsubscribed");
   });
 });
@@ -346,19 +384,24 @@ describe("/v1/unsubscribe", () => {
     assert.deepEqual(updated.unsubscribedAt, t.clock.now());
   });
 
-  it("unsubscribes from the footer link and redirects", async () => {
-    const lead = await confirmedLead();
+  it("only leads GET and HEAD to the website page in the lead's language", async () => {
+    await submit({ ...validLead, locale: "ca" });
+    const lead = onlyLead();
+    await t.leads.update(lead.id, { status: "confirmed" });
 
-    const res = await t.app.request(
-      `/v1/unsubscribe?token=${lead.unsubscribeToken}`,
-    );
+    for (const method of ["GET", "HEAD"]) {
+      const res = await t.app.request(
+        `/v1/unsubscribe?token=${lead.unsubscribeToken}`,
+        { method },
+      );
 
-    assert.equal(res.status, 303);
-    assert.equal(
-      res.headers.get("location"),
-      `${WEB_URL}/es/baja?result=unsubscribed`,
-    );
-    assert.equal(onlyLead().status, "unsubscribed");
+      assert.equal(res.status, 303, method);
+      assert.equal(
+        res.headers.get("location"),
+        `${WEB_URL}/ca/baixa?token=${lead.unsubscribeToken}`,
+      );
+    }
+    assert.equal(onlyLead().status, "confirmed");
   });
 
   it("reports an unknown token", async () => {
@@ -368,9 +411,6 @@ describe("/v1/unsubscribe", () => {
     const get = await t.app.request("/v1/unsubscribe?token=nope");
 
     assert.equal(post.status, 404);
-    assert.equal(
-      get.headers.get("location"),
-      `${WEB_URL}/es/baja?result=invalid`,
-    );
+    assert.equal(get.headers.get("location"), `${WEB_URL}/es/baja?token=nope`);
   });
 });

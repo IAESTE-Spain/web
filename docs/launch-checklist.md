@@ -113,8 +113,8 @@ Set on each Coolify resource, real values only. Never as Docker build args; see 
 - [ ] `GET https://api.iaeste.es/health` returns `ok`
 - [ ] `GET https://cms.iaeste.es/api/health` returns `ok`
 - [ ] `GET https://iaeste.es/es` loads
-- [ ] Submit the lead form end to end: fill it in, receive the opt-in email, click confirm, land on `/es/confirmado`, and see the lead move to `confirmed` in **Contactos**
-- [ ] Submit the unsubscribe link from that email and confirm the lead moves to `unsubscribed` and lands on `/es/baja`
+- [ ] Submit the lead form end to end: fill it in, receive the opt-in email, click confirm, press the button on `/es/confirmado`, and see the lead move to `confirmed` in **Contactos**
+- [ ] Open the unsubscribe link in a broadcast sent to that lead, press the button on `/es/baja`, and confirm the lead moves to `unsubscribed`
 - [ ] Log in to the CMS as an editor and as an administrator, and confirm each sees the right things (an editor can't delete a lead or manage users; an administrator can)
 - [ ] Open **Contactos** and **Envíos**, confirm both load and the CSV export downloads
 - [ ] Send yourself a test broadcast and confirm it arrives with the unsubscribe link intact

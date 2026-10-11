@@ -40,7 +40,7 @@ With `cms`, publishing in the admin calls the site's `/api/revalidate`. Unpublis
 
 ## Email
 
-With `RESEND_API_KEY` empty the API does not send anything: each email (the opt-in, the team notification, broadcasts and tests) is printed in the API's output, with its links. To follow the lead flow, submit the form on `/es/estudiantes`, copy the confirmation link from the API output and open it. The unsubscribe link is in every broadcast.
+With `RESEND_API_KEY` empty the API does not send anything: each email (the opt-in, the team notification, broadcasts and tests) is printed in the API's output, with its links. To follow the lead flow, submit the form on `/es/estudiantes`, copy the confirmation link from the API output, open it and press the button on the page. The unsubscribe link in every broadcast works the same way.
 
 The CMS emails a person whose account an administrator creates, with a link to choose a password, and sends password-reset links. With `RESEND_API_KEY` empty its output shows only each email's recipient and subject, not the link, so locally a new account signs in with the password typed when creating it.
 

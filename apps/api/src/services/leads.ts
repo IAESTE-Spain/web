@@ -31,7 +31,8 @@ export type SubmitLeadResult =
        * `ignored`: honeypot filled, nothing stored. `pending`: opt-in email
        * sent. `updated`: already confirmed, lead unchanged, team told.
        * `throttled`: submitted moments ago, nothing sent again.
-       * `opted_out`: stored as unsubscribed, no opt-in email.
+       * `opted_out`: newsletter box unticked, no opt-in email. A new address
+       * is stored as unsubscribed; a known one is left as it is.
        */
       outcome: "ignored" | "pending" | "updated" | "throttled" | "opted_out";
     }
@@ -68,7 +69,7 @@ export function createLeadService({
     const message = await renderLeadConfirmation({
       locale: lead.locale,
       name: lead.name,
-      confirmUrl: confirmUrl(links, token),
+      confirmUrl: confirmUrl(links, lead.locale, token),
       expiresInDays: CONFIRM_TOKEN_TTL_DAYS,
       siteUrl: links.webPublicUrl,
     });
@@ -125,10 +126,11 @@ export function createLeadService({
      * Stores a form submission. The email is unique, so a repeat submission
      * updates the existing lead: a pending or unsubscribed lead is (re)sent
      * the opt-in. A confirmed lead is left as it is, and the team is sent
-     * what was submitted. A newsletter opt-out stores or turns any lead
-     * unsubscribed instead, with no opt-in and no new consent. The team
-     * hears about every lead except a repeat from one still pending, which it
-     * has already been told about.
+     * what was submitted. A newsletter opt-out stores a new address as
+     * unsubscribed, with no opt-in and no consent, and leaves a known one as
+     * it is, whatever its status; the team is sent what was submitted. The
+     * team hears about every lead except a repeat from one still pending,
+     * which it has already been told about.
      */
     async submit(
       form: LeadForm,
@@ -151,43 +153,43 @@ export function createLeadService({
         utmMedium: form.utmMedium ?? null,
         utmCampaign: form.utmCampaign ?? null,
       } satisfies LeadPatch;
-      // An opt-out leaves these alone, so a lead that consented before keeps
-      // the proof of it.
-      const consent = { consentAt: at, consentIp: meta.ip ?? null };
 
       if (form.newsletterOptOut) {
-        const optedOut = {
-          ...details,
-          status: "unsubscribed",
-          unsubscribedAt: at,
-          confirmTokenHash: null,
-          confirmTokenExpiresAt: null,
-        } satisfies LeadPatch;
-        const existing = await leads.findByEmail(form.email);
-        const inserted = existing
-          ? undefined
-          : await leads.insert({
-              email: form.email,
-              ...optedOut,
-              unsubscribeToken: createToken(),
-            });
-        // `insert` returns nothing when a concurrent submission of the same
-        // address got there first; update that one instead.
-        const current =
-          existing ??
-          (inserted ? undefined : await leads.findByEmail(form.email));
-        const lead =
-          inserted ?? (current && (await leads.update(current.id, optedOut)));
-        if (!lead) throw new Error("A lead vanished while saving.");
-        // The team has heard of a pending lead already, and of one that a
-        // concurrent submission stored first.
-        const announced = existing ? existing.status === "pending" : !inserted;
-        if (!announced) {
-          await notifyTeam(lead, committee, existing !== undefined);
+        let existing = await leads.findByEmail(form.email);
+        if (!existing) {
+          const lead = await leads.insert({
+            email: form.email,
+            ...details,
+            status: "unsubscribed",
+            unsubscribedAt: at,
+            unsubscribeToken: createToken(),
+          });
+          if (lead) {
+            await notifyTeam(lead, committee, false);
+            return { ok: true, outcome: "opted_out" };
+          }
+          // Lost a race with a concurrent submission of the same address,
+          // which has just told the team.
+          existing = await leads.findByEmail(form.email);
+          if (!existing) throw new Error("A lead vanished while saving.");
+        }
+        // Anyone can submit any address, so an opt-out never changes a known
+        // lead: not its status, details, consent or links. The team gets the
+        // submitted details and newsletter choice instead; touching the lead
+        // starts the cooldown.
+        const elapsed = at.getTime() - existing.updatedAt.getTime();
+        if (elapsed >= RESUBMIT_COOLDOWN_MS) {
+          await leads.update(existing.id, {});
+          await notifyTeam(
+            { ...existing, ...details, status: "unsubscribed" },
+            committee,
+            true,
+          );
         }
         return { ok: true, outcome: "opted_out" };
       }
 
+      const consent = { consentAt: at, consentIp: meta.ip ?? null };
       const optIn = freshOptIn(at);
       let existing = await leads.findByEmail(form.email);
       let lead: Lead | undefined;
@@ -258,7 +260,13 @@ export function createLeadService({
       return { ok: true, outcome: "pending" };
     },
 
-    /** Follows an opt-in link. Following it twice is fine. */
+    /** The language of the lead an opt-in token belongs to. Changes nothing. */
+    async confirmTokenLocale(token: string): Promise<Locale | undefined> {
+      if (!isTokenShaped(token)) return undefined;
+      return (await leads.findByConfirmTokenHash(hashToken(token)))?.locale;
+    },
+
+    /** Confirms the lead an opt-in token belongs to. Doing it twice is fine. */
     async confirm(token: string): Promise<ConfirmLeadResult> {
       if (!isTokenShaped(token)) return { ok: false, error: "invalid" };
 
@@ -279,7 +287,16 @@ export function createLeadService({
       return { ok: true, locale: lead.locale };
     },
 
-    /** Follows an unsubscribe link. Idempotent. */
+    /**
+     * The language of the lead an unsubscribe token belongs to. Changes
+     * nothing.
+     */
+    async unsubscribeTokenLocale(token: string): Promise<Locale | undefined> {
+      if (!isTokenShaped(token)) return undefined;
+      return (await leads.findByUnsubscribeToken(token))?.locale;
+    },
+
+    /** Unsubscribes the lead a token belongs to. Idempotent. */
     async unsubscribe(token: string): Promise<UnsubscribeResult> {
       if (!isTokenShaped(token)) return { ok: false, error: "invalid" };
 
