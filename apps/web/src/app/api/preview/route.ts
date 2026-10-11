@@ -11,8 +11,9 @@ import {
 
 /**
  * Entry point for the CMS "Preview" button. Verifies the signed link, turns on
- * Draft Mode, remembers which document is being previewed (untitled drafts
- * have no slug, so draft reads may need the id) and opens its page.
+ * Draft Mode, keeps the signed link in a cookie so draft reads know which
+ * document is being previewed (untitled drafts have no slug, so draft reads
+ * may need the id) and opens its page.
  */
 export async function GET(request: Request) {
   const search = new URL(request.url).searchParams;
@@ -25,21 +26,12 @@ export async function GET(request: Request) {
   }
 
   (await draftMode()).enable();
-  (await cookies()).set(
-    PREVIEW_COOKIE,
-    JSON.stringify({
-      collection: preview.collection || undefined,
-      global: preview.global || undefined,
-      id: preview.id || undefined,
-      locale: preview.locale,
-    }),
-    {
-      httpOnly: true,
-      sameSite: "none",
-      secure: true,
-      path: "/",
-      maxAge: 60 * 60,
-    },
-  );
+  (await cookies()).set(PREVIEW_COOKIE, search.toString(), {
+    httpOnly: true,
+    sameSite: "none",
+    secure: true,
+    path: "/",
+    maxAge: 60 * 60,
+  });
   redirect(path);
 }

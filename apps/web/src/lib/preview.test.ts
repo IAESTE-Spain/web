@@ -2,11 +2,7 @@ import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { describe, it } from "node:test";
 
-import {
-  parsePreviewCookie,
-  previewPath,
-  verifyPreviewParams,
-} from "./preview";
+import { previewPath, readPreviewCookie, verifyPreviewParams } from "./preview";
 
 const SECRET = "test-preview-secret-0000000000000000";
 const NOW = 1_790_000_000_000;
@@ -132,30 +128,29 @@ describe("previewPath", () => {
   });
 });
 
-describe("parsePreviewCookie", () => {
-  it("reads the document the preview route recorded", () => {
-    assert.deepEqual(
-      parsePreviewCookie(
-        JSON.stringify({ collection: "posts", id: "12", locale: "es" }),
-      ),
-      { collection: "posts", id: "12", locale: "es" },
-    );
-    assert.deepEqual(parsePreviewCookie(JSON.stringify({ global: "home" })), {
-      global: "home",
-    });
+describe("readPreviewCookie", () => {
+  const cookie = link({
+    collection: "posts",
+    id: "12",
+    slug: "hola",
+    locale: "es",
+    exp,
   });
 
-  it("rejects missing, malformed and empty cookies", () => {
-    assert.equal(parsePreviewCookie(undefined), null);
-    assert.equal(parsePreviewCookie("{not json"), null);
-    assert.equal(parsePreviewCookie(JSON.stringify({ id: "1" })), null);
-    assert.equal(parsePreviewCookie("null"), null);
+  it("reads the document the signed link named", () => {
+    assert.equal(readPreviewCookie(SECRET, cookie.toString(), NOW)?.id, "12");
   });
 
-  it("drops an unknown locale", () => {
-    assert.deepEqual(
-      parsePreviewCookie(JSON.stringify({ global: "home", locale: "fr" })),
-      { global: "home" },
+  it("gives no target for a missing, altered or expired cookie", () => {
+    assert.equal(readPreviewCookie(SECRET, undefined, NOW), null);
+    const altered = new URLSearchParams(cookie);
+    altered.set("id", "57");
+    assert.equal(readPreviewCookie(SECRET, altered.toString(), NOW), null);
+    assert.equal(
+      readPreviewCookie(SECRET, JSON.stringify({ collection: "posts" }), NOW),
+      null,
     );
+    const later = (Number(exp) + 1) * 1000;
+    assert.equal(readPreviewCookie(SECRET, cookie.toString(), later), null);
   });
 });
