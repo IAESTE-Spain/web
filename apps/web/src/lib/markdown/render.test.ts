@@ -157,5 +157,18 @@ describe("renderMarkdown", () => {
     assert.ok(llms.startsWith("# IAESTE Spain\n"));
     assert.ok(llms.includes("https://iaeste.test/es/estudiantes.md"));
     assert.ok(llms.includes("https://iaeste.test/en/students.md"));
+    // A committee post shown nationally is canonical on the committee's host.
+    assert.ok(!llms.includes("lleida-acogio-la-asamblea-general"));
+  });
+
+  it("lists only a committee site's own pages in its llms.txt", async () => {
+    const origin = "https://lleida.iaeste.test";
+    const llms = await renderLlmsTxt((path) => `${origin}${path}`, "lleida");
+    assert.ok(llms.startsWith("# IAESTE LC Lleida\n"));
+    assert.ok(llms.includes(`${origin}/ca/acull-en-practiques.md`));
+    assert.ok(
+      llms.includes(`${origin}/es/blog/lleida-acogio-la-asamblea-general.md`),
+    );
+    assert.doesNotMatch(llms, /\/es\/(estudiantes|faq)\.md/);
   });
 });
