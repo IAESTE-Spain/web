@@ -26,7 +26,7 @@ The API and the CMS both send email through Resend, from the address in `EMAIL_F
 - [ ] A DMARC record exists for the domain, at minimum `p=none` for visibility, ideally `p=quarantine` once SPF/DKIM are confirmed passing
 - [ ] `RESEND_API_KEY` for that verified domain
 
-Blocks: opt-in emails, confirmation links, broadcast sends. `apps/api` refuses to start in production without `RESEND_API_KEY` set.
+Blocks: opt-in emails, confirmation links, broadcast sends. `apps/api` and `apps/cms` refuse to start in production without `RESEND_API_KEY` set.
 
 ### 3. The notification inbox
 

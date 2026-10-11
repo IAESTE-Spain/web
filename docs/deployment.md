@@ -150,7 +150,7 @@ on the Coolify resource:
 - `CMS_PUBLIC_URL` — `https://cms.iaeste.es`
 - `CMS_MEDIA_DIR` — `/data/media`, the persistent volume mount
 - `CMS_PREVIEW_SECRET` — shared with `apps/web`, for signed draft-preview links
-- `CMS_EMAIL_FROM`, `RESEND_API_KEY` — the invitation a new account gets and password-reset email (optional; without the key Payload logs each email's recipient and subject instead of sending it, and with the key the CMS refuses to start without `CMS_EMAIL_FROM`)
+- `CMS_EMAIL_FROM`, `RESEND_API_KEY` — the invitation a new account gets and password-reset email. Both are required in production: without the key the CMS, and its `payload migrate` step, refuse to start. In development an empty key makes Payload log each email's recipient and subject instead of sending it.
 - `WEB_PUBLIC_URL`, `WEB_INTERNAL_URL`, `WEB_REVALIDATE_SECRET` — the public site's origin and its protected revalidation endpoint
 - `API_INTERNAL_URL`, `API_ADMIN_TOKEN` — the API's internal address and admin bearer token, for the CMS's admin views
 
@@ -176,9 +176,8 @@ Set the real values on the Coolify resource:
 - `API_ADMIN_TOKEN` — bearer token for `/v1/admin/*`, shared only with `apps/cms`
 - `WEB_PUBLIC_URL` — public site origin, for links in emails
 - `RESEND_API_KEY` — **required** when `NODE_ENV=production` (which the
-  image sets); `apps/api/src/server.ts` refuses to start without it, unlike
-  `apps/cms`, where the same variable stays optional and Payload logs
-  emails to the console instead
+  image sets); `apps/api/src/server.ts` refuses to start without it, and so
+  does `apps/cms`
 - `EMAIL_FROM`, `LEADS_NOTIFY_TO` — sender, and the inbox for leads that have no committee with an email
 - `CMS_INTERNAL_URL` — internal address of `apps/cms`, where the API reads each committee's universities and email
 
