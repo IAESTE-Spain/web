@@ -12,7 +12,8 @@
     "generate:geo": "tsx scripts/generate-geo.ts",
     "lint": "eslint --flag unstable_native_nodejs_ts_config",
     "start": "pnpm with-env next start --port 3000",
-    "test": "SKIP_ENV_VALIDATION=1 CONTENT_SOURCE=fixtures WEB_PUBLIC_URL=https://iaeste.test tsx --test \"src/**/*.test.ts\" \"scripts/**/*.test.ts\"",
+    "test": "SKIP_ENV_VALIDATION=1 CONTENT_SOURCE=fixtures WEB_PUBLIC_URL=https://iaeste.test tsx --test \"src/**/*.test.ts\" \"scripts/**/*.test.ts\" && pnpm test:server",
+    "test:server": "SKIP_ENV_VALIDATION=1 CMS_INTERNAL_URL=http://cms.test CMS_PUBLIC_URL=https://cms.test CMS_PREVIEW_SECRET=test-preview-secret WEB_PUBLIC_URL=https://iaeste.test tsx --conditions=react-server --experimental-test-module-mocks --test \"src/**/*.server-test.ts\"",
     "typecheck": "pnpm with-env next typegen && tsc --noEmit",
     "typegen": "next typegen",
     "with-env": "dotenv -e ../../.env --"
