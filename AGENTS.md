@@ -37,17 +37,18 @@ Scope to one workspace while iterating: `pnpm --filter @iaeste/validators test`,
 
 ## Where things live
 
-| Need                               | Import from                                                      |
-| ---------------------------------- | ---------------------------------------------------------------- |
-| Configuration for an app           | `@iaeste/env/web`, `@iaeste/env/cms`, `@iaeste/env/api`          |
-| Lead form shape and rules          | `@iaeste/validators/lead` (`createLeadFormSchema`)               |
-| Supported locales                  | `@iaeste/validators/locale`                                      |
-| The site's own first path segments | `@iaeste/validators/routes` (`reservedPageSlugs`)                |
-| Calling the API                    | `@iaeste/api-client` (`createApiClient`)                         |
-| UI primitives                      | `@iaeste/ui/components/<name>`, `cn` from `@iaeste/ui/lib/utils` |
-| API database schema/client         | `@iaeste/db/schema`, `@iaeste/db/client` (apps/api only)         |
-| Admin and email-link API           | `docs/api.md`                                                    |
-| SEO surface and its checks         | `docs/seo.md`                                                    |
+| Need                                      | Import from                                                      |
+| ----------------------------------------- | ---------------------------------------------------------------- |
+| Configuration for an app                  | `@iaeste/env/web`, `@iaeste/env/cms`, `@iaeste/env/api`          |
+| Lead form shape and rules                 | `@iaeste/validators/lead` (`createLeadFormSchema`)               |
+| Supported locales                         | `@iaeste/validators/locale`                                      |
+| The site's own first path segments        | `@iaeste/validators/routes` (`reservedPageSlugs`)                |
+| Calling the API                           | `@iaeste/api-client` (`createApiClient`)                         |
+| UI primitives                             | `@iaeste/ui/components/<name>`, `cn` from `@iaeste/ui/lib/utils` |
+| API database schema/client                | `@iaeste/db/schema`, `@iaeste/db/client` (apps/api only)         |
+| Admin and email-link API                  | `docs/api.md`                                                    |
+| SEO surface and its checks                | `docs/seo.md`                                                    |
+| Editor guides (PDF) and their screenshots | `docs/guias` (see its README)                                    |
 
 ## Rules
 
@@ -67,6 +68,8 @@ Scope to one workspace while iterating: `pnpm --filter @iaeste/validators test`,
 CI fails when the committed Payload types or import map are stale.
 
 **Declare what you import.** Every workspace lists its own dependencies. Shared versions go in the `catalog:` in `pnpm-workspace.yaml`. All `payload` and `@payloadcms/*` packages stay on one exact version.
+
+**Keep the editor guides in step with the admin.** `docs/guias` holds step-by-step PDFs whose screenshots are taken by Playwright. When a change alters a CMS screen or label that a guide shows, rerun that guide's screenshots and rebuild its PDF (`docs/guias/README.md`), and fix the guide's text if the steps changed.
 
 **Keep files short.** ESLint warns above 450 lines and errors above 900 (blank lines and comments excluded). Split the file rather than raising the limit or disabling the rule.
 

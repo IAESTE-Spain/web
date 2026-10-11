@@ -1,0 +1,273 @@
+/*
+ * @theme iaeste
+ *
+ * Marp theme for the editor guides. 16:9 slides; every step slide is
+ * instruction on the left, screenshot on the right.
+ */
+
+/* shortcut: Geist comes from Google Fonts, so building the PDFs needs a network connection; vendor the font files if that becomes a problem. */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap");
+
+:root {
+  --navy: #0b3d59;
+  --blue: #1a84d7;
+  --light: #f9f9f9;
+  --line: #e1e1e1;
+  --muted: #7a7a7a;
+  --ink: #1a1a1a;
+  --panel: #eef3f7;
+}
+
+section {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  padding: 72px 64px;
+  box-sizing: border-box;
+  background: #fff;
+  color: var(--ink);
+  font-family: Geist, ui-sans-serif, system-ui, sans-serif;
+  font-size: 22px;
+  line-height: 1.45;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5em;
+  color: var(--navy);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 56px;
+}
+
+h2 {
+  font-size: 34px;
+}
+
+h3 {
+  font-size: 24px;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 0.75em;
+}
+
+li + li {
+  margin-top: 0.3em;
+}
+
+/* Panel labels: buttons, fields and menu entries. */
+strong {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--light);
+  border: 1px solid var(--line);
+  font-size: 0.85em;
+}
+
+a {
+  color: var(--blue);
+}
+
+blockquote {
+  margin: 1em 0 0;
+  padding: 14px 18px;
+  border-left: 4px solid var(--blue);
+  border-radius: 0 8px 8px 0;
+  background: var(--panel);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 18px;
+}
+
+th,
+td {
+  padding: 8px 24px 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+th {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+header {
+  position: absolute;
+  top: 40px;
+  left: 64px;
+  color: var(--blue);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+footer {
+  position: absolute;
+  bottom: 24px;
+  left: 64px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+section::after {
+  position: absolute;
+  top: auto;
+  left: auto;
+  right: 32px;
+  bottom: 24px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Step slide: text column on the left, screenshot panel on the right. */
+section.paso {
+  padding: 96px 0 72px 64px;
+}
+
+section.paso > :not(p:has(> img), header, footer) {
+  width: 380px;
+}
+
+section.paso > p:has(> img) {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 800px;
+  margin: 0;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--panel);
+}
+
+section.paso > p:has(> img) img {
+  max-width: 100%;
+  max-height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(11, 61, 89, 0.14);
+  background: #fff;
+}
+
+/* Wide step: text on top, the screenshot across the slide below it. For
+   screenshots more than twice as wide as they are tall. */
+section.ancho {
+  display: flex;
+  flex-direction: column;
+  padding: 88px 64px 56px;
+}
+
+section.ancho > :not(p:has(> img), header, footer) {
+  max-width: 1040px;
+}
+
+section.ancho h2 {
+  margin-bottom: 0.3em;
+}
+
+section.ancho p,
+section.ancho ol,
+section.ancho ul {
+  margin-bottom: 0.4em;
+}
+
+section.ancho blockquote {
+  margin-top: 0.2em;
+}
+
+section.ancho > p:has(> img) {
+  flex: 1;
+  min-height: 0;
+  max-width: none;
+  margin: 16px 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+section.ancho > p:has(> img) img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(11, 61, 89, 0.14);
+}
+
+/* Cover. */
+section.portada {
+  padding: 80px 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--navy);
+  color: #fff;
+}
+
+section.portada h1 {
+  max-width: 900px;
+  color: #fff;
+  font-size: 64px;
+}
+
+section.portada p {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 24px;
+}
+
+section.portada p:has(> img) {
+  position: absolute;
+  top: 72px;
+  right: 96px;
+  margin: 0;
+}
+
+section.portada strong {
+  color: #fff;
+}
+
+section.portada footer,
+section.portada::after {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Section opener and closing slide. */
+section.aparte {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 96px;
+  background: var(--light);
+}
+
+section.aparte h2 {
+  font-size: 44px;
+}
+
+section.aparte > * {
+  max-width: 920px;
+}

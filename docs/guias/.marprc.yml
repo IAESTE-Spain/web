@@ -1,0 +1,6 @@
+allowLocalFiles: true
+inputDir: ./guias
+output: ./pdf
+pdf: true
+pdfOutlines: true
+themeSet: ./tema
