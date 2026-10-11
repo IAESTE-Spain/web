@@ -99,16 +99,9 @@ export const createConfig = (options: ConfigOptions) =>
       SiteSettings,
     ],
     editor: richTextEditor,
-    email: emailAdapter(env.RESEND_API_KEY, env.CMS_EMAIL_FROM),
-    // Checked here rather than when the configuration loads, because
-    // `next build` loads it with NODE_ENV=production and no secrets.
-    onInit: () => {
-      if (env.NODE_ENV === "production" && !env.RESEND_API_KEY) {
-        throw new Error(
-          "RESEND_API_KEY is required in production: without it, invitations and password resets are never sent.",
-        );
-      }
-    },
+    email: emailAdapter(env.RESEND_API_KEY, env.CMS_EMAIL_FROM, {
+      production: env.NODE_ENV === "production",
+    }),
 
     db: postgresAdapter({
       pool: { connectionString: options.databaseUrl },
