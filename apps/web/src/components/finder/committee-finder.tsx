@@ -12,6 +12,7 @@ import dynamic from "next/dynamic";
 import { MapIcon, MapPinIcon, SearchIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { Input } from "@iaeste/ui/components/input";
 import { cn } from "@iaeste/ui/lib/utils";
 
 import type { MapArea } from "./finder-map";
@@ -19,7 +20,7 @@ import type { Committee } from "@/lib/content";
 import type { FinderQuery } from "@/lib/finder";
 import { filterCommittees } from "@/lib/finder";
 import { MAP_COLOURS } from "@/lib/geo/map-style";
-import { NativeSelect, TextInput } from "../leads/fields";
+import { NativeSelect } from "../leads/fields";
 import { SectionHeading } from "../sections/section";
 import { CommitteeCard } from "./committee-card";
 import { MapOverlay } from "./map-overlay";
@@ -148,7 +149,7 @@ export function CommitteeFinder({
                 aria-hidden
                 className="text-ink-soft pointer-events-none absolute top-1/2 left-3.5 size-4.5 -translate-y-1/2"
               />
-              <TextInput
+              <Input
                 id="finder-q"
                 name="q"
                 type="search"

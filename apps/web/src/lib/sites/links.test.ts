@@ -30,6 +30,7 @@ describe("crossSiteUrl", () => {
       crossSiteUrl(post, "/blog/[slug]", "es", "lleida", ["lleida"]),
       null,
     );
+    assert.equal(crossSiteUrl(post, "/blog/[slug]", "es", "lleida", []), null);
     assert.equal(
       crossSiteUrl({ slug: "x" }, "/blog/[slug]", "es", NATIONAL_SITE, []),
       null,

@@ -66,12 +66,6 @@ export function Field({
   );
 }
 
-export function TextInput({ className, ...props }: ComponentProps<"input">) {
-  return (
-    <input className={cn(fieldClassName, "h-12 py-2", className)} {...props} />
-  );
-}
-
 /** A native select: works without JavaScript and uses the phone's picker. */
 export function NativeSelect({
   className,

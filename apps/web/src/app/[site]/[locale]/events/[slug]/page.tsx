@@ -21,8 +21,6 @@ interface PageProps {
   params: Promise<{ locale: Locale; slug: string }>;
 }
 
-const TIME_ZONE = "Europe/Madrid";
-
 export async function generateStaticParams({
   params,
 }: {
@@ -58,16 +56,13 @@ export default async function EventPage({ params }: PageProps) {
   const facts = [
     {
       label: t("date"),
-      value: format.dateTime(start, { dateStyle: "full", timeZone: TIME_ZONE }),
+      value: format.dateTime(start, { dateStyle: "full" }),
     },
     {
       label: t("time"),
       value: end
-        ? format.dateTimeRange(start, end, {
-            timeStyle: "short",
-            timeZone: TIME_ZONE,
-          })
-        : format.dateTime(start, { timeStyle: "short", timeZone: TIME_ZONE }),
+        ? format.dateTimeRange(start, end, { timeStyle: "short" })
+        : format.dateTime(start, { timeStyle: "short" }),
     },
     {
       label: t("place"),

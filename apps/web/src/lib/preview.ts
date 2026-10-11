@@ -103,41 +103,21 @@ export function previewPath(request: PreviewRequest): string | null {
     : localizedPath(locale, routes.index);
 }
 
-/** Cookie that tells draft reads which document is being previewed. */
+/**
+ * Cookie that tells draft reads which document is being previewed. It holds
+ * the signed preview link's query string and is verified on every read, so it
+ * cannot be pointed at another document and stops working when the link
+ * expires.
+ */
 export const PREVIEW_COOKIE = "iaeste-preview";
 
-/** What the preview cookie records: the document being previewed. */
-export interface PreviewTarget {
-  collection?: string;
-  global?: string;
-  id?: string;
-  locale?: Locale;
-}
-
-const optionalString = (value: unknown) =>
-  typeof value === "string" && value ? value : undefined;
-
-/** Reads the preview cookie written by `/api/preview`; null when invalid. */
-export function parsePreviewCookie(
+/** The document a preview cookie names; null when missing, altered or expired. */
+export function readPreviewCookie(
+  secret: string,
   value: string | undefined,
-): PreviewTarget | null {
-  if (!value) return null;
-  let data: unknown;
-  try {
-    data = JSON.parse(value);
-  } catch {
-    return null;
-  }
-  if (typeof data !== "object" || data === null) return null;
-  const record = data as Record<string, unknown>;
-  const target: PreviewTarget = {};
-  const collection = optionalString(record.collection);
-  const global = optionalString(record.global);
-  const id = optionalString(record.id);
-  const locale = optionalString(record.locale);
-  if (collection) target.collection = collection;
-  if (global) target.global = global;
-  if (id) target.id = id;
-  if (locale && isLocale(locale)) target.locale = locale;
-  return target.collection || target.global ? target : null;
+  now: number = Date.now(),
+): PreviewRequest | null {
+  return value
+    ? verifyPreviewParams(secret, new URLSearchParams(value), now)
+    : null;
 }

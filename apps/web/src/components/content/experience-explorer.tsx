@@ -105,6 +105,7 @@ export function ExperienceExplorer({
                 type="button"
                 variant={active ? "default" : "outline"}
                 size="sm"
+                aria-pressed={active}
                 disabled={status !== "ready"}
                 onClick={() => {
                   setFocus((current) => ({ code, at: current.at + 1 }));

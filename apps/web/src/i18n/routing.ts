@@ -2,6 +2,9 @@ import { defineRouting } from "next-intl/routing";
 
 import { defaultLocale, locales } from "@iaeste/validators/locale";
 
+/** Dates and times are shown as they are in Spain, wherever the server runs. */
+export const timeZone = "Europe/Madrid";
+
 /**
  * Internal route names (the folder names under `src/app/[site]/[locale]`) mapped to
  * the public, translated path in each locale. Add a route here and a folder
