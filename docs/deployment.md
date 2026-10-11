@@ -154,7 +154,7 @@ on the Coolify resource:
 - `CMS_PUBLIC_URL` — `https://cms.iaeste.es`
 - `CMS_MEDIA_DIR` — `/data/media`, the persistent volume mount
 - `CMS_PREVIEW_SECRET` — shared with `apps/web`, for signed draft-preview links
-- `CMS_EMAIL_FROM`, `RESEND_API_KEY` — account and password-reset email (optional; Payload logs emails instead of sending without them)
+- `CMS_EMAIL_FROM`, `RESEND_API_KEY` — the invitation a new account gets and password-reset email (optional; without the key Payload logs each email's recipient and subject instead of sending it, and with the key the CMS refuses to start without `CMS_EMAIL_FROM`)
 - `WEB_PUBLIC_URL`, `WEB_INTERNAL_URL`, `WEB_REVALIDATE_SECRET` — the public site's origin and its protected revalidation endpoint
 - `API_INTERNAL_URL`, `API_ADMIN_TOKEN` — the API's internal address and admin bearer token, for the CMS's admin views
 

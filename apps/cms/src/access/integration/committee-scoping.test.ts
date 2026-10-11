@@ -7,6 +7,7 @@ import { committeePageLinkCases } from "./committee-page-links";
 import { committeePageCases } from "./committee-pages";
 import { committeeSiteCases } from "./committee-sites";
 import { editorialCases } from "./editorial";
+import { invitationCases } from "./invitations";
 import { mediaCases } from "./media";
 import { settingsCases } from "./settings";
 
@@ -42,5 +43,8 @@ describe(
       committeePageLinkCases(cms);
     });
     settingsCases(cms);
+    describe("account invitations", () => {
+      invitationCases(cms);
+    });
   },
 );

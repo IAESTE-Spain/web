@@ -26,6 +26,7 @@ import { Home } from "./globals/Home";
 import { Join } from "./globals/Join";
 import { Legal } from "./globals/Legal";
 import { SiteSettings } from "./globals/SiteSettings";
+import { emailAdapter } from "./lib/email";
 import { richTextEditor } from "./lib/lexical";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -98,6 +99,7 @@ export const createConfig = (options: ConfigOptions) =>
       SiteSettings,
     ],
     editor: richTextEditor,
+    email: emailAdapter(env.RESEND_API_KEY, env.CMS_EMAIL_FROM),
 
     db: postgresAdapter({
       pool: { connectionString: options.databaseUrl },
