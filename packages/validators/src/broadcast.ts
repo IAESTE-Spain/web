@@ -133,6 +133,12 @@ export const broadcastStatuses = [
 ] as const;
 export type BroadcastStatus = (typeof broadcastStatuses)[number];
 
+/**
+ * A `sending` broadcast whose `updatedAt` has not moved for this long is
+ * assumed to belong to a crashed process and may be resumed.
+ */
+export const STALE_SEND_MS = 10 * 60 * 1000;
+
 export const broadcastRecipientStatuses = [
   "queued",
   "sent",

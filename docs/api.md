@@ -125,4 +125,4 @@ Calling it again is safe:
 - On a `sent` broadcast: `409 { error: "already_sent", broadcast }`.
 - While another call is sending: `409 { error: "send_in_progress", broadcast }`.
 - If sending stopped on an error, the broadcast is `failed` with `lastError` set, and the call answered `502 { error: "send_failed", detail, broadcast }`. Calling send again resumes with the rows still queued, and copies the audience first if it stopped before step 3 finished. People already sent to are not sent to again.
-- A broadcast stuck in `sending` for 10 minutes (a crashed process) can be resumed the same way.
+- A broadcast stuck in `sending` with no change to its `updatedAt` for 10 minutes (a crashed process) can be resumed the same way. `STALE_SEND_MS` in `@iaeste/validators/broadcast` holds the limit.

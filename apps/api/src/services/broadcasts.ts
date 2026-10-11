@@ -10,6 +10,7 @@ import { renderBroadcast, unsubscribeHeaders } from "@iaeste/email";
 import {
   broadcastFiltersSchema,
   findUnknownPlaceholders,
+  STALE_SEND_MS,
 } from "@iaeste/validators/broadcast";
 
 import type { LinkConfig } from "../lib/links";
@@ -25,12 +26,6 @@ import { unsubscribeUrl } from "../lib/links";
 
 /** Recipients rendered and handed to the provider per round. */
 const SEND_ROUND_SIZE = 500;
-
-/**
- * A `sending` broadcast whose counters have not moved for this long is
- * assumed to belong to a crashed process and may be resumed.
- */
-export const STALE_SEND_MS = 10 * 60 * 1000;
 
 /** Placeholder values for previews and test sends. */
 export const sampleValues: Record<Locale, BroadcastPlaceholderValues> = {
