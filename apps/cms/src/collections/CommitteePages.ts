@@ -1,6 +1,5 @@
 import type { CollectionConfig } from "payload";
 
-import { committeeBaseFilter } from "../access/committee";
 import { committeeField } from "../fields/committee";
 import { committeePageSlug } from "../fields/committee-page-slug";
 import { pageFields } from "../fields/page";
@@ -28,7 +27,6 @@ export const CommitteePages: CollectionConfig = {
     defaultColumns: ["title", "committee", "_status", "updatedAt"],
     description:
       "Páginas propias de la web de un comité, además de inicio, quiénes somos y únete.",
-    baseFilter: committeeBaseFilter,
     ...collectionPreview("committee-pages"),
   },
   defaultSort: "title",
