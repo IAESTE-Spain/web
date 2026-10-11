@@ -10,6 +10,7 @@ import type {
 import type { FixturePost } from "./committee-examples";
 import { committeeHome, committeeStaticPage } from "../committee";
 import { isListingPage, listingPage } from "../listing-pages";
+import { committeeSettings } from "../payload/sites";
 import { byPublishedDesc, sortEvents } from "../sort";
 import {
   committeeEventsFor,
@@ -132,19 +133,9 @@ export function fixtureSource(scope: SiteScope): ContentSource {
     getSiteSettings: (locale) => {
       const national = settingsFor(locale);
       const found = site(locale);
-      if (!found) return Promise.resolve(national);
-      const { committee } = found;
-      return Promise.resolve({
-        name: committee.name,
-        description: committee.description ?? "",
-        emails: { general: committee.email ?? national.emails.general },
-        socials: committee.socials,
-        applicationUrl: national.applicationUrl,
-        footer: {
-          about: committee.description,
-          legalName: national.footer.legalName,
-        },
-      });
+      return Promise.resolve(
+        found ? committeeSettings(national, found) : national,
+      );
     },
     getHomePage: (locale) =>
       Promise.resolve(
