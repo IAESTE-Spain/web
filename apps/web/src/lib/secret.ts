@@ -19,13 +19,3 @@ export function bearerToken(header: string | null): string | null {
   const match = /^Bearer\s+(.+)$/i.exec(header ?? "");
   return match?.[1]?.trim() ?? null;
 }
-
-/**
- * A same-origin path to send the visitor to, or `/` if the input is missing or
- * points elsewhere. Guards the draft-mode redirects against open redirects.
- */
-export function safeRedirectPath(value: string | null): string {
-  if (!value?.startsWith("/") || value.startsWith("//")) return "/";
-  if (value.includes("\\")) return "/";
-  return value;
-}
