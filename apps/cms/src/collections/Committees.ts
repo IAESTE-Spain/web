@@ -1,4 +1,8 @@
-import type { CollectionBeforeDeleteHook, CollectionConfig } from "payload";
+import type {
+  CollectionBeforeDeleteHook,
+  CollectionConfig,
+  CollectionSlug,
+} from "payload";
 import { APIError, slugField } from "payload";
 
 import { ownCommitteeDocument } from "../access/committee";
@@ -32,24 +36,51 @@ export const regions = [
   { label: "Melilla", value: "melilla" },
 ];
 
+/** Every collection, apart from users, with a `committee` relationship. */
+const ownedCollections = [
+  "posts",
+  "events",
+  "experiences",
+  "team",
+  "media",
+  "committee-pages",
+  "committee-sites",
+] as const satisfies CollectionSlug[];
+
 /**
- * Deleting a committee empties `committee` on its users, which would make its
- * editors national editors. Their accounts have to be moved or removed first.
+ * Deleting a committee empties `committee` wherever it is set: its editors
+ * would become national editors and its posts, events, experiences and team
+ * national ones. Its accounts and content have to be moved or removed first,
+ * trashed content included, since restoring it would bring it back national.
  */
-const keepEditorsScoped: CollectionBeforeDeleteHook = async ({ id, req }) => {
-  const { totalDocs } = await req.payload.count({
-    collection: "users",
-    where: { committee: { equals: id } },
-    overrideAccess: true,
-    req,
-  });
-  if (totalDocs > 0) {
+const keepCommitteeScoped: CollectionBeforeDeleteHook = async ({ id, req }) => {
+  const belongsToCommittee = async (collection: CollectionSlug) => {
+    const { totalDocs } = await req.payload.count({
+      collection,
+      where: { committee: { equals: id } },
+      trash: true,
+      overrideAccess: true,
+      req,
+    });
+    return totalDocs > 0;
+  };
+  if (await belongsToCommittee("users")) {
     throw new APIError(
       "Este comité tiene cuentas de editor. Cámbialas de comité o bórralas antes de borrar el comité.",
       400,
       undefined,
       true,
     );
+  }
+  for (const collection of ownedCollections) {
+    if (await belongsToCommittee(collection)) {
+      throw new APIError(
+        "Este comité tiene contenido propio (entradas, eventos, experiencias, equipo, imágenes, páginas o su web), también en la papelera. Cámbialo de comité o bórralo antes de borrar el comité.",
+        400,
+        undefined,
+        true,
+      );
+    }
   }
 };
 
@@ -69,7 +100,7 @@ export const Committees: CollectionConfig = {
   access: { ...referenceDefaults.access, update: ownCommitteeDocument },
   hooks: {
     ...referenceDefaults.hooks,
-    beforeDelete: [keepEditorsScoped],
+    beforeDelete: [keepCommitteeScoped],
   },
   admin: {
     group: "Red de comités",
