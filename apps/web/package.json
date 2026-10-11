@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@iaeste/api-client": "workspace:*",
+    "@iaeste/content-seed": "workspace:*",
     "@iaeste/env": "workspace:*",
     "@iaeste/ui": "workspace:*",
     "@iaeste/validators": "workspace:*",

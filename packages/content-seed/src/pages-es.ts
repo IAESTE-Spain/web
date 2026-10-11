@@ -1,12 +1,13 @@
-import { h, p, richText } from "../rich-text";
 import { audiencesEs } from "./audiences-es";
 import { committeesLink, figures, interestForm } from "./page-parts";
+import { h, p, richText } from "./rich-text";
 
 /**
  * Page copy in Spanish, the version editors start from. Sentence case, one
  * idea per sentence, and figures stated as our own.
  *
- * Images are not part of the copy; `globals.ts` attaches them.
+ * Images and the office address are the same in every language and live in
+ * `page-slots.ts`.
  */
 
 export const pagesEs = {

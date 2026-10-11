@@ -1,70 +1,26 @@
 import type { Payload, PayloadRequest } from "payload";
 
+import type { CommitteeSiteCopy } from "@iaeste/content-seed/committee-sites";
+import type { ImageKey } from "@iaeste/content-seed/images";
+import { sitePage } from "@iaeste/content-seed/committee-copy";
+import { committeeSites } from "@iaeste/content-seed/committee-sites";
+
 import type { Media } from "../payload-types";
-import type { PageCopy } from "./data/committee-copy";
-import type { CommitteeSiteCopy } from "./data/committee-sites";
-import type { ImageKey } from "./media";
 import { findCommittee } from "./committees";
-import { committeeSites } from "./data/committee-sites";
 import { translations, withRowIds } from "./localize";
 import { seedMedia } from "./media";
-import { paragraphs } from "./rich-text";
-
-/**
- * A page's copy as the collection stores it: rich text built and image keys
- * swapped for the uploaded images' ids. Translations leave optional images
- * unnamed, so they keep the Spanish ones.
- */
-export function storedPage(copy: PageCopy, media: Record<ImageKey, Media>) {
-  const imageId = (key: ImageKey | undefined) =>
-    key ? media[key].id : undefined;
-  return {
-    hero: { ...copy.hero, image: imageId(copy.hero.image) },
-    sections: copy.sections.map((section) => {
-      switch (section.blockType) {
-        case "imageText":
-          return {
-            ...section,
-            body: paragraphs(...section.body),
-            image: imageId(section.image),
-          };
-        case "ctaBand":
-          return { ...section, image: imageId(section.image) };
-        case "carousel":
-          return {
-            ...section,
-            images: section.images.map((row) => ({
-              ...row,
-              image: media[row.image].id,
-            })),
-          };
-        case "logos":
-          return {
-            ...section,
-            logos: section.logos.map((row) => ({
-              ...row,
-              image: media[row.image].id,
-            })),
-          };
-        case "quote":
-          return { ...section, photo: imageId(section.photo) };
-        default:
-          return section;
-      }
-    }),
-  };
-}
 
 function storedSite(copy: CommitteeSiteCopy, media: Record<ImageKey, Media>) {
+  const image = (key: ImageKey) => media[key].id;
   return {
-    home: storedPage(copy.home, media),
-    about: storedPage(copy.about, media),
-    join: storedPage(copy.join, media),
+    home: sitePage(copy.home, image),
+    about: sitePage(copy.about, image),
+    join: sitePage(copy.join, image),
   };
 }
 
 /**
- * The committee sites in `data/committee-sites.ts`, switched on and
+ * The committee sites in `@iaeste/content-seed/committee-sites`, switched on and
  * published in every language, with the committee's seeded pages in the
  * menu. A committee that already has a site, even one in the trash, is left
  * alone.

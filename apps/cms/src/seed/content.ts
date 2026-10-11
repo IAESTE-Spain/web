@@ -1,13 +1,14 @@
 import type { Payload, PayloadRequest } from "payload";
 
-import type { CommitteeExperienceSeed } from "./data/committee-experiences";
+import type { CommitteeExperienceSeed } from "@iaeste/content-seed/committee-experiences";
+import { committeeExperiences } from "@iaeste/content-seed/committee-experiences";
+import { experiences } from "@iaeste/content-seed/experiences";
+import { faqs } from "@iaeste/content-seed/faq";
+import { paragraphs } from "@iaeste/content-seed/rich-text";
+
 import { findCommittee } from "./committees";
-import { committeeExperiences } from "./data/committee-experiences";
-import { experiences } from "./data/experiences";
-import { faqs } from "./data/faq";
 import { translations } from "./localize";
 import { uploadImage } from "./media";
-import { paragraphs } from "./rich-text";
 
 /** Questions from the old site, in every language. */
 export async function seedFaq(payload: Payload, req: PayloadRequest) {

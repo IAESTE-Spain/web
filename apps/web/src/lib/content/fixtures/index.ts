@@ -10,6 +10,7 @@ import type {
 import type { FixturePost } from "./committee-examples";
 import { committeeHome, committeeStaticPage } from "../committee";
 import { isListingPage, listingPage } from "../listing-pages";
+import { committeeSettings } from "../payload/sites";
 import { byPublishedDesc, sortEvents } from "../sort";
 import {
   committeeEventsFor,
@@ -18,21 +19,16 @@ import {
   teamFor,
 } from "./committee-examples";
 import { committeePagesFor, committeeSitesFor } from "./committee-sites";
-import { committees } from "./committees";
+import { committeesFor } from "./committees";
 import { eventsFor } from "./events";
 import { experiencesFor } from "./experiences";
 import { faqsFor } from "./faqs";
-import { pagesCa } from "./pages-ca";
-import { pagesEn } from "./pages-en";
-import { pagesEs } from "./pages-es";
 import { postsFor } from "./posts";
-import { homeFor, settingsFor } from "./site";
+import { homeFor, settingsFor, staticPageFor } from "./site";
 
 function limit<T>(items: T[], options?: ListOptions): T[] {
   return options?.limit === undefined ? items : items.slice(0, options.limit);
 }
-
-const pages = { es: pagesEs, en: pagesEn, ca: pagesCa };
 
 interface Owned {
   committee?: CommitteeRef;
@@ -137,19 +133,9 @@ export function fixtureSource(scope: SiteScope): ContentSource {
     getSiteSettings: (locale) => {
       const national = settingsFor(locale);
       const found = site(locale);
-      if (!found) return Promise.resolve(national);
-      const { committee } = found;
-      return Promise.resolve({
-        name: committee.name,
-        description: committee.description ?? "",
-        emails: { general: committee.email ?? national.emails.general },
-        socials: committee.socials,
-        applicationUrl: national.applicationUrl,
-        footer: {
-          about: committee.description,
-          legalName: national.footer.legalName,
-        },
-      });
+      return Promise.resolve(
+        found ? committeeSettings(national, found) : national,
+      );
     },
     getHomePage: (locale) =>
       Promise.resolve(
@@ -169,11 +155,7 @@ export function fixtureSource(scope: SiteScope): ContentSource {
       ) {
         return Promise.resolve(committeeStaticPage(requireSite(locale), key));
       }
-      return Promise.resolve({
-        key,
-        updatedAt: "2026-09-24",
-        ...pages[locale][key],
-      });
+      return Promise.resolve(staticPageFor(key, locale));
     },
 
     listExperiences: (locale, options) =>
@@ -198,9 +180,9 @@ export function fixtureSource(scope: SiteScope): ContentSource {
     getEvent: (locale, slug) =>
       Promise.resolve(events(locale).find((e) => e.slug === slug) ?? null),
 
-    listCommittees: () =>
+    listCommittees: (locale) =>
       Promise.resolve(
-        committees
+        committeesFor(locale)
           .filter((committee) => committee.active)
           .sort((a, b) => a.city.localeCompare(b.city, "es")),
       ),

@@ -1,4 +1,4 @@
-import { h, p, richText, ul } from "../rich-text";
+import { h, p, richText, ul } from "./rich-text";
 
 /**
  * Legal texts from the old iaeste.es "Política de protección de datos" page

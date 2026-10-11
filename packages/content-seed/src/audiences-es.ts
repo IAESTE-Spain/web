@@ -1,10 +1,10 @@
-import { p, richText, ul } from "../rich-text";
 import {
   committeesLink,
   contactLink,
   figures,
   interestForm,
 } from "./page-parts";
+import { p, richText, ul } from "./rich-text";
 
 /** Students, companies and universities pages, in Spanish. See `pages-es.ts`. */
 export const audiencesEs = {

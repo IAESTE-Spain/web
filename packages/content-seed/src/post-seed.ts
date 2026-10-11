@@ -4,6 +4,8 @@
  * `posts-network.ts`. Bodies are a list of blocks: a string is a paragraph, `{ h2 }` a
  * heading and `{ ul }` a bulleted list.
  */
+import type { ImageKey } from "./images";
+
 export type PostBlock = string | { h2: string } | { ul: string[] };
 
 export interface PostSeed {
@@ -11,8 +13,7 @@ export interface PostSeed {
   title: { es: string; en: string; ca: string };
   excerpt: { es: string; en: string; ca: string };
   tags: { es: string; en: string; ca: string }[];
-  /** Key of the placeholder image in `seed/media.ts`. */
-  cover: "cardPost" | "cardEvent" | "cardExample" | "cardOnline";
+  cover: ImageKey;
   publishedAt: string;
   body: { es: PostBlock[]; en: PostBlock[]; ca: PostBlock[] };
 }

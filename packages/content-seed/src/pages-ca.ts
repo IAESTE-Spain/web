@@ -1,7 +1,7 @@
 import type { PageCopy } from "./pages-es";
-import { h, p, richText } from "../rich-text";
 import { audiencesCa } from "./audiences-ca";
 import { committeesLink, figures, interestForm } from "./page-parts";
+import { h, p, richText } from "./rich-text";
 
 /** Page copy in Catalan, matching `pages-es.ts` slot for slot. */
 

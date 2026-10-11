@@ -1,4 +1,4 @@
-import type { ImageKey } from "../media";
+import type { ImageKey } from "./images";
 import type { PostSeed } from "./post-seed";
 import { tags } from "./post-seed";
 

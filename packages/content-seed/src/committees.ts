@@ -1,15 +1,49 @@
-import type { Committee } from "../../payload-types";
-import type { ImageSpec } from "../media";
+import type { ImageSpec } from "./images";
 
-export type CommitteeSeed = Omit<
-  Committee,
-  "id" | "generateSlug" | "createdAt" | "updatedAt" | "logo"
-> & {
-  /** `description` in the other languages; it is written in Spanish. */
+/** The CMS's keys for the autonomous communities (`regions` in `apps/cms/src/collections/Committees.ts`). */
+type Region =
+  | "andalucia"
+  | "aragon"
+  | "asturias"
+  | "baleares"
+  | "canarias"
+  | "cantabria"
+  | "castilla-la-mancha"
+  | "castilla-y-leon"
+  | "cataluna"
+  | "comunidad-valenciana"
+  | "extremadura"
+  | "galicia"
+  | "madrid"
+  | "murcia"
+  | "navarra"
+  | "pais-vasco"
+  | "la-rioja"
+  | "ceuta"
+  | "melilla";
+
+/** A committee in the fields of the CMS's `committees` collection. */
+export interface CommitteeSeed {
+  name: string;
+  slug: string;
+  city: string;
+  region: Region;
+  location: { latitude: number; longitude: number };
+  universities?: { name: string; shortName?: string; website?: string }[];
+  /** In Spanish; `translations` has the other languages. */
+  description?: string;
   translations?: Record<"en" | "ca", { description: string }>;
-  /** Logo files in the web app's `public/images`. */
-  logo?: Record<keyof NonNullable<Committee["logo"]>, ImageSpec>;
-};
+  email?: string;
+  website?: string;
+  socials?: {
+    platform:
+      "instagram" | "linkedin" | "tiktok" | "facebook" | "x" | "youtube";
+    url: string;
+  }[];
+  active: boolean;
+  foundedYear?: number;
+  logo?: Record<"onDark" | "onLight" | "icon", ImageSpec>;
+}
 
 /**
  * IAESTE local committees in Spain, from public sources checked on
@@ -22,6 +56,8 @@ export type CommitteeSeed = Omit<
  * OpenStreetMap Nominatim and rounded to four decimals.
  */
 const lleidaLogo = {
+  width: 1600,
+  height: 478,
   committeeSlug: "lleida",
   credit: "IAESTE LC Lleida",
   alt: {
@@ -138,6 +174,8 @@ export const committees: CommitteeSeed[] = [
       onLight: { filename: "lleida-logo-on-light.png", ...lleidaLogo },
       icon: {
         filename: "lleida-icon.png",
+        width: 512,
+        height: 512,
         committeeSlug: "lleida",
         credit: "IAESTE LC Lleida",
         alt: {
