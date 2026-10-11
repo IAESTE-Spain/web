@@ -28,19 +28,9 @@ import { unsubscribeUrl } from "../lib/links";
 const SEND_ROUND_SIZE = 500;
 
 /** Placeholder values for previews and test sends. */
-export const sampleValues: Record<Locale, BroadcastPlaceholderValues> = {
-  es: {
-    name: "Ana García",
-    university: "Universitat Politècnica de València",
-  },
-  en: {
-    name: "Ana García",
-    university: "Universitat Politècnica de València",
-  },
-  ca: {
-    name: "Ana García",
-    university: "Universitat Politècnica de València",
-  },
+const sampleValues: BroadcastPlaceholderValues = {
+  name: "Ana García",
+  university: "Universitat Politècnica de València",
 };
 
 const testSubjectPrefix: Record<Locale, string> = {
@@ -220,7 +210,7 @@ export function createBroadcastService({
     preview(input: { subject: string; body: string; locale: Locale }) {
       return renderBroadcast({
         ...input,
-        values: sampleValues[input.locale],
+        values: sampleValues,
         unsubscribeUrl: unsubscribeUrl(links, "preview"),
         siteUrl: links.webPublicUrl,
       });
@@ -237,7 +227,7 @@ export function createBroadcastService({
         locale,
         subject: broadcast.subject,
         body: broadcast.body,
-        values: sampleValues[locale],
+        values: sampleValues,
         unsubscribeUrl: url,
         siteUrl: links.webPublicUrl,
       });

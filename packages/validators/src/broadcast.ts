@@ -82,7 +82,6 @@ export const broadcastDraftSchema = z.object({
   body,
   filters: broadcastFiltersSchema.default({}),
 });
-export type BroadcastDraftInput = z.input<typeof broadcastDraftSchema>;
 export type BroadcastDraft = z.output<typeof broadcastDraftSchema>;
 
 /** `PATCH /v1/admin/broadcasts/:id`: change a draft. Omitted fields stay. */
@@ -91,7 +90,6 @@ export const broadcastUpdateSchema = z.object({
   body: body.optional(),
   filters: broadcastFiltersSchema.optional(),
 });
-export type BroadcastUpdateInput = z.input<typeof broadcastUpdateSchema>;
 export type BroadcastUpdate = z.output<typeof broadcastUpdateSchema>;
 
 /** `POST /v1/admin/broadcasts/audience`: how many people a filter reaches. */

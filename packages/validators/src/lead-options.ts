@@ -26,16 +26,14 @@ export const studyYears = [
 ] as const;
 export type StudyYear = (typeof studyYears)[number];
 
-export const leadFormMessageKeys = [
-  "nameRequired",
-  "emailInvalid",
-  "universityRequired",
-  "degreeRequired",
-  "studyYearInvalid",
-  "interestInvalid",
-  "tooLong",
-] as const;
-export type LeadFormMessageKey = (typeof leadFormMessageKeys)[number];
+export type LeadFormMessageKey =
+  | "nameRequired"
+  | "emailInvalid"
+  | "universityRequired"
+  | "degreeRequired"
+  | "studyYearInvalid"
+  | "interestInvalid"
+  | "tooLong";
 
 /** Returns the localised message for a key. Bind it to a locale first. */
 export type LeadFormTranslator = (key: LeadFormMessageKey) => string;
