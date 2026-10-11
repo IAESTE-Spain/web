@@ -168,8 +168,14 @@ export function createBroadcastService({
       idempotencyKey: `broadcast-${broadcast.id}`,
     });
     const sentAt = now();
-    deliverable.forEach((recipient, index) => {
+    let batchError: string | undefined;
+    for (const [index, recipient] of deliverable.entries()) {
       const result = results[index];
+      // Stays queued, so resuming the broadcast sends it again.
+      if (result?.ok === false && result.retryable) {
+        batchError = result.error;
+        continue;
+      }
       outcomes.push(
         result?.ok
           ? {
@@ -184,10 +190,13 @@ export function createBroadcastService({
               error: result?.error ?? "no result from the mail provider",
             },
       );
-    });
+    }
 
     await broadcasts.recordOutcomes(outcomes);
     await broadcasts.refreshCounts(broadcast.id);
+    if (batchError !== undefined) {
+      throw new Error(`The mail provider did not take a batch: ${batchError}`);
+    }
   }
 
   return {
@@ -303,15 +312,21 @@ export function createBroadcastService({
       }
 
       try {
-        if (previous === "draft") {
-          await broadcasts.snapshotRecipients(id, broadcast.filters);
+        // Re-read after the claim: an edit that landed before it must be what
+        // goes out, and nothing can edit the broadcast once it is `sending`.
+        const claimed = await broadcasts.get(id);
+        if (!claimed)
+          throw new Error("The broadcast disappeared while sending.");
+        // A send that stopped before its audience was copied has an empty log.
+        if (claimed.recipientCount === 0) {
+          await broadcasts.snapshotRecipients(id, claimed.filters);
         }
         await broadcasts.refreshCounts(id);
 
         for (;;) {
           const round = await broadcasts.nextQueued(id, SEND_ROUND_SIZE);
           if (round.length === 0) break;
-          await sendRound(broadcast, round);
+          await sendRound(claimed, round);
         }
 
         const finished = await broadcasts.finish(id, {

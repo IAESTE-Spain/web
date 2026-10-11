@@ -115,7 +115,7 @@ The preview renders the same template the send uses, so the HTML can go straight
 1. The stored draft is checked against what sending supports: its `filters` against `broadcastFiltersSchema` with no unknown keys, and its subject and body for unknown placeholders. A draft saved with a filter or placeholder the API does not have answers `409 { error: "unsupported_draft", filters, placeholders }`, naming the offenders, and nothing is sent. Saving the draft again replaces its filters.
 2. If the audience no longer has `n` people: `409 { error: "recipient_count_changed", expected, actual }`. Nothing is sent.
 3. The API marks the broadcast `sending` and copies the matching confirmed leads into the send log.
-4. It sends one message per person through Resend's batch endpoint, 100 per request, each with `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click`. Every log row records the provider's message id or its error. A lead who unsubscribed after step 3 is `skipped`.
+4. It sends one message per person through Resend's batch endpoint, 100 per request, each with `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click`. Every log row records the provider's message id or its error. A lead who unsubscribed after step 3 is `skipped`. When a whole request fails, after retries, its rows stay `queued` and the send stops with an error once the other requests of that round are done.
 5. It answers `200 BroadcastRecord` with status `sent`. Individual failures show in `stats.failed` and in the recipients log.
 
 The call is synchronous. A few hundred recipients take a few seconds.
@@ -124,5 +124,5 @@ Calling it again is safe:
 
 - On a `sent` broadcast: `409 { error: "already_sent", broadcast }`.
 - While another call is sending: `409 { error: "send_in_progress", broadcast }`.
-- If sending stopped on an error, the broadcast is `failed` with `lastError` set, and the call answered `502 { error: "send_failed", detail, broadcast }`. Calling send again resumes with the rows still queued. People already sent to are not sent to again.
+- If sending stopped on an error, the broadcast is `failed` with `lastError` set, and the call answered `502 { error: "send_failed", detail, broadcast }`. Calling send again resumes with the rows still queued, and copies the audience first if it stopped before step 3 finished. People already sent to are not sent to again.
 - A broadcast stuck in `sending` for 10 minutes (a crashed process) can be resumed the same way.
