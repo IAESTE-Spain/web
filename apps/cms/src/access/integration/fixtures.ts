@@ -1,8 +1,9 @@
 import type { File, Payload } from "payload";
 import sharp from "sharp";
 
+import { paragraphs } from "@iaeste/content-seed/rich-text";
+
 import type { Actor, SessionUser } from "./cms";
-import { paragraphs } from "../../seed/rich-text";
 
 /** Who owns a document: the national office, or committee A or B. */
 export const owners = ["national", "a", "b"] as const;

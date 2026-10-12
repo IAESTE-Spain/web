@@ -4,7 +4,7 @@ import { alsoOnNationalField, committeeField } from "../fields/committee";
 import { completenessField } from "../fields/completeness";
 import { seoField } from "../fields/seo";
 import { localizedSlugField } from "../fields/slug";
-import { httpsUrl } from "../fields/validators";
+import { endsAfterStart, httpsUrl } from "../fields/validators";
 import { richTextEditor } from "../lib/lexical";
 import { collectionPreview } from "../lib/preview";
 import { committeeEditorialAccess, editorialDefaults } from "./shared";
@@ -56,6 +56,7 @@ export const Events: CollectionConfig = {
           name: "endsAt",
           type: "date",
           label: "Termina",
+          validate: endsAfterStart,
           admin: { width: "50%", ...dateTime },
         },
       ],

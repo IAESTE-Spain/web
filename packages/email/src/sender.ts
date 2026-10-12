@@ -11,9 +11,13 @@ export interface EmailMessage {
   headers?: Record<string, string>;
 }
 
-/** What the provider said about one message. Failures carry its reason. */
+/**
+ * What the provider said about one message. Failures carry its reason.
+ * `retryable` marks a message whose whole batch request failed, so the
+ * provider never judged the message itself and sending it again can work.
+ */
 export type SendResult =
-  { ok: true; id: string } | { ok: false; error: string };
+  { ok: true; id: string } | { ok: false; error: string; retryable?: boolean };
 
 export interface SendBatchOptions {
   /**
@@ -29,7 +33,7 @@ export interface EmailSender {
   /**
    * Sends one message per recipient, never one message to many. Returns one
    * result per message, in the same order. A failed chunk is reported per
-   * message; it does not stop the chunks after it.
+   * message as `retryable`; it does not stop the chunks after it.
    */
   sendBatch(
     messages: readonly EmailMessage[],
@@ -173,6 +177,7 @@ export function createResendSender({
             ...group.map((): SendResult => ({
               ok: false,
               error: response.error,
+              retryable: true,
             })),
           );
           continue;

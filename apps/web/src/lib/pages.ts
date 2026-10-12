@@ -7,14 +7,21 @@
 import type { Locale } from "@iaeste/validators/locale";
 import type { SiteKey } from "@iaeste/validators/site";
 import { locales } from "@iaeste/validators/locale";
+import { isCommitteeSite } from "@iaeste/validators/site";
 
 import type { AppPathname } from "@/i18n/routing";
-import type { Media, StaticPageKey } from "@/lib/content";
+import type {
+  BaseDocument,
+  CommitteeRef,
+  Media,
+  StaticPageKey,
+} from "@/lib/content";
 import type { RouteMatch, RouteParams } from "@/lib/routes";
 import { contentFor } from "@/lib/content";
-import { localizedPath } from "@/lib/routes";
+import { localizedPath, staticRoutes } from "@/lib/routes";
 import { SITE_NAME } from "@/lib/site";
 import { homeSiteOf } from "@/lib/sites/links";
+import { isNationalOnly } from "@/lib/sites/routes";
 
 export type PageKind = "home" | "page" | "experience" | "post" | "event";
 
@@ -231,4 +238,71 @@ export async function resolvePage(
   }
 
   return null;
+}
+
+/** What the sitemap and `llms.txt` say about a page. */
+export type SiteEntry = Pick<
+  ResolvedPage,
+  "kind" | "path" | "alternates" | "title" | "description" | "updatedAt"
+>;
+
+type ListedDocument = Pick<
+  BaseDocument,
+  "slug" | "slugs" | "updatedAt" | "seo"
+> & {
+  title: string;
+  excerpt?: string;
+  committee?: CommitteeRef;
+};
+
+/**
+ * The pages a site serves itself in one locale: its fixed pages (a committee
+ * site has no national-only ones) and the documents whose home it is.
+ * Documents come straight from the collection lists, so the cost does not
+ * grow with the number of documents.
+ */
+export async function siteEntries(
+  site: SiteKey,
+  locale: Locale,
+): Promise<SiteEntry[]> {
+  const content = contentFor(site);
+  const committee = isCommitteeSite(site);
+  const [fixed, experiences, posts, events, pages, liveSites] =
+    await Promise.all([
+      Promise.all(
+        staticRoutes
+          .filter((route) => !committee || !isNationalOnly(route))
+          .map((route) => resolvePage({ locale, route, params: {} }, site)),
+      ),
+      content.listExperiences(locale),
+      content.listPosts(locale),
+      content.listEvents(locale),
+      content.listCommitteePages(locale),
+      content.listCommitteeSites(),
+    ]);
+
+  const own = (doc: { committee?: CommitteeRef }) =>
+    homeSiteOf(doc, liveSites) === site;
+  const entries = (
+    kind: PageKind,
+    route: AppPathname,
+    docs: ListedDocument[],
+  ): SiteEntry[] =>
+    docs.map((doc) => ({
+      kind,
+      path: localizedPath(locale, route, { slug: doc.slug }),
+      alternates: slugAlternates(route, doc.slugs),
+      title: doc.seo?.title ?? doc.title,
+      description: doc.seo?.description ?? doc.excerpt ?? "",
+      updatedAt: doc.updatedAt,
+    }));
+
+  // Committee pages are listed only on their own site: no home to check.
+  return [
+    ...fixed.filter((page) => page !== null),
+    ...entries("page", "/[slug]", pages),
+    ...entries("experience", "/experiences/[slug]", experiences.filter(own)),
+    ...entries("post", "/blog/[slug]", posts.filter(own)),
+    ...entries("event", "/events/[slug]", events.filter(own)),
+  ];
 }

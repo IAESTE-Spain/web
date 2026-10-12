@@ -45,9 +45,6 @@ export const isCommitteeEditor = (
 /** Anyone, including anonymous visitors. */
 export const anyone: Access = () => true;
 
-/** Any signed-in user. */
-export const authenticated: Access = ({ req }) => Boolean(req.user);
-
 export const administratorsOnly: Access = ({ req }) =>
   isAdministrator(req.user);
 

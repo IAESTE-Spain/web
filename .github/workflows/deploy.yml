@@ -160,19 +160,17 @@ jobs:
             type=raw,value=main
             type=sha,format=long
 
-      # Only apps/web inlines build-time values (NEXT_PUBLIC_API_URL is
-      # compiled into the client bundle, CMS_PUBLIC_URL into the image
-      # optimiser's allowed origins); apps/api and apps/cms take no build
-      # args at all — see their Dockerfiles for how they get schema-valid
-      # configuration without one (SKIP_ENV_VALIDATION or the .env.example
-      # placeholder set).
+      # Only apps/web takes a build-time value (CMS_PUBLIC_URL, compiled
+      # into the image optimiser's allowed origins); apps/api and apps/cms
+      # take no build args at all — see their Dockerfiles for how they get
+      # schema-valid configuration without one (SKIP_ENV_VALIDATION or the
+      # .env.example placeholder set).
       - name: Build args
         id: build-args
         run: |
           if [ "${{ matrix.app }}" = "web" ]; then
             {
               echo "value<<EOF"
-              echo "NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL }}"
               echo "CMS_PUBLIC_URL=${{ vars.CMS_PUBLIC_URL }}"
               echo "EOF"
             } >> "$GITHUB_OUTPUT"

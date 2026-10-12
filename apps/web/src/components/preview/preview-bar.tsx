@@ -25,7 +25,7 @@ export async function PreviewBar({ locale }: { locale: Locale }) {
         </p>
         {/* A plain link: a prefetch would leave Draft Mode by itself. */}
         <a
-          href={`/api/preview/disable?path=/${locale}`}
+          href={`/api/preview/disable?locale=${locale}`}
           className="decoration-navy/40 hover:decoration-navy font-bold underline underline-offset-4"
         >
           {t("exit")}

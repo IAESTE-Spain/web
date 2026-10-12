@@ -26,7 +26,7 @@ Where the facts in this knowledge base were read, all checked on 2026-09-25. Thi
 | CER & CoRe Spain page (cer-core.iaeste.org, last modified 2021-02-24)                               | Seven regional contacts, 250–300 members, 170–200 internships a year in 2021.                                                             |
 | iaestemalaga.es FAQ, iaestesevilla.wixsite.com, iaeste.umh.es, iaestelleida.cat                     | Committee-level rules: deadlines, 210 € fee in Málaga, points carried over, credit recognition.                                           |
 | albavilanova.es article on IAESTE (2021)                                                            | Regional fees of 20–60 €, "join 12 months before" advice.                                                                                 |
-| `apps/cms/src/seed/data/committees.md`                                                              | Evidence per local committee (activity, contacts, coordinates).                                                                           |
+| `packages/content-seed/src/committees.md`                                                           | Evidence per local committee (activity, contacts, coordinates).                                                                           |
 
 ## Conflicts and how they were settled
 

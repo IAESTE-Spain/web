@@ -1,7 +1,7 @@
 import { createEnv } from "@t3-oss/env-core";
 import { z } from "zod";
 
-import { nodeEnv, originList, secret, sender, skipValidation } from "./shared";
+import { nodeEnv, secret, sender, skipValidation } from "./shared";
 
 /** Configuration for `apps/api`. */
 export const env = createEnv({
@@ -12,8 +12,6 @@ export const env = createEnv({
     API_PUBLIC_URL: z.url(),
     /** The API's own database (`iaeste_app`). Never the CMS database. */
     DATABASE_URL: z.url(),
-    /** Origins allowed to call the API from a browser. */
-    CORS_ALLOWED_ORIGINS: originList,
     /** Bearer token for `/v1/admin/*`. Only the CMS server holds it. */
     API_ADMIN_TOKEN: secret,
     /** Public site origin, for links in emails. */

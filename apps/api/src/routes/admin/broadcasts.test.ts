@@ -10,6 +10,7 @@ import {
   API_URL,
   createTestApp,
   jsonOf,
+  WEB_URL,
 } from "../../test-support/app";
 
 let t = createTestApp();
@@ -172,7 +173,16 @@ describe("POST /v1/admin/broadcasts/:id/send", () => {
       ana.headers["List-Unsubscribe-Post"],
       "List-Unsubscribe=One-Click",
     );
-    assert.match(byRecipient.get("bea@example.com")?.text ?? "", /Unsubscribe/);
+    assert.ok(
+      ana.html.includes(`${WEB_URL}/es/baja?token=${"ana".padEnd(43, "x")}`),
+    );
+    assert.ok(
+      byRecipient
+        .get("bea@example.com")
+        ?.html.includes(
+          `${WEB_URL}/en/unsubscribed?token=${"bea".padEnd(43, "x")}`,
+        ),
+    );
   });
 
   it("never sends the same broadcast twice", async () => {
@@ -297,6 +307,87 @@ describe("POST /v1/admin/broadcasts/:id/send", () => {
       t.email.outbox.map((m) => m.to),
       ["bea@example.com"],
     );
+  });
+
+  describe("after a send stopped", () => {
+    const send = (id: string) =>
+      admin().v1.admin.broadcasts[":id"].send.$post({
+        param: { id },
+        json: { expectedRecipients: 2 },
+      });
+    const everyone = {
+      recipients: 2,
+      queued: 0,
+      sent: 2,
+      failed: 0,
+      skipped: 0,
+    };
+
+    it("copies the audience when resuming a send that stopped before it", async () => {
+      const draft = await createDraft();
+      const snapshot = t.broadcasts.snapshotRecipients.bind(t.broadcasts);
+      t.broadcasts.snapshotRecipients = () => {
+        t.broadcasts.snapshotRecipients = snapshot;
+        return Promise.reject(new Error("connection lost"));
+      };
+
+      const failed = await jsonOf(await send(draft.id), 502);
+      assert.equal(failed.error, "send_failed");
+      assert.equal(failed.broadcast?.status, "failed");
+      assert.equal(t.email.outbox.length, 0);
+
+      const resumed = await jsonOf(await send(draft.id), 200);
+      assert.equal(resumed.status, "sent");
+      assert.deepEqual(resumed.stats, everyone);
+      assert.deepEqual(t.email.outbox.map((m) => m.to).sort(), [
+        "ana@example.com",
+        "bea@example.com",
+      ]);
+    });
+
+    it("leaves a batch the provider did not take queued, and resends it", async () => {
+      const draft = await createDraft();
+      const sendBatch = t.email.sendBatch.bind(t.email);
+      t.email.sendBatch = (messages) => {
+        t.email.sendBatch = sendBatch;
+        return Promise.resolve(
+          messages.map(() => ({
+            ok: false as const,
+            error: "rate_limit_exceeded: slow down",
+            retryable: true,
+          })),
+        );
+      };
+
+      const failed = await jsonOf(await send(draft.id), 502);
+      assert.equal(failed.broadcast?.status, "failed");
+      assert.match(failed.broadcast.lastError ?? "", /rate_limit_exceeded/);
+      assert.deepEqual(failed.broadcast.stats, {
+        ...everyone,
+        queued: 2,
+        sent: 0,
+      });
+
+      const resumed = await jsonOf(await send(draft.id), 200);
+      assert.deepEqual(resumed.stats, everyone);
+      assert.equal(t.email.outbox.length, 2);
+    });
+
+    it("sends the draft as it was when the send claimed it", async () => {
+      const draft = await createDraft();
+      const claim = t.broadcasts.claimForSending.bind(t.broadcasts);
+      t.broadcasts.claimForSending = async (...args) => {
+        await t.broadcasts.updateDraft(draft.id, { subject: "Editado" });
+        return claim(...args);
+      };
+
+      await jsonOf(await send(draft.id), 200);
+
+      assert.deepEqual(
+        t.email.outbox.map((m) => m.subject),
+        ["Editado", "Editado"],
+      );
+    });
   });
 
   it("answers 404 for an unknown broadcast", async () => {

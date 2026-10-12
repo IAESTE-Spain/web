@@ -75,7 +75,6 @@ export function createTestApp(overrides: Partial<AppOptions> = {}) {
   const broadcasts = createMemoryBroadcastRepository(store, clock.now);
 
   const app = createApp({
-    corsOrigins: [WEB_URL],
     logRequests: false,
     adminToken: ADMIN_TOKEN,
     links: { apiPublicUrl: API_URL, webPublicUrl: WEB_URL },
@@ -120,9 +119,9 @@ export function postJson(path: string, body: unknown, headers = {}) {
   });
 }
 
-/** Pulls the `token` query parameter out of the first link to `path`. */
+/** Pulls the `token` query parameter out of the first link to site `path`. */
 export function tokenFromEmail(text: string, path: string): string {
-  const match = new RegExp(`${API_URL}${path}\\?token=([A-Za-z0-9_-]+)`).exec(
+  const match = new RegExp(`${WEB_URL}${path}\\?token=([A-Za-z0-9_-]+)`).exec(
     text,
   );
   if (!match?.[1]) throw new Error(`No ${path} link in the email.`);

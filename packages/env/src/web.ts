@@ -27,10 +27,10 @@ export const env = createEnv({
     CONTENT_SOURCE: z.enum(["cms", "fixtures"]).optional(),
     /**
      * API origin on the internal network. The lead form's server action
-     * posts here, forwarding the visitor's address. Falls back to
-     * `NEXT_PUBLIC_API_URL` when unset.
+     * posts here, forwarding the visitor's address. Through a public proxy
+     * every visitor would share one rate limit and one consent IP.
      */
-    API_INTERNAL_URL: z.url().optional(),
+    API_INTERNAL_URL: z.url(),
     /**
      * `true` keeps search engines out: robots.txt disallows everything and
      * every page carries `X-Robots-Tag: noindex`. For provisional or staging
@@ -38,13 +38,8 @@ export const env = createEnv({
      */
     WEB_NOINDEX: z.stringbool().default(false),
   },
-  client: {
-    /** Public API origin the browser posts forms to. */
-    NEXT_PUBLIC_API_URL: z.url(),
-  },
   experimental__runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,
-    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
   },
   emptyStringAsUndefined: true,
   skipValidation,

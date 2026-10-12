@@ -169,6 +169,24 @@
       "title": "No t'hem pogut donar de baixa",
       "body": "Aquest enllaç no és vàlid. Si continues rebent correus, escriu-nos i ho resoldrem."
     },
+    "confirmPrompt": {
+      "title": "Confirma la teva subscripció",
+      "body": "Prem el botó i t'avisarem de noves convocatòries, places de pràctiques i activitats d'IAESTE.",
+      "action": "Confirmar la subscripció"
+    },
+    "confirmFailed": {
+      "title": "No hem pogut confirmar la teva subscripció",
+      "body": "Alguna cosa ha fallat per part nostra. Torna a obrir l'enllaç del correu d'aquí a uns minuts."
+    },
+    "unsubscribePrompt": {
+      "title": "Vols donar-te de baixa?",
+      "body": "Prem el botó i deixarem d'enviar-te correus d'IAESTE.",
+      "action": "Donar-me de baixa"
+    },
+    "unsubscribeFailed": {
+      "title": "No t'hem pogut donar de baixa",
+      "body": "Alguna cosa ha fallat per part nostra. Torna a obrir l'enllaç del correu d'aquí a uns minuts."
+    },
     "home": "Vés a l'inici",
     "retry": "Torna a començar",
     "contact": "Escriu-nos",

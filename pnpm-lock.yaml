@@ -234,6 +234,9 @@ importers:
       '@iaeste/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
+      '@iaeste/content-seed':
+        specifier: workspace:*
+        version: link:../../packages/content-seed
       '@iaeste/env':
         specifier: workspace:*
         version: link:../../packages/env
@@ -316,6 +319,9 @@ importers:
       '@iaeste/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
+      '@iaeste/content-seed':
+        specifier: workspace:*
+        version: link:../../packages/content-seed
       '@iaeste/env':
         specifier: workspace:*
         version: link:../../packages/env
@@ -480,6 +486,34 @@ importers:
       '@iaeste/api':
         specifier: workspace:*
         version: link:../../apps/api
+      '@iaeste/eslint-config':
+        specifier: workspace:*
+        version: link:../../tooling/eslint
+      '@iaeste/prettier-config':
+        specifier: workspace:*
+        version: link:../../tooling/prettier
+      '@iaeste/tsconfig':
+        specifier: workspace:*
+        version: link:../../tooling/typescript
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.20.4
+      eslint:
+        specifier: 'catalog:'
+        version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
+      prettier:
+        specifier: 'catalog:'
+        version: 3.9.9
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+
+  packages/content-seed:
+    dependencies:
+      '@iaeste/validators':
+        specifier: workspace:*
+        version: link:../validators
+    devDependencies:
       '@iaeste/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint

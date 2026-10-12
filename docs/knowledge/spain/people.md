@@ -13,7 +13,7 @@ The president and the national secretary together form the Secretaría General a
 
 ## Testimonials we hold
 
-Six first-person texts and photos from the old site's Experiencias page, rewritten in `apps/cms/src/seed/data/experiences.ts` and copied to `apps/web/src/lib/content/fixtures/experience-seed.ts`. Photos are in `apps/web/public/images/experience-*.jpg` (see `SOURCES.md` there). The seed publishes them with consent ticked, since the same text and photo were public on iaeste.es.
+Six first-person texts and photos from the old site's Experiencias page, rewritten in `packages/content-seed/src/experiences.ts`, which both the CMS seed and the web fixtures read. Photos are in `apps/web/public/images/experience-*.jpg` (see `SOURCES.md` there). The seed publishes them with consent ticked, since the same text and photo were public on iaeste.es.
 
 | Name            | What the text is about                                                  | Named on the old page |
 | --------------- | ----------------------------------------------------------------------- | --------------------- |

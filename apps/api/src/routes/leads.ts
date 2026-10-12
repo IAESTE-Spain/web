@@ -8,7 +8,7 @@ import type { LinkConfig } from "../lib/links";
 import type { RateLimiter } from "../lib/rate-limit";
 import type { LeadService } from "../services/leads";
 import { clientIp } from "../lib/client-ip";
-import { webResultUrl } from "../lib/links";
+import { confirmUrl } from "../lib/links";
 import { validate } from "../lib/validate";
 
 export interface LeadRouteDependencies {
@@ -20,11 +20,15 @@ export interface LeadRouteDependencies {
 const confirmQuerySchema = z.object({ token: z.string().max(200).default("") });
 
 /**
- * Lead capture and the opt-in link.
+ * Lead capture and the opt-in.
  *
  * `POST /` answers 202 whether the address is new, pending or already
  * confirmed, so the form cannot be used to test which addresses are on the
  * list. A filled honeypot gets the same answer and nothing is stored.
+ *
+ * `POST /confirm` confirms; the website calls it when the person presses its
+ * button. `GET /confirm` only sends the browser to that page, so a mail
+ * scanner that opens the link confirms nothing.
  */
 export function createLeadRoutes({
   leadService,
@@ -59,17 +63,22 @@ export function createLeadRoutes({
         return c.json({ status: "accepted" as const }, 202);
       },
     )
-    .get("/confirm", validate("query", confirmQuerySchema), async (c) => {
+    .post("/confirm", validate("query", confirmQuerySchema), async (c) => {
       const result = await leadService.confirm(c.req.valid("query").token);
-      const locale = result.locale ?? defaultLocale;
-      return c.redirect(
-        webResultUrl(
-          links,
-          "confirmed",
-          locale,
-          result.ok ? "confirmed" : result.error,
-        ),
-        303,
-      );
+      if (result.ok) {
+        return c.json(
+          { status: "confirmed" as const, locale: result.locale },
+          200,
+        );
+      }
+      return result.error === "expired"
+        ? c.json({ error: "expired" as const, locale: result.locale }, 410)
+        : c.json({ error: "invalid" as const, locale: result.locale }, 404);
+    })
+    .get("/confirm", validate("query", confirmQuerySchema), async (c) => {
+      const { token } = c.req.valid("query");
+      const locale =
+        (await leadService.confirmTokenLocale(token)) ?? defaultLocale;
+      return c.redirect(confirmUrl(links, locale, token), 303);
     });
 }

@@ -169,6 +169,24 @@
       "title": "No hemos podido darte de baja",
       "body": "Este enlace no es válido. Si sigues recibiendo correos, escríbenos y lo resolvemos."
     },
+    "confirmPrompt": {
+      "title": "Confirma tu suscripción",
+      "body": "Pulsa el botón y te avisaremos de nuevas convocatorias, plazas de prácticas y actividades de IAESTE.",
+      "action": "Confirmar suscripción"
+    },
+    "confirmFailed": {
+      "title": "No hemos podido confirmar tu suscripción",
+      "body": "Algo ha fallado por nuestra parte. Vuelve a abrir el enlace del correo dentro de unos minutos."
+    },
+    "unsubscribePrompt": {
+      "title": "¿Quieres darte de baja?",
+      "body": "Pulsa el botón y dejaremos de enviarte correos de IAESTE.",
+      "action": "Darme de baja"
+    },
+    "unsubscribeFailed": {
+      "title": "No hemos podido darte de baja",
+      "body": "Algo ha fallado por nuestra parte. Vuelve a abrir el enlace del correo dentro de unos minutos."
+    },
     "home": "Ir al inicio",
     "retry": "Volver a empezar",
     "contact": "Escríbenos",

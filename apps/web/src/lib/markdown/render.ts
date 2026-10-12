@@ -15,6 +15,7 @@ import type {
 } from "@/lib/content";
 import type { ResolvedPage } from "@/lib/pages";
 import type { RouteMatch } from "@/lib/routes";
+import { timeZone } from "@/i18n/routing";
 import { contentFor } from "@/lib/content";
 import { exchangeSteps } from "@/lib/home-steps";
 import { resolvePage } from "@/lib/pages";
@@ -26,6 +27,10 @@ import {
   list,
   sectionsMarkdown,
 } from "./sections";
+
+/** The day of an instant in Spain as YYYY-MM-DD, the way Swedish writes dates. */
+const day = (iso: string) =>
+  new Date(iso).toLocaleDateString("sv-SE", { timeZone });
 
 const LABELS = {
   es: {
@@ -144,7 +149,7 @@ async function collectionIndex(
           const path = localizedPath(locale, "/blog/[slug]", {
             slug: doc.slug,
           });
-          return `${w.link(doc.title, path)} (${doc.publishedAt.slice(0, 10)}): ${doc.excerpt}`;
+          return `${w.link(doc.title, path)} (${day(doc.publishedAt)}): ${doc.excerpt}`;
         }),
       );
     }
@@ -155,7 +160,7 @@ async function collectionIndex(
           const path = localizedPath(locale, "/events/[slug]", {
             slug: doc.slug,
           });
-          return `${w.link(doc.title, path)} (${doc.startsAt.slice(0, 10)}, ${doc.place})`;
+          return `${w.link(doc.title, path)} (${day(doc.startsAt)}, ${doc.place})`;
         }),
       );
     }
@@ -371,7 +376,7 @@ async function bodyFor(page: ResolvedPage, w: Writer): Promise<string[]> {
     case "post": {
       const doc = await w.content.getPost(locale, slug);
       if (!doc) return [];
-      return [`_${doc.publishedAt.slice(0, 10)}_`, w.rich(doc.body)];
+      return [`_${day(doc.publishedAt)}_`, w.rich(doc.body)];
     }
     case "event": {
       const doc = await w.content.getEvent(locale, slug);

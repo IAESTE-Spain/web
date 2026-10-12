@@ -2,11 +2,13 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { APIError, ValidationError } from "payload";
 
+import { paragraphs } from "@iaeste/content-seed/rich-text";
+
 import type { TestCms } from "./cms";
 import { authorize } from "../../admin/auth";
 import { committeeSlugs, leadsCommittee } from "../../admin/leads/committees";
-import { paragraphs } from "../../seed/rich-text";
 import { assertForbidden, committeeOfDoc, idsOf } from "./cms";
+import { createCommittee, createDocument } from "./fixtures";
 
 /**
  * What only the national office runs: the committee directory, user
@@ -178,22 +180,50 @@ function committeeCases(cms: TestCms): void {
     assert.equal(still.id, committees().a);
   });
 
-  it("a committee without editor accounts can", async () => {
-    const empty = await cms.payload.create({
-      collection: "committees",
-      data: {
-        name: "IAESTE LC Vacía",
-        city: "Vacía",
-        slug: "vacia",
-        region: "madrid",
-        location: { latitude: 40.4, longitude: -3.7 },
-        universities: [{ name: "Universidad Vacía" }],
-      },
+  it("a committee with content of its own cannot be deleted, even if it is in the trash", async () => {
+    const committee = await createCommittee(cms.payload, "Llena", cms.system);
+    const member = await createDocument(
+      cms.payload,
+      "team",
+      { title: "Persona", committee, media: cms.fixtures.media.national },
+      cms.system,
+    );
+    await cms.payload.update({
+      collection: "team",
+      id: member.id,
+      data: { deletedAt: new Date().toISOString() },
+      ...cms.system,
+    });
+    await assert.rejects(
+      cms.payload.delete({
+        collection: "committees",
+        id: committee,
+        ...cms.as("admin"),
+      }),
+      (error: unknown) =>
+        error instanceof APIError &&
+        error.status === 400 &&
+        error.message.includes("contenido propio"),
+    );
+
+    await cms.payload.delete({
+      collection: "team",
+      id: member.id,
+      trash: true,
       ...cms.system,
     });
     await cms.payload.delete({
       collection: "committees",
-      id: empty.id,
+      id: committee,
+      ...cms.as("admin"),
+    });
+  });
+
+  it("a committee without editor accounts or content can be deleted", async () => {
+    const empty = await createCommittee(cms.payload, "Vacía", cms.system);
+    await cms.payload.delete({
+      collection: "committees",
+      id: empty,
       ...cms.as("admin"),
     });
   });

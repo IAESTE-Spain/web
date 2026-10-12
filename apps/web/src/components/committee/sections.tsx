@@ -15,6 +15,7 @@ import type {
   Post,
   TeamMember,
 } from "@/lib/content";
+import { isUpcoming } from "@/lib/content/sort";
 import { FactList } from "../content/fact-list";
 import { Exchange } from "../home/exchange";
 import { ExperiencesRail } from "../home/experiences-rail";
@@ -45,9 +46,8 @@ async function load(
 ): Promise<Loaded | null> {
   switch (section.kind) {
     case "upcomingEvents": {
-      const now = new Date().toISOString();
       const events = (await content.listEvents(locale, { limit: 3 })).filter(
-        (event) => (event.endsAt ?? event.startsAt) >= now,
+        (event) => isUpcoming(event),
       );
       return events.length > 0 ? { section, events } : null;
     }

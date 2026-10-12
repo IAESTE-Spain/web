@@ -1,166 +1,48 @@
-import type { Committee } from "../types";
+import type { CommitteeSeed } from "@iaeste/content-seed/committees";
+import { committees } from "@iaeste/content-seed/committees";
+import { defaultLocale } from "@iaeste/validators/locale";
 
-/**
- * Development fixtures, kept in step with the CMS seed
- * (`apps/cms/src/seed/data/committees.ts`, sources in `committees.md` next
- * to it). Inactive committees lack recent public activity and stay hidden
- * until the national office confirms them.
- */
-export const committees: Committee[] = [
-  {
-    id: "lc-zaragoza",
-    slug: "zaragoza",
-    name: "IAESTE Aragón",
-    city: "Zaragoza",
-    region: "Aragón",
-    universities: ["Universidad de Zaragoza"],
-    lat: 41.6836,
-    lng: -0.8885,
-    email: "iaeste@unizar.es",
-    instagram: "https://www.instagram.com/iaeste.aragon/",
-    active: true,
-  },
-  {
-    id: "lc-bilbao",
-    slug: "bilbao",
-    name: "IAESTE Bilbao",
-    city: "Bilbao",
-    region: "País Vasco",
-    universities: [
-      "Universidad del País Vasco / Euskal Herriko Unibertsitatea",
-    ],
-    lat: 43.2622,
-    lng: -2.9488,
-    email: "iaestebilbao@gmail.com",
-    instagram: "https://www.instagram.com/iaestebilbao/",
-    active: true,
-  },
-  {
-    id: "lc-elche",
-    slug: "elche",
-    name: "IAESTE LC Elche",
-    city: "Elche",
-    region: "Comunidad Valenciana",
-    universities: ["Universidad Miguel Hernández de Elche"],
-    lat: 38.277,
-    lng: -0.6899,
-    website: "https://iaeste.umh.es",
-    instagram: "https://www.instagram.com/iaeste.elche/",
-    active: true,
-  },
-  {
-    id: "lc-lleida",
-    slug: "lleida",
-    name: "IAESTE LC Lleida",
-    city: "Lleida",
-    region: "Cataluña",
-    universities: ["Universitat de Lleida"],
-    lat: 41.6078,
-    lng: 0.6228,
-    email: "iaeste@udl.cat",
-    website: "https://iaestelleida.cat",
-    instagram: "https://www.instagram.com/iaeste.lleida/",
-    active: true,
-  },
-  {
-    id: "lc-madrid",
-    slug: "madrid",
-    name: "IAESTE LC Madrid",
-    city: "Madrid",
-    region: "Comunidad de Madrid",
-    universities: ["Universidad Politécnica de Madrid"],
-    lat: 40.4529,
-    lng: -3.7256,
-    email: "iaeste.madrid@gmail.com",
-    instagram: "https://www.instagram.com/iaeste.madrid/",
-    active: true,
-  },
-  {
-    id: "lc-malaga",
-    slug: "malaga",
-    name: "IAESTE LC Málaga",
-    city: "Málaga",
-    region: "Andalucía",
-    universities: ["Universidad de Málaga"],
-    lat: 36.7162,
-    lng: -4.4736,
-    email: "malaga@iaeste.es",
-    website: "https://iaestemalaga.es",
-    instagram: "https://www.instagram.com/iaestemalaga/",
-    active: true,
-  },
-  {
-    id: "lc-valencia",
-    slug: "valencia",
-    name: "IAESTE Valencia",
-    city: "Valencia",
-    region: "Comunidad Valenciana",
-    universities: ["Universitat Politècnica de València"],
-    lat: 39.4809,
-    lng: -0.342,
-    email: "iaestevalencia@gmail.com",
-    website: "https://www.upv.es/entidades/IAESTE/",
-    instagram: "https://www.instagram.com/iaeste_valencia/",
-    active: true,
-  },
-  {
-    id: "lc-alicante",
-    slug: "alicante",
-    name: "IAESTE Alicante",
-    city: "Alicante",
-    region: "Comunidad Valenciana",
-    universities: ["Universidad de Alicante"],
-    lat: 38.3851,
-    lng: -0.5147,
-    email: "iaeste@eps.ua.es",
-    active: false,
-  },
-  {
-    id: "lc-barcelona",
-    slug: "barcelona",
-    name: "IAESTE Catalunya",
-    city: "Barcelona",
-    region: "Cataluña",
-    universities: ["Universitat Politècnica de Catalunya"],
-    lat: 41.3881,
-    lng: 2.1143,
-    email: "info@iaeste.cat",
-    active: false,
-  },
-  {
-    id: "lc-granada",
-    slug: "granada",
-    name: "IAESTE Granada",
-    city: "Granada",
-    region: "Andalucía",
-    universities: ["Universidad de Granada"],
-    lat: 37.1825,
-    lng: -3.6077,
-    active: false,
-  },
-  {
-    id: "lc-santander",
-    slug: "santander",
-    name: "IAESTE Cantabria",
-    city: "Santander",
-    region: "Cantabria",
-    universities: ["Universidad de Cantabria"],
-    lat: 43.4715,
-    lng: -3.8019,
-    website: "https://iaestecantabria.wixsite.com/iaeste",
-    active: false,
-  },
-  {
-    id: "lc-sevilla",
-    slug: "sevilla",
-    name: "IAESTE LC Sevilla",
-    city: "Sevilla",
-    region: "Andalucía",
-    universities: ["Universidad de Sevilla"],
-    lat: 37.3626,
-    lng: -5.9871,
-    website: "https://iaestesevilla.wixsite.com/iaeste",
-    instagram: "https://www.instagram.com/iaeste_sevilla/",
-    active: false,
-  },
-];
+import type { WireCommittee } from "../payload/wire";
+import type { Committee, CommitteeRef, Locale } from "../types";
+import { mapCommittee } from "../payload/collections";
+import { fixtureContext, wireImage } from "./media";
+
+/** A seed committee as the CMS returns it in `locale`, logo included. */
+export function wireCommittee(
+  seed: CommitteeSeed,
+  locale: Locale,
+): WireCommittee {
+  const { translations, logo, ...fields } = seed;
+  const translated =
+    locale === defaultLocale ? undefined : translations?.[locale];
+  return {
+    ...fields,
+    id: `lc-${seed.slug}`,
+    description: translated?.description ?? seed.description,
+    logo: logo && {
+      onDark: wireImage(logo.onDark, locale),
+      onLight: wireImage(logo.onLight, locale),
+      icon: wireImage(logo.icon, locale),
+    },
+  };
+}
+
+/** Every seed committee, inactive ones too, as the Payload source maps them. */
+export function committeesFor(locale: Locale): Committee[] {
+  return committees.flatMap(
+    (seed) =>
+      mapCommittee(wireCommittee(seed, locale), fixtureContext(locale)) ?? [],
+  );
+}
+
+export function seedCommittee(slug: string): CommitteeSeed {
+  const committee = committees.find((entry) => entry.slug === slug);
+  if (!committee) throw new Error(`No committee in the seed: ${slug}`);
+  return committee;
+}
+
+/** The committee a document belongs to. */
+export function committeeRef(slug: string): CommitteeRef {
+  const { name } = seedCommittee(slug);
+  return { slug, name };
+}

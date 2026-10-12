@@ -8,6 +8,7 @@ import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { SectionHeading } from "@/components/sections/section";
 import { siteContent } from "@/lib/content";
+import { isUpcoming } from "@/lib/content/sort";
 import { provenanceFor } from "@/lib/provenance";
 import { generatePageMetadata } from "@/lib/seo/metadata";
 
@@ -31,11 +32,9 @@ export default async function EventsPage({ params }: PageProps) {
     getTranslations({ locale, namespace: "Common" }),
     provenanceFor(content, "/events/[slug]", locale),
   ]);
-  const now = new Date().toISOString();
-  const upcoming = events.filter(
-    (event) => (event.endsAt ?? event.startsAt) >= now,
-  );
-  const past = events.filter((event) => (event.endsAt ?? event.startsAt) < now);
+  const now = new Date();
+  const upcoming = events.filter((event) => isUpcoming(event, now));
+  const past = events.filter((event) => !isUpcoming(event, now));
 
   return (
     <>

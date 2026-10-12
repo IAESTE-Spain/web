@@ -24,8 +24,6 @@ export const internalPages = [
   { label: "Formulario de interés", value: "interest-form" },
 ] as const;
 
-export type InternalPage = (typeof internalPages)[number]["value"];
-
 interface LinkOptions {
   name: string;
   label: string;

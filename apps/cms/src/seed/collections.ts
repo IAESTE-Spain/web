@@ -1,17 +1,17 @@
 import type { Payload, PayloadRequest } from "payload";
 
+import type { CommitteeEventSeed } from "@iaeste/content-seed/committee-events";
+import type { CommitteePostSeed } from "@iaeste/content-seed/committee-posts";
+import type { PostBlock, PostSeed } from "@iaeste/content-seed/posts";
 import type { Locale } from "@iaeste/validators/locale";
+import { committeeEvents } from "@iaeste/content-seed/committee-events";
+import { committeePosts } from "@iaeste/content-seed/committee-posts";
+import { posts } from "@iaeste/content-seed/posts";
+import { h, p, paragraphs, richText, ul } from "@iaeste/content-seed/rich-text";
 
-import type { CommitteeEventSeed } from "./data/committee-events";
-import type { CommitteePostSeed } from "./data/committee-posts";
-import type { PostBlock, PostSeed } from "./data/post-seed";
 import { findCommittee } from "./committees";
-import { committeeEvents } from "./data/committee-events";
-import { committeePosts } from "./data/committee-posts";
-import { posts } from "./data/posts";
 import { translations } from "./localize";
 import { seedMedia } from "./media";
-import { h, p, paragraphs, richText, ul } from "./rich-text";
 
 const EXAMPLE_NOTE =
   "Contenido de ejemplo para desarrollo. No describe hechos reales.";
@@ -183,21 +183,12 @@ async function seedCommitteeEvent(
 
 /**
  * The blog posts and the local committees' posts and events, in every
- * language, plus one entry titled «Ejemplo» for national events and the
- * team, which have no real content yet. Questions and experiences are
- * seeded from `content.ts`.
+ * language. Questions and experiences are seeded from `content.ts`.
  */
-export async function seedExamples(payload: Payload, req: PayloadRequest) {
+export async function seedPosts(payload: Payload, req: PayloadRequest) {
   const media = await seedMedia(payload, req);
-  const covers = {
-    cardPost: media.cardPost.id,
-    cardEvent: media.cardEvent.id,
-    cardExample: media.cardExample.id,
-    cardOnline: media.cardPost.id,
-  };
-
   for (const post of posts) {
-    await seedPost(payload, req, post, covers[post.cover]);
+    await seedPost(payload, req, post, media[post.cover].id);
   }
   for (const post of committeePosts) {
     await seedPost(payload, req, post, media[post.photo].id);
@@ -205,6 +196,16 @@ export async function seedExamples(payload: Payload, req: PayloadRequest) {
   for (const event of committeeEvents) {
     await seedCommitteeEvent(payload, req, event, media[event.photo].id);
   }
+  payload.logger.info("Seed: blog y eventos de los comités listos");
+}
+
+/**
+ * One entry titled «Ejemplo» for national events and the team, which have
+ * no real content yet. The event is published and shows on the national
+ * home page, so only a local database gets them.
+ */
+export async function seedExamples(payload: Payload, req: PayloadRequest) {
+  const media = await seedMedia(payload, req);
 
   const eventTitle = "Ejemplo: evento de prueba";
   if (!(await exists(payload, req, "events", "title", eventTitle))) {
@@ -241,5 +242,5 @@ export async function seedExamples(payload: Payload, req: PayloadRequest) {
     });
   }
 
-  payload.logger.info("Seed: blog y contenido de ejemplo listos");
+  payload.logger.info("Seed: contenido de ejemplo listo");
 }

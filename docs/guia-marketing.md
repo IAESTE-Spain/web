@@ -197,7 +197,7 @@ En cuanto publicas un cambio (o lo guardas, si el documento no tiene borrador), 
 
 **A quién llega cada contacto.** El formulario pregunta la universidad: se elige de la lista de universidades de los comités activos o, con «Otra universidad», se escribe. Si la universidad es de un comité, el aviso del nuevo contacto llega al correo de ese comité y no a la oficina nacional. Si no es de ningún comité, o el comité no tiene correo, llega a la oficina nacional. El comité de cada contacto se decide cuando rellena el formulario: si después se añade una universidad a un comité, los contactos anteriores no cambian.
 
-Solo los contactos **confirmados** reciben envíos: han hecho clic en el enlace de confirmación que reciben por correo al rellenar el formulario, es decir, han dado consentimiento explícito. Quien marca «No quiero recibir la newsletter de IAESTE» no recibe ese correo y queda como dado de baja, pero su comité o la oficina nacional reciben igualmente sus datos.
+Solo los contactos **confirmados** reciben envíos: han abierto el enlace de confirmación que reciben por correo al rellenar el formulario y han pulsado el botón de la página, es decir, han dado consentimiento explícito. Quien marca «No quiero recibir la newsletter de IAESTE» no recibe ese correo, pero su comité o la oficina nacional reciben igualmente sus datos. Si es la primera vez que deja sus datos, queda como dado de baja; si su correo ya estaba en la lista, su contacto no cambia.
 
 **Filtros.** Puedes filtrar por estado, interés, comité (o «Sin comité»), universidad, titulación, curso, idioma, un texto de búsqueda libre (nombre o correo) y un rango de fechas de alta. Los filtros se combinan entre sí.
 

@@ -99,7 +99,9 @@ export const createConfig = (options: ConfigOptions) =>
       SiteSettings,
     ],
     editor: richTextEditor,
-    email: emailAdapter(env.RESEND_API_KEY, env.CMS_EMAIL_FROM),
+    email: emailAdapter(env.RESEND_API_KEY, env.CMS_EMAIL_FROM, {
+      production: env.NODE_ENV === "production",
+    }),
 
     db: postgresAdapter({
       pool: { connectionString: options.databaseUrl },

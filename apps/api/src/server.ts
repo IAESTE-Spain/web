@@ -20,7 +20,6 @@ if (!env.RESEND_API_KEY) {
 }
 
 const app = createApp({
-  corsOrigins: env.CORS_ALLOWED_ORIGINS,
   adminToken: env.API_ADMIN_TOKEN,
   links: { apiPublicUrl: env.API_PUBLIC_URL, webPublicUrl: env.WEB_PUBLIC_URL },
   leadsNotifyTo: env.LEADS_NOTIFY_TO,

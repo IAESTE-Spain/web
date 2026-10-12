@@ -1,0 +1,28 @@
+{
+  "name": "@iaeste/content-seed",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "clean": "git clean -xdf .cache .turbo node_modules",
+    "format": "prettier --check . --ignore-path ../../.gitignore --ignore-path ../../.prettierignore",
+    "lint": "eslint --flag unstable_native_nodejs_ts_config",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@iaeste/validators": "workspace:*"
+  },
+  "devDependencies": {
+    "@iaeste/eslint-config": "workspace:*",
+    "@iaeste/prettier-config": "workspace:*",
+    "@iaeste/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "prettier": "catalog:",
+    "typescript": "catalog:"
+  },
+  "prettier": "@iaeste/prettier-config"
+}

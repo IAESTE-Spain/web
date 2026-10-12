@@ -1,6 +1,7 @@
 "use server";
 
 import { cookies, headers } from "next/headers";
+import { RedirectType } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
 import type { LeadForm } from "@iaeste/validators/lead";
@@ -10,8 +11,10 @@ import { defaultLocale, isLocale } from "@iaeste/validators/locale";
 
 import type { LeadApiOutcome, LeadErrorTranslator } from "./api-errors";
 import type { LeadFormState } from "./form";
+import { redirect } from "@/i18n/navigation";
 import { leadStateFromApi } from "./api-errors";
 import { clientIpFromHeaders } from "./client-ip";
+import { emailLinkResult } from "./email-links";
 import { leadFormValues, leadInputFromFormData } from "./form";
 import { parseUtmCookie, UTM_COOKIE } from "./utm";
 import { validateLead } from "./validate";
@@ -22,7 +25,7 @@ async function postLead(
   lead: LeadForm,
   ip: string | undefined,
 ): Promise<LeadApiOutcome> {
-  const api = createApiClient(env.API_INTERNAL_URL ?? env.NEXT_PUBLIC_API_URL);
+  const api = createApiClient(env.API_INTERNAL_URL);
   try {
     const response = await api.v1.leads.$post(
       { json: lead },
@@ -77,4 +80,58 @@ export async function submitLead(
     values,
     t,
   });
+}
+
+/** The status the API answered, or undefined if it could not be reached. */
+async function apiStatus(
+  call: (init: RequestInit) => Promise<{ status: number }>,
+): Promise<number | undefined> {
+  try {
+    return (await call({ signal: AbortSignal.timeout(API_TIMEOUT_MS) })).status;
+  } catch {
+    return undefined;
+  }
+}
+
+function emailLinkForm(formData: FormData) {
+  const locale = formData.get("locale");
+  const token = formData.get("token");
+  return {
+    locale: isLocale(locale) ? locale : defaultLocale,
+    token: typeof token === "string" ? token : "",
+  };
+}
+
+/**
+ * The button on the page the opt-in link opens. Confirms, then shows the
+ * outcome on the same page without the token in the address bar.
+ */
+export async function confirmSubscription(formData: FormData): Promise<void> {
+  const { locale, token } = emailLinkForm(formData);
+  const api = createApiClient(env.API_INTERNAL_URL);
+  const status = await apiStatus((init) =>
+    api.v1.leads.confirm.$post({ query: { token } }, { init }),
+  );
+  const result = emailLinkResult("confirmed", status);
+  redirect(
+    { href: { pathname: "/confirmed", query: { result } }, locale },
+    RedirectType.replace,
+  );
+}
+
+/**
+ * The button on the page a broadcast's unsubscribe link opens. Unsubscribes,
+ * then shows the outcome on the same page without the token.
+ */
+export async function unsubscribe(formData: FormData): Promise<void> {
+  const { locale, token } = emailLinkForm(formData);
+  const api = createApiClient(env.API_INTERNAL_URL);
+  const status = await apiStatus((init) =>
+    api.v1.unsubscribe.$post({ query: { token } }, { init }),
+  );
+  const result = emailLinkResult("unsubscribed", status);
+  redirect(
+    { href: { pathname: "/unsubscribed", query: { result } }, locale },
+    RedirectType.replace,
+  );
 }

@@ -122,21 +122,17 @@ without any real configuration touching a layer.
 
 ### apps/web
 
-Two values are fixed when the image is built, so changing either means
-building a new image. Next.js compiles `NEXT_PUBLIC_API_URL` into the
-client bundle, and `next.config.ts` turns `CMS_PUBLIC_URL` into the image
+One value is fixed when the image is built, so changing it means building
+a new image: `next.config.ts` turns `CMS_PUBLIC_URL` into the image
 optimiser's allowed remote pattern for CMS uploads (with the placeholder,
-every CMS image on the site fails to load).
-
-| Variable | Build value | Runtime value |
-| --- | --- | --- |
-| `NEXT_PUBLIC_API_URL` | real public API origin | none |
-| `CMS_PUBLIC_URL` | real public CMS origin | the same origin |
+every CMS image on the site fails to load). Pass the real public CMS origin
+as the build argument and set the same origin at runtime.
 
 Set the rest on the Coolify resource:
 
 - `WEB_PUBLIC_URL` — canonical public origin, e.g. `https://iaeste.es`
 - `CMS_INTERNAL_URL` — internal address of `apps/cms`, e.g. `http://iaeste-cms:3001`
+- `API_INTERNAL_URL` — internal address of `apps/api`, e.g. `http://iaeste-api:3002`, where the lead form posts
 - `CMS_PUBLIC_URL` — `https://cms.iaeste.es`, for `next/image` media URLs
 - `WEB_REVALIDATE_SECRET`, `CMS_PREVIEW_SECRET` — shared with `apps/cms`
 - `WEB_NOINDEX` — `true` on a provisional or staging deployment: robots.txt
@@ -154,7 +150,7 @@ on the Coolify resource:
 - `CMS_PUBLIC_URL` — `https://cms.iaeste.es`
 - `CMS_MEDIA_DIR` — `/data/media`, the persistent volume mount
 - `CMS_PREVIEW_SECRET` — shared with `apps/web`, for signed draft-preview links
-- `CMS_EMAIL_FROM`, `RESEND_API_KEY` — the invitation a new account gets and password-reset email (optional; without the key Payload logs each email's recipient and subject instead of sending it, and with the key the CMS refuses to start without `CMS_EMAIL_FROM`)
+- `CMS_EMAIL_FROM`, `RESEND_API_KEY` — the invitation a new account gets and password-reset email. Both are required in production: without the key the CMS, and its `payload migrate` step, refuse to start. In development an empty key makes Payload log each email's recipient and subject instead of sending it.
 - `WEB_PUBLIC_URL`, `WEB_INTERNAL_URL`, `WEB_REVALIDATE_SECRET` — the public site's origin and its protected revalidation endpoint
 - `API_INTERNAL_URL`, `API_ADMIN_TOKEN` — the API's internal address and admin bearer token, for the CMS's admin views
 
@@ -176,14 +172,12 @@ schema.
 Set the real values on the Coolify resource:
 
 - `DATABASE_URL` — the `iaeste_app` database
-- `API_PUBLIC_URL` — public origin, used in confirmation and unsubscribe links
-- `CORS_ALLOWED_ORIGINS` — comma-separated browser origins allowed to call `/v1/*`
+- `API_PUBLIC_URL` — public origin, used in the one-click `List-Unsubscribe` header of broadcasts
 - `API_ADMIN_TOKEN` — bearer token for `/v1/admin/*`, shared only with `apps/cms`
-- `WEB_PUBLIC_URL` — public site origin, for links in emails
+- `WEB_PUBLIC_URL` — public site origin, for links in emails, including the confirmation and unsubscribe pages
 - `RESEND_API_KEY` — **required** when `NODE_ENV=production` (which the
-  image sets); `apps/api/src/server.ts` refuses to start without it, unlike
-  `apps/cms`, where the same variable stays optional and Payload logs
-  emails to the console instead
+  image sets); `apps/api/src/server.ts` refuses to start without it, and so
+  does `apps/cms`
 - `EMAIL_FROM`, `LEADS_NOTIFY_TO` — sender, and the inbox for leads that have no committee with an email
 - `CMS_INTERNAL_URL` — internal address of `apps/cms`, where the API reads each committee's universities and email
 
@@ -293,7 +287,6 @@ Add these repository variables:
 | Variable | Value |
 | --- | --- |
 | `DEPLOY_ENABLED` | `true` to build and deploy on every push to `main`; while unset, pushes deploy nothing (manual rollbacks still run) |
-| `NEXT_PUBLIC_API_URL` | public API origin, e.g. `https://api.iaeste.es` |
 | `CMS_PUBLIC_URL` | public CMS origin, e.g. `https://cms.iaeste.es` |
 | `COOLIFY_API_HEALTH_URL` | public API health URL, e.g. `https://api.iaeste.es/health` |
 | `COOLIFY_CMS_HEALTH_URL` | public CMS health URL, e.g. `https://cms.iaeste.es/api/health` |
@@ -328,7 +321,8 @@ Keep both databases on Coolify's managed network rather than exposing
 PostgreSQL publicly. Give the CMS resource a `/data/media` persistent
 volume and a stable `iaeste-cms` network alias, since `apps/web` reaches
 it at `http://iaeste-cms:3001`; give the API resource a stable
-`iaeste-api` alias the same way, for `apps/cms`'s admin views.
+`iaeste-api` alias the same way, for `apps/cms`'s admin views and
+`apps/web`'s lead form.
 
 ### DNS
 
@@ -399,7 +393,6 @@ docker build -f apps/web/Dockerfile -t iaeste-spain-web .
 docker run --rm -d --name iaeste-api --network host \
   -e DATABASE_URL=postgres://iaeste:iaeste@localhost:5432/iaeste_app \
   -e API_PUBLIC_URL=http://localhost:3002 \
-  -e CORS_ALLOWED_ORIGINS=http://localhost:3000 \
   -e API_ADMIN_TOKEN=dev-admin-token-change-me-0000000000000 \
   -e WEB_PUBLIC_URL=http://localhost:3000 \
   -e EMAIL_FROM="IAESTE Spain <hola@iaeste.es>" \
@@ -427,6 +420,7 @@ docker run --rm -d --name iaeste-web --network host \
   -e CMS_PUBLIC_URL=http://localhost:3001 \
   -e WEB_REVALIDATE_SECRET=dev-revalidate-secret-change-me-000000 \
   -e CMS_PREVIEW_SECRET=dev-preview-secret-change-me-0000000000 \
+  -e API_INTERNAL_URL=http://localhost:3002 \
   iaeste-spain-web
 curl -fsS http://localhost:3000/es
 ```

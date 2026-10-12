@@ -66,7 +66,12 @@ function matchTemplate(
     const segment = segments[index] ?? "";
     const param = /^\[(\w+)\]$/.exec(part);
     if (param?.[1]) {
-      params[param[1]] = decodeURIComponent(segment);
+      try {
+        params[param[1]] = decodeURIComponent(segment);
+      } catch {
+        // Malformed percent-encoding such as `%E0` names no document.
+        return false;
+      }
       return true;
     }
     return part === segment;

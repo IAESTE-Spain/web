@@ -17,19 +17,20 @@ Timestamps are ISO 8601 strings in UTC.
 | Method and path                  | Does                                                                                   | Answers                                                                                   |
 | -------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | `POST /v1/leads`                 | Stores or updates the lead, sends the opt-in, tells the lead's committee or `LEADS_NOTIFY_TO`. | `202 { status: "accepted" }`, `400`, `429 { error: "rate_limited", retryAfterSeconds }`, `502 { error: "email_failed" }` |
-| `GET /v1/leads/confirm?token=`   | Confirms the lead.                                                                     | `303` to the site, see below                                                              |
-| `POST /v1/unsubscribe?token=`    | RFC 8058 one-click unsubscribe. This is the URL in `List-Unsubscribe`.                  | `200 { status: "unsubscribed" }`, `404 { error: "invalid_token" }`                         |
-| `GET /v1/unsubscribe?token=`     | The footer link. Unsubscribes, then redirects.                                         | `303` to the site, see below                                                              |
+| `POST /v1/leads/confirm?token=`  | Confirms the lead. Called by the site's confirmation page.                             | `200 { status: "confirmed", locale }`, `404 { error: "invalid", locale? }`, `410 { error: "expired", locale }` |
+| `GET /v1/leads/confirm?token=`   | Changes nothing.                                                                       | `303` to the site's confirmation page, see below                                          |
+| `POST /v1/unsubscribe?token=`    | Unsubscribes. RFC 8058 one-click: this is the URL in `List-Unsubscribe`. The site's unsubscribe page calls it too. | `200 { status: "unsubscribed" }`, `404 { error: "invalid_token" }`                         |
+| `GET /v1/unsubscribe?token=`     | Changes nothing.                                                                       | `303` to the site's unsubscribe page, see below                                           |
 
 `POST /v1/leads` takes `leadFormSchema`. It answers 202 for a new address, a pending one and a confirmed one alike, so the form cannot reveal who is on the list. A filled `website` honeypot also gets 202 and nothing is stored. The per-IP limit is 60 submissions per 15 minutes, sized for a lecture hall behind one university address.
 
 When the address already exists:
 
-- `pending`: details are updated and the opt-in is sent again with a new link, unless the last submission was under a minute ago.
-- `confirmed`: details are updated, no opt-in, and the team gets a "Contacto actualizado" email.
+- `pending`: details are updated and the opt-in is sent again with a new link, unless the last submission was under a minute ago and its opt-in went out.
+- `confirmed`: nothing stored changes and no opt-in is sent, because anyone can submit any address. The committee of the submitted university, or `LEADS_NOTIFY_TO`, gets a "Contacto actualizado" email with the submitted details, at most once a minute per address.
 - `unsubscribed`: the lead goes back to `pending` and gets a new opt-in. Submitting the form is fresh consent.
 
-`newsletterOptOut: true` is the form's "No quiero recibir la newsletter" box. The lead is stored, or turned, `unsubscribed`, whatever its status was, and gets no opt-in email. A new lead gets a null `consentAt`; a known one keeps the `consentAt` and `consentIp` of the consent it gave before. The team is told about it as usual.
+`newsletterOptOut: true` is the form's "No quiero recibir la newsletter" box. No opt-in email is sent. A new address is stored `unsubscribed`, with a null `consentAt`, and the team is told about it as usual. A known address is left exactly as it is, whatever its status: status, details, consent and links. Anyone can submit any address, so the form cannot unsubscribe someone or rewrite their details. The committee of the submitted university, or `LEADS_NOTIFY_TO`, gets a "Contacto actualizado" email with the submitted details instead, at most once a minute per address.
 
 ### Committees
 
@@ -39,14 +40,16 @@ The team notification goes to the committee's `email` and only there. A lead who
 
 ### Pages the site must provide
 
-The API redirects to these pages with a `result` query parameter. The locale is the lead's, or `es` when the token matched nobody.
+The links in emails open these pages with a `token` query parameter: the opt-in email links to the confirmation page, and a broadcast's footer to the unsubscribe page, both in the recipient's language. Opening one changes nothing, because university and company mail gateways open every link in a message they deliver. The page shows a button; pressing it makes the site call the matching `POST` above, server to server, and reload the page with `result` in place of `token`.
 
-| Page             | `es`             | `en`               | `ca`           | `result` values                   |
-| ---------------- | ---------------- | ------------------ | -------------- | --------------------------------- |
-| After confirming | `/es/confirmado` | `/en/confirmed`    | `/ca/confirmat` | `confirmed`, `expired`, `invalid` |
-| After leaving    | `/es/baja`       | `/en/unsubscribed` | `/ca/baixa`    | `unsubscribed`, `invalid`         |
+`GET /v1/leads/confirm` and `GET /v1/unsubscribe` redirect to the same pages with the same `token`, in the language of the lead the token belongs to, or `es` when it matches nobody. They only read.
 
-Opt-in links expire after 7 days. An expired link means filling in the form again.
+| Page         | `es`             | `en`               | `ca`            | `result` values                            |
+| ------------ | ---------------- | ------------------ | --------------- | ------------------------------------------ |
+| Confirmation | `/es/confirmado` | `/en/confirmed`    | `/ca/confirmat` | `confirmed`, `expired`, `invalid`, `error` |
+| Unsubscribe  | `/es/baja`       | `/en/unsubscribed` | `/ca/baixa`     | `unsubscribed`, `invalid`, `error`         |
+
+`error` means the site could not reach the API. Opt-in links expire after 7 days. An expired link means filling in the form again.
 
 ## Admin endpoints
 
@@ -115,7 +118,7 @@ The preview renders the same template the send uses, so the HTML can go straight
 1. The stored draft is checked against what sending supports: its `filters` against `broadcastFiltersSchema` with no unknown keys, and its subject and body for unknown placeholders. A draft saved with a filter or placeholder the API does not have answers `409 { error: "unsupported_draft", filters, placeholders }`, naming the offenders, and nothing is sent. Saving the draft again replaces its filters.
 2. If the audience no longer has `n` people: `409 { error: "recipient_count_changed", expected, actual }`. Nothing is sent.
 3. The API marks the broadcast `sending` and copies the matching confirmed leads into the send log.
-4. It sends one message per person through Resend's batch endpoint, 100 per request, each with `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click`. Every log row records the provider's message id or its error. A lead who unsubscribed after step 3 is `skipped`.
+4. It sends one message per person through Resend's batch endpoint, 100 per request, each with `List-Unsubscribe` (`POST /v1/unsubscribe` on `API_PUBLIC_URL`), `List-Unsubscribe-Post: List-Unsubscribe=One-Click` and a footer link to the site's unsubscribe page. Every log row records the provider's message id or its error. A lead who unsubscribed after step 3 is `skipped`. When a whole request fails, after retries, its rows stay `queued` and the send stops with an error once the other requests of that round are done.
 5. It answers `200 BroadcastRecord` with status `sent`. Individual failures show in `stats.failed` and in the recipients log.
 
 The call is synchronous. A few hundred recipients take a few seconds.
@@ -124,5 +127,5 @@ Calling it again is safe:
 
 - On a `sent` broadcast: `409 { error: "already_sent", broadcast }`.
 - While another call is sending: `409 { error: "send_in_progress", broadcast }`.
-- If sending stopped on an error, the broadcast is `failed` with `lastError` set, and the call answered `502 { error: "send_failed", detail, broadcast }`. Calling send again resumes with the rows still queued. People already sent to are not sent to again.
-- A broadcast stuck in `sending` for 10 minutes (a crashed process) can be resumed the same way.
+- If sending stopped on an error, the broadcast is `failed` with `lastError` set, and the call answered `502 { error: "send_failed", detail, broadcast }`. Calling send again resumes with the rows still queued, and copies the audience first if it stopped before step 3 finished. People already sent to are not sent to again.
+- A broadcast stuck in `sending` with no change to its `updatedAt` for 10 minutes (a crashed process) can be resumed the same way. `STALE_SEND_MS` in `@iaeste/validators/broadcast` holds the limit.

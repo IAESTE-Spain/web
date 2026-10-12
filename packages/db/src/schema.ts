@@ -3,19 +3,19 @@ import { index, pgEnum, pgTable, uniqueIndex } from "drizzle-orm/pg-core";
 import type { BroadcastFilters } from "@iaeste/validators/broadcast";
 import type { LeadInterest, StudyYear } from "@iaeste/validators/lead";
 import type { Locale } from "@iaeste/validators/locale";
+import {
+  broadcastRecipientStatuses,
+  broadcastStatuses,
+} from "@iaeste/validators/broadcast";
+import { leadStatuses } from "@iaeste/validators/lead-admin";
 
-export const leadStatus = pgEnum("lead_status", [
-  "pending",
-  "confirmed",
-  "unsubscribed",
-]);
+export const leadStatus = pgEnum("lead_status", leadStatuses);
 
 /**
  * People who filled in the lead form. A row starts as `pending` and becomes
- * `confirmed` after the double opt-in. Columns mirror
- * `@iaeste/validators/lead`; keep the two in step.
+ * `confirmed` after the double opt-in.
  *
- * `email` is unique: submitting the form again updates the row rather than
+ * `email` is unique: submitting the form again reuses the row rather than
  * adding one.
  */
 export const leads = pgTable(
@@ -88,12 +88,7 @@ export const leads = pgTable(
 export type Lead = typeof leads.$inferSelect;
 export type NewLead = typeof leads.$inferInsert;
 
-export const broadcastStatus = pgEnum("broadcast_status", [
-  "draft",
-  "sending",
-  "sent",
-  "failed",
-]);
+export const broadcastStatus = pgEnum("broadcast_status", broadcastStatuses);
 
 /**
  * An email written in the CMS and sent to the confirmed leads that match
@@ -130,12 +125,10 @@ export const broadcasts = pgTable("broadcasts", (t) => ({
 export type Broadcast = typeof broadcasts.$inferSelect;
 export type NewBroadcast = typeof broadcasts.$inferInsert;
 
-export const broadcastRecipientStatus = pgEnum("broadcast_recipient_status", [
-  "queued",
-  "sent",
-  "failed",
-  "skipped",
-]);
+export const broadcastRecipientStatus = pgEnum(
+  "broadcast_recipient_status",
+  broadcastRecipientStatuses,
+);
 
 /**
  * The send log: one row per person a broadcast was addressed to. The

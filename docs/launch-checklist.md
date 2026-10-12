@@ -26,7 +26,7 @@ The API and the CMS both send email through Resend, from the address in `EMAIL_F
 - [ ] A DMARC record exists for the domain, at minimum `p=none` for visibility, ideally `p=quarantine` once SPF/DKIM are confirmed passing
 - [ ] `RESEND_API_KEY` for that verified domain
 
-Blocks: opt-in emails, confirmation links, broadcast sends. `apps/api` refuses to start in production without `RESEND_API_KEY` set.
+Blocks: opt-in emails, confirmation links, broadcast sends. `apps/api` and `apps/cms` refuse to start in production without `RESEND_API_KEY` set.
 
 ### 3. The notification inbox
 
@@ -81,9 +81,9 @@ This feeds the `Committees` collection in the CMS (`apps/cms/src/collections/Com
 
 Set on each Coolify resource, real values only. Never as Docker build args; see deployment.md's configuration boundary note.
 
-- [ ] `apps/api`: `DATABASE_URL`, `API_PUBLIC_URL`, `CORS_ALLOWED_ORIGINS`, `API_ADMIN_TOKEN`, `WEB_PUBLIC_URL`, `RESEND_API_KEY`, `EMAIL_FROM`, `LEADS_NOTIFY_TO`, `CMS_INTERNAL_URL`
+- [ ] `apps/api`: `DATABASE_URL`, `API_PUBLIC_URL`, `API_ADMIN_TOKEN`, `WEB_PUBLIC_URL`, `RESEND_API_KEY`, `EMAIL_FROM`, `LEADS_NOTIFY_TO`, `CMS_INTERNAL_URL`
 - [ ] `apps/cms`: `CMS_DATABASE_URL`, `CMS_PAYLOAD_SECRET` (≥32 random bytes), `CMS_PUBLIC_URL`, `CMS_MEDIA_DIR=/data/media`, `CMS_PREVIEW_SECRET`, `CMS_EMAIL_FROM`, `RESEND_API_KEY`, `WEB_PUBLIC_URL`, `WEB_INTERNAL_URL`, `WEB_REVALIDATE_SECRET`, `API_INTERNAL_URL`, `API_ADMIN_TOKEN`
-- [ ] `apps/web`: `WEB_PUBLIC_URL`, `CMS_INTERNAL_URL`, `CMS_PUBLIC_URL`, `WEB_REVALIDATE_SECRET`, `CMS_PREVIEW_SECRET`
+- [ ] `apps/web`: `WEB_PUBLIC_URL`, `CMS_INTERNAL_URL`, `CMS_PUBLIC_URL`, `WEB_REVALIDATE_SECRET`, `CMS_PREVIEW_SECRET`, `API_INTERNAL_URL`
 - [ ] `API_ADMIN_TOKEN` matches exactly between `apps/api` and `apps/cms` (the CMS's admin views call the API with it)
 - [ ] `WEB_REVALIDATE_SECRET` and `CMS_PREVIEW_SECRET` each match exactly between `apps/web` and `apps/cms`
 - [ ] Verify uid 1001 can create, read and delete files on the mounted `/data/media` volume before inviting editors
@@ -91,7 +91,7 @@ Set on each Coolify resource, real values only. Never as Docker build args; see 
 ### GitHub Actions
 
 - [ ] Repository secrets: `COOLIFY_TOKEN`, `COOLIFY_API_DEPLOY_WEBHOOK`, `COOLIFY_CMS_DEPLOY_WEBHOOK`, `COOLIFY_WEB_DEPLOY_WEBHOOK`
-- [ ] Repository variables: `NEXT_PUBLIC_API_URL`, `COOLIFY_API_HEALTH_URL`, `COOLIFY_CMS_HEALTH_URL`, `COOLIFY_WEB_HEALTH_URL`
+- [ ] Repository variables: `CMS_PUBLIC_URL`, `COOLIFY_API_HEALTH_URL`, `COOLIFY_CMS_HEALTH_URL`, `COOLIFY_WEB_HEALTH_URL`
 - [ ] Repository setting **Settings → Actions → General → Workflow permissions** set to **Read and write permissions** (needed for `mark-deployed` to push the `deployed` tag)
 - [ ] `DEPLOY_ENABLED` repository variable left unset until the DNS, secrets and Resend steps above are done; set it to `true` only when ready for the first real deploy to build and ship
 
@@ -113,8 +113,8 @@ Set on each Coolify resource, real values only. Never as Docker build args; see 
 - [ ] `GET https://api.iaeste.es/health` returns `ok`
 - [ ] `GET https://cms.iaeste.es/api/health` returns `ok`
 - [ ] `GET https://iaeste.es/es` loads
-- [ ] Submit the lead form end to end: fill it in, receive the opt-in email, click confirm, land on `/es/confirmado`, and see the lead move to `confirmed` in **Contactos**
-- [ ] Submit the unsubscribe link from that email and confirm the lead moves to `unsubscribed` and lands on `/es/baja`
+- [ ] Submit the lead form end to end: fill it in, receive the opt-in email, click confirm, press the button on `/es/confirmado`, and see the lead move to `confirmed` in **Contactos**
+- [ ] Open the unsubscribe link in a broadcast sent to that lead, press the button on `/es/baja`, and confirm the lead moves to `unsubscribed`
 - [ ] Log in to the CMS as an editor and as an administrator, and confirm each sees the right things (an editor can't delete a lead or manage users; an administrator can)
 - [ ] Open **Contactos** and **Envíos**, confirm both load and the CSV export downloads
 - [ ] Send yourself a test broadcast and confirm it arrives with the unsubscribe link intact

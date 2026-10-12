@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { confirmUrl, unsubscribeUrl, webResultUrl } from "./links";
+import { confirmUrl, oneClickUnsubscribeUrl, unsubscribeUrl } from "./links";
 
 const config = {
   apiPublicUrl: "https://api.iaeste.example/",
@@ -9,25 +9,25 @@ const config = {
 };
 
 describe("links", () => {
-  it("builds email links on the public API origin", () => {
+  it("sends email links to the localised website page with the token", () => {
     assert.equal(
-      confirmUrl(config, "abc"),
-      "https://api.iaeste.example/v1/leads/confirm?token=abc",
+      confirmUrl(config, "es", "abc"),
+      "https://iaeste.example/es/confirmado?token=abc",
     );
     assert.equal(
-      unsubscribeUrl(config, "abc"),
-      "https://api.iaeste.example/v1/unsubscribe?token=abc",
+      confirmUrl(config, "ca", "abc"),
+      "https://iaeste.example/ca/confirmat?token=abc",
+    );
+    assert.equal(
+      unsubscribeUrl(config, "en", "abc"),
+      "https://iaeste.example/en/unsubscribed?token=abc",
     );
   });
 
-  it("redirects to the localised result page", () => {
+  it("points the one-click unsubscribe header at the public API origin", () => {
     assert.equal(
-      webResultUrl(config, "confirmed", "es", "expired"),
-      "https://iaeste.example/es/confirmado?result=expired",
-    );
-    assert.equal(
-      webResultUrl(config, "unsubscribed", "en", "unsubscribed"),
-      "https://iaeste.example/en/unsubscribed?result=unsubscribed",
+      oneClickUnsubscribeUrl(config, "abc"),
+      "https://api.iaeste.example/v1/unsubscribe?token=abc",
     );
   });
 });

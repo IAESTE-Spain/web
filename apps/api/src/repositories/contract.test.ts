@@ -283,6 +283,7 @@ for (const target of targets) {
         assert.equal(edited?.subject, "S2");
         assert.equal(edited.body, "B");
         assert.deepEqual(edited.filters, { committee: ["lleida"] });
+        assert.equal((await broadcasts.updateDraft(draft.id, {}))?.body, "B");
 
         await broadcasts.claimForSending(draft.id, new Date(), new Date(0));
         assert.equal(

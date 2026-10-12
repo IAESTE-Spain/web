@@ -198,11 +198,13 @@ export default function ExperienceWorldMap({
           callbacks.current.onReady();
         });
         // `idle` comes once a move has ended and its tiles are drawn, so
-        // the query sees what is actually on screen.
+        // the query sees what is actually on screen. Countries the map has
+        // no shape for cannot be seen, so they always count as in view.
         m.on("idle", () => {
           const inView = m
             .queryRenderedFeatures({ layers: ["stories", "dots"] })
-            .map((feature) => String(feature.properties.code));
+            .map((feature) => String(feature.properties.code))
+            .concat(codes.filter((code) => !boxes.has(code)));
           callbacks.current.onView([...new Set(inView)].sort());
         });
         for (const layer of ["stories", "dots"]) {

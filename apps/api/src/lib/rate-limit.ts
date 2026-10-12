@@ -6,7 +6,6 @@ export interface RateLimitVerdict {
 
 export interface RateLimiter {
   check(key: string, now?: number): RateLimitVerdict;
-  reset(): void;
 }
 
 export interface RateLimitOptions {
@@ -58,9 +57,6 @@ export function createRateLimiter({
       recent.push(now);
       hits.set(key, recent);
       return { allowed: true, retryAfterSeconds: 0 };
-    },
-    reset() {
-      hits.clear();
     },
   };
 }

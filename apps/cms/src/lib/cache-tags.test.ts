@@ -26,7 +26,14 @@ describe("cache tags", () => {
   it("adds collections whose pages embed this one", () => {
     assert.deepEqual(
       tagsForCollectionChange({ collection: "committees", id: 1 }),
-      ["committees", "committees:1", "experiences", "committee-sites"],
+      [
+        "committees",
+        "committees:1",
+        "posts",
+        "events",
+        "experiences",
+        "committee-sites",
+      ],
     );
     assert.deepEqual(tagsForCollectionChange({ collection: "tags", id: 3 }), [
       "tags",

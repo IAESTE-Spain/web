@@ -4,8 +4,8 @@ import { cookies, draftMode } from "next/headers";
 
 import { env } from "@iaeste/env/web";
 
-import type { PreviewTarget } from "@/lib/preview";
-import { parsePreviewCookie, PREVIEW_COOKIE } from "@/lib/preview";
+import type { PreviewRequest } from "@/lib/preview";
+import { PREVIEW_COOKIE, readPreviewCookie } from "@/lib/preview";
 import { FULL_PURGE_TAG } from "../tags";
 
 /**
@@ -89,9 +89,9 @@ export function draftGet<T>(query: Query): Promise<T | null> {
  * The document being previewed, when Draft Mode is on. Reading the cookie
  * only in Draft Mode keeps published pages static.
  */
-export async function previewTarget(): Promise<PreviewTarget | null> {
+export async function previewTarget(): Promise<PreviewRequest | null> {
   const draft = await draftMode();
   if (!draft.isEnabled) return null;
   const cookie = (await cookies()).get(PREVIEW_COOKIE);
-  return parsePreviewCookie(cookie?.value);
+  return readPreviewCookie(env.CMS_PREVIEW_SECRET, cookie?.value);
 }

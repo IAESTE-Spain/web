@@ -27,6 +27,7 @@ import type {
   WireSection,
   WireSiteSettings,
 } from "./wire";
+import { timeZone } from "@/i18n/routing";
 import { LABELS } from "./labels";
 import { lexicalToBlocks, textToBlocks } from "./lexical";
 import { mapLink } from "./links";
@@ -333,7 +334,7 @@ function updatedLine(text: Maybe<WireLegalText>, locale: Locale) {
   if (!date) return undefined;
   const formatted = new Intl.DateTimeFormat(locale, {
     dateStyle: "long",
-    timeZone: "UTC",
+    timeZone,
   }).format(new Date(date));
   return `${LABELS[locale].updated} ${formatted}`;
 }

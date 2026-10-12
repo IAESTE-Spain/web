@@ -1,3 +1,8 @@
+import { committeeEvents } from "@iaeste/content-seed/committee-events";
+import { committeeExperiences } from "@iaeste/content-seed/committee-experiences";
+import { committeePosts } from "@iaeste/content-seed/committee-posts";
+import { IMAGES } from "@iaeste/content-seed/images";
+
 import type {
   CommitteeRef,
   EventItem,
@@ -8,27 +13,18 @@ import type {
 } from "../types";
 import type { LocalizedDoc } from "./helpers";
 import { countryName } from "../payload/collections";
-import { committeeEvents } from "./committee-event-seed";
-import { committeeExperiences } from "./committee-experience-seed";
-import { committeePosts } from "./committee-post-seed";
-import { photo } from "./committee-sites";
-import { committees } from "./committees";
+import { committeeRef } from "./committees";
 import { localizeDoc, p, rich } from "./helpers";
+import { image } from "./media";
 import { block } from "./posts";
 
 /**
  * Development fixtures owned by the Lleida committee, so its site has
  * something to render: the posts, events and testimonial the CMS seed
- * publishes for it (`apps/cms/src/seed/data/committee-*.ts`), plus
- * placeholder team members, since the seed names no people.
+ * publishes for it (`@iaeste/content-seed/committee-*`), plus placeholder
+ * team members, since the seed names no people.
  */
 const UPDATED_AT = "2026-10-08";
-
-function committeeRef(slug: string): CommitteeRef {
-  const committee = committees.find((entry) => entry.slug === slug);
-  if (!committee) throw new Error(`No committee fixture: ${slug}`);
-  return { slug: committee.slug, name: committee.name };
-}
 
 /** A post the national office also lists on the national blog. */
 export type FixturePost = Post & { alsoOnNational?: boolean };
@@ -109,7 +105,7 @@ export function committeeEventsFor(locale: Locale): EventItem[] {
     place: event.place[locale],
     city: event.city,
     committee: committeeRef(event.committeeSlug),
-    cover: photo(event.photo, locale),
+    cover: image(IMAGES[event.photo], locale),
     body: rich(...event.body[locale].map((text) => p(text))),
     updatedAt: UPDATED_AT,
   }));
@@ -123,7 +119,7 @@ export function committeePostsFor(locale: Locale): FixturePost[] {
     title: post.title[locale],
     excerpt: post.excerpt[locale],
     tags: post.tags.map((tag) => tag[locale]),
-    cover: photo(post.photo, locale),
+    cover: image(IMAGES[post.photo], locale),
     body: rich(...post.body[locale].map(block)),
     publishedAt: post.publishedAt,
     updatedAt: UPDATED_AT,
@@ -145,12 +141,7 @@ export function committeeExperiencesFor(locale: Locale): FixtureExperience[] {
     country: countryName("ES", locale),
     committeeSlug: story.committeeSlug,
     committee: committeeRef(story.committeeSlug),
-    photo: {
-      url: `/images/${story.photo.filename}`,
-      alt: story.photo.alt[locale],
-      width: story.photo.width,
-      height: story.photo.height,
-    },
+    photo: image(story.photo, locale),
     quote: story.quote[locale],
     excerpt: story.excerpt[locale],
     body: rich(...story.body[locale].map((text) => p(text))),

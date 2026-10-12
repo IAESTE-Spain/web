@@ -7,8 +7,6 @@ import { cn } from "@iaeste/ui/lib/utils";
 import type { EventItem } from "@/lib/content";
 import { DocLink } from "./doc-link";
 
-const TIME_ZONE = "Europe/Madrid";
-
 /**
  * An event in a list. `organiser` names the committee running it, for lists
  * that mix several; `away` is its URL when it belongs to another site.
@@ -47,10 +45,10 @@ export async function EventRow({
         )}
       >
         <span className="type-display tabular text-display-sm leading-none">
-          {format.dateTime(start, { day: "numeric", timeZone: TIME_ZONE })}
+          {format.dateTime(start, { day: "numeric" })}
         </span>
         <span className="mt-1 font-mono text-xs font-medium">
-          {format.dateTime(start, { month: "short", timeZone: TIME_ZONE })}
+          {format.dateTime(start, { month: "short" })}
         </span>
       </time>
       <div>
@@ -70,7 +68,6 @@ export async function EventRow({
               weekday: "long",
               hour: "2-digit",
               minute: "2-digit",
-              timeZone: TIME_ZONE,
             })}
           </span>
           <span className="inline-flex items-center gap-1.5">

@@ -53,6 +53,7 @@ describe("matchPath", () => {
     assert.notEqual(matchPath("/en/experiencias")?.route, "/experiences");
     assert.equal(matchPath("/fr/experiences"), null);
     assert.equal(matchPath("/es/no/existe"), null);
+    assert.equal(matchPath("/es/blog/%E0"), null);
   });
 
   it("reads one unknown segment as a committee page", () => {

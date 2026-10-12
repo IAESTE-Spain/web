@@ -2,13 +2,25 @@ import { resendAdapter } from "@payloadcms/email-resend";
 
 /**
  * Resend when an API key is set. Without one, Payload's console adapter logs
- * each email's recipient and subject and sends nothing.
+ * each email's recipient and subject and sends nothing, so in production
+ * Payload refuses to start instead.
  */
 export function emailAdapter(
   apiKey: string | undefined,
   from: string | undefined,
+  { production }: { production: boolean },
 ) {
-  if (!apiKey) return undefined;
+  if (!apiKey) {
+    if (!production) return undefined;
+    // Not thrown here: `next build` loads the configuration with
+    // NODE_ENV=production and no secrets. Payload calls the adapter on every
+    // start, also when it retries a failed one, which skips `onInit`.
+    return () => {
+      throw new Error(
+        "RESEND_API_KEY is required in production: without it, invitations and password resets are never sent.",
+      );
+    };
+  }
   if (!from) {
     throw new Error("CMS_EMAIL_FROM is required when RESEND_API_KEY is set");
   }

@@ -139,7 +139,11 @@ describe("createResendSender", () => {
 
     assert.equal(calls.length, 2, "validation errors are not retried");
     assert.equal(results.filter((r) => !r.ok).length, 100);
-    assert.deepEqual(results[0], { ok: false, error: "validation_error: bad" });
+    assert.deepEqual(results[0], {
+      ok: false,
+      error: "validation_error: bad",
+      retryable: true,
+    });
     assert.equal(results.filter((r) => r.ok).length, 50);
   });
 

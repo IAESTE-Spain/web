@@ -185,26 +185,15 @@ jobs:
       - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v3
 
-      # Only apps/web takes a build-time value at all (NEXT_PUBLIC_API_URL,
-      # inlined into the client bundle); the cache scope matches deploy.yml's
-      # for the same image on purpose, so merging a pull request lets the
-      # production build reuse the cache this job just populated.
-      - name: Build args
-        id: build-args
-        run: |
-          if [ "${{ matrix.app }}" = "web" ]; then
-            echo "value=NEXT_PUBLIC_API_URL=http://localhost:3002" >> "$GITHUB_OUTPUT"
-          else
-            echo "value=" >> "$GITHUB_OUTPUT"
-          fi
-
+      # The cache scope matches deploy.yml's for the same image on purpose,
+      # so merging a pull request lets the production build reuse the cache
+      # this job just populated.
       - name: Build ${{ matrix.app }} image
         uses: docker/build-push-action@v6
         with:
           context: .
           file: apps/${{ matrix.app }}/Dockerfile
           push: false
-          build-args: ${{ steps.build-args.outputs.value }}
           cache-from: type=gha,scope=${{ matrix.app }}
           cache-to: type=gha,mode=max,scope=${{ matrix.app }}
 

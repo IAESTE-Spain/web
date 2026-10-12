@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
-import { CircleAlertIcon, CircleCheckIcon, ClockIcon } from "lucide-react";
+import {
+  CircleAlertIcon,
+  CircleCheckIcon,
+  ClockIcon,
+  MailCheckIcon,
+} from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
+import { Button } from "@iaeste/ui/components/button";
 
 import { Outcome } from "@/components/sections/outcome";
+import { confirmSubscription } from "@/lib/leads/actions";
 
 // Reads `searchParams`, so it renders per request. The CMS reads it makes are
 // still served from the data cache.
@@ -12,7 +19,7 @@ export const dynamic = "force-dynamic";
 
 interface PageProps {
   params: Promise<{ locale: Locale }>;
-  searchParams: Promise<{ result?: string }>;
+  searchParams: Promise<{ result?: string; token?: string | string[] }>;
 }
 
 export async function generateMetadata({
@@ -23,17 +30,41 @@ export async function generateMetadata({
   return { title: t("metaTitle"), robots: { index: false, follow: false } };
 }
 
-/** Where the API sends people after the double opt-in link. */
+/**
+ * The page the opt-in link opens, with `?token=`. It confirms only when the
+ * button is pressed, because mail scanners open links too. The button's
+ * action comes back with `?result=`.
+ */
 export default async function ConfirmedPage({
   params,
   searchParams,
 }: PageProps) {
-  const [{ locale }, { result }] = await Promise.all([params, searchParams]);
+  const [{ locale }, { result, token }] = await Promise.all([
+    params,
+    searchParams,
+  ]);
   const [t, common] = await Promise.all([
     getTranslations({ locale, namespace: "Outcome" }),
     getTranslations({ locale, namespace: "Common" }),
   ]);
 
+  if (typeof token === "string" && token && !result) {
+    return (
+      <Outcome
+        icon={MailCheckIcon}
+        title={t("confirmPrompt.title")}
+        body={t("confirmPrompt.body")}
+      >
+        <form action={confirmSubscription}>
+          <input type="hidden" name="locale" value={locale} />
+          <input type="hidden" name="token" value={token} />
+          <Button type="submit" size="lg" className="w-full">
+            {t("confirmPrompt.action")}
+          </Button>
+        </form>
+      </Outcome>
+    );
+  }
   if (result === "confirmed") {
     return (
       <Outcome
@@ -41,6 +72,15 @@ export default async function ConfirmedPage({
         title={t("confirmed.title")}
         body={t("confirmed.body")}
         action={{ label: common("allExperiences"), href: "/experiences" }}
+      />
+    );
+  }
+  if (result === "error") {
+    return (
+      <Outcome
+        icon={CircleAlertIcon}
+        title={t("confirmFailed.title")}
+        body={t("confirmFailed.body")}
       />
     );
   }

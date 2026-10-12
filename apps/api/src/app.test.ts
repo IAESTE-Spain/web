@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, it, mock } from "node:test";
 
 import { createTestApp } from "./test-support/app";
 
@@ -20,5 +20,22 @@ describe("unknown routes", () => {
 
     assert.equal(res.status, 404);
     assert.deepEqual(await res.json(), { error: "not_found" });
+  });
+});
+
+describe("request log", () => {
+  it("leaves out query strings, which carry tokens", async () => {
+    const log = mock.method(console, "log", () => undefined);
+    try {
+      const { app: logged } = createTestApp({ logRequests: true });
+      await logged.request("/v1/unsubscribe?token=secret-token");
+    } finally {
+      log.mock.restore();
+    }
+
+    const lines = log.mock.calls.map((call) => String(call.arguments[0]));
+    assert.equal(lines.length, 2);
+    assert.ok(lines.every((line) => line.includes("/v1/unsubscribe")));
+    assert.ok(lines.every((line) => !line.includes("secret-token")));
   });
 });
