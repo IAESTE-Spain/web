@@ -84,7 +84,7 @@ function boundsOf(committees: Committee[]): LngLatBounds | null {
   if (committees.length === 0) return null;
   return committees.reduce(
     (bounds, c) => bounds.extend([c.lng, c.lat]),
-    new LngLatBounds([committees[0]?.lng ?? 0, committees[0]?.lat ?? 0]),
+    new LngLatBounds(),
   );
 }
 
