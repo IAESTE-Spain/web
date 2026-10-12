@@ -16,8 +16,9 @@ import { PreviewBar } from "@/components/preview/preview-bar";
 import { routing } from "@/i18n/routing";
 import { contentFor, loadSiteSettings, prerenderAtBuild } from "@/lib/content";
 import { localizedPath } from "@/lib/routes";
-import { JsonLd, organizationJsonLd } from "@/lib/seo/json-ld";
+import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo/json-ld";
 import { absoluteUrl, SITE_NAME, siteOrigin } from "@/lib/site";
+import { SITE_AUTHOR } from "@/lib/site-author";
 import { resolveSite } from "@/lib/sites/registry";
 
 import "../../globals.css";
@@ -65,6 +66,7 @@ export async function generateMetadata({
     title: { default: name, template: `%s · ${name}` },
     description: t("description"),
     applicationName: name,
+    creator: SITE_AUTHOR.name,
     formatDetection: { telephone: false, address: false, email: false },
     ...(icon ? { icons: { icon, apple: icon } } : {}),
   };
@@ -107,7 +109,9 @@ export default async function LocaleLayout({
           <Footer locale={locale} />
           {draft.isEnabled ? <PreviewBar locale={locale} /> : null}
         </NextIntlClientProvider>
-        <JsonLd data={organizationJsonLd(settings, site)} />
+        <JsonLd
+          data={[organizationJsonLd(settings, site), websiteJsonLd(site)]}
+        />
         {env.UMAMI_URL && env.UMAMI_WEBSITE_ID && !draft.isEnabled ? (
           <Analytics
             src={new URL("/script.js", env.UMAMI_URL).href}

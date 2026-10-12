@@ -63,6 +63,13 @@ function checkOrganization(node: Thing): string[] {
   return errors;
 }
 
+function checkWebSite(node: Thing): string[] {
+  const errors: string[] = [];
+  if (!nonEmpty(node.name)) errors.push("name is missing");
+  if (!isAbsoluteUrl(node.url)) errors.push("url must be an absolute URL");
+  return errors;
+}
+
 function checkReference(value: unknown, label: string): string[] {
   if (!isThing(value)) return [`${label} is missing`];
   if (nonEmpty(value["@id"]) || nonEmpty(value.name)) return [];
@@ -188,6 +195,7 @@ export function validateJsonLd(blocks: unknown[]): string[] {
     let problems: string[] = [];
     if (!type) problems = ["@type is missing"];
     else if (ORGANIZATION_TYPES.has(type)) problems = checkOrganization(node);
+    else if (type === "WebSite") problems = checkWebSite(node);
     else if (type === "Article") problems = checkArticle(node);
     else if (type === "Event") problems = checkEvent(node);
     else if (type === "FAQPage") problems = checkFaqPage(node);

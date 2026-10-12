@@ -1,0 +1,10 @@
+# These files carry the site author's credit (footers, JSON-LD, page
+# metadata) and the copyright notice. Changes to them need @jtayped's review.
+/LICENSE @jtayped
+/.github/CODEOWNERS @jtayped
+/apps/web/src/lib/site-author.ts @jtayped
+/apps/web/src/components/layout/site-credit.tsx @jtayped
+/apps/web/src/components/layout/footer.tsx @jtayped
+/apps/web/src/components/layout/committee-footer.tsx @jtayped
+/apps/web/src/lib/seo/json-ld.tsx @jtayped
+/apps/web/src/app/*/*/layout.tsx @jtayped

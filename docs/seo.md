@@ -6,7 +6,7 @@
 - `hreflang` links for `es`, `en`, `ca` and `x-default` (the Spanish page), matching the sitemap;
 - Open Graph and Twitter tags pointing at a social card from `/og/<page path>`: a 1200×630 JPEG, well under 300 KB;
 - a markdown version at `<page>.md`, also served for `Accept: text/markdown`, linked from the page with `<link rel="alternate" type="text/markdown">` and listed in `/llms.txt`;
-- JSON-LD: `NGO` on every page, `Article` on posts and experiences, `Event` on events, `FAQPage` where questions are listed.
+- JSON-LD: `NGO` and `WebSite` on every page (the `WebSite` names the site's author as its `creator`, with the same `@id` as the Person on their own site), `Article` on posts and experiences, `Event` on events, `FAQPage` where questions are listed.
 
 These files are per host. A committee's site (`lleida.iaeste.es`) publishes the same set for its own pages, with the committee's name where the national site says IAESTE Spain and an `NGO` whose `parentOrganization` is IAESTE Spain. A host that names a committee without a published site gets a `robots.txt` that disallows everything, an empty sitemap and 404s from `/llms.txt`, `/md/...` and `/og/...`.
 

@@ -4,12 +4,14 @@ import { describe, it } from "node:test";
 import { NATIONAL_SITE } from "@iaeste/validators/site";
 
 import { contentFor } from "@/lib/content";
+import { SITE_AUTHOR } from "@/lib/site-author";
 import { nationalSite } from "@/lib/sites/registry";
 import {
   articleJsonLd,
   eventJsonLd,
   faqJsonLd,
   organizationJsonLd,
+  websiteJsonLd,
 } from "./json-ld";
 import { jsonLdTypes, validateJsonLd } from "./validate-json-ld";
 
@@ -24,7 +26,10 @@ describe("the site's JSON-LD", () => {
       content.listEvents("es"),
       content.listFaqs("es"),
     ]);
-    const organization = organizationJsonLd(settings, nationalSite);
+    const organization = [
+      organizationJsonLd(settings, nationalSite),
+      websiteJsonLd(nationalSite),
+    ];
     assert.ok(experiences.length > 0 && posts.length > 0 && events.length > 0);
 
     for (const doc of [...experiences, ...posts]) {
@@ -45,6 +50,7 @@ describe("the site's JSON-LD", () => {
     assert.deepEqual(jsonLdTypes([faqJsonLd(faqs), organization]), [
       "FAQPage",
       "NGO",
+      "WebSite",
     ]);
   });
 });
@@ -109,15 +115,33 @@ describe("validateJsonLd", () => {
 describe("a committee site's JSON-LD", () => {
   it("is its own NGO, part of IAESTE Spain, on its own host", async () => {
     const settings = await contentFor("lleida").getSiteSettings("es");
-    const organization = organizationJsonLd(settings, {
+    const site = {
       kind: "committee",
       key: "lleida",
       name: "IAESTE LC Lleida",
-    });
-    assert.deepEqual(validateJsonLd([organization]), []);
+    } as const;
+    const organization = organizationJsonLd(settings, site);
+    const website = websiteJsonLd(site);
+    assert.deepEqual(validateJsonLd([organization, website]), []);
+    assert.equal(website.name, "IAESTE LC Lleida");
     assert.equal(organization.name, "IAESTE LC Lleida");
     assert.match(String(organization.url), /\/\/lleida\./);
     const parent = organization.parentOrganization as { name: string };
     assert.equal(parent.name, "IAESTE Spain");
+  });
+});
+
+describe("the WebSite JSON-LD", () => {
+  it("credits the site's author on the national and committee sites", () => {
+    const committee = {
+      kind: "committee",
+      key: "lleida",
+      name: "IAESTE LC Lleida",
+    } as const;
+    for (const site of [nationalSite, committee]) {
+      const creator = websiteJsonLd(site).creator as Record<string, unknown>;
+      assert.equal(creator["@id"], SITE_AUTHOR.id);
+      assert.equal(creator.url, SITE_AUTHOR.url);
+    }
   });
 });

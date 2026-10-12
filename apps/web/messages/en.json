@@ -41,7 +41,8 @@
     "follow": "Follow us",
     "partOf": "A member of IAESTE, the international technical internship network since 1948.",
     "rights": "© {year} IAESTE Spain",
-    "committeePartOf": "{name} is a local committee of <link>IAESTE Spain</link>."
+    "committeePartOf": "{name} is a local committee of <link>IAESTE Spain</link>.",
+    "credit": "Website by"
   },
   "Common": {
     "readMore": "Read more",

@@ -41,7 +41,8 @@
     "follow": "Síguenos",
     "partOf": "Miembro de IAESTE, la red internacional de prácticas técnicas desde 1948.",
     "rights": "© {year} IAESTE España",
-    "committeePartOf": "{name} es un comité local de <link>IAESTE España</link>."
+    "committeePartOf": "{name} es un comité local de <link>IAESTE España</link>.",
+    "credit": "Web creada por"
   },
   "Common": {
     "readMore": "Leer más",
