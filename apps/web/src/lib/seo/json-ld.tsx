@@ -10,6 +10,7 @@ import type {
 } from "@/lib/content";
 import type { Site } from "@/lib/sites/registry";
 import { absoluteUrl, SITE_NAME } from "@/lib/site";
+import { SITE_AUTHOR } from "@/lib/site-author";
 
 type Thing = Record<string, unknown>;
 
@@ -102,6 +103,26 @@ export function organizationJsonLd(settings: SiteSettings, site: Site): Thing {
       url: "https://iaeste.org",
     },
     sameAs: contact.sameAs,
+  };
+}
+
+/** The site itself: published by its organisation, built by its author. */
+export function websiteJsonLd(site: Site): Thing {
+  const url = (path: string) => absoluteUrl(path, site.key);
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": url("/#website"),
+    name: site.kind === "committee" ? site.name : SITE_NAME,
+    url: url("/"),
+    publisher: { "@id": url("/#organization") },
+    creator: {
+      "@type": "Person",
+      "@id": SITE_AUTHOR.id,
+      name: SITE_AUTHOR.name,
+      url: SITE_AUTHOR.url,
+      sameAs: SITE_AUTHOR.sameAs,
+    },
   };
 }
 

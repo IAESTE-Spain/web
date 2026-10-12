@@ -24,6 +24,7 @@ import {
   programmeNav,
   withCommitteePages,
 } from "./nav";
+import { SiteCredit } from "./site-credit";
 
 const linkClass =
   "inline-block py-1 text-white/80 transition-colors hover:text-white";
@@ -185,6 +186,7 @@ export async function CommitteeFooter({
           >
             {t("Nav.privacy")}
           </a>
+          <SiteCredit label={t("Footer.credit")} />
         </p>
         <p>
           <a

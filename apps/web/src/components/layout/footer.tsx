@@ -11,6 +11,7 @@ import { SOCIAL_NETWORKS, SocialIcon } from "../brand/social-icon";
 import { Container } from "../sections/container";
 import { CommitteeFooter } from "./committee-footer";
 import { footerNav } from "./nav";
+import { SiteCredit } from "./site-credit";
 
 export async function Footer({ locale }: { locale: Locale }) {
   const site = await currentSiteKey();
@@ -105,10 +106,13 @@ export async function Footer({ locale }: { locale: Locale }) {
       </Container>
 
       <Container className="flex flex-col gap-3 border-t border-white/10 py-6 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          {settings.footer.legalName
-            ? `© ${String(new Date().getFullYear())} ${settings.footer.legalName}`
-            : t("Footer.rights", { year: new Date().getFullYear() })}
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span>
+            {settings.footer.legalName
+              ? `© ${String(new Date().getFullYear())} ${settings.footer.legalName}`
+              : t("Footer.rights", { year: new Date().getFullYear() })}
+          </span>
+          <SiteCredit label={t("Footer.credit")} />
         </p>
         <p>
           <a

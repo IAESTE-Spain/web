@@ -41,7 +41,8 @@
     "follow": "Segueix-nos",
     "partOf": "Membre d'IAESTE, la xarxa internacional de pràctiques tècniques des del 1948.",
     "rights": "© {year} IAESTE Espanya",
-    "committeePartOf": "{name} és un comitè local d''<link>IAESTE Espanya</link>."
+    "committeePartOf": "{name} és un comitè local d''<link>IAESTE Espanya</link>.",
+    "credit": "Web creada per"
   },
   "Common": {
     "readMore": "Llegeix-ne més",

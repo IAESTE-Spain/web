@@ -39,8 +39,8 @@ const base = (
   args.find((arg) => !arg.startsWith("--")) ?? "http://localhost:3000"
 ).replace(/\/+$/, "");
 const REQUIRED_JSON_LD = committee
-  ? ["NGO"]
-  : ["NGO", "Article", "Event", "FAQPage"];
+  ? ["NGO", "WebSite"]
+  : ["NGO", "WebSite", "Article", "Event", "FAQPage"];
 /** Every committee's name starts with IAESTE («IAESTE LC Lleida»). */
 const SITE_NAME = committee ? "IAESTE" : "IAESTE Spain";
 const errors: string[] = [];
