@@ -8,6 +8,7 @@ import { Button } from "@iaeste/ui/components/button";
 import { Actions } from "@/components/sections/actions";
 import { PageHero } from "@/components/sections/page-hero";
 import { Link } from "@/i18n/navigation";
+import { track } from "@/lib/analytics";
 
 /**
  * Shown when a page cannot load its content, typically because the CMS is
@@ -24,6 +25,7 @@ export default function PageError({
   const t = useTranslations("Error");
   useEffect(() => {
     console.error(error);
+    track("page-error", error.digest ? { digest: error.digest } : undefined);
   }, [error]);
 
   return (

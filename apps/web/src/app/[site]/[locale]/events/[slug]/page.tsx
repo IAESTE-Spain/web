@@ -103,7 +103,11 @@ export default async function EventPage({ params }: PageProps) {
             </dl>
             {doc.registrationUrl ? (
               <Button asChild size="lg" className="mt-1">
-                <a href={doc.registrationUrl}>
+                <a
+                  href={doc.registrationUrl}
+                  data-track="event-register"
+                  data-track-event={doc.slug}
+                >
                   {t("register")}
                   <ArrowUpRightIcon />
                 </a>

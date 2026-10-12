@@ -10,6 +10,8 @@ export function FaqList({ items }: { items: FaqItem[] }) {
       {items.map((item) => (
         <details
           key={item.id}
+          data-track="faq-open"
+          data-track-question={item.question}
           className="group border-ink/15 border-b [&_summary::-webkit-details-marker]:hidden"
         >
           <summary className="text-ink hover:text-blue-strong flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-lg font-bold transition-colors">

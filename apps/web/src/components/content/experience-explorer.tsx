@@ -10,6 +10,7 @@ import { Button } from "@iaeste/ui/components/button";
 
 import type { MapFocus } from "./experience-world-map";
 import type { ExperienceCountry } from "@/lib/experience-countries";
+import { track } from "@/lib/analytics";
 
 const WorldMap = dynamic(() => import("./experience-world-map"), {
   ssr: false,
@@ -69,6 +70,7 @@ export function ExperienceExplorer({
             }}
             onFail={() => {
               setStatus("failed");
+              track("map-error", { map: "experiences" });
             }}
             labels={{
               region: t("Common.experiencesMap"),
@@ -109,6 +111,7 @@ export function ExperienceExplorer({
                 disabled={status !== "ready"}
                 onClick={() => {
                   setFocus((current) => ({ code, at: current.at + 1 }));
+                  track("experiences-filter", { country: code ?? "all" });
                 }}
               >
                 {name}

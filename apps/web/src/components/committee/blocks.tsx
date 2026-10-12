@@ -80,7 +80,11 @@ export function ImageText({
           {link ? (
             <Actions className="mt-8">
               <Button asChild size="lg">
-                <SmartLink href={link.href}>
+                <SmartLink
+                  href={link.href}
+                  data-track="cta-click"
+                  data-track-place="committee-block"
+                >
                   {link.label}
                   <ArrowRightIcon />
                 </SmartLink>

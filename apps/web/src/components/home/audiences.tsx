@@ -47,6 +47,8 @@ export function Audiences({
               <CardDescription>{audience.summary}</CardDescription>
               <SmartLink
                 href={audience.href}
+                data-track="cta-click"
+                data-track-place="audiences"
                 className="text-navy on-night:text-sky mt-auto inline-flex items-center gap-2 pt-4 font-bold after:absolute after:inset-0 after:rounded-xl"
               >
                 {audience.cta ?? audience.title}

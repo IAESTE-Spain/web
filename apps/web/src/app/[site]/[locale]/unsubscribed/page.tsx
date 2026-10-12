@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@iaeste/validators/locale";
 import { Button } from "@iaeste/ui/components/button";
 
+import { TrackOnMount } from "@/components/analytics/track-on-mount";
 import { Outcome } from "@/components/sections/outcome";
 import { unsubscribe } from "@/lib/leads/actions";
 
@@ -39,6 +40,9 @@ export default async function UnsubscribedPage({
     searchParams,
   ]);
   const t = await getTranslations({ locale, namespace: "Outcome" });
+  const tracking = result ? (
+    <TrackOnMount event="newsletter-unsubscribed" data={{ result }} />
+  ) : null;
 
   if (typeof token === "string" && token && !result) {
     return (
@@ -59,28 +63,37 @@ export default async function UnsubscribedPage({
   }
   if (result === "unsubscribed") {
     return (
-      <Outcome
-        icon={MailXIcon}
-        title={t("unsubscribed.title")}
-        body={t("unsubscribed.body")}
-      />
+      <>
+        <Outcome
+          icon={MailXIcon}
+          title={t("unsubscribed.title")}
+          body={t("unsubscribed.body")}
+        />
+        {tracking}
+      </>
     );
   }
   if (result === "error") {
     return (
-      <Outcome
-        icon={CircleAlertIcon}
-        title={t("unsubscribeFailed.title")}
-        body={t("unsubscribeFailed.body")}
-      />
+      <>
+        <Outcome
+          icon={CircleAlertIcon}
+          title={t("unsubscribeFailed.title")}
+          body={t("unsubscribeFailed.body")}
+        />
+        {tracking}
+      </>
     );
   }
   return (
-    <Outcome
-      icon={CircleAlertIcon}
-      title={t("unsubscribeInvalid.title")}
-      body={t("unsubscribeInvalid.body")}
-      action={{ label: t("contact"), href: "/contact" }}
-    />
+    <>
+      <Outcome
+        icon={CircleAlertIcon}
+        title={t("unsubscribeInvalid.title")}
+        body={t("unsubscribeInvalid.body")}
+        action={{ label: t("contact"), href: "/contact" }}
+      />
+      {tracking}
+    </>
   );
 }

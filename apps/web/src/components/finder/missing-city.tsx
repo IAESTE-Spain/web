@@ -75,6 +75,8 @@ export function MissingCity({
       >
         <a
           href="#info"
+          data-track="cta-click"
+          data-track-place="missing-city"
           onClick={(event) => {
             event.preventDefault();
             requestLeadPrefill();

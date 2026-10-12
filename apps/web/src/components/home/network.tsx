@@ -68,7 +68,11 @@ export async function Network({
           </ul>
           <Actions className="mt-8">
             <Button asChild size="lg">
-              <SmartLink href={cta.href}>
+              <SmartLink
+                href={cta.href}
+                data-track="cta-click"
+                data-track-place="network"
+              >
                 {cta.label}
                 <ArrowRightIcon />
               </SmartLink>

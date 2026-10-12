@@ -64,7 +64,11 @@ export default async function CommitteesPage({
         {page.cta ? (
           <Actions>
             <Button asChild size="lg">
-              <SmartLink href={page.cta.href}>
+              <SmartLink
+                href={page.cta.href}
+                data-track="cta-click"
+                data-track-place="committees"
+              >
                 {page.cta.label}
                 <ArrowRightIcon />
               </SmartLink>

@@ -13,6 +13,7 @@ import { Button } from "@iaeste/ui/components/button";
 import { Input } from "@iaeste/ui/components/input";
 import { leadInterests, studyYears } from "@iaeste/validators/lead-options";
 
+import type { EventData } from "@/lib/analytics";
 import type {
   FieldErrors,
   LeadField,
@@ -21,6 +22,7 @@ import type {
 } from "@/lib/leads/form";
 import type { validateLead } from "@/lib/leads/validate";
 import { Link } from "@/i18n/navigation";
+import { track } from "@/lib/analytics";
 import { submitLead } from "@/lib/leads/actions";
 import {
   initialLeadFormState,
@@ -98,9 +100,28 @@ export function LeadForm({
     if (first) document.getElementById(fieldId(first))?.focus();
   };
 
-  // After a server round trip, put focus where the problem is.
+  // What the person chose, for the analytics events of this submission.
+  const submitted = useRef<EventData>({});
+  const trackSubmit = (form: HTMLFormElement) => {
+    const field = (name: LeadField) =>
+      form.elements.namedItem(name) as HTMLInputElement | RadioNodeList;
+    submitted.current = {
+      interest: field("interest").value,
+      university: field("university").value,
+      newsletter: !(field("newsletterOptOut") as HTMLInputElement).checked,
+    };
+    track("lead-submit", submitted.current);
+  };
+  const started = useRef(false);
+
+  // After a server round trip, report the outcome and put focus where the
+  // problem is.
   useEffect(() => {
+    if (state.status === "success") track("lead-sent", submitted.current);
     if (state.status !== "error") return;
+    track("lead-error", {
+      fields: Object.keys(state.fieldErrors).join(",") || "form",
+    });
     if (Object.keys(state.fieldErrors).length > 0) {
       focusFirstError(state.fieldErrors);
     } else {
@@ -137,6 +158,7 @@ export function LeadForm({
     );
 
   const showErrors = (found: FieldErrors) => {
+    track("lead-form-invalid", { fields: Object.keys(found).join(",") });
     setErrors(found);
     focusFirstError(found);
   };
@@ -157,12 +179,14 @@ export function LeadForm({
     if (resubmitting.current) {
       resubmitting.current = false;
       setErrors({});
+      trackSubmit(form);
       return;
     }
     if (validator) {
       const result = check(form, validator);
       if (result.ok) {
         setErrors({});
+        trackSubmit(form);
         return;
       }
       event.preventDefault();
@@ -220,7 +244,12 @@ export function LeadForm({
       action={formAction}
       onSubmit={onSubmit}
       onChange={onChange}
-      onFocus={() => void loadValidator()}
+      onFocus={() => {
+        void loadValidator();
+        if (started.current) return;
+        started.current = true;
+        track("lead-form-start");
+      }}
       noValidate
       className="relative grid gap-x-5 gap-y-6 sm:grid-cols-2 [&:has(option[value=other]:checked)_[data-university-other]]:flex"
     >

@@ -55,7 +55,11 @@ export async function StaticPageView({
                 variant={index === 0 ? "default" : "outline"}
                 size="lg"
               >
-                <SmartLink href={cta.href}>
+                <SmartLink
+                  href={cta.href}
+                  data-track="cta-click"
+                  data-track-place="page"
+                >
                   {cta.label}
                   {index === 0 ? <ArrowRightIcon /> : null}
                 </SmartLink>

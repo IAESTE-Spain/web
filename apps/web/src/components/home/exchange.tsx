@@ -59,7 +59,11 @@ export async function Exchange({
       {exchange.link ? (
         <Actions className="mt-10 md:mt-12">
           <Button asChild size="lg">
-            <SmartLink href={exchange.link.href}>
+            <SmartLink
+              href={exchange.link.href}
+              data-track="cta-click"
+              data-track-place="exchange"
+            >
               {exchange.link.label}
               <ArrowRightIcon />
             </SmartLink>

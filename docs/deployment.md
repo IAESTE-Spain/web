@@ -137,6 +137,8 @@ Set the rest on the Coolify resource:
 - `WEB_REVALIDATE_SECRET`, `CMS_PREVIEW_SECRET` — shared with `apps/cms`
 - `WEB_NOINDEX` — `true` on a provisional or staging deployment: robots.txt
   disallows everything and every page is sent with `X-Robots-Tag: noindex`
+- `UMAMI_URL`, `UMAMI_WEBSITE_ID` — Umami instance origin and website id;
+  without both the site sends no analytics (`docs/analytics.md`)
 
 ### apps/cms
 

@@ -18,6 +18,7 @@ import { cn } from "@iaeste/ui/lib/utils";
 import type { MapArea } from "./finder-map";
 import type { Committee } from "@/lib/content";
 import type { FinderQuery } from "@/lib/finder";
+import { track } from "@/lib/analytics";
 import { filterCommittees } from "@/lib/finder";
 import { MAP_COLOURS } from "@/lib/geo/map-style";
 import { NativeSelect } from "../leads/fields";
@@ -63,6 +64,7 @@ export function CommitteeFinder({
     () => false,
   );
   const panelRef = useRef<HTMLDivElement>(null);
+  const trackedQuery = useRef(initialQuery.q?.trim() ?? "");
 
   const results = useMemo(
     () => filterCommittees(committees, { q, region }),
@@ -114,8 +116,14 @@ export function CommitteeFinder({
     instagram: t("instagram"),
   };
 
-  const showOnMap = (id: string) => {
+  const select = (id: string | null) => {
     setSelectedId(id);
+    const slug = committees.find((c) => c.id === id)?.slug;
+    if (slug) track("finder-select", { committee: slug });
+  };
+
+  const showOnMap = (id: string) => {
+    select(id);
     setView("map");
     if (!window.matchMedia("(min-width: 64rem)").matches) {
       panelRef.current?.scrollIntoView({ block: "start" });
@@ -123,6 +131,17 @@ export function CommitteeFinder({
   };
 
   const query = q.trim();
+
+  useEffect(() => {
+    if (!query || query === trackedQuery.current) return;
+    const timer = setTimeout(() => {
+      trackedQuery.current = query;
+      track("finder-search", { query, results: results.length });
+    }, 1000);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [query, results.length]);
 
   return (
     <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
@@ -177,6 +196,7 @@ export function CommitteeFinder({
               value={region}
               onChange={(event) => {
                 setRegion(event.target.value);
+                track("finder-region", { region: event.target.value || "all" });
               }}
             >
               <option value="">{t("allRegions")}</option>
@@ -233,6 +253,7 @@ export function CommitteeFinder({
                   aria-pressed={view === option}
                   onClick={() => {
                     setView(option);
+                    track("finder-view", { view: option });
                   }}
                   className="text-ink-soft aria-pressed:bg-card aria-pressed:text-navy aria-pressed:shadow-soft inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors"
                 >
@@ -299,12 +320,13 @@ export function CommitteeFinder({
             committees={results}
             selectedId={selectedId}
             area={area}
-            onSelect={setSelectedId}
+            onSelect={select}
             onReady={() => {
               setMapStatus("ready");
             }}
             onFail={() => {
               setMapStatus("failed");
+              track("map-error", { map: "finder" });
             }}
             labels={labels}
           />
