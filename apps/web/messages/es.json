@@ -171,8 +171,8 @@
       "body": "Este enlace no es válido. Si sigues recibiendo correos, escríbenos y lo resolvemos."
     },
     "confirmPrompt": {
-      "title": "Confirma tu suscripción",
-      "body": "Pulsa el botón y te avisaremos de nuevas convocatorias, plazas de prácticas y actividades de IAESTE.",
+      "title": "Confirmando tu suscripción",
+      "body": "Un momento. Si no avanza, pulsa el botón.",
       "action": "Confirmar suscripción"
     },
     "confirmFailed": {
