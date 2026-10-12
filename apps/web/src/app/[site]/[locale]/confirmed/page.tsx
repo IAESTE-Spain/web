@@ -11,6 +11,7 @@ import type { Locale } from "@iaeste/validators/locale";
 import { Button } from "@iaeste/ui/components/button";
 
 import { TrackOnMount } from "@/components/analytics/track-on-mount";
+import { AutoSubmitForm } from "@/components/sections/auto-submit-form";
 import { Outcome } from "@/components/sections/outcome";
 import { confirmSubscription } from "@/lib/leads/actions";
 
@@ -32,8 +33,9 @@ export async function generateMetadata({
 }
 
 /**
- * The page the opt-in link opens, with `?token=`. It confirms only when the
- * button is pressed, because mail scanners open links too. The button's
+ * The page the opt-in link opens, with `?token=`. It confirms by submitting a
+ * form, never on the page load itself, because mail scanners open links too.
+ * The form submits itself in a browser and has a button as a fallback. Its
  * action comes back with `?result=`.
  */
 export default async function ConfirmedPage({
@@ -66,13 +68,13 @@ export default async function ConfirmedPage({
         title={t("confirmPrompt.title")}
         body={t("confirmPrompt.body")}
       >
-        <form action={confirmSubscription}>
+        <AutoSubmitForm action={confirmSubscription}>
           <input type="hidden" name="locale" value={locale} />
           <input type="hidden" name="token" value={token} />
           <Button type="submit" size="lg" className="w-full">
             {t("confirmPrompt.action")}
           </Button>
-        </form>
+        </AutoSubmitForm>
       </Outcome>
     );
   }

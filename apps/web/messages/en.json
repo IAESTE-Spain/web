@@ -171,8 +171,8 @@
       "body": "This link is not valid. If you keep receiving emails, write to us and we will sort it out."
     },
     "confirmPrompt": {
-      "title": "Confirm your subscription",
-      "body": "Press the button and we will let you know about new calls, internship offers and IAESTE activities.",
+      "title": "Confirming your subscription",
+      "body": "One moment. If nothing happens, press the button.",
       "action": "Confirm subscription"
     },
     "confirmFailed": {

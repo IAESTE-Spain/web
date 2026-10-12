@@ -171,8 +171,8 @@
       "body": "Aquest enllaç no és vàlid. Si continues rebent correus, escriu-nos i ho resoldrem."
     },
     "confirmPrompt": {
-      "title": "Confirma la teva subscripció",
-      "body": "Prem el botó i t'avisarem de noves convocatòries, places de pràctiques i activitats d'IAESTE.",
+      "title": "Confirmant la teva subscripció",
+      "body": "Un moment. Si no avança, prem el botó.",
       "action": "Confirmar la subscripció"
     },
     "confirmFailed": {
