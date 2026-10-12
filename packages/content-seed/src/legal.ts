@@ -41,6 +41,10 @@ export const legalEs = {
         "Integridad y confidencialidad: se protegen contra el tratamiento no autorizado o ilícito y contra su pérdida, destrucción o daño accidental.",
         "Información y formación de todo el personal con acceso a los datos.",
       ]),
+      h("h2", "Estadísticas de uso"),
+      p(
+        "Para saber qué páginas se visitan y mejorar la web, contamos las visitas con Umami, una herramienta de analítica de código abierto. Umami no usa cookies, no guarda la dirección IP y no permite identificar a nadie. Registra la página visitada, la web de procedencia, el tipo de dispositivo, el idioma del navegador, el país y algunas acciones, como pulsar un botón o enviar el formulario, sin lo que se escribe en él. Estos datos no se ceden a terceros.",
+      ),
       p(
         "Esta política se comunica a todo el personal del responsable del tratamiento, que debe conocerla y aplicarla, y la revisa la Dirección / Órgano de Gobierno de IAESTE España tantas veces como sea necesario para adecuarla a la normativa vigente.",
       ),

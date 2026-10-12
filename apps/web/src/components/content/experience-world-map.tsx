@@ -16,6 +16,7 @@ import {
   setWorkerUrl,
 } from "maplibre-gl";
 
+import { track } from "@/lib/analytics";
 import { MAP_COLOURS } from "@/lib/geo/map-style";
 
 /** Written by `scripts/generate-geo.ts`. */
@@ -209,7 +210,9 @@ export default function ExperienceWorldMap({
         });
         for (const layer of ["stories", "dots"]) {
           m.on("click", layer, (event) => {
-            showRef.current?.(String(event.features?.[0]?.properties.code));
+            const code = String(event.features?.[0]?.properties.code);
+            showRef.current?.(code);
+            track("experiences-filter", { country: code });
           });
           m.on("mouseenter", layer, () => {
             m.getCanvas().style.cursor = "pointer";

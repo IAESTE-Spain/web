@@ -53,6 +53,8 @@ export function LocaleSwitcher({
                 locale={locale}
                 hrefLang={locale}
                 lang={locale}
+                data-track="locale-switch"
+                data-track-to={locale}
                 aria-current={active ? "true" : undefined}
                 aria-label={
                   active

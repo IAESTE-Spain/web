@@ -50,7 +50,11 @@ async function CommitteeJoin({
       heroExtra={
         form ? (
           <Button asChild size="lg">
-            <a href="#info">
+            <a
+              href="#info"
+              data-track="cta-click"
+              data-track-place="get-involved"
+            >
               {form.heading ?? t("Committee.formTitle")}
               <ArrowDownIcon />
             </a>

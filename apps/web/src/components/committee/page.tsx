@@ -49,7 +49,11 @@ export function CommitteePageView({
           <Actions>
             {hero.primary ? (
               <Button asChild size="lg">
-                <SmartLink href={hero.primary.href}>
+                <SmartLink
+                  href={hero.primary.href}
+                  data-track="cta-click"
+                  data-track-place="committee-page"
+                >
                   {hero.primary.label}
                   <ArrowRightIcon />
                 </SmartLink>

@@ -44,7 +44,11 @@ export function CtaBand({
           <Actions>
             {primary ? (
               <Button asChild size="lg">
-                <SmartLink href={primary.href}>
+                <SmartLink
+                  href={primary.href}
+                  data-track="cta-click"
+                  data-track-place="cta-band"
+                >
                   {primary.label}
                   <ArrowRightIcon />
                 </SmartLink>
@@ -52,7 +56,13 @@ export function CtaBand({
             ) : null}
             {secondary ? (
               <Button asChild variant="outline" size="lg">
-                <SmartLink href={secondary.href}>{secondary.label}</SmartLink>
+                <SmartLink
+                  href={secondary.href}
+                  data-track="cta-click"
+                  data-track-place="cta-band"
+                >
+                  {secondary.label}
+                </SmartLink>
               </Button>
             ) : null}
           </Actions>

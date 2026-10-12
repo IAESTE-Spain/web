@@ -17,6 +17,7 @@ import { cn } from "@iaeste/ui/lib/utils";
 
 import type { MenuAction, MenuGroup, MenuLink } from "./nav";
 import { Link } from "@/i18n/navigation";
+import { track } from "@/lib/analytics";
 import { SiteMark } from "../brand/logo";
 import { LocaleSwitcher } from "./locale-switcher";
 import { siteHref, useIsCurrent } from "./nav-link";
@@ -78,7 +79,13 @@ export function MobileNav({
   };
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
+    <Sheet
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next);
+        if (next) track("menu-open");
+      }}
+    >
       <SheetTrigger asChild>
         <Button
           variant="ghost"
@@ -152,7 +159,12 @@ export function MobileNav({
 
         <div className="mt-auto flex flex-col gap-2 pt-5">
           <Button asChild className="w-full">
-            <Link href={cta.href} onClick={close}>
+            <Link
+              href={cta.href}
+              onClick={close}
+              data-track="cta-click"
+              data-track-place="mobile-menu"
+            >
               {cta.label}
               <ArrowRightIcon />
             </Link>

@@ -58,7 +58,11 @@ export function HomeHero({
               <Actions className="rise mt-8 lg:mt-9" style={rise(3)}>
                 {hero.primary ? (
                   <Button asChild size="lg">
-                    <SmartLink href={hero.primary.href}>
+                    <SmartLink
+                      href={hero.primary.href}
+                      data-track="cta-click"
+                      data-track-place="hero"
+                    >
                       {hero.primary.label}
                       <ArrowRightIcon />
                     </SmartLink>
@@ -66,7 +70,11 @@ export function HomeHero({
                 ) : null}
                 {hero.secondary ? (
                   <Button asChild variant="outline" size="lg">
-                    <SmartLink href={hero.secondary.href}>
+                    <SmartLink
+                      href={hero.secondary.href}
+                      data-track="cta-click"
+                      data-track-place="hero"
+                    >
                       {hero.secondary.label}
                     </SmartLink>
                   </Button>

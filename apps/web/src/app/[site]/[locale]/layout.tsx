@@ -5,9 +5,11 @@ import { notFound, redirect } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
+import { env } from "@iaeste/env/web";
 import { fontVariables } from "@iaeste/ui/lib/fonts";
 import { NATIONAL_SITE } from "@iaeste/validators/site";
 
+import { Analytics } from "@/components/analytics/analytics";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { PreviewBar } from "@/components/preview/preview-bar";
@@ -106,6 +108,13 @@ export default async function LocaleLayout({
           {draft.isEnabled ? <PreviewBar locale={locale} /> : null}
         </NextIntlClientProvider>
         <JsonLd data={organizationJsonLd(settings, site)} />
+        {env.UMAMI_URL && env.UMAMI_WEBSITE_ID && !draft.isEnabled ? (
+          <Analytics
+            src={new URL("/script.js", env.UMAMI_URL).href}
+            websiteId={env.UMAMI_WEBSITE_ID}
+            tag={siteKey}
+          />
+        ) : null}
       </body>
     </html>
   );

@@ -49,6 +49,7 @@ Scope to one workspace while iterating: `pnpm --filter @iaeste/validators test`,
 | API database schema/client                | `@iaeste/db/schema`, `@iaeste/db/client` (apps/api only)          |
 | Admin and email-link API                  | `docs/api.md`                                                     |
 | SEO surface and its checks                | `docs/seo.md`                                                     |
+| Analytics events and the Umami setup      | `docs/analytics.md`                                               |
 | Editor guides (PDF) and their screenshots | `docs/guias` (see its README)                                     |
 | Starting content (seed and fixtures)      | `@iaeste/content-seed`, `docs/knowledge/site/where-copy-lives.md` |
 

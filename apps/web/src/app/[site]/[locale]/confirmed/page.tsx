@@ -10,6 +10,7 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@iaeste/validators/locale";
 import { Button } from "@iaeste/ui/components/button";
 
+import { TrackOnMount } from "@/components/analytics/track-on-mount";
 import { Outcome } from "@/components/sections/outcome";
 import { confirmSubscription } from "@/lib/leads/actions";
 
@@ -47,6 +48,16 @@ export default async function ConfirmedPage({
     getTranslations({ locale, namespace: "Outcome" }),
     getTranslations({ locale, namespace: "Common" }),
   ]);
+  const tracking = result ? (
+    <TrackOnMount
+      event={
+        result === "confirmed"
+          ? "newsletter-confirmed"
+          : "newsletter-confirm-failed"
+      }
+      data={{ result }}
+    />
+  ) : null;
 
   if (typeof token === "string" && token && !result) {
     return (
@@ -67,30 +78,39 @@ export default async function ConfirmedPage({
   }
   if (result === "confirmed") {
     return (
-      <Outcome
-        icon={CircleCheckIcon}
-        title={t("confirmed.title")}
-        body={t("confirmed.body")}
-        action={{ label: common("allExperiences"), href: "/experiences" }}
-      />
+      <>
+        <Outcome
+          icon={CircleCheckIcon}
+          title={t("confirmed.title")}
+          body={t("confirmed.body")}
+          action={{ label: common("allExperiences"), href: "/experiences" }}
+        />
+        {tracking}
+      </>
     );
   }
   if (result === "error") {
     return (
-      <Outcome
-        icon={CircleAlertIcon}
-        title={t("confirmFailed.title")}
-        body={t("confirmFailed.body")}
-      />
+      <>
+        <Outcome
+          icon={CircleAlertIcon}
+          title={t("confirmFailed.title")}
+          body={t("confirmFailed.body")}
+        />
+        {tracking}
+      </>
     );
   }
   const expired = result === "expired";
   return (
-    <Outcome
-      icon={expired ? ClockIcon : CircleAlertIcon}
-      title={t(expired ? "expired.title" : "invalid.title")}
-      body={t(expired ? "expired.body" : "invalid.body")}
-      action={{ label: t("retry"), href: "/students" }}
-    />
+    <>
+      <Outcome
+        icon={expired ? ClockIcon : CircleAlertIcon}
+        title={t(expired ? "expired.title" : "invalid.title")}
+        body={t(expired ? "expired.body" : "invalid.body")}
+        action={{ label: t("retry"), href: "/students" }}
+      />
+      {tracking}
+    </>
   );
 }

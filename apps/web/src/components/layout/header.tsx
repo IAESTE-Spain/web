@@ -146,7 +146,13 @@ export async function Header() {
         <div className="flex items-center gap-1.5 sm:gap-2">
           <LocaleSwitcher className="hidden xl:flex" />
           <Button asChild size="sm">
-            <Link href={cta.href}>{cta.label}</Link>
+            <Link
+              href={cta.href}
+              data-track="cta-click"
+              data-track-place="header"
+            >
+              {cta.label}
+            </Link>
           </Button>
           <MobileNav mark={mark} primary={primary} more={more} cta={cta} />
         </div>

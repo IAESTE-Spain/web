@@ -37,6 +37,14 @@ export const env = createEnv({
      * deployments that must not compete with the canonical site.
      */
     WEB_NOINDEX: z.stringbool().default(false),
+    /**
+     * Umami instance origin, e.g. https://analytics.example.com. The site
+     * loads `${UMAMI_URL}/script.js`. With `UMAMI_WEBSITE_ID`, turns on
+     * analytics; leave either unset to send nothing (development, tests).
+     */
+    UMAMI_URL: z.url().optional(),
+    /** The Umami website every host of the site reports to. */
+    UMAMI_WEBSITE_ID: z.uuid().optional(),
   },
   experimental__runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,
