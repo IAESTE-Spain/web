@@ -78,12 +78,11 @@ Cuando cambia una pantalla del panel, rehaz las capturas de las guías que la en
    CONTENT_SOURCE=cms
    RESEND_API_KEY=
    CMS_SEED_ADMIN_EMAIL=admin@example.com
-   CMS_SEED_ADMIN_PASSWORD=una-clave-de-al-menos-12
    ```
 
    Usa el puerto de Postgres de tu `.env`. Si la copia corre a la vez que otra, cambia también los puertos (ver «Several copies at once» en [`local-development.md`](../local-development.md)).
 
-2. Crea las bases de datos vacías, aplica las migraciones y carga el contenido de ejemplo. No las copies de otra base (`createdb -T`): el control de seguridad compara la cuenta del administrador y no distinguiría la copia del original.
+2. Crea las bases de datos vacías, aplica las migraciones y carga el contenido de ejemplo.
 
    ```sh
    docker compose exec postgres createdb -U iaeste iaeste_app_guias

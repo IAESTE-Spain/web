@@ -17,6 +17,7 @@ import { FixedToolbarFeatureClient as FixedToolbarFeatureClient_e70f5e05f09f93e0
 import { InlineToolbarFeatureClient as InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { Icon as Icon_a02a4abfb5c9da17149cbadc8057c129 } from '../../../components/Icon'
 import { Logo as Logo_919492c8e60179286a0f183c0a5b652e } from '../../../components/Logo'
+import { SignInOptions as SignInOptions_6599cba402133b300e0ce5ffb3b317a6 } from '../../../components/SignInOptions'
 import { AdminNavLinks as AdminNavLinks_6ae97b8946294f1171a02eff43e28c97 } from '../../../admin/components/AdminNavLinks'
 import { LeadsView as LeadsView_0196d8e84a19dab9832a038dec8a1914 } from '../../../admin/leads/LeadsView'
 import { LeadDetailView as LeadDetailView_dc71485b4cb509174e5962e946343143 } from '../../../admin/leads/LeadDetailView'
@@ -45,6 +46,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#InlineToolbarFeatureClient": InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "/components/Icon#Icon": Icon_a02a4abfb5c9da17149cbadc8057c129,
   "/components/Logo#Logo": Logo_919492c8e60179286a0f183c0a5b652e,
+  "/components/SignInOptions#SignInOptions": SignInOptions_6599cba402133b300e0ce5ffb3b317a6,
   "/admin/components/AdminNavLinks#AdminNavLinks": AdminNavLinks_6ae97b8946294f1171a02eff43e28c97,
   "/admin/leads/LeadsView#LeadsView": LeadsView_0196d8e84a19dab9832a038dec8a1914,
   "/admin/leads/LeadDetailView#LeadDetailView": LeadDetailView_dc71485b4cb509174e5962e946343143,

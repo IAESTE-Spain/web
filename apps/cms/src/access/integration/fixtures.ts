@@ -155,7 +155,6 @@ async function createUser(
       ...data,
       name,
       email: `${name.toLowerCase()}@example.com`,
-      password: "contrasena-de-prueba",
     },
     ...options,
   });

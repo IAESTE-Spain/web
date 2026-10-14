@@ -17,7 +17,7 @@ export function emailAdapter(
     // start, also when it retries a failed one, which skips `onInit`.
     return () => {
       throw new Error(
-        "RESEND_API_KEY is required in production: without it, invitations and password resets are never sent.",
+        "RESEND_API_KEY is required in production: without it, invitations and sign-in links are never sent.",
       );
     };
   }

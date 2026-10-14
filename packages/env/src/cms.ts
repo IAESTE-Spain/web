@@ -22,7 +22,7 @@ export const env = createEnv({
     CMS_MEDIA_DIR: z.string().min(1).default(".data/media"),
     /** Shared secret for signed draft-preview links on the public site. */
     CMS_PREVIEW_SECRET: secret,
-    /** Sender for account emails (invitations, password resets). */
+    /** Sender for account emails (invitations, sign-in links). */
     CMS_EMAIL_FROM: sender.optional(),
     /** Public site origin, for preview links. */
     WEB_PUBLIC_URL: z.url(),
@@ -36,10 +36,11 @@ export const env = createEnv({
     API_ADMIN_TOKEN: secret,
     /** Resend API key. Without it, Payload logs emails instead of sending. */
     RESEND_API_KEY: z.string().min(1).optional(),
-    /** First administrator created by `pnpm seed` in development. */
+    /** Google OAuth client for signing in with Google. Without it, only by email. */
+    CMS_GOOGLE_CLIENT_ID: z.string().min(1).optional(),
+    CMS_GOOGLE_CLIENT_SECRET: z.string().min(1).optional(),
+    /** First administrator created by `pnpm seed`. */
     CMS_SEED_ADMIN_EMAIL: z.email().optional(),
-    /** Password for the seeded administrator. Development only. */
-    CMS_SEED_ADMIN_PASSWORD: z.string().min(12).optional(),
   },
   experimental__runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,

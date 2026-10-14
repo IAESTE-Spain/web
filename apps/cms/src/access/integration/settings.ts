@@ -286,7 +286,6 @@ function userCases(cms: TestCms): void {
         data: {
           name: "Nueva",
           email: "nueva@example.com",
-          password: "contrasena-de-prueba",
           role: "editor",
         },
         ...cms.as("editorA"),

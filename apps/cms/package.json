@@ -34,6 +34,7 @@
     "@payloadcms/translations": "catalog:",
     "@payloadcms/ui": "catalog:",
     "graphql": "catalog:",
+    "jose": "catalog:",
     "next": "catalog:",
     "payload": "catalog:",
     "react": "catalog:",

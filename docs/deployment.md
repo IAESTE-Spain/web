@@ -152,7 +152,8 @@ on the Coolify resource:
 - `CMS_PUBLIC_URL` — `https://cms.iaeste.es`
 - `CMS_MEDIA_DIR` — `/data/media`, the persistent volume mount
 - `CMS_PREVIEW_SECRET` — shared with `apps/web`, for signed draft-preview links
-- `CMS_EMAIL_FROM`, `RESEND_API_KEY` — the invitation a new account gets and password-reset email. Both are required in production: without the key the CMS, and its `payload migrate` step, refuse to start. In development an empty key makes Payload log each email's recipient and subject instead of sending it.
+- `CMS_EMAIL_FROM`, `RESEND_API_KEY` — the invitation a new account gets and the sign-in links the login page sends. Both are required in production: without the key the CMS, and its `payload migrate` step, refuse to start. In development an empty key makes Payload log each email's recipient and subject instead of sending it.
+- `CMS_GOOGLE_CLIENT_ID`, `CMS_GOOGLE_CLIENT_SECRET` — a Google OAuth web client for «Entrar con Google», with `https://cms.iaeste.es/api/users/google/callback` as an authorised redirect URI. Optional: without them the button answers that it is not set up, and people sign in with an emailed link
 - `WEB_PUBLIC_URL`, `WEB_INTERNAL_URL`, `WEB_REVALIDATE_SECRET` — the public site's origin and its protected revalidation endpoint
 - `API_INTERNAL_URL`, `API_ADMIN_TOKEN` — the API's internal address and admin bearer token, for the CMS's admin views
 

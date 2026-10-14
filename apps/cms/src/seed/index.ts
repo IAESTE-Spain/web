@@ -3,17 +3,17 @@
  * once; it only creates what is missing. Refuses to run with
  * `NODE_ENV=production`.
  *
- * Creates the first administrator from `CMS_SEED_ADMIN_EMAIL` and
- * `CMS_SEED_ADMIN_PASSWORD`, then the content in `@iaeste/content-seed`: the
- * local committees, the page copy, the questions, the blog posts, the
- * volunteer testimonials, the site settings, and the old legal texts as a
- * draft awaiting legal review. Lleida gets a committee site with a page of
+ * Creates the first administrator from `CMS_SEED_ADMIN_EMAIL`, then the
+ * content in `@iaeste/content-seed`: the local committees, the page copy, the
+ * questions, the blog posts, the volunteer testimonials, the site settings,
+ * and the old legal texts as a draft awaiting legal review. Lleida gets a committee site with a page of
  * its own for companies, its own posts, events and a company testimonial.
  *
  * Only when `CMS_DATABASE_URL` is on this machine: one entry titled
  * «Ejemplo» each for national events and the team, which have no real
  * content yet, and an editor account per committee site,
- * `lleida@example.com`, with the administrator's password.
+ * `lleida@example.com`. Every account signs in with a link sent to its email,
+ * which the CMS logs when no email provider is set.
  */
 import config from "@payload-config";
 import { createLocalReq, getPayload } from "payload";
@@ -41,9 +41,8 @@ const req = await createLocalReq(
 );
 
 const email = env.CMS_SEED_ADMIN_EMAIL;
-const password = env.CMS_SEED_ADMIN_PASSWORD;
 
-if (email && password) {
+if (email) {
   const existing = await payload.find({
     collection: "users",
     where: { email: { equals: email } },
@@ -54,13 +53,13 @@ if (email && password) {
     await payload.create({
       collection: "users",
       req,
-      data: { email, password, name: "Administración", role: "administrator" },
+      data: { email, name: "Administración", role: "administrator" },
     });
     payload.logger.info(`Seed: administrador ${email} creado`);
   }
 } else {
   payload.logger.warn(
-    "Seed: sin CMS_SEED_ADMIN_EMAIL y CMS_SEED_ADMIN_PASSWORD no se crea ningún usuario",
+    "Seed: sin CMS_SEED_ADMIN_EMAIL no se crea ningún usuario",
   );
 }
 
@@ -74,7 +73,7 @@ await seedCommitteeSites(payload, req);
 
 if (isLocalDatabase(env.CMS_DATABASE_URL)) {
   await seedExamples(payload, req);
-  if (password) await seedCommitteeEditors(payload, req, password);
+  await seedCommitteeEditors(payload, req);
 } else {
   payload.logger.warn(
     "Seed: la base de datos no está en este equipo; no se crean las entradas «Ejemplo» ni las cuentas de editor de prueba",

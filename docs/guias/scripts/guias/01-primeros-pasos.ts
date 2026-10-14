@@ -20,16 +20,15 @@ export const primerosPasos: Guia = {
     await fuera
       .getByLabel("Correo electrónico")
       .fill("laura.martin@example.com");
-    const formulario = fuera.locator("form").first();
     await captura(fuera, id, "01-entrar", {
       marcas: [
         campo(fuera, "email"),
-        campo(fuera, "password"),
-        fuera.getByRole("button", { name: "Iniciar sesión" }),
+        fuera.getByRole("button", { name: "Enviarme un enlace" }),
+        fuera.getByRole("link", { name: "Entrar con Google" }),
       ],
       recorte: [
         fuera.locator(".login__brand, .template-minimal img").first(),
-        formulario,
+        fuera.locator(".sign-in-options"),
       ],
       margen: 48,
     });
@@ -88,13 +87,6 @@ export const primerosPasos: Guia = {
 
     const panel = page.locator(".locale-completeness").first();
     await captura(page, id, "06-textos", { recorte: panel });
-
-    await ir(page, "/admin/account");
-    const cambiar = page.getByRole("button", { name: "Cambiar contraseña" });
-    await captura(page, id, "07-cuenta", {
-      marcas: [cambiar],
-      recorte: [page.locator(".doc-header"), page.locator(".auth-fields")],
-    });
     await page.context().close();
   },
 };
