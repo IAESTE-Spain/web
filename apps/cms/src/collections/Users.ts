@@ -1,20 +1,31 @@
 import type { CollectionConfig } from "payload";
 
+import { env } from "@iaeste/env/cms";
+
 import {
   administratorsOnly,
   administratorsOnlyField,
   administratorsOrSelf,
 } from "../access/roles";
 import { inviteNewUser } from "../hooks/invite";
+import { session, signInEndpoints } from "../lib/sign-in";
 
 export const Users: CollectionConfig = {
   slug: "users",
   labels: { singular: "Usuario", plural: "Usuarios" },
+  // Signing in is with Google or a link sent by email (`lib/sign-in.ts`), so
+  // there is no password to guess or phish. The auth fields stay, which is
+  // where the emailed links keep their tokens.
   auth: {
-    maxLoginAttempts: 5,
-    lockTime: 10 * 60 * 1000,
+    disableLocalStrategy: { enableFields: true, optionalPassword: true },
+    strategies: [session],
     tokenExpiration: 8 * 60 * 60,
+    cookies: { secure: env.CMS_PUBLIC_URL.startsWith("https:") },
   },
+  endpoints: signInEndpoints({
+    clientId: env.CMS_GOOGLE_CLIENT_ID,
+    clientSecret: env.CMS_GOOGLE_CLIENT_SECRET,
+  }),
   admin: {
     useAsTitle: "name",
     defaultColumns: ["name", "email", "role", "committee"],

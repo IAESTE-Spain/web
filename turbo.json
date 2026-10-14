@@ -28,8 +28,9 @@
     "CMS_MEDIA_DIR",
     "CMS_PREVIEW_SECRET",
     "CMS_EMAIL_FROM",
+    "CMS_GOOGLE_CLIENT_ID",
+    "CMS_GOOGLE_CLIENT_SECRET",
     "CMS_SEED_ADMIN_EMAIL",
-    "CMS_SEED_ADMIN_PASSWORD",
     "CMS_TEST_DATABASE_URL"
   ],
   "globalPassThroughEnv": ["CI", "npm_lifecycle_event"],

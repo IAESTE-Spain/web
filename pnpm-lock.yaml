@@ -78,6 +78,9 @@ catalogs:
     hono:
       specifier: 4.13.8
       version: 4.13.8
+    jose:
+      specifier: 5.10.0
+      version: 5.10.0
     lucide-react:
       specifier: 1.47.0
       version: 1.47.0
@@ -237,6 +240,9 @@ importers:
       '@iaeste/content-seed':
         specifier: workspace:*
         version: link:../../packages/content-seed
+      '@iaeste/email':
+        specifier: workspace:*
+        version: link:../../packages/email
       '@iaeste/env':
         specifier: workspace:*
         version: link:../../packages/env
@@ -264,6 +270,9 @@ importers:
       graphql:
         specifier: 'catalog:'
         version: 16.14.2
+      jose:
+        specifier: 'catalog:'
+        version: 5.10.0
       next:
         specifier: 'catalog:'
         version: 16.3.6(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@22.20.4)(babel-plugin-macros@3.1.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4)

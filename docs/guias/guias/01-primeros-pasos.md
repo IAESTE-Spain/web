@@ -23,9 +23,9 @@ Cómo entrar, dónde está cada cosa y cómo se publica un cambio.
 
 ## Entra en el panel
 
-Abre **cms.iaeste.es/admin**. Escribe tu **Correo electrónico** y tu **Contraseña** y pulsa **Iniciar sesión**.
+Abre **cms.iaeste.es/admin**. Si tu correo es una cuenta de Google, pulsa **Entrar con Google**. Si no, escribe tu **Correo electrónico** y pulsa **Enviarme un enlace**. Abre el enlace que te llega y pulsa **Entrar**.
 
-> Si olvidas la contraseña, pulsa **¿Olvidaste tu contraseña?** y escribe tu correo. Te llega un enlace para elegir otra; caduca en una hora. Tras 5 intentos fallidos, la cuenta se bloquea 10 minutos.
+> El enlace caduca en 15 minutos y sirve una vez. No hay contraseña que recordar.
 
 ![](../capturas/01-primeros-pasos/01-entrar.png)
 
@@ -92,17 +92,6 @@ El recuadro **Textos por idioma**, a la derecha de cada documento, dice qué cam
 > Mientras un campo no esté traducido, la web muestra el texto en español.
 
 ![](../capturas/01-primeros-pasos/06-textos.png)
-
----
-
-<!-- _class: ancho -->
-<!-- _header: Paso 7 -->
-
-## Cambia tu contraseña
-
-Pulsa el círculo de tu cuenta, arriba a la derecha. Pulsa **Cambiar contraseña**, escribe la nueva dos veces y pulsa **Guardar**.
-
-![](../capturas/01-primeros-pasos/07-cuenta.png)
 
 ---
 

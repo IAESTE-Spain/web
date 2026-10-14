@@ -38,9 +38,7 @@ Para las tareas más habituales hay guías paso a paso con capturas, en PDF, en 
 
 ## 1. Entrar en el panel
 
-El panel está en **cms.iaeste.es/admin**. Entra con el correo y la contraseña de tu cuenta. Si no tienes cuenta todavía, pídesela a un administrador: solo un administrador puede crear cuentas nuevas, desde **Ajustes → Usuarios**. Al crear tu cuenta te llega un correo con un enlace para elegir tu contraseña.
-
-Si olvidas la contraseña, usa el enlace de recuperación en la pantalla de acceso. Después de varios intentos fallidos seguidos, la cuenta se bloquea un rato por seguridad; espera unos minutos y vuelve a intentarlo.
+El panel está en **cms.iaeste.es/admin**. No hay contraseña: si el correo de tu cuenta es de Google, pulsa **Entrar con Google**; si no, escribe tu correo, pulsa **Enviarme un enlace** y abre el enlace que te llega. El enlace caduca en 15 minutos y sirve una vez. Si no tienes cuenta todavía, pídesela a un administrador: solo un administrador puede crear cuentas nuevas, desde **Ajustes → Usuarios**. Al crear tu cuenta te llega un correo que te dice cómo entrar.
 
 ## 2. Roles: editor y administrador
 

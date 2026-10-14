@@ -43,13 +43,9 @@ Pulsa **Crear**, junto al título **Usuarios**.
 <!-- _class: ancho -->
 <!-- _header: Paso 3 -->
 
-## Escribe el correo y la contraseña
+## Escribe el correo
 
-1. Escribe el **Correo electrónico** de la persona.
-2. Escribe una contraseña en **Nueva Contraseña**.
-3. Repítela en **Confirmar Contraseña**.
-
-> Usa al menos 12 caracteres. La persona no necesita esta contraseña: le llega un correo para elegir la suya.
+Escribe el **Correo electrónico** de la persona. Con él entra en el panel: no hay contraseña.
 
 ![](../capturas/07-anadir-usuario/03-correo.png)
 
@@ -109,9 +105,9 @@ Sale el aviso **Usuario se creó correctamente**, abajo a la derecha.
 
 ## La persona recibe un correo
 
-La cuenta sale en **Usuarios**. A la persona le llega un correo con un enlace para elegir su contraseña. El enlace caduca en 7 días.
+La cuenta sale en **Usuarios**. A la persona le llega un correo que le dice cómo entrar: con **Entrar con Google** si su correo es de Google, o con **Enviarme un enlace** en la pantalla de acceso.
 
-> Si no le llega o el enlace ha caducado, dile que pulse **¿Olvidaste tu contraseña?** en la pantalla de acceso.
+> Si no le llega, dile que entre en **cms.iaeste.es/admin** y pida el enlace ella misma.
 
 ![](../capturas/07-anadir-usuario/08-lista.png)
 

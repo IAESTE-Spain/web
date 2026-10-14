@@ -3,7 +3,7 @@ import postgres from "postgres";
 import { env as cms } from "@iaeste/env/cms";
 import { env as db } from "@iaeste/env/db";
 
-import { API, CMS, credenciales } from "./marcar";
+import { API, CMS, tokenDeAcceso } from "./marcar";
 
 const LOCAL = ["localhost", "127.0.0.1"];
 const base = (url: string) => new URL(url).pathname.slice(1);
@@ -35,34 +35,21 @@ export async function comprobarEntorno(): Promise<void> {
   }
 }
 
-/** Logs in to the running CMS and checks the account matches CMS_DATABASE_URL. */
+/**
+ * Signs in to the running CMS with a token written into CMS_DATABASE_URL. A
+ * CMS that uses any other database, a copy of it included, does not find it.
+ */
 async function cmsDeOtraCopia(): Promise<string | null> {
-  const { email, password } = credenciales("admin");
-  const respuesta = await fetch(`${CMS}/api/users/login`, {
+  const respuesta = await fetch(`${CMS}/api/users/magic-link/verify`, {
     method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ email, password }),
+    body: new URLSearchParams({ token: await tokenDeAcceso("admin") }),
+    redirect: "manual",
   });
-  if (!respuesta.ok) {
-    return `el CMS de ${CMS} no acepta la cuenta del contenido de ejemplo (${respuesta.status})`;
-  }
-  const { user } = (await respuesta.json()) as {
-    user: { id: number; createdAt: string };
-  };
-  const sql = postgres(cms.CMS_DATABASE_URL, { max: 1 });
-  try {
-    // A database without the CMS schema has no users table: also another copy.
-    const [fila] = await sql<{ id: number; created_at: Date }[]>`
-      select id, created_at from users where email = ${email}`.catch(() => []);
-    const misma =
-      fila?.id === user.id &&
-      fila.created_at.getTime() === new Date(user.createdAt).getTime();
-    return misma
-      ? null
-      : `el CMS de ${CMS} no usa la base ${base(cms.CMS_DATABASE_URL)}`;
-  } finally {
-    await sql.end();
-  }
+  return respuesta.headers
+    .getSetCookie()
+    .some((c) => c.startsWith("payload-token="))
+    ? null
+    : `el CMS de ${CMS} no usa la base ${base(cms.CMS_DATABASE_URL)}`;
 }
 
 const contactos = [

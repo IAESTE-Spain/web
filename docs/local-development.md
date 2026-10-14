@@ -20,7 +20,7 @@ If port 5432 is taken, set `POSTGRES_PORT` in `.env` and change the port in `DAT
 
 Both databases change only through migrations, development included. After pulling, run the two migrate commands again before `pnpm dev`. The `</dev/null` stops Payload from waiting on a prompt if the database was ever pushed to in development mode; if it asks, start from a fresh database.
 
-The seed creates the administrator from `CMS_SEED_ADMIN_EMAIL` and `CMS_SEED_ADMIN_PASSWORD`, a published page for each page global, the committees and sample content. It only adds what is missing, so running it again is safe.
+The seed creates the administrator from `CMS_SEED_ADMIN_EMAIL`, a published page for each page global, the committees and sample content. It only adds what is missing, so running it again is safe.
 
 ## Where things are
 
@@ -42,7 +42,7 @@ With `cms`, publishing in the admin calls the site's `/api/revalidate`. Unpublis
 
 With `RESEND_API_KEY` empty the API does not send anything: each email (the opt-in, the team notification, broadcasts and tests) is printed in the API's output, with its links. To follow the lead flow, submit the form on `/es/estudiantes`, copy the confirmation link from the API output, open it and press the button on the page. The unsubscribe link in every broadcast works the same way.
 
-The CMS emails a person whose account an administrator creates, with a link to choose a password, and sends password-reset links. With `RESEND_API_KEY` empty its output shows only each email's recipient and subject, not the link, so locally a new account signs in with the password typed when creating it.
+The CMS has no passwords: people sign in with Google or with a link emailed to them from the login page. It also emails a person whose account an administrator creates, saying how to sign in. With `RESEND_API_KEY` empty its output shows only each email's recipient and subject, plus the sign-in link itself, so locally any account signs in by asking for a link and opening the one the CMS prints. «Entrar con Google» shows only with `CMS_GOOGLE_CLIENT_ID` and `CMS_GOOGLE_CLIENT_SECRET` set, from an OAuth client whose redirect URIs include `http://localhost:3001/api/users/google/callback`.
 
 The form allows 60 submissions per address every 15 minutes. Restart the API to reset the counter.
 

@@ -34,6 +34,8 @@ catalog:
   "@payloadcms/ui": 3.90.2
   "@payloadcms/live-preview-react": 3.90.2
   graphql: 16.14.2
+  # The version Payload signs its session tokens with.
+  jose: 5.10.0
   sharp: 0.35.4
 
   # API and data

@@ -107,7 +107,6 @@ export async function seedCommitteeSites(
 export async function seedCommitteeEditors(
   payload: Payload,
   req: PayloadRequest,
-  password: string,
 ) {
   for (const site of committeeSites) {
     const email = `${site.committeeSlug}@example.com`;
@@ -127,7 +126,6 @@ export async function seedCommitteeEditors(
       req,
       data: {
         email,
-        password,
         name: `Comité de ${committee.city}`,
         role: "editor",
         committee: committee.id,

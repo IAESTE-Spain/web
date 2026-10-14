@@ -37,7 +37,7 @@ pnpm dev                                         # web :3000, cms :3001, api :30
 
 If port 5432 is taken, set `POSTGRES_PORT` in `.env` and change the port in `DATABASE_URL` and `CMS_DATABASE_URL` to match.
 
-Sign in at http://localhost:3001/admin with `CMS_SEED_ADMIN_EMAIL` and `CMS_SEED_ADMIN_PASSWORD`. Both databases change only through migrations, so run the two migrate commands again after pulling. [docs/local-development.md](docs/local-development.md) covers the full stack: reading from the CMS, the logged emails, draft preview and production builds.
+Sign in at http://localhost:3001/admin with the `CMS_SEED_ADMIN_EMAIL` account: ask for a link, and the CMS prints it in its output. Both databases change only through migrations, so run the two migrate commands again after pulling. [docs/local-development.md](docs/local-development.md) covers the full stack: reading from the CMS, the logged emails, draft preview and production builds.
 
 ## Commands
 

@@ -40,18 +40,8 @@ export const anadirUsuario: Guia = {
     await campo(page, "email")
       .locator("input")
       .fill("laura.martin@example.com");
-    await campo(page, "password")
-      .locator("input")
-      .fill("cambia-esta-clave-2026");
-    await campo(page, "confirm-password")
-      .locator("input")
-      .fill("cambia-esta-clave-2026");
     await captura(page, id, "03-correo", {
-      marcas: [
-        campo(page, "email"),
-        campo(page, "password"),
-        campo(page, "confirm-password"),
-      ],
+      marcas: [campo(page, "email")],
       recorte: page.locator(".auth-fields"),
     });
 

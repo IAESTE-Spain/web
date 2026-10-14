@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(import.meta.dirname, "../.."),
   transpilePackages: [
     "@iaeste/api-client",
+    "@iaeste/email",
     "@iaeste/env",
     "@iaeste/validators",
   ],

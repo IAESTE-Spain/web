@@ -61,6 +61,7 @@ export const createConfig = (options: ConfigOptions) =>
           Logo: "/components/Logo#Logo",
           Icon: "/components/Icon#Icon",
         },
+        afterLogin: ["/components/SignInOptions#SignInOptions"],
         views: customViews,
         afterNavLinks: navLinks,
       },

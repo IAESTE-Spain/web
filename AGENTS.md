@@ -12,7 +12,7 @@ Operational rules for coding agents working in this repository. `README.md` expl
 | `packages/api-client`   | `createApiClient(baseUrl)`: typed Hono RPC client for `apps/api`.                                     |
 | `packages/content-seed` | The site's starting content in every language: the CMS seed writes it, the web fixtures serve it.     |
 | `packages/db`           | Drizzle schema, client and migrations for the API database.                                           |
-| `packages/email`        | React Email templates and the Resend sender. Used by `apps/api`.                                      |
+| `packages/email`        | React Email templates and the Resend sender. `apps/api` sends with it; `apps/cms` only renders.       |
 | `packages/env`          | t3-env schemas, one per app. The only place that reads `process.env`.                                 |
 | `packages/ui`           | shadcn/ui components and `theme.css` (design tokens).                                                 |
 | `packages/validators`   | Zod v4 schemas shared by web and API, plus the locale list.                                           |
@@ -59,7 +59,7 @@ Scope to one workspace while iterating: `pnpm --filter @iaeste/validators test`,
 
 **Validation lives in `@iaeste/validators`.** Define a schema once and import it on both sides. The API re-validates every request; the client-side check is a convenience, not the boundary. Localised messages come from passing a translator to the schema factory. Never fork a schema to change its messages.
 
-**Only `apps/api` touches the API database.** Importing `@iaeste/db` from anywhere except `apps/api` and `packages/db` is a lint error. The web app and the CMS go through `@iaeste/api-client`. The CMS uses its own database through Payload and never reads `iaeste_app`. The one exception is `docs/guias/scripts/preparar.ts`, which runs only against local `*_guias` copies: it confirms its test contacts and deletes its test broadcast with SQL, because the API has no endpoint for either, and reads the CMS users table to check it is talking to the right CMS.
+**Only `apps/api` touches the API database.** Importing `@iaeste/db` from anywhere except `apps/api` and `packages/db` is a lint error. The web app and the CMS go through `@iaeste/api-client`. The CMS uses its own database through Payload and never reads `iaeste_app`. The one exception is `docs/guias/scripts/preparar.ts`, which runs only against local `*_guias` copies: it confirms its test contacts and deletes its test broadcast with SQL, because the API has no endpoint for either, and writes a sign-in token into the CMS users table (`docs/guias/scripts/marcar.ts`) to sign in, which also proves the CMS it talks to uses that database.
 
 **Generated files are never edited by hand.** Regenerate them instead:
 

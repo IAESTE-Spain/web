@@ -33,7 +33,7 @@ The fixtures also hold two things the seed does not, for development only. Sampl
 
 The seed only writes a page while it holds nothing but the first starter heading, and only creates missing documents. To load new copy into a database that already has the old one: drop `iaeste_cms`, recreate it, `pnpm --filter @iaeste/cms migrate`, `pnpm --filter @iaeste/cms seed`. In production, media files must be present in `CMS_MEDIA_DIR` (the seed uploads from `apps/web/public/images`). Alternatively paste the new text into the admin.
 
-The seed creates the «Ejemplo» event and team member and the committee editor accounts, such as `lleida@example.com` with the administrator's password, only when the host in `CMS_DATABASE_URL` is `localhost`, `127.0.0.1` or `::1`. Against any other host it skips them and logs a warning. It creates everything else as usual, Lleida's committee site included.
+The seed creates the «Ejemplo» event and team member and the committee editor accounts, such as `lleida@example.com`, only when the host in `CMS_DATABASE_URL` is `localhost`, `127.0.0.1` or `::1`. Against any other host it skips them and logs a warning. It creates everything else as usual, Lleida's committee site included.
 
 ## Markdown routes
 

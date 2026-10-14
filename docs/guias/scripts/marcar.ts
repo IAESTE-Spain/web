@@ -1,6 +1,8 @@
+import { createHash, randomBytes } from "node:crypto";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import type { Browser, Locator, Page } from "playwright-core";
+import postgres from "postgres";
 
 import { env } from "@iaeste/env/cms";
 
@@ -12,19 +14,37 @@ const CAPTURAS = path.resolve(import.meta.dirname, "../capturas");
 
 export type Cuenta = "admin" | "lleida";
 
-/** The seed gives the Lleida editor the same password as the administrator. */
-export function credenciales(cuenta: Cuenta) {
+/** The accounts the seed creates. */
+export function correoDe(cuenta: Cuenta): string {
   const email = env.CMS_SEED_ADMIN_EMAIL;
-  const password = env.CMS_SEED_ADMIN_PASSWORD;
-  if (!email || !password) {
-    throw new Error(
-      "Faltan CMS_SEED_ADMIN_EMAIL y CMS_SEED_ADMIN_PASSWORD en .env",
-    );
+  if (!email) throw new Error("Falta CMS_SEED_ADMIN_EMAIL en .env");
+  return cuenta === "admin" ? email : "lleida@example.com";
+}
+
+/**
+ * A sign-in token for `cuenta`, written into the CMS database the way the
+ * login page's «Enviarme un enlace» does, because locally the email only
+ * reaches the CMS log. Post it to `/api/users/magic-link/verify`, or open
+ * `/admin/login?token=…`, within 15 minutes. Only ever run after
+ * `comprobarEntorno` has checked the database is a `*_guias` copy.
+ */
+export async function tokenDeAcceso(cuenta: Cuenta): Promise<string> {
+  const email = correoDe(cuenta);
+  const token = randomBytes(32).toString("base64url");
+  const hash = createHash("sha256").update(token).digest("hex");
+  const sql = postgres(env.CMS_DATABASE_URL, { max: 1 });
+  try {
+    const filas = await sql`
+      update users
+      set reset_password_token = ${hash},
+        reset_password_expiration = now() + interval '15 minutes'
+      where email = ${email}
+      returning id`;
+    if (!filas.length) throw new Error(`El CMS no tiene la cuenta ${email}`);
+  } finally {
+    await sql.end();
   }
-  return {
-    email: cuenta === "admin" ? email : "lleida@example.com",
-    password,
-  };
+  return token;
 }
 
 /** A fresh, logged-in page for one account, sized for 16:9 slides. */
@@ -60,11 +80,8 @@ export async function nuevaPagina(browser: Browser): Promise<Page> {
 export const VIEWPORT = { width: 1280, height: 800 };
 
 export async function entrar(page: Page, cuenta: Cuenta): Promise<void> {
-  const { email, password } = credenciales(cuenta);
-  await page.goto(`${CMS}/admin/login`);
-  await page.getByLabel("Correo electrónico").fill(email);
-  await page.getByLabel("Contraseña", { exact: true }).fill(password);
-  await page.getByRole("button", { name: "Iniciar sesión" }).click();
+  await page.goto(`${CMS}/admin/login?token=${await tokenDeAcceso(cuenta)}`);
+  await page.getByRole("button", { name: "Entrar", exact: true }).click();
   await page.waitForURL((url) => !url.pathname.endsWith("/login"));
 }
 
