@@ -45,7 +45,9 @@ async function cmsDeOtraCopia(): Promise<string | null> {
     body: new URLSearchParams({ token: await tokenDeAcceso("admin") }),
     redirect: "manual",
   });
-  return respuesta.headers.get("location") === "/admin"
+  return respuesta.headers
+    .getSetCookie()
+    .some((c) => c.startsWith("payload-token="))
     ? null
     : `el CMS de ${CMS} no usa la base ${base(cms.CMS_DATABASE_URL)}`;
 }

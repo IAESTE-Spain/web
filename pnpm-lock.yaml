@@ -240,6 +240,9 @@ importers:
       '@iaeste/content-seed':
         specifier: workspace:*
         version: link:../../packages/content-seed
+      '@iaeste/email':
+        specifier: workspace:*
+        version: link:../../packages/email
       '@iaeste/env':
         specifier: workspace:*
         version: link:../../packages/env

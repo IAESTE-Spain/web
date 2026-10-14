@@ -2,7 +2,14 @@ import { createHash, randomBytes } from "node:crypto";
 import type { AuthStrategy, Endpoint, PayloadRequest } from "payload";
 import { decodeJwt, jwtVerify } from "jose";
 import { getFieldsToSign, jwtSign } from "payload";
-import { generatePayloadCookie, parseCookies } from "payload/shared";
+import {
+  addSessionToUser,
+  generatePayloadCookie,
+  parseCookies,
+} from "payload/shared";
+
+import { renderSignInLink } from "@iaeste/email";
+import { env } from "@iaeste/env/cms";
 
 import type { User } from "../payload-types";
 
@@ -45,23 +52,33 @@ async function formField(req: PayloadRequest, name: string): Promise<string> {
   return typeof value === "string" ? value : "";
 }
 
-/** Signs `user` in with Payload's session cookie and sends them to the admin. */
+/**
+ * Signs `user` in with Payload's session cookie and sends them to the admin.
+ * The token names a session saved on the user, which logout removes. Saving
+ * it writes back the whole of `user`, so pass the user as it should be stored.
+ */
 async function startSession(
   req: PayloadRequest,
   user: User,
   headers = new Headers(),
 ): Promise<Response> {
   const { config } = req.payload.collections.users;
+  const { sid } = await addSessionToUser({
+    collectionConfig: config,
+    payload: req.payload,
+    req,
+    user,
+  });
   const { token } = await jwtSign({
     fieldsToSign: getFieldsToSign({
       collectionConfig: config,
       email: user.email,
+      sid,
       user: { ...user, collection: "users" },
     }),
     secret: req.payload.secret,
     tokenExpiration: config.auth.tokenExpiration,
   });
-  headers.set("Location", "/admin");
   headers.append(
     "Set-Cookie",
     generatePayloadCookie({
@@ -70,13 +87,31 @@ async function startSession(
       token,
     }),
   );
-  return new Response(null, { status: 303, headers });
+  // A page rather than a redirect: after Google, a redirect chain makes the
+  // browser mark /admin as cross-site, and the session cookie is not read then.
+  headers.set("Content-Type", "text/html; charset=utf-8");
+  return new Response('<meta http-equiv="refresh" content="0;url=/admin">', {
+    headers,
+  });
 }
 
 /**
- * Reads the session cookie that both ways of signing in set, which Payload's
- * own refresh renews and its logout expires. Payload's JWT strategy is off
- * along with passwords, so nothing else would read it.
+ * Payload's rule for when a request may use the session cookie: its Origin is
+ * on the `csrf` list or, when the browser sends none, the browser marks the
+ * request as coming from this site.
+ */
+function fromAllowedSite(headers: Headers, csrf: string[]): boolean {
+  if (csrf.length === 0) return true;
+  const origin = headers.get("Origin");
+  if (origin) return csrf.includes(origin);
+  const site = headers.get("Sec-Fetch-Site") ?? "";
+  return ["same-origin", "same-site", "none"].includes(site);
+}
+
+/**
+ * Reads the session cookie that both ways of signing in set, as Payload's own
+ * JWT strategy would: that strategy is off along with passwords. The session
+ * the token names must still be on the user, so logout ends it.
  */
 export const session: AuthStrategy = {
   name: "session",
@@ -84,24 +119,32 @@ export const session: AuthStrategy = {
     const token = parseCookies(headers).get(
       `${payload.config.cookiePrefix}-token`,
     );
-    if (!token) return { user: null };
+    if (!token || !fromAllowedSite(headers, payload.config.csrf)) {
+      return { user: null };
+    }
     try {
       const { payload: claims } = await jwtVerify(
         token,
         new TextEncoder().encode(payload.secret),
         { algorithms: ["HS256"] },
       );
-      if (claims.collection !== "users" || typeof claims.id !== "number") {
+      const { collection, id, sid } = claims;
+      if (
+        collection !== "users" ||
+        typeof id !== "number" ||
+        typeof sid !== "string"
+      ) {
         return { user: null };
       }
       const user = await payload.findByID({
         collection: "users",
-        id: claims.id,
+        id,
         depth: 0,
         disableErrors: true,
       });
+      if (!user?.sessions?.some((s) => s.id === sid)) return { user: null };
       return {
-        user: user && { ...user, collection: "users", _strategy: "session" },
+        user: { ...user, collection: "users", _strategy: "session", _sid: sid },
       };
     } catch {
       return { user: null };
@@ -220,6 +263,32 @@ function googleEndpoints({ clientId, clientSecret }: GoogleClient): Endpoint[] {
  * nobody in. A token works once, for fifteen minutes, and only its hash is
  * stored, in the columns Payload keeps for password resets.
  */
+async function sendLink(req: PayloadRequest, user: User): Promise<void> {
+  const token = randomBytes(32).toString("base64url");
+  await req.payload.update({
+    collection: "users",
+    id: user.id,
+    data: {
+      resetPasswordToken: sha256(token),
+      resetPasswordExpiration: new Date(
+        Date.now() + LINK_MINUTES * 60_000,
+      ).toISOString(),
+    },
+    req,
+  });
+  const link = `${req.payload.config.serverURL}/admin/login?token=${token}`;
+  // Payload's console adapter logs only the recipient and subject.
+  if (req.payload.email.name === "console") {
+    req.payload.logger.info(`Enlace de acceso para ${user.email}: ${link}`);
+  }
+  const email = await renderSignInLink({
+    signInUrl: link,
+    expiresInMinutes: LINK_MINUTES,
+    siteUrl: env.WEB_PUBLIC_URL,
+  });
+  await req.payload.sendEmail({ to: user.email, ...email });
+}
+
 const magicLinkEndpoints: Endpoint[] = [
   {
     path: "/magic-link",
@@ -237,42 +306,15 @@ const magicLinkEndpoints: Endpoint[] = [
         ? Date.parse(user.resetPasswordExpiration) - LINK_MINUTES * 60_000 >
           Date.now() - LINK_RESEND_SECONDS * 1000
         : false;
+      // Not awaited, and a failure only logged: the time the answer takes, or
+      // a failed request, would tell the sender this email has a user.
       if (user && !sentRecently) {
-        const token = randomBytes(32).toString("base64url");
-        await req.payload.update({
-          collection: "users",
-          id: user.id,
-          data: {
-            resetPasswordToken: sha256(token),
-            resetPasswordExpiration: new Date(
-              Date.now() + LINK_MINUTES * 60_000,
-            ).toISOString(),
-          },
-          req,
-        });
-        const link = `${req.payload.config.serverURL}/admin/login?token=${token}`;
-        // Payload's console adapter logs only the recipient and subject.
-        if (req.payload.email.name === "console") {
-          req.payload.logger.info(
-            `Enlace de acceso para ${user.email}: ${link}`,
-          );
-        }
-        // Not awaited, and a failure only logged: waiting on the send, or
-        // failing the request, would tell the sender this email has a user.
-        req.payload
-          .sendEmail({
-            to: user.email,
-            subject: "Tu enlace para entrar en el panel de IAESTE Spain",
-            html: `<p>Abre este enlace para entrar en el panel de contenidos de IAESTE Spain:</p>
-<p><a href="${link}">${link}</a></p>
-<p>Funciona una vez, durante ${LINK_MINUTES} minutos. Si no lo has pedido tú, ignora este correo.</p>`,
-          })
-          .catch((error: unknown) => {
-            req.payload.logger.error({
-              err: error,
-              msg: "No se pudo enviar un enlace de acceso",
-            });
+        sendLink(req, user).catch((error: unknown) => {
+          req.payload.logger.error({
+            err: error,
+            msg: "No se pudo enviar un enlace de acceso",
           });
+        });
       }
       return toLogin("sent");
     },
@@ -281,6 +323,12 @@ const magicLinkEndpoints: Endpoint[] = [
     path: "/magic-link/verify",
     method: "post",
     handler: async (req) => {
+      // A page elsewhere could post its own account's token and sign the
+      // visitor in as that account.
+      const origin = req.headers.get("Origin");
+      if (origin && origin !== req.payload.config.serverURL) {
+        return refuse("El enlace se abre desde el panel.");
+      }
       const token = await formField(req, "token");
       const user = token
         ? await req.payload.db.findOne<User>({
@@ -295,13 +343,11 @@ const magicLinkEndpoints: Endpoint[] = [
           })
         : null;
       if (!user) return toLogin("expired");
-      await req.payload.update({
-        collection: "users",
-        id: user.id,
-        data: { resetPasswordToken: null, resetPasswordExpiration: null },
-        req,
+      return startSession(req, {
+        ...user,
+        resetPasswordToken: null,
+        resetPasswordExpiration: null,
       });
-      return startSession(req, user);
     },
   },
 ];

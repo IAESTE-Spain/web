@@ -6,8 +6,14 @@ import type { BroadcastPlaceholderValues } from "@iaeste/validators/broadcast";
 import type { Locale } from "@iaeste/validators/locale";
 import { applyPlaceholders } from "@iaeste/validators/broadcast";
 
+import type { AccountInvitationProps } from "./templates/account-invitation";
 import type { LeadConfirmationProps } from "./templates/lead-confirmation";
 import type { LeadNotificationProps } from "./templates/lead-notification";
+import type { SignInLinkProps } from "./templates/sign-in-link";
+import {
+  AccountInvitationEmail,
+  accountInvitationSubject,
+} from "./templates/account-invitation";
 import { BroadcastEmail } from "./templates/broadcast";
 import {
   LeadConfirmationEmail,
@@ -17,6 +23,7 @@ import {
   LeadNotificationEmail,
   leadNotificationSubject,
 } from "./templates/lead-notification";
+import { SignInLinkEmail, signInLinkSubject } from "./templates/sign-in-link";
 
 /** A message ready to hand to a sender. */
 export interface RenderedEmail {
@@ -59,6 +66,24 @@ export async function renderLeadNotification(
   return {
     subject: leadNotificationSubject(props),
     ...(await renderElement(createElement(LeadNotificationEmail, props))),
+  };
+}
+
+export async function renderSignInLink(
+  props: SignInLinkProps,
+): Promise<RenderedEmail> {
+  return {
+    subject: signInLinkSubject,
+    ...(await renderElement(createElement(SignInLinkEmail, props))),
+  };
+}
+
+export async function renderAccountInvitation(
+  props: AccountInvitationProps,
+): Promise<RenderedEmail> {
+  return {
+    subject: accountInvitationSubject,
+    ...(await renderElement(createElement(AccountInvitationEmail, props))),
   };
 }
 

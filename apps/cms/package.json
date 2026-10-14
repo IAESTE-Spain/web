@@ -25,6 +25,7 @@
   "dependencies": {
     "@iaeste/api-client": "workspace:*",
     "@iaeste/content-seed": "workspace:*",
+    "@iaeste/email": "workspace:*",
     "@iaeste/env": "workspace:*",
     "@iaeste/validators": "workspace:*",
     "@payloadcms/db-postgres": "catalog:",

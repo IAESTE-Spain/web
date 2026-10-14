@@ -20,6 +20,7 @@ export const Users: CollectionConfig = {
     disableLocalStrategy: { enableFields: true, optionalPassword: true },
     strategies: [session],
     tokenExpiration: 8 * 60 * 60,
+    cookies: { secure: env.CMS_PUBLIC_URL.startsWith("https:") },
   },
   endpoints: signInEndpoints({
     clientId: env.CMS_GOOGLE_CLIENT_ID,

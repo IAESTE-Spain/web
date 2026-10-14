@@ -12,7 +12,7 @@ Operational rules for coding agents working in this repository. `README.md` expl
 | `packages/api-client`   | `createApiClient(baseUrl)`: typed Hono RPC client for `apps/api`.                                     |
 | `packages/content-seed` | The site's starting content in every language: the CMS seed writes it, the web fixtures serve it.     |
 | `packages/db`           | Drizzle schema, client and migrations for the API database.                                           |
-| `packages/email`        | React Email templates and the Resend sender. Used by `apps/api`.                                      |
+| `packages/email`        | React Email templates and the Resend sender. `apps/api` sends with it; `apps/cms` only renders.       |
 | `packages/env`          | t3-env schemas, one per app. The only place that reads `process.env`.                                 |
 | `packages/ui`           | shadcn/ui components and `theme.css` (design tokens).                                                 |
 | `packages/validators`   | Zod v4 schemas shared by web and API, plus the locale list.                                           |

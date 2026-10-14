@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
+import { setTimeout as sleep } from "node:timers/promises";
 import type { Endpoint, PayloadRequest } from "payload";
 import { SignJWT } from "jose";
 
@@ -24,7 +25,9 @@ const user: Record<string, string | number | null> = {
   resetPasswordToken: null,
   resetPasswordExpiration: null,
 };
+let sessions: { id: string }[] = [];
 const sent: string[] = [];
+let sendCalls = 0;
 let sendFails = false;
 
 const matches = (where: Where) =>
@@ -36,7 +39,11 @@ const matches = (where: Where) =>
 
 const payload = {
   secret: "payload-secret",
-  config: { cookiePrefix: "payload", serverURL: SERVER_URL },
+  config: {
+    cookiePrefix: "payload",
+    serverURL: SERVER_URL,
+    csrf: [SERVER_URL],
+  },
   collections: {
     users: {
       config: {
@@ -44,6 +51,7 @@ const payload = {
         fields: [],
         auth: {
           tokenExpiration: 7200,
+          useSessions: true,
           cookies: { sameSite: "Lax", secure: false },
         },
       },
@@ -51,14 +59,21 @@ const payload = {
   },
   email: { name: "resend-rest" },
   findByID: ({ id }: { id: number }) =>
-    Promise.resolve(id === user.id ? { ...user } : null),
+    Promise.resolve(id === user.id ? { ...user, sessions } : null),
   db: {
     findOne: ({ where }: { where: Where }) =>
-      Promise.resolve(matches(where) ? { ...user } : null),
+      Promise.resolve(matches(where) ? { ...user, sessions } : null),
+    updateOne: ({ data }: { data: typeof user & { sessions?: [] } }) => {
+      sessions = data.sessions ?? [];
+      user.resetPasswordToken = data.resetPasswordToken ?? null;
+      user.resetPasswordExpiration = data.resetPasswordExpiration ?? null;
+      return Promise.resolve();
+    },
   },
   update: ({ data }: { data: object }) =>
     Promise.resolve(Object.assign(user, data)),
   sendEmail: ({ html }: { html: string }) => {
+    sendCalls++;
     if (sendFails) return Promise.reject(new Error("Resend is down"));
     sent.push(html);
     return Promise.resolve();
@@ -100,9 +115,9 @@ const sessionCookie = (response: Response) =>
     .find((c) => c.startsWith("payload-token="))
     ?.split(";")[0] ?? "";
 
-async function signedInAs(cookie: string) {
+async function signedInAs(cookie: string, origin = SERVER_URL) {
   const { user: signedIn } = await session.authenticate({
-    headers: new Headers({ cookie }),
+    headers: new Headers({ cookie, Origin: origin }),
     payload,
   } as never);
   return signedIn?.id;
@@ -141,7 +156,7 @@ describe("signing in with Google", () => {
 
   it("signs in a verified account whose email has a user", async () => {
     const response = await google(good);
-    assert.equal(response.headers.get("location"), "/admin");
+    assert.match(await response.text(), /url=\/admin"/);
     assert.equal(await signedInAs(sessionCookie(response)), user.id);
   });
 
@@ -185,33 +200,57 @@ describe("signing in with Google", () => {
 });
 
 describe("the session cookie", () => {
-  it("refuses a tampered token", async () => {
-    const signed = await new SignJWT({ id: user.id, collection: "users" })
-      .setProtectedHeader({ alg: "HS256" })
+  const sign = (claims: object, alg = "HS256") =>
+    new SignJWT({ id: user.id, collection: "users", ...claims })
+      .setProtectedHeader({ alg })
       .setExpirationTime("1h")
       .sign(new TextEncoder().encode(payload.secret));
-    assert.equal(await signedInAs(`payload-token=${signed}`), user.id);
+
+  it("works for a session saved on the user, and only while it is", async () => {
+    sessions = [{ id: "s1" }];
+    const cookie = `payload-token=${await sign({ sid: "s1" })}`;
+    assert.equal(await signedInAs(cookie), user.id);
+    sessions = [];
+    assert.equal(await signedInAs(cookie), undefined);
+    sessions = [{ id: "s1" }];
     assert.equal(
-      await signedInAs(`payload-token=${signed.slice(0, -2)}xx`),
+      await signedInAs(`payload-token=${await sign({})}`),
       undefined,
     );
   });
 
-  it("refuses a token signed with another algorithm", async () => {
-    const otherAlg = await new SignJWT({ id: user.id, collection: "users" })
-      .setProtectedHeader({ alg: "HS512" })
-      .setExpirationTime("1h")
-      .sign(new TextEncoder().encode(payload.secret));
+  it("refuses a tampered token or one signed with another algorithm", async () => {
+    sessions = [{ id: "s1" }];
+    const signed = await sign({ sid: "s1" });
+    assert.equal(
+      await signedInAs(`payload-token=${signed.slice(0, -2)}xx`),
+      undefined,
+    );
+    const otherAlg = await sign({ sid: "s1" }, "HS512");
     assert.equal(await signedInAs(`payload-token=${otherAlg}`), undefined);
+  });
+
+  it("is not used for a request from another site", async () => {
+    sessions = [{ id: "s1" }];
+    const cookie = `payload-token=${await sign({ sid: "s1" })}`;
+    assert.equal(await signedInAs(cookie, "https://evil.example"), undefined);
   });
 });
 
 describe("signing in with an emailed link", () => {
-  const ask = (email: string) =>
-    call(
+  /** Asks for a link, which is rendered and sent after the answer. */
+  const ask = async (email: string, { sends = true } = {}) => {
+    const before = sendCalls;
+    const response = await call(
       endpoint("/magic-link"),
       request("/api/users/magic-link", { form: { email } }),
     );
+    if (!sends) await sleep(50);
+    for (let i = 0; sends && sendCalls === before && i < 400; i++) {
+      await sleep(5);
+    }
+    return response;
+  };
   const spend = (token: string) =>
     call(
       endpoint("/magic-link/verify"),
@@ -237,9 +276,22 @@ describe("signing in with an emailed link", () => {
     assert.equal(location(await spend(token)), "/admin/login?link=expired");
   });
 
+  it("is not spent from a page on another site", async () => {
+    user.resetPasswordExpiration = null;
+    await ask(String(user.email));
+    const token = tokenIn(sent.at(-1));
+    const req = request("/api/users/magic-link/verify", { form: { token } });
+    req.headers.set("Origin", "https://evil.example");
+    assert.equal((await call(endpoint("/magic-link/verify"), req)).status, 403);
+    assert.notEqual(
+      await signedInAs(sessionCookie(await spend(token))),
+      undefined,
+    );
+  });
+
   it("answers an email with no user the same, and sends nothing", async () => {
     const before = sent.length;
-    const response = await ask("otra@example.com");
+    const response = await ask("otra@example.com", { sends: false });
     assert.equal(location(response), "/admin/login?link=sent");
     assert.equal(sent.length, before);
   });
@@ -248,7 +300,7 @@ describe("signing in with an emailed link", () => {
     user.resetPasswordExpiration = null;
     await ask(String(user.email));
     const before = sent.length;
-    await ask(String(user.email));
+    await ask(String(user.email), { sends: false });
     assert.equal(sent.length, before);
   });
 

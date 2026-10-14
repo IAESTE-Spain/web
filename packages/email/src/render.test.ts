@@ -4,9 +4,11 @@ import { describe, it } from "node:test";
 import {
   escapeMarkdown,
   keepLineBreaks,
+  renderAccountInvitation,
   renderBroadcast,
   renderLeadConfirmation,
   renderLeadNotification,
+  renderSignInLink,
 } from "./render";
 
 const siteUrl = "https://iaeste.example";
@@ -189,5 +191,30 @@ describe("markdown helpers", () => {
 
   it("keeps single line breaks and leaves paragraphs alone", () => {
     assert.equal(keepLineBreaks("a\nb\n\nc\r\nd"), "a  \nb\n\nc  \nd");
+  });
+});
+
+describe("renderSignInLink", () => {
+  it("puts the link in the button and in the text, with how long it works", async () => {
+    const signInUrl = "https://cms.iaeste.example/admin/login?token=abc";
+    const email = await renderSignInLink({
+      signInUrl,
+      expiresInMinutes: 15,
+      siteUrl,
+    });
+    assert.match(email.subject, /^Tu enlace para entrar/);
+    assert.equal(email.html.split(`href="${signInUrl}"`).length - 1, 2);
+    assert.match(email.text, /15 minutos/);
+  });
+});
+
+describe("renderAccountInvitation", () => {
+  it("mentions Google only when it is offered", async () => {
+    const props = { panelUrl: "https://cms.iaeste.example/admin", siteUrl };
+    const google = await renderAccountInvitation({ ...props, google: true });
+    const link = await renderAccountInvitation({ ...props, google: false });
+    assert.match(google.text, /Entrar con Google/);
+    assert.doesNotMatch(link.text, /Google/);
+    assert.match(link.html, /href="https:\/\/cms\.iaeste\.example\/admin"/);
   });
 });

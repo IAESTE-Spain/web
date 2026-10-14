@@ -227,10 +227,10 @@ The API trusts `API_ADMIN_TOKEN` completely, so the CMS is the authorisation bou
 
 There are no passwords. The login page (`src/components/SignInOptions.tsx`, in Payload's `afterLogin` slot) offers two ways in, both in `src/lib/sign-in.ts`, and both only for an email that already has an account: an administrator creates it, and `src/hooks/invite.ts` tells the person how to sign in.
 
-- **Entrar con Google** (`GET /api/users/google`, back to `/api/users/google/callback`): needs `CMS_GOOGLE_CLIENT_ID` and `CMS_GOOGLE_CLIENT_SECRET`, from a Google OAuth web client whose redirect URI is `{CMS_PUBLIC_URL}/api/users/google/callback`. Google must say the email is verified.
+- **Entrar con Google** (`GET /api/users/google`, back to `/api/users/google/callback`): needs `CMS_GOOGLE_CLIENT_ID` and `CMS_GOOGLE_CLIENT_SECRET`, from a Google OAuth web client whose redirect URI is `{CMS_PUBLIC_URL}/api/users/google/callback`. Without both, the login page has no Google button and the invitation email does not mention it. Google must say the email is verified.
 - **Enviarme un enlace** (`POST /api/users/magic-link`): emails a link to `/admin/login?token=…` that works once, for 15 minutes, and another only five minutes after the last. The page answers the same whether or not the email has an account. Opening the link shows a button that posts the token to `/api/users/magic-link/verify`, so a mail scanner that follows links signs nobody in. Only the token's SHA-256 is stored, in Payload's `resetPasswordToken` and `resetPasswordExpiration` columns. Without `RESEND_API_KEY` the CMS logs the link.
 
-Both set Payload's usual session cookie, which the `session` strategy reads, since Payload's own JWT strategy is off along with passwords. `pnpm test` covers the refusals in `src/lib/sign-in.test.ts`, and the integration tests sign an invited account in through the real database.
+Both set Payload's usual session cookie, which the `session` strategy reads, since Payload's own JWT strategy is off along with passwords. It reads the cookie by Payload's `csrf` rule, and only while the session the token names is still saved on the user, so logging out ends it. The verify endpoint refuses a post whose `Origin` is not `CMS_PUBLIC_URL`, so another site cannot sign a visitor in to an account of its choosing. `pnpm test` covers the refusals in `src/lib/sign-in.test.ts`, and the integration tests sign an invited account in and out through the real database.
 
 ## Admin
 
