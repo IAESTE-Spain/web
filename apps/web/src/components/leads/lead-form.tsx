@@ -1,7 +1,14 @@
 "use client";
 
 import type { SyntheticEvent } from "react";
-import { useActionState, useEffect, useId, useRef, useState } from "react";
+import {
+  useActionState,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { ArrowRightIcon, LoaderCircleIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -31,6 +38,7 @@ import {
   OTHER_UNIVERSITY,
   universityPrefill,
 } from "@/lib/leads/form";
+import { utmFromSearchParams } from "@/lib/leads/utm";
 import { describedBy, Field, FieldError, NativeSelect } from "./fields";
 import { LeadSuccess } from "./lead-success";
 import { LEAD_PREFILL_EVENT } from "./prefill";
@@ -59,6 +67,10 @@ export interface LeadFormProps {
   initialInterest?: LeadInterest;
 }
 
+const subscribeNever = () => () => undefined;
+const currentSearch = () => window.location.search;
+const noSearch = () => "";
+
 /**
  * The student lead form. Validates with the shared schema as the person
  * types, submits through a server action, and still works as a plain HTML
@@ -74,6 +86,9 @@ export function LeadForm({
   const locale = useLocale();
   const id = useId();
   const formRef = useRef<HTMLFormElement>(null);
+  // Read from the page address after hydration; nothing is stored.
+  const search = useSyncExternalStore(subscribeNever, currentSearch, noSearch);
+  const utm = utmFromSearchParams(new URLSearchParams(search)) ?? {};
   const summaryRef = useRef<HTMLParagraphElement>(null);
 
   const [state, formAction, pending] = useActionState(
@@ -152,10 +167,7 @@ export function LeadForm({
   }, []);
 
   const check = (form: HTMLFormElement, { validateLead: run }: Validator) =>
-    run(
-      leadInputFromFormData(new FormData(form), { locale, utm: {} }),
-      translate,
-    );
+    run(leadInputFromFormData(new FormData(form), { locale }), translate);
 
   const showErrors = (found: FieldErrors) => {
     track("lead-form-invalid", { fields: Object.keys(found).join(",") });
@@ -254,6 +266,9 @@ export function LeadForm({
       className="relative grid gap-x-5 gap-y-6 sm:grid-cols-2 [&:has(option[value=other]:checked)_[data-university-other]]:flex"
     >
       <input type="hidden" name="locale" value={locale} />
+      <input type="hidden" name="utm_source" value={utm.utmSource ?? ""} />
+      <input type="hidden" name="utm_medium" value={utm.utmMedium ?? ""} />
+      <input type="hidden" name="utm_campaign" value={utm.utmCampaign ?? ""} />
 
       <p
         ref={summaryRef}

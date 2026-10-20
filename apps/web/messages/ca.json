@@ -43,7 +43,8 @@
     "partOf": "Membre d'IAESTE, la xarxa internacional de pràctiques tècniques des del 1948.",
     "rights": "© {year} IAESTE Espanya",
     "committeePartOf": "{name} és un comitè local d''<link>IAESTE Espanya</link>.",
-    "credit": "Web creada per"
+    "credit": "Web creada per",
+    "cookies": "Configurar galetes"
   },
   "Common": {
     "readMore": "Llegeix-ne més",
@@ -269,7 +270,7 @@
       "company": "Acollir un estudiant a la meva empresa"
     },
     "newsletterOptOut": "No vull rebre el butlletí d'IAESTE",
-    "privacy": "Llegeix com tractem les teves dades a la <link>política de privadesa</link>. Pots donar-te de baixa del butlletí des de qualsevol correu.",
+    "privacy": "IAESTE España fa servir les teves dades per respondre la teva sol·licitud i només t'envia el butlletí si el confirmes des del correu que t'enviem. Ho explica la <link>política de privadesa</link>, i et pots donar de baixa des de qualsevol correu.",
     "honeypot": "Deixa aquest camp buit",
     "optional": "opcional",
     "submit": "Vull informació",
@@ -584,5 +585,12 @@
       "rest": "En repòs",
       "hover": "En passar-hi per sobre"
     }
+  },
+  "CookieBanner": {
+    "title": "Galetes",
+    "body": "Fem servir galetes pròpies per recordar les teves preferències i saber com ens has conegut. Pots acceptar-les o rebutjar-les, i el web funciona igual.",
+    "reject": "Rebutjar",
+    "accept": "Acceptar",
+    "more": "Més informació"
   }
 }

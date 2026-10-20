@@ -4,6 +4,7 @@ import { NextRequest } from "next/server";
 
 import { env } from "@iaeste/env/web";
 
+import { CONSENT_COOKIE } from "./lib/consent";
 import { UTM_COOKIE } from "./lib/leads/utm";
 import proxy from "./proxy";
 
@@ -62,16 +63,28 @@ describe("proxy on the national site", () => {
     assert.equal(rewriteOf(byAccept)?.pathname, "/md/es/foo");
   });
 
-  it("stores utm parameters in a session cookie on the first visit", () => {
-    const first = proxy(request(national, "/es/blog?utm_source=insta"));
+  it("stores utm parameters in a session cookie once cookies are accepted", () => {
+    const accepted = `${CONSENT_COOKIE}=accepted`;
+    const first = proxy(
+      request(national, "/es/blog?utm_source=insta", { cookie: accepted }),
+    );
     assert.ok(first.cookies.get(UTM_COOKIE));
 
     const again = proxy(
       request(national, "/es/blog?utm_source=tiktok", {
-        cookie: `${UTM_COOKIE}=${first.cookies.get(UTM_COOKIE)?.value ?? ""}`,
+        cookie: `${accepted}; ${UTM_COOKIE}=${first.cookies.get(UTM_COOKIE)?.value ?? ""}`,
       }),
     );
     assert.equal(again.cookies.get(UTM_COOKIE), undefined);
+  });
+
+  it("stores no utm cookie without consent", () => {
+    for (const cookie of ["", `${CONSENT_COOKIE}=rejected`]) {
+      const response = proxy(
+        request(national, "/es/blog?utm_source=insta", { cookie }),
+      );
+      assert.equal(response.cookies.get(UTM_COOKIE), undefined);
+    }
   });
 
   it("only marks responses noindex when WEB_NOINDEX is set", () => {

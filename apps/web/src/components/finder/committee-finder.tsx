@@ -136,7 +136,7 @@ export function CommitteeFinder({
     if (!query || query === trackedQuery.current) return;
     const timer = setTimeout(() => {
       trackedQuery.current = query;
-      track("finder-search", { query, results: results.length });
+      track("finder-search", { results: results.length });
     }, 1000);
     return () => {
       clearTimeout(timer);

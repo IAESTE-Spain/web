@@ -220,6 +220,7 @@ export interface WireSiteSettings {
   socials?: Maybe<{ platform?: Maybe<string>; url?: Maybe<string> }[]>;
   applicationUrl?: Maybe<string>;
   footer?: Maybe<{ about?: Maybe<string>; legalName?: Maybe<string> }>;
+  cookieBanner?: Maybe<{ title?: Maybe<string>; text?: Maybe<string> }>;
   seo?: Maybe<{
     description?: Maybe<string>;
     image?: Maybe<Relation<WireMedia>>;

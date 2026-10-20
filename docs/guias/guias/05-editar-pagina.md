@@ -85,7 +85,7 @@ Vuelve al panel y pulsa **Publicar cambios**. La web cambia en unos segundos.
 
 ## Los ajustes se publican al guardar
 
-**Ajustes del sitio** guarda los correos, las redes sociales, el pie de página y el SEO por defecto. No tiene borrador: lo que guardas con **Guardar** sale en la web al momento.
+**Ajustes del sitio** guarda los correos, las redes sociales, el pie de página, el aviso de cookies y el SEO por defecto. No tiene borrador: lo que guardas con **Guardar** sale en la web al momento.
 
 ![](../capturas/05-editar-pagina/07-ajustes.png)
 

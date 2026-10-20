@@ -45,8 +45,9 @@ async function postLead(
 
 /**
  * The lead form's server action. Validates with the shared schema and the
- * visitor's language, adds first-touch UTMs from the session cookie, then
- * hands the lead to the API. Works with and without JavaScript.
+ * visitor's language, adds first-touch UTMs from the session cookie when
+ * there is one, then hands the lead to the API. Works with and without
+ * JavaScript.
  */
 export async function submitLead(
   _previous: LeadFormState,
@@ -60,7 +61,8 @@ export async function submitLead(
   });
   const t: LeadErrorTranslator = (key, values) => tErrors(key, values);
 
-  const utm = parseUtmCookie((await cookies()).get(UTM_COOKIE)?.value);
+  const stored = parseUtmCookie((await cookies()).get(UTM_COOKIE)?.value);
+  const utm = Object.keys(stored).length > 0 ? stored : undefined;
   const values = leadFormValues(formData);
   const validation = validateLead(
     leadInputFromFormData(formData, { locale, utm }),

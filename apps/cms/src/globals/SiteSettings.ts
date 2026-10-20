@@ -18,7 +18,7 @@ export const SiteSettings: GlobalConfig = {
     group: "Ajustes",
     hidden: hiddenFromCommitteeEditors,
     description:
-      "Correos, redes sociales, pie de página y textos por defecto para buscadores. Los cambios se publican al guardar.",
+      "Correos, redes sociales, pie de página, aviso de cookies y textos por defecto para buscadores. Los cambios se publican al guardar.",
   },
   access: {
     read: anyone,
@@ -114,6 +114,40 @@ export const SiteSettings: GlobalConfig = {
                   admin: {
                     description:
                       "Aparece junto al año en el aviso de copyright.",
+                  },
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: "Aviso de cookies",
+          fields: [
+            {
+              name: "cookieBanner",
+              type: "group",
+              label: "Aviso de cookies",
+              admin: {
+                description:
+                  "El aviso que pide permiso para las cookies. Los botones y el enlace a la política de privacidad no cambian. Si dejas un campo vacío, se usa el texto por defecto.",
+              },
+              fields: [
+                {
+                  name: "title",
+                  type: "text",
+                  label: "Título",
+                  localized: true,
+                  maxLength: 60,
+                },
+                {
+                  name: "text",
+                  type: "textarea",
+                  label: "Texto",
+                  localized: true,
+                  maxLength: 300,
+                  admin: {
+                    description:
+                      "Di para qué se usan las cookies. Si añades cookies nuevas, actualiza también la política de privacidad.",
                   },
                 },
               ],

@@ -43,7 +43,8 @@
     "partOf": "A member of IAESTE, the international technical internship network since 1948.",
     "rights": "© {year} IAESTE Spain",
     "committeePartOf": "{name} is a local committee of <link>IAESTE Spain</link>.",
-    "credit": "Website by"
+    "credit": "Website by",
+    "cookies": "Cookie settings"
   },
   "Common": {
     "readMore": "Read more",
@@ -269,7 +270,7 @@
       "company": "Hosting a student at my company"
     },
     "newsletterOptOut": "I don't want to receive the IAESTE newsletter",
-    "privacy": "Read how we handle your data in the <link>privacy policy</link>. You can unsubscribe from the newsletter in any email.",
+    "privacy": "IAESTE España uses your data to answer your request and only sends you the newsletter if you confirm it from the email we send you. The <link>privacy policy</link> explains the details, and you can unsubscribe from any email.",
     "honeypot": "Leave this field empty",
     "optional": "optional",
     "submit": "Get information",
@@ -584,5 +585,12 @@
       "rest": "At rest",
       "hover": "On hover"
     }
+  },
+  "CookieBanner": {
+    "title": "Cookies",
+    "body": "We use our own cookies to remember your preferences and see how you found us. You can accept or reject them, and the site works the same either way.",
+    "reject": "Reject",
+    "accept": "Accept",
+    "more": "Learn more"
   }
 }

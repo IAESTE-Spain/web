@@ -1,6 +1,10 @@
 /** Site settings: the national office's contact address and profiles. */
 export const settingsCopy = {
   es: {
+    cookieBanner: {
+      title: "Cookies",
+      text: "Usamos cookies propias para recordar tus preferencias y saber cómo nos has conocido. Puedes aceptarlas o rechazarlas, y la web funciona igual.",
+    },
     emails: { general: "office@iaeste.es", companies: "office@iaeste.es" },
     socials: [
       {
@@ -33,6 +37,10 @@ export const settingsCopy = {
     },
   },
   en: {
+    cookieBanner: {
+      title: "Cookies",
+      text: "We use our own cookies to remember your preferences and see how you found us. You can accept or reject them, and the site works the same either way.",
+    },
     footer: {
       about:
         "The Spanish Committee for the Exchange of Technical Students, an IAESTE member since 1951. Paid technical internships in more than 100 countries.",
@@ -43,6 +51,10 @@ export const settingsCopy = {
     },
   },
   ca: {
+    cookieBanner: {
+      title: "Galetes",
+      text: "Fem servir galetes pròpies per recordar les teves preferències i saber com ens has conegut. Pots acceptar-les o rebutjar-les, i el web funciona igual.",
+    },
     footer: {
       about:
         "Comitè Espanyol per a l'Intercanvi d'Estudiants Tècnics, membre d'IAESTE des del 1951. Pràctiques tècniques remunerades en més de 100 països.",

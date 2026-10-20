@@ -1,7 +1,9 @@
 /**
- * First-touch campaign attribution. The proxy reads `utm_*` from the URL a
- * visitor lands on and keeps them in a session cookie; the lead form sends
- * them with the lead. Later visits in the same session do not overwrite them.
+ * Campaign attribution. When the visitor has accepted cookies, the first page
+ * of a session that carries `utm_*` parameters keeps them in a session cookie,
+ * so a lead sent later credits the campaign that brought the visitor. Without
+ * that cookie, the lead form sends the `utm_*` of the page it is on, copied
+ * into hidden fields.
  */
 
 export const UTM_COOKIE = "iaeste_utm";
@@ -57,4 +59,14 @@ export function parseUtmCookie(value: string | undefined): Utm {
   } catch {
     return {};
   }
+}
+
+/** The UTM values the lead form carries in hidden fields. */
+export function utmFromFormData(formData: FormData): Utm {
+  const params = new URLSearchParams();
+  for (const name of Object.keys(PARAMS)) {
+    const value = formData.get(name);
+    if (typeof value === "string") params.set(name, value);
+  }
+  return utmFromSearchParams(params) ?? {};
 }
