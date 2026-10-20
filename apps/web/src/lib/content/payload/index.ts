@@ -36,6 +36,7 @@ import type {
   WireTeamMember,
 } from "./wire";
 import { committeeHome, committeeStaticPage } from "../committee";
+import { brandFilesFor, brandGuideFor } from "../fixtures/brand";
 import { isListingPage, listingPage } from "../listing-pages";
 import { sortEvents } from "../sort";
 import { collectionTag, documentTag, globalTag, slugTag } from "../tags";
@@ -486,12 +487,19 @@ export function payloadSource(scope: SiteScope): ContentSource {
       return docs.flatMap((doc) => mapTeamMember(doc, ctx) ?? []);
     },
 
-    getBrandGuide: async (locale) =>
-      mapBrandGuide(await readGlobal("brand", locale)),
+    // Until an editor first saves the guide or uploads a file, the site
+    // shows the starting copy and the files bundled in `public/brand/files`,
+    // so a CMS that was never seeded doesn't serve an empty guide.
+    getBrandGuide: async (locale) => {
+      const guide = mapBrandGuide(await readGlobal("brand", locale));
+      return guide.hero.heading ? guide : brandGuideFor(locale);
+    },
 
-    listBrandFiles: async (locale) =>
-      (
+    listBrandFiles: async (locale) => {
+      const files = (
         await list<WireBrandFile>("brand-files", locale, { sort: "_order" })
-      ).flatMap((doc) => mapBrandFile(doc, env.CMS_PUBLIC_URL) ?? []),
+      ).flatMap((doc) => mapBrandFile(doc, env.CMS_PUBLIC_URL) ?? []);
+      return files.length > 0 ? files : brandFilesFor(locale);
+    },
   };
 }
