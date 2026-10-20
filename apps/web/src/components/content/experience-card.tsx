@@ -5,6 +5,20 @@ import { initials, Photo } from "../media/photo";
 import { DocLink } from "./doc-link";
 
 /**
+ * Smaller type the longer the quote, so one of up to 240 characters (the
+ * CMS limit) still fits over the photo instead of running off its top.
+ */
+function quoteSize(quote: string) {
+  if (quote.length <= 110) {
+    return "text-[clamp(1.5rem,1.2rem+1vw,2rem)] leading-[1.08]";
+  }
+  if (quote.length <= 170) {
+    return "text-[clamp(1.25rem,1.1rem+0.5vw,1.5rem)] leading-[1.12]";
+  }
+  return "text-[clamp(1.0625rem,1rem+0.25vw,1.1875rem)] leading-[1.18]";
+}
+
+/**
  * A first-person story: portrait, the quote over it, who said it and where.
  * Works on paper and on night bands. `committee` names the person's
  * committee, for lists that mix several; `away` is the story's URL when it
@@ -41,7 +55,12 @@ export function ExperienceCard({
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(180deg,transparent_30%,oklch(0.2_0.05_238/0.92)_100%)]"
         />
-        <blockquote className="type-display absolute inset-x-0 bottom-0 p-6 text-[clamp(1.5rem,1.2rem+1vw,2rem)] leading-[1.08] text-white">
+        <blockquote
+          className={cn(
+            "type-display absolute inset-x-0 bottom-0 p-6 text-white",
+            quoteSize(experience.quote),
+          )}
+        >
           <p>“{experience.quote}”</p>
         </blockquote>
       </div>

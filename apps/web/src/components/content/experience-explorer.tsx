@@ -6,24 +6,24 @@ import dynamic from "next/dynamic";
 import { LoaderCircleIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { Button } from "@iaeste/ui/components/button";
-
 import type { MapFocus } from "./experience-world-map";
 import type { ExperienceCountry } from "@/lib/experience-countries";
 import { track } from "@/lib/analytics";
+import { NativeSelect } from "../leads/fields";
 
 const WorldMap = dynamic(() => import("./experience-world-map"), {
   ssr: false,
 });
 
 const PAGE_SIZE = 12;
+const MAP_AREA = "map";
 
 /**
  * The stories under a world map that decides which of them are listed:
- * those from the countries in view. The country buttons frame a country,
+ * those from the countries in view. The country picker frames a country,
  * or the whole world again. Until the map is ready every story is listed.
  * The list renders a page of cards at a time and adds the next as its end
- * nears; the map, the buttons and the count always cover every story.
+ * nears; the map, the picker and the count always cover every story.
  */
 export function ExperienceExplorer({
   countries,
@@ -43,10 +43,22 @@ export function ExperienceExplorer({
   const [page, setPage] = useState({ view: "", count: PAGE_SIZE });
   const end = useRef<HTMLDivElement>(null);
 
-  const shown = inView
-    ? items.filter((item) => item.country && inView.includes(item.country))
+  const wholeWorld =
+    !inView || countries.every((country) => inView.includes(country.code));
+  // The picked country while it is still on the map, otherwise the whole
+  // world or, after panning or zooming, the part of the map in view.
+  const picked = wholeWorld
+    ? ""
+    : focus.code && inView.includes(focus.code)
+      ? focus.code
+      : MAP_AREA;
+  // A picked country lists only its own stories, not its neighbours' that
+  // share the frame.
+  const listed = picked && picked !== MAP_AREA ? [picked] : inView;
+  const shown = listed
+    ? items.filter((item) => item.country && listed.includes(item.country))
     : items;
-  const view = inView?.join() ?? "";
+  const view = listed?.join() ?? "";
   const count = page.view === view ? page.count : PAGE_SIZE;
   const hasMore = count < shown.length;
 
@@ -64,12 +76,6 @@ export function ExperienceExplorer({
       observer.disconnect();
     };
   }, [view, count, hasMore]);
-  const wholeWorld =
-    !inView || countries.every((country) => inView.includes(country.code));
-  const chips = [
-    { code: undefined, name: t("Common.wholeWorld"), count: items.length },
-    ...countries,
-  ];
 
   return (
     <>
@@ -118,38 +124,41 @@ export function ExperienceExplorer({
         ) : null}
       </div>
 
-      <ul
-        aria-label={t("Common.countriesWithExperiences")}
-        className="mt-6 flex flex-wrap gap-2"
-      >
-        {chips.map(({ code, name, count }) => {
-          const active = code
-            ? !wholeWorld && inView.includes(code)
-            : wholeWorld;
-          return (
-            <li key={code ?? ""}>
-              <Button
-                type="button"
-                variant={active ? "default" : "outline"}
-                size="sm"
-                aria-pressed={active}
-                disabled={status !== "ready"}
-                onClick={() => {
-                  setFocus((current) => ({ code, at: current.at + 1 }));
-                  track("experiences-filter", { country: code ?? "all" });
-                }}
-              >
-                {name}
-                <span className="tabular-nums opacity-60">{count}</span>
-              </Button>
-            </li>
-          );
-        })}
-      </ul>
-
-      <p aria-live="polite" className="text-ink-soft mt-12 text-sm">
-        {t("Common.experiencesInView", { count: shown.length })}
-      </p>
+      <div className="mt-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+        <div className="flex w-full flex-col gap-2 sm:w-80">
+          <label
+            htmlFor="experiences-country"
+            className="text-ink text-sm font-semibold"
+          >
+            {t("Common.countriesWithExperiences")}
+          </label>
+          <NativeSelect
+            id="experiences-country"
+            value={picked}
+            disabled={status !== "ready"}
+            onChange={(event) => {
+              const code = event.target.value || undefined;
+              setFocus((current) => ({ code, at: current.at + 1 }));
+              track("experiences-filter", { country: code ?? "all" });
+            }}
+          >
+            <option value="">
+              {t("Common.wholeWorld")} ({items.length})
+            </option>
+            <option value={MAP_AREA} disabled hidden>
+              {t("Common.mapArea")}
+            </option>
+            {countries.map(({ code, name, count }) => (
+              <option key={code} value={code}>
+                {name} ({count})
+              </option>
+            ))}
+          </NativeSelect>
+        </div>
+        <p aria-live="polite" className="text-ink-soft text-sm">
+          {t("Common.experiencesInView", { count: shown.length })}
+        </p>
+      </div>
       <ul className="mt-6 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {shown.slice(0, count).map((item) => (
           <li key={item.id}>{item.card}</li>
