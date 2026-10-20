@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import type { PageCopy } from "@iaeste/content-seed/committee-copy";
@@ -10,12 +11,14 @@ import { committeeSites } from "@iaeste/content-seed/committee-sites";
 import { committees } from "@iaeste/content-seed/committees";
 import { experiences } from "@iaeste/content-seed/experiences";
 import { faqs } from "@iaeste/content-seed/faq";
+import { internStories } from "@iaeste/content-seed/intern-stories";
 import { pagesCa } from "@iaeste/content-seed/pages-ca";
 import { pagesEn } from "@iaeste/content-seed/pages-en";
 import { pagesEs } from "@iaeste/content-seed/pages-es";
 import { reservedPageSlugs } from "@iaeste/validators/routes";
 
-import { slugify } from "../lib/slugify";
+import { COUNTRY_CODES } from "../fields/country";
+import { isValidSlug, slugify } from "../lib/slugify";
 import { translations } from "./localize";
 
 describe("committee seed data", () => {
@@ -84,7 +87,7 @@ describe("page seed data", () => {
 
 describe("experience seed data", () => {
   it("has a translated text, quote and role for every story", () => {
-    for (const experience of experiences) {
+    for (const experience of [...experiences, ...internStories]) {
       for (const locale of translations) {
         assert.ok(experience.role[locale], experience.studentName);
         assert.ok(
@@ -104,6 +107,42 @@ describe("experience seed data", () => {
     const text = JSON.stringify(experiences).toLowerCase();
     assert.ok(!text.includes("presidenta"));
     assert.ok(!text.includes("president "));
+  });
+
+  it("gives every story a valid slug no other story has, in every language", () => {
+    const all = [...experiences, ...committeeExperiences, ...internStories];
+    for (const locale of ["es", ...translations] as const) {
+      const slugs = all.map((experience) => experience.slug[locale]);
+      for (const slug of slugs) assert.ok(isValidSlug(slug), slug);
+      assert.equal(new Set(slugs).size, slugs.length, locale);
+    }
+  });
+
+  it("fits every excerpt in the SEO description and every quote in its field", () => {
+    const all = [...experiences, ...committeeExperiences, ...internStories];
+    for (const experience of all) {
+      for (const locale of ["es", ...translations] as const) {
+        // The seed writes the excerpt into seo.description, capped at 200.
+        assert.ok(experience.excerpt[locale].length <= 200, experience.slug.es);
+        assert.ok(experience.quote[locale].length <= 240, experience.slug.es);
+      }
+    }
+  });
+
+  it("places every internship in a country the CMS lists", () => {
+    for (const story of internStories) {
+      assert.ok(COUNTRY_CODES.includes(story.country), story.source);
+    }
+  });
+
+  it("has every story's photo in the web app's images", () => {
+    for (const story of internStories) {
+      const file = new URL(
+        `../../../web/public/images/${story.photo.filename}`,
+        import.meta.url,
+      );
+      assert.ok(existsSync(file), story.photo.filename);
+    }
   });
 });
 

@@ -26,6 +26,16 @@ icons, the IAESTE Spain logo (already available as vector art under
 descriptions such as "Diverse group of friends having fun smiling outdoor in
 summer day"), and were not reused here.
 
+## Intern stories from iaeste.org
+
+The `intern-*.jpg` files are the photos interns published with their stories
+on https://iaeste.org/student-testimonials, one per story, resized to at most
+800px on the long side, re-encoded as JPEG and stripped of EXIF data. Each
+file is named after its story's address there (`intern-<story>.jpg` for
+`/student-testimonials/<story>`), and `packages/content-seed/src/intern-stories.json`
+holds the story it belongs to. Stories published there without a photo use
+`placeholder-card-4.jpg`.
+
 ## IAESTE Lleida
 
 Photographs, the committee's own logo and its supporters' logos from IAESTE
@@ -77,7 +87,8 @@ finished photography. Re-run the script to regenerate all of them.
 
 `packages/content-seed/src/images.ts` lists the images the starting content
 uses; the six portraits are listed with their testimonials in
-`experiences.ts` next to it. `apps/cms/src/seed/media.ts` uploads them as
+`experiences.ts` next to it, and the intern photos with their stories in
+`intern-stories.json`. `apps/cms/src/seed/media.ts` uploads them as
 `media` documents and attaches them to the seeded pages and content, and the
 web fixtures link to the same files, so a freshly seeded CMS and the fixture
 content show the same pictures.
