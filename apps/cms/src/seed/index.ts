@@ -6,6 +6,7 @@
  * Creates the first administrator from `CMS_SEED_ADMIN_EMAIL`, then the
  * content in `@iaeste/content-seed`: the local committees, the page copy, the
  * questions, the blog posts, the volunteer testimonials, the site settings,
+ * the brand guide and its files,
  * and the old legal texts as a draft awaiting legal review. Lleida gets a committee site with a page of
  * its own for companies, its own posts, events and a company testimonial.
  *
@@ -20,6 +21,7 @@ import { createLocalReq, getPayload } from "payload";
 
 import { env } from "@iaeste/env/cms";
 
+import { seedBrand } from "./brand";
 import { seedExamples, seedPosts } from "./collections";
 import { seedCommitteePages } from "./committee-pages";
 import { seedCommitteeEditors, seedCommitteeSites } from "./committee-sites";
@@ -70,6 +72,7 @@ await seedExperiences(payload, req);
 await seedPosts(payload, req);
 await seedCommitteePages(payload, req);
 await seedCommitteeSites(payload, req);
+await seedBrand(payload, req);
 
 if (isLocalDatabase(env.CMS_DATABASE_URL)) {
   await seedExamples(payload, req);

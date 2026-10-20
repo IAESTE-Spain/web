@@ -39,6 +39,11 @@ Event data never holds personal data: no names, email addresses or free text typ
 | `finder-select` | A committee is picked on the map or with "show on map" | `committee` |
 | `map-error` | A map fails to load | `map` (`finder`, `experiences`) |
 | `experiences-filter` | A country is picked on the experiences page | `country` |
+| `certificate-print` | "Save as PDF" is clicked on the certificate page | `committee` (slug, `national` for IAESTE Spain) |
+| `post-download` | "Download PNG" is clicked on the post studio page | `template` (`experience`, `testimonial`, `offer`, `event`), `format` (`feed`, `story`), `background` (`photo`, `navy`, `blue`, `green`, `upload`) |
+| `logo-download` | A logo's SVG or PNG download is clicked on the logos page | `committee` (`national` for IAESTE Spain; `international`, `tagline`, `emblem`, `full-name` for IAESTE international's logos), `layout` (`horizontal`, `vertical`), `colour` (`navy`, `white`), `format` (`svg`, `png`, `eps`) |
+| `logo-generator-download` | A logo made in the logo generator is downloaded | `layout` (`horizontal`, `vertical`), `colour` (`navy`, `white`), `format` (`svg`, `png`), `frame` (`none`, `background`, `square`), `custom` (whether custom text settings were used). Never the name. |
+| `brand-file` | A file is downloaded from the brand page | `file` (its file name in the CMS) |
 | `cta-click` | A call to action is clicked | `place` (`header`, `mobile-menu`, `hero`, `cta-band`, `audiences`, `exchange`, `network`, `page`, `committee-page`, `committee-block`, `committees`, `get-involved`, `missing-city`), `href` |
 | `locale-switch` | The language switcher is used | `to` |
 | `menu-open` | The mobile menu opens | |

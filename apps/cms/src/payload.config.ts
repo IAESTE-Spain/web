@@ -8,6 +8,7 @@ import sharp from "sharp";
 import { env } from "@iaeste/env/cms";
 
 import { customViews, navLinks } from "./admin/views";
+import { createBrandFiles } from "./collections/BrandFiles";
 import { CommitteePages } from "./collections/CommitteePages";
 import { Committees } from "./collections/Committees";
 import { CommitteeSites } from "./collections/CommitteeSites";
@@ -21,6 +22,7 @@ import { Team } from "./collections/Team";
 import { Users } from "./collections/Users";
 import { About } from "./globals/About";
 import { Companies, Students, Universities } from "./globals/audience-pages";
+import { Brand } from "./globals/Brand";
 import { Contact } from "./globals/Contact";
 import { Home } from "./globals/Home";
 import { Join } from "./globals/Join";
@@ -87,6 +89,7 @@ export const createConfig = (options: ConfigOptions) =>
       CommitteeSites,
       CommitteePages,
       Users,
+      createBrandFiles(path.join(options.mediaDir, "brand-files")),
     ],
     globals: [
       Home,
@@ -98,6 +101,7 @@ export const createConfig = (options: ConfigOptions) =>
       Contact,
       Legal,
       SiteSettings,
+      Brand,
     ],
     editor: richTextEditor,
     email: emailAdapter(env.RESEND_API_KEY, env.CMS_EMAIL_FROM, {

@@ -52,7 +52,7 @@ export function SectionHeading({
   lead?: string;
   eyebrow?: string;
   size?: "md" | "sm";
-  as?: "h1" | "h2" | "h3";
+  as?: "h1" | "h2" | "h3" | "h4";
   className?: string;
   /** Actions or meta under the lead. */
   children?: ReactNode;

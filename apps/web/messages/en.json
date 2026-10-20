@@ -31,7 +31,8 @@
     "events": "Events",
     "faq": "FAQ",
     "contact": "Contact",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "brand": "Brand"
   },
   "Footer": {
     "tagline": "Paid technical internships abroad, run by student volunteers at universities across Spain.",
@@ -292,6 +293,296 @@
       "emailFailed": "We could not send an email to this address. Check it or try another one.",
       "unavailable": "We could not send your details. Try again in a few minutes or write to office@iaeste.es.",
       "invalid": "Something in the form does not add up. Check your details and send it again."
+    }
+  },
+  "PostImage": {
+    "experience": "Experience",
+    "testimonial": "Testimonial",
+    "event": "Event",
+    "offerHeading": "Internship in {country}",
+    "duration": "Duration",
+    "pay": "Pay",
+    "deadline": "Apply by",
+    "cta": "Apply at {host}"
+  },
+  "Brand": {
+    "metaTitle": "Brand",
+    "metaDescription": "How iaeste.es looks and writes: logo, colours, type, components, voice and social media templates.",
+    "navLabel": "Guide sections",
+    "tools": {
+      "title": "Tools"
+    },
+    "colour": {
+      "copy": "Copy {hex}",
+      "copied": "Copied",
+      "gradients": {
+        "blue": "Blue gradient",
+        "green": "Green gradient"
+      }
+    },
+    "type": {
+      "download": "Download Geist"
+    },
+    "voice": {
+      "exampleTitle": "An example",
+      "beforeLabel": "Not like this",
+      "afterLabel": "Like this"
+    },
+    "photos": {
+      "pexels": "Open Pexels"
+    },
+    "files": {
+      "english": "In English",
+      "expand": "Enlarge {title}",
+      "close": "Close",
+      "download": "Download"
+    }
+  },
+  "BrandCertificate": {
+    "metaTitle": "Certificates of recognition",
+    "metaDescription": "Prepare a certificate of recognition from IAESTE Spain or your local committee and save it as a PDF.",
+    "back": "Back to the brand guide",
+    "form": {
+      "recipient": "Who receives it",
+      "committee": "Who awards it",
+      "national": "IAESTE Spain",
+      "reason": "Reason",
+      "reasonHint": "Replace the text in square brackets.",
+      "date": "Date",
+      "signerName": "Who signs it",
+      "signerRole": "Signer's role"
+    },
+    "recipientPlaceholder": "Full name",
+    "signerPlaceholder": "Full name",
+    "signerRolePlaceholder": "Committee president",
+    "reasonDefault": "for their volunteer work at [event or project] between [date] and [date].",
+    "heading": "Certificate of recognition",
+    "awardedTo": "Awarded to",
+    "print": "Save as PDF",
+    "printHint": "In the print window, choose “Save as PDF” as the destination and landscape orientation.",
+    "preview": "Certificate preview"
+  },
+  "BrandLogos": {
+    "metaTitle": "IAESTE Spain logos",
+    "metaDescription": "Download the IAESTE Spain logo and IAESTE international's logos as SVG, PNG or EPS.",
+    "back": "Back to the brand guide",
+    "layout": {
+      "label": "Layout",
+      "horizontal": "Horizontal",
+      "vertical": "Vertical"
+    },
+    "colour": {
+      "label": "Colour",
+      "navy": "Navy on light",
+      "white": "White on dark"
+    },
+    "nationalHeading": "IAESTE Spain",
+    "national": "IAESTE Spain",
+    "downloadSvg": "Download SVG",
+    "downloadPng": "Download PNG",
+    "pngFailed": "The PNG could not be created. Download the SVG instead.",
+    "generator": {
+      "metaTitle": "IAESTE Spain logo generator",
+      "metaDescription": "Make the logo of a committee, a working group or a project and download it as SVG or PNG.",
+      "name": "Name",
+      "nameHint": "Leave out «IAESTE», the logo already has it. Up to 40 characters.",
+      "namePlaceholder": "LC Lleida",
+      "empty": "Type a name to download the logo.",
+      "frame": {
+        "label": "Background",
+        "none": "Transparent",
+        "noneDescription": "To place over a photo or a colour.",
+        "background": "With background",
+        "backgroundDescription": "White or navy, with a margin around it.",
+        "square": "Profile picture",
+        "squareDescription": "Square, and it fits whole inside a round crop."
+      },
+      "mode": {
+        "label": "Text settings",
+        "standard": "Standard",
+        "custom": "Custom"
+      },
+      "standardNote": "The name gets the size, spacing and capitals of the official line. Nearly every logo should stay this way.",
+      "customNote": "Change only what the name needs. A blue dot marks what is no longer standard.",
+      "line2": "Second line",
+      "optional": "optional",
+      "position": {
+        "label": "Name position",
+        "below": "Below",
+        "beside": "Beside"
+      },
+      "case": {
+        "label": "Capitals",
+        "capitals": "All capitals",
+        "typed": "As typed",
+        "title": "Each word capitalised",
+        "lower": "All lower case"
+      },
+      "weight": {
+        "label": "Weight",
+        "400": "Regular",
+        "600": "Semibold",
+        "700": "Bold"
+      },
+      "size": "Text size",
+      "tracking": "Letter spacing",
+      "percent": "{value}%",
+      "changed": "not standard",
+      "reset": "Back to standard",
+      "preview": "Logo preview",
+      "loading": "Drawing",
+      "failed": "The logo could not be drawn. Check the name.",
+      "downloadPng": "Download PNG (2000 px)"
+    },
+    "downloadEps": "Download EPS",
+    "internationalHeading": "IAESTE international",
+    "internationalBody": "For material about IAESTE in general, with no country. For anything a committee posts, use its own logo or the IAESTE Spain one.",
+    "internationalNames": {
+      "international": "IAESTE",
+      "tagline": "IAESTE with the tagline",
+      "emblem": "Emblem",
+      "full-name": "IAESTE with the full name"
+    }
+  },
+  "BrandPosts": {
+    "metaTitle": "Social media posts",
+    "metaDescription": "Create Instagram posts and stories from IAESTE Spain's experiences, testimonials, offers and events, and download them as PNG.",
+    "back": "Back to the brand guide",
+    "template": "Template",
+    "templates": {
+      "experience": {
+        "name": "Experience",
+        "description": "The photo, country and company of someone who has been."
+      },
+      "testimonial": {
+        "name": "Testimonial",
+        "description": "The quote from a published experience, or one you write."
+      },
+      "offer": {
+        "name": "Offer",
+        "description": "An open internship, with discipline, country and deadline."
+      },
+      "event": {
+        "name": "Event",
+        "description": "Date, time and place of an event published on the site."
+      }
+    },
+    "format": "Format",
+    "formats": {
+      "feed": "Post 4:5",
+      "story": "Story 9:16"
+    },
+    "fields": {
+      "experience": "Experience",
+      "event": "Event",
+      "source": "Quote",
+      "ownQuote": "Write a quote",
+      "quote": "Quote",
+      "quoteHint": "Up to 300 characters, without quotation marks. The template adds them.",
+      "name": "Name",
+      "detail": "Detail",
+      "detailPlaceholder": "Internship in Germany · Siemens",
+      "discipline": "Discipline",
+      "disciplinePlaceholder": "Chemical engineering",
+      "country": "Country",
+      "countryPlaceholder": "Pick a country",
+      "duration": "Duration",
+      "durationPlaceholder": "12 weeks",
+      "pay": "Pay",
+      "payPlaceholder": "800 € a month",
+      "deadline": "Apply by"
+    },
+    "background": "Background",
+    "backgrounds": {
+      "photo": "Photo",
+      "navy": "Navy",
+      "blue": "Blue",
+      "green": "Green",
+      "upload": "Your image"
+    },
+    "upload": {
+      "choose": "Choose an image",
+      "change": "Change image",
+      "hint": "JPG, PNG or WebP, up to 8 MB.",
+      "invalid": "Use a JPG, PNG or WebP image of up to 8 MB."
+    },
+    "optional": "optional",
+    "empty": {
+      "experience": "No experiences have been published yet. They will appear here once one is.",
+      "event": "No events have been published yet. They will appear here once one is."
+    },
+    "preview": "Post preview",
+    "incomplete": "Fill in the fields to see the preview.",
+    "incompleteUpload": "Choose an image to see the preview.",
+    "loading": "Creating the image…",
+    "failed": "We could not create the image. Check the fields or pick another option.",
+    "failedUpload": "We could not create the image with your photo. Try another image.",
+    "download": "Download PNG",
+    "openInNewTab": "Open in a new tab",
+    "captionTitle": "The caption."
+  },
+  "BrandComponents": {
+    "surfaces": {
+      "light": "Light section",
+      "night": "Dark band"
+    },
+    "sample": {
+      "eyebrow": "For students",
+      "title": "Paid internships abroad",
+      "lead": "Six weeks to a year at a company in another country, with pay that covers housing, food and transport.",
+      "primary": "Get information",
+      "secondary": "How it works",
+      "ghost": "See all",
+      "busy": "Sending…",
+      "tag": "Internships"
+    },
+    "buttonKinds": {
+      "primary": "Primary",
+      "outline": "Outlined",
+      "ghost": "Borderless",
+      "disabled": "Disabled"
+    },
+    "link": "Before you leave your details, read <link>how the exchange works</link> and talk to your committee.",
+    "post": {
+      "tagA": "Internships",
+      "tagB": "Applications",
+      "title": "How to get your application ready for March"
+    },
+    "cards": {
+      "studentsTitle": "Students",
+      "studentsBody": "Paid internships at a company in another country, from six weeks to a year.",
+      "studentsCta": "Go on an internship",
+      "companiesTitle": "Companies",
+      "companiesBody": "Host an engineering or science student from another country in your team.",
+      "companiesCta": "Host a student"
+    },
+    "fields": {
+      "email": "Email",
+      "emailPlaceholder": "name@university.edu",
+      "emailHint": "We will send you a link to confirm it.",
+      "year": "Year",
+      "yearPlaceholder": "Choose your year",
+      "yearOption": "Third",
+      "name": "Full name",
+      "nameError": "Enter your name."
+    },
+    "icons": {
+      "arrowRight": "Go to another page",
+      "arrowUpRight": "Card or other site",
+      "arrowLeft": "Back",
+      "download": "Download",
+      "mapPin": "Place",
+      "mail": "Email",
+      "search": "Search",
+      "menu": "Menu"
+    },
+    "corners": {
+      "fields": "Fields",
+      "photos": "Photos",
+      "cards": "Cards",
+      "pills": "Buttons and tags",
+      "rest": "At rest",
+      "hover": "On hover"
     }
   }
 }

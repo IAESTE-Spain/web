@@ -12,6 +12,7 @@ import { committeeHome, committeeStaticPage } from "../committee";
 import { isListingPage, listingPage } from "../listing-pages";
 import { committeeSettings } from "../payload/sites";
 import { byPublishedDesc, sortEvents } from "../sort";
+import { brandFilesFor, brandGuideFor } from "./brand";
 import {
   committeeEventsFor,
   committeeExperiencesFor,
@@ -198,5 +199,7 @@ export function fixtureSource(scope: SiteScope): ContentSource {
           .filter(shownOn(scope, "team"))
           .map(({ committee: _, ...member }) => member),
       ),
+    getBrandGuide: (locale) => Promise.resolve(brandGuideFor(locale)),
+    listBrandFiles: (locale) => Promise.resolve(brandFilesFor(locale)),
   };
 }

@@ -42,4 +42,6 @@ export const reservedPageSlugs: ReadonlySet<string> = new Set([
   "unsubscribed",
   "baja",
   "baixa",
+  "brand",
+  "marca",
 ]);

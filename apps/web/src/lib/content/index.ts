@@ -88,6 +88,8 @@ export function contentFor(site: SiteKey): ContentSource {
     listCommittees: async (...args) => (await source()).listCommittees(...args),
     listFaqs: async (...args) => (await source()).listFaqs(...args),
     listTeam: async (...args) => (await source()).listTeam(...args),
+    getBrandGuide: async (...args) => (await source()).getBrandGuide(...args),
+    listBrandFiles: async (...args) => (await source()).listBrandFiles(...args),
   };
 }
 

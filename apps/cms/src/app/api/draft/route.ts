@@ -30,6 +30,7 @@ const globals = new Set<string>([
   "join",
   "contact",
   "legal",
+  "brand",
 ]);
 const locales = new Set<string>(siteLocales);
 
