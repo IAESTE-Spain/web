@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { LoaderCircleIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -16,11 +16,14 @@ const WorldMap = dynamic(() => import("./experience-world-map"), {
   ssr: false,
 });
 
+const PAGE_SIZE = 12;
+
 /**
  * The stories under a world map that decides which of them are listed:
  * those from the countries in view. The country buttons frame a country,
- * or the whole world again. Until the map is ready, and without
- * JavaScript, every story is listed.
+ * or the whole world again. Until the map is ready every story is listed.
+ * The list renders a page of cards at a time and adds the next as its end
+ * nears; the map, the buttons and the count always cover every story.
  */
 export function ExperienceExplorer({
   countries,
@@ -35,10 +38,32 @@ export function ExperienceExplorer({
   );
   const [inView, setInView] = useState<string[] | null>(null);
   const [focus, setFocus] = useState<MapFocus>({ at: 0 });
+  // Tied to the view it was counted for, so moving the map starts again
+  // at the first page.
+  const [page, setPage] = useState({ view: "", count: PAGE_SIZE });
+  const end = useRef<HTMLDivElement>(null);
 
   const shown = inView
     ? items.filter((item) => item.country && inView.includes(item.country))
     : items;
+  const view = inView?.join() ?? "";
+  const count = page.view === view ? page.count : PAGE_SIZE;
+  const hasMore = count < shown.length;
+
+  useEffect(() => {
+    const target = end.current;
+    if (!target || !hasMore) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) setPage({ view, count: count + PAGE_SIZE });
+      },
+      { rootMargin: "800px" },
+    );
+    observer.observe(target);
+    return () => {
+      observer.disconnect();
+    };
+  }, [view, count, hasMore]);
   const wholeWorld =
     !inView || countries.every((country) => inView.includes(country.code));
   const chips = [
@@ -126,10 +151,11 @@ export function ExperienceExplorer({
         {t("Common.experiencesInView", { count: shown.length })}
       </p>
       <ul className="mt-6 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map((item) => (
+        {shown.slice(0, count).map((item) => (
           <li key={item.id}>{item.card}</li>
         ))}
       </ul>
+      {hasMore ? <div ref={end} aria-hidden /> : null}
     </>
   );
 }
