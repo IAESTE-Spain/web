@@ -5,7 +5,7 @@ import type { SelectField } from "payload";
  * country name in the reader's language with `Intl.DisplayNames`, so names
  * are never typed twice or spelled two ways.
  */
-const COUNTRY_CODES = (
+export const COUNTRY_CODES = (
   "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE " +
   "BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD " +
   "CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM " +

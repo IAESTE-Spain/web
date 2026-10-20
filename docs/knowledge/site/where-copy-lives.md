@@ -11,11 +11,11 @@ Production reads the CMS. Development and tests read fixtures. Both start from t
 | Site settings                            | `settings.ts`                                                                                                                             |
 | FAQ                                      | `faq.ts` (index, companies, universities, general), `faq-students.ts`                                                                     |
 | Blog posts                               | `post-seed.ts` (types, tags), `posts-programme.ts`, `posts-network.ts`, `posts.ts` (index)                                                |
-| Experiences                              | `experiences.ts`                                                                                                                          |
+| Experiences                              | `experiences.ts` (volunteers), `intern-stories.ts` with `intern-stories.json` (internships, from iaeste.org)                              |
 | Committees                               | `committees.ts`, with evidence in `committees.md`                                                                                         |
 | Committee sites and committee pages      | `committee-sites.ts`, `committee-pages.ts`, `committee-gallery.ts`; shape in `committee-copy.ts`                                          |
 | Committee posts, events and testimonials | `committee-posts.ts`, `committee-events.ts`, `committee-experiences.ts`                                                                   |
-| Images                                   | `images.ts`, plus the portraits in `experiences.ts` and the committee logos in `committees.ts`; the files are in `apps/web/public/images` |
+| Images                                   | `images.ts`, plus the portraits in `experiences.ts`, the intern photos in `intern-stories.json` and the committee logos in `committees.ts`; the files are in `apps/web/public/images` |
 | Legal texts                              | `legal.ts` (the seed saves them as a draft)                                                                                               |
 | Exchange steps on the home page          | `apps/web/messages/es.json`, `en.json`, `ca.json` under `Home.steps`                                                                      |
 | Everything else in the UI                | `apps/web/messages/es.json`, `en.json`, `ca.json`                                                                                         |

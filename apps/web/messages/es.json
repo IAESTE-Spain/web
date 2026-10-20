@@ -58,6 +58,7 @@
     "experiencesMap": "Mapa del mundo con los países donde hay experiencias",
     "wholeWorld": "Todo el mundo",
     "countriesWithExperiences": "Países con experiencias",
+    "mapArea": "Zona visible del mapa",
     "experiencesInView": "{count, plural, =0 {Ninguna experiencia en esta parte del mapa. Aleja el mapa o elige un país.} one {# experiencia en el mapa} other {# experiencias en el mapa}}",
     "mapCtrlZoom": "Usa Ctrl y la rueda del ratón para hacer zoom en el mapa",
     "mapCmdZoom": "Usa ⌘ y la rueda del ratón para hacer zoom en el mapa",

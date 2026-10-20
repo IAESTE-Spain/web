@@ -53,7 +53,7 @@ import { str } from "./shared";
 import { committeeSettings, mapCommitteeSite, scopeQuery } from "./sites";
 
 /** Upper bound for "all documents" reads (indexes, sitemaps). */
-const ALL = 200;
+const ALL = 1000;
 
 /** The wire shape of each collection with detail pages. */
 interface DetailWire {

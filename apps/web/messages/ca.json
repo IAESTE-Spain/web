@@ -58,6 +58,7 @@
     "experiencesMap": "Mapa del món amb els països on hi ha experiències",
     "wholeWorld": "Tot el món",
     "countriesWithExperiences": "Països amb experiències",
+    "mapArea": "Zona visible del mapa",
     "experiencesInView": "{count, plural, =0 {Cap experiència en aquesta part del mapa. Allunya el mapa o tria un país.} one {# experiència al mapa} other {# experiències al mapa}}",
     "mapCtrlZoom": "Fes servir Ctrl i la roda del ratolí per fer zoom al mapa",
     "mapCmdZoom": "Fes servir ⌘ i la roda del ratolí per fer zoom al mapa",
