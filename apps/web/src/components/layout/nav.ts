@@ -13,7 +13,8 @@ type NavKey =
   | "events"
   | "faq"
   | "contact"
-  | "privacy";
+  | "privacy"
+  | "brand";
 
 export interface NavItem {
   key: NavKey;
@@ -69,6 +70,7 @@ export const footerNav: {
       { key: "about", href: "/about" },
       { key: "blog", href: "/blog" },
       { key: "contact", href: "/contact" },
+      { key: "brand", href: "/brand" },
       { key: "privacy", href: "/privacy" },
     ],
   },

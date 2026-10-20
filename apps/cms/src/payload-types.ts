@@ -78,6 +78,7 @@ export interface Config {
     'committee-sites': CommitteeSite;
     'committee-pages': CommitteePage;
     users: User;
+    'brand-files': BrandFile;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -97,6 +98,7 @@ export interface Config {
     'committee-sites': CommitteeSitesSelect<false> | CommitteeSitesSelect<true>;
     'committee-pages': CommitteePagesSelect<false> | CommitteePagesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    'brand-files': BrandFilesSelect<false> | BrandFilesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -117,6 +119,7 @@ export interface Config {
     contact: Contact;
     legal: Legal;
     'site-settings': SiteSetting;
+    brand: Brand;
   };
   globalsSelect: {
     home: HomeSelect<false> | HomeSelect<true>;
@@ -128,6 +131,7 @@ export interface Config {
     contact: ContactSelect<false> | ContactSelect<true>;
     legal: LegalSelect<false> | LegalSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    brand: BrandSelect<false> | BrandSelect<true>;
   };
   locale: 'es' | 'en' | 'ca';
   widgets: {
@@ -1482,6 +1486,49 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Los archivos que se descargan desde la guía de marca. Arrastra las filas para cambiar el orden.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "brand-files".
+ */
+export interface BrandFile {
+  id: number;
+  _order?: string | null;
+  title: string;
+  description: string;
+  section: 'photos' | 'social' | 'documents';
+  /**
+   * La tarjeta lo avisa a quien lo descarga.
+   */
+  english?: boolean | null;
+  /**
+   * Solo para archivos que no son una imagen, como un PDF: una captura de la primera página.
+   */
+  preview?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    preview?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -1640,6 +1687,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'brand-files';
+        value: number | BrandFile;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -2328,6 +2379,44 @@ export interface UsersSelect<T extends boolean = true> {
         id?: T;
         createdAt?: T;
         expiresAt?: T;
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "brand-files_select".
+ */
+export interface BrandFilesSelect<T extends boolean = true> {
+  _order?: T;
+  title?: T;
+  description?: T;
+  section?: T;
+  english?: T;
+  preview?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        preview?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
       };
 }
 /**
@@ -3532,6 +3621,204 @@ export interface SiteSetting {
   createdAt?: string | null;
 }
 /**
+ * Los textos de la guía de marca de la web (iaeste.es/es/marca) y de sus herramientas.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "brand".
+ */
+export interface Brand {
+  id: number;
+  hero: {
+    eyebrow: string;
+    heading: string;
+    lead: string;
+  };
+  /**
+   * Las tres tarjetas del principio. Cada una lleva a su herramienta.
+   */
+  tools: {
+    posts: {
+      title: string;
+      body: string;
+      cta: string;
+    };
+    generator: {
+      title: string;
+      body: string;
+      cta: string;
+    };
+    certificate: {
+      title: string;
+      body: string;
+      cta: string;
+    };
+  };
+  logo: {
+    heading: string;
+    lead: string;
+    cta: string;
+    horizontal: {
+      title: string;
+      body: string;
+    };
+    vertical: {
+      title: string;
+      body: string;
+    };
+    rules?:
+      | {
+          title: string;
+          body: string;
+          id?: string | null;
+        }[]
+      | null;
+    dontsHeading: string;
+    donts?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  colour: {
+    heading: string;
+    lead: string;
+    /**
+     * El valor de cada color es el de la web y no se cambia aquí; aquí se nombra y se explica para qué sirve.
+     */
+    swatches?:
+      | {
+          token: 'navy' | 'blue' | 'blueStrong' | 'blueSecondary' | 'sky' | 'paper' | 'line' | 'grey' | 'ink';
+          name: string;
+          use: string;
+          id?: string | null;
+        }[]
+      | null;
+    gradientsHeading: string;
+    gradientsBody: string;
+  };
+  type: {
+    heading: string;
+    lead: string;
+    geist: {
+      title: string;
+      body: string;
+    };
+    futura: {
+      title: string;
+      body: string;
+    };
+    sentenceCase: {
+      title: string;
+      body: string;
+    };
+    sample: string;
+  };
+  components: {
+    heading: string;
+    lead: string;
+    /**
+     * Cada componente se muestra en vivo junto a su texto. El ejemplo es el de la web y no se cambia aquí.
+     */
+    items?:
+      | {
+          key: 'surfaces' | 'headings' | 'buttons' | 'links' | 'badges' | 'cards' | 'fields' | 'icons' | 'corners';
+          title: string;
+          body: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  voice: {
+    heading: string;
+    lead: string;
+    rules?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    before: string;
+    after: string;
+  };
+  web: {
+    heading: string;
+    lead: string;
+    rules?:
+      | {
+          title: string;
+          body: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  photos: {
+    heading: string;
+    lead: string;
+    rules?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    filesHeading: string;
+    filesBody: string;
+  };
+  social: {
+    heading: string;
+    lead: string;
+    feed: {
+      title: string;
+      body: string;
+    };
+    story: {
+      title: string;
+      body: string;
+    };
+    tagging: {
+      title: string;
+      body: string;
+    };
+    alt: {
+      title: string;
+      body: string;
+    };
+    coversHeading: string;
+    coversBody: string;
+  };
+  documents: {
+    /**
+     * Sección final con los archivos de «Más archivos». Solo se ve si hay alguno.
+     */
+    heading: string;
+    lead: string;
+  };
+  logosPage: {
+    heading: string;
+    lead: string;
+    note: string;
+  };
+  generatorPage: {
+    heading: string;
+    lead: string;
+  };
+  postsPage: {
+    heading: string;
+    lead: string;
+    /**
+     * Aparece debajo de la vista previa.
+     */
+    captionTip: string;
+  };
+  certificatePage: {
+    heading: string;
+    lead: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home_select".
  */
@@ -4235,6 +4522,241 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "brand_select".
+ */
+export interface BrandSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  tools?:
+    | T
+    | {
+        posts?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+              cta?: T;
+            };
+        generator?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+              cta?: T;
+            };
+        certificate?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+              cta?: T;
+            };
+      };
+  logo?:
+    | T
+    | {
+        heading?: T;
+        lead?: T;
+        cta?: T;
+        horizontal?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+            };
+        vertical?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+            };
+        rules?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+              id?: T;
+            };
+        dontsHeading?: T;
+        donts?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+      };
+  colour?:
+    | T
+    | {
+        heading?: T;
+        lead?: T;
+        swatches?:
+          | T
+          | {
+              token?: T;
+              name?: T;
+              use?: T;
+              id?: T;
+            };
+        gradientsHeading?: T;
+        gradientsBody?: T;
+      };
+  type?:
+    | T
+    | {
+        heading?: T;
+        lead?: T;
+        geist?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+            };
+        futura?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+            };
+        sentenceCase?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+            };
+        sample?: T;
+      };
+  components?:
+    | T
+    | {
+        heading?: T;
+        lead?: T;
+        items?:
+          | T
+          | {
+              key?: T;
+              title?: T;
+              body?: T;
+              id?: T;
+            };
+      };
+  voice?:
+    | T
+    | {
+        heading?: T;
+        lead?: T;
+        rules?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        before?: T;
+        after?: T;
+      };
+  web?:
+    | T
+    | {
+        heading?: T;
+        lead?: T;
+        rules?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+              id?: T;
+            };
+      };
+  photos?:
+    | T
+    | {
+        heading?: T;
+        lead?: T;
+        rules?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        filesHeading?: T;
+        filesBody?: T;
+      };
+  social?:
+    | T
+    | {
+        heading?: T;
+        lead?: T;
+        feed?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+            };
+        story?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+            };
+        tagging?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+            };
+        alt?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+            };
+        coversHeading?: T;
+        coversBody?: T;
+      };
+  documents?:
+    | T
+    | {
+        heading?: T;
+        lead?: T;
+      };
+  logosPage?:
+    | T
+    | {
+        heading?: T;
+        lead?: T;
+        note?: T;
+      };
+  generatorPage?:
+    | T
+    | {
+        heading?: T;
+        lead?: T;
+      };
+  postsPage?:
+    | T
+    | {
+        heading?: T;
+        lead?: T;
+        captionTip?: T;
+      };
+  certificatePage?:
+    | T
+    | {
+        heading?: T;
+        lead?: T;
+      };
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

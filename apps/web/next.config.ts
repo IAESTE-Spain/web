@@ -41,7 +41,12 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(import.meta.dirname, "../.."),
   // Files the social-card route reads from disk at runtime.
   outputFileTracingIncludes: {
+    "/api/logo": ["./public/brand/spain-*.svg", "./assets/fonts/*.woff"],
     "/og/[...path]": [
+      "./public/brand/emblem-white.svg",
+      "./assets/fonts/*.woff",
+    ],
+    "/post/[template]": [
       "./public/brand/emblem-white.svg",
       "./assets/fonts/*.woff",
     ],

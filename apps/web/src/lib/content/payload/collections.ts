@@ -307,3 +307,33 @@ export function mapTeamMember(
     linkedin: str(wire.linkedin),
   });
 }
+
+/** The fields a post card needs, for list reads. */
+export const POST_LIST_FIELDS = [
+  "title",
+  "slug",
+  "excerpt",
+  "cover",
+  "publishedAt",
+  "tags",
+  "author",
+  "committee",
+  "seo",
+  "updatedAt",
+  "createdAt",
+];
+
+/** The fields an event card needs, for list reads. */
+export const EVENT_LIST_FIELDS = [
+  "title",
+  "slug",
+  "startsAt",
+  "endsAt",
+  "excerpt",
+  "location",
+  "registrationUrl",
+  "committee",
+  "cover",
+  "seo",
+  "updatedAt",
+];

@@ -71,6 +71,7 @@ const GLOBAL_ROUTES: Record<string, AppPathname> = {
   join: "/get-involved",
   contact: "/contact",
   legal: "/privacy",
+  brand: "/brand",
 };
 
 /**

@@ -113,7 +113,7 @@ export const config = {
   matcher: [
     // Pages: everything except API routes, generated images, the markdown
     // handler, Next internals and files with an extension.
-    "/((?!api/|og/|md/|_next|_vercel|.*\\..*).*)",
+    "/((?!api/|og/|post/|md/|_next|_vercel|.*\\..*).*)",
     // Markdown versions of pages.
     "/(.*\\.md)",
   ],

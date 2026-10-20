@@ -43,6 +43,7 @@ export const primerosPasos: Guia = {
       "Contenido",
       "Red de comités",
       "Ajustes",
+      "Marca",
       "Páginas",
       "Comunicación",
     ];

@@ -4,7 +4,7 @@ import sharp from "sharp";
 
 import { OG_IMAGE_SIZE } from "@/lib/seo/metadata";
 
-type Weight = 600 | 700;
+type Weight = 400 | 600 | 700;
 
 interface OgFont {
   name: string;
@@ -18,6 +18,7 @@ interface OgFont {
  * same faces from `assets/fonts` instead of next/font.
  */
 const FONT_FILES: { name: string; file: string; weight: Weight }[] = [
+  { name: "Geist", file: "geist-sans-latin-400-normal.woff", weight: 400 },
   { name: "Geist", file: "geist-sans-latin-600-normal.woff", weight: 600 },
   { name: "Geist", file: "geist-sans-latin-700-normal.woff", weight: 700 },
 ];
@@ -55,7 +56,10 @@ const PHOTO_TIMEOUT_MS = 8000;
  * JPEG keeps the final card small. Returns undefined when the photo cannot be
  * fetched or decoded, so the card falls back to the plain background.
  */
-export async function loadPhoto(url: string): Promise<string | undefined> {
+export async function loadPhoto(
+  url: string,
+  size: { width: number; height: number } = OG_IMAGE_SIZE,
+): Promise<string | undefined> {
   try {
     const response = await fetch(url, {
       signal: AbortSignal.timeout(PHOTO_TIMEOUT_MS),
@@ -63,7 +67,7 @@ export async function loadPhoto(url: string): Promise<string | undefined> {
     });
     if (!response.ok) throw new Error(`status ${String(response.status)}`);
     const jpeg = await sharp(Buffer.from(await response.arrayBuffer()))
-      .resize(OG_IMAGE_SIZE.width, OG_IMAGE_SIZE.height, { fit: "cover" })
+      .resize(size.width, size.height, { fit: "cover" })
       .jpeg({ quality: 82 })
       .toBuffer();
     return `data:image/jpeg;base64,${jpeg.toString("base64")}`;

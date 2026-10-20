@@ -31,7 +31,8 @@
     "events": "Eventos",
     "faq": "Preguntas frecuentes",
     "contact": "Contacto",
-    "privacy": "Privacidad"
+    "privacy": "Privacidad",
+    "brand": "Marca"
   },
   "Footer": {
     "tagline": "Prácticas técnicas remuneradas en el extranjero, gestionadas por estudiantes voluntarios en universidades de toda España.",
@@ -292,6 +293,296 @@
       "emailFailed": "No hemos podido enviar el correo a esta dirección. Revísala o prueba con otra.",
       "unavailable": "No hemos podido enviar tus datos. Inténtalo de nuevo en unos minutos o escríbenos a office@iaeste.es.",
       "invalid": "Algo no cuadra en el formulario. Revisa los datos y vuelve a enviarlo."
+    }
+  },
+  "PostImage": {
+    "experience": "Experiencia",
+    "testimonial": "Testimonio",
+    "event": "Evento",
+    "offerHeading": "Prácticas en {country}",
+    "duration": "Duración",
+    "pay": "Remuneración",
+    "deadline": "Plazo",
+    "cta": "Solicítala en {host}"
+  },
+  "Brand": {
+    "metaTitle": "Marca",
+    "metaDescription": "Cómo se ve y cómo escribe iaeste.es: logo, colores, letra, componentes, tono y plantillas para redes.",
+    "navLabel": "Secciones de la guía",
+    "tools": {
+      "title": "Herramientas"
+    },
+    "colour": {
+      "copy": "Copiar {hex}",
+      "copied": "Copiado",
+      "gradients": {
+        "blue": "Degradado azul",
+        "green": "Degradado verde"
+      }
+    },
+    "type": {
+      "download": "Descargar Geist"
+    },
+    "voice": {
+      "exampleTitle": "Un ejemplo",
+      "beforeLabel": "Así no",
+      "afterLabel": "Así sí"
+    },
+    "photos": {
+      "pexels": "Abrir Pexels"
+    },
+    "files": {
+      "english": "En inglés",
+      "expand": "Ampliar {title}",
+      "close": "Cerrar",
+      "download": "Descargar"
+    }
+  },
+  "BrandCertificate": {
+    "metaTitle": "Certificados de reconocimiento",
+    "metaDescription": "Prepara un certificado de reconocimiento de IAESTE España o de tu comité local y guárdalo como PDF.",
+    "back": "Volver a la guía de marca",
+    "form": {
+      "recipient": "Quién lo recibe",
+      "committee": "Quién lo otorga",
+      "national": "IAESTE España",
+      "reason": "Motivo",
+      "reasonHint": "Cambia el texto entre corchetes.",
+      "date": "Fecha",
+      "signerName": "Quién firma",
+      "signerRole": "Cargo de quien firma"
+    },
+    "recipientPlaceholder": "Nombre y apellidos",
+    "signerPlaceholder": "Nombre y apellidos",
+    "signerRolePlaceholder": "Presidencia del comité",
+    "reasonDefault": "por su trabajo voluntario en [evento o proyecto] entre [fecha] y [fecha].",
+    "heading": "Certificado de reconocimiento",
+    "awardedTo": "Se otorga a",
+    "print": "Guardar como PDF",
+    "printHint": "En la ventana de impresión, elige «Guardar como PDF» como destino y la orientación horizontal.",
+    "preview": "Vista previa del certificado"
+  },
+  "BrandLogos": {
+    "metaTitle": "Logos de IAESTE España",
+    "metaDescription": "Descarga el logo de IAESTE España y los de IAESTE internacional en SVG, PNG o EPS.",
+    "back": "Volver a la guía de marca",
+    "layout": {
+      "label": "Disposición",
+      "horizontal": "Horizontal",
+      "vertical": "Vertical"
+    },
+    "colour": {
+      "label": "Color",
+      "navy": "Azul sobre claro",
+      "white": "Blanco sobre oscuro"
+    },
+    "nationalHeading": "IAESTE España",
+    "national": "IAESTE España",
+    "downloadSvg": "Descargar SVG",
+    "downloadPng": "Descargar PNG",
+    "pngFailed": "No se ha podido crear el PNG. Descarga el SVG.",
+    "generator": {
+      "metaTitle": "Generador de logos de IAESTE España",
+      "metaDescription": "Crea el logo de un comité, un grupo de trabajo o un proyecto y descárgalo en SVG o PNG.",
+      "name": "Nombre",
+      "nameHint": "Sin «IAESTE», que ya va en el logo. Hasta 40 caracteres.",
+      "namePlaceholder": "LC Lleida",
+      "empty": "Escribe un nombre para descargar el logo.",
+      "frame": {
+        "label": "Fondo",
+        "none": "Transparente",
+        "noneDescription": "Para ponerlo sobre una foto o un color.",
+        "background": "Con fondo",
+        "backgroundDescription": "Blanco o azul, con margen alrededor.",
+        "square": "Foto de perfil",
+        "squareDescription": "Cuadrado, y cabe entero en un recorte redondo."
+      },
+      "mode": {
+        "label": "Ajustes del texto",
+        "standard": "Estándar",
+        "custom": "Personalizado"
+      },
+      "standardNote": "El nombre lleva el tamaño, el espaciado y las mayúsculas de la línea oficial. Casi cualquier logo debería quedarse así.",
+      "customNote": "Cambia solo lo que el nombre necesite. Un punto azul marca lo que ya no es estándar.",
+      "line2": "Segunda línea",
+      "optional": "opcional",
+      "position": {
+        "label": "Posición del nombre",
+        "below": "Debajo",
+        "beside": "Al lado"
+      },
+      "case": {
+        "label": "Mayúsculas",
+        "capitals": "Todo en mayúsculas",
+        "typed": "Como lo escribes",
+        "title": "Inicial de cada palabra",
+        "lower": "Todo en minúsculas"
+      },
+      "weight": {
+        "label": "Grosor",
+        "400": "Normal",
+        "600": "Seminegrita",
+        "700": "Negrita"
+      },
+      "size": "Tamaño del texto",
+      "tracking": "Espacio entre letras",
+      "percent": "{value} %",
+      "changed": "distinto del estándar",
+      "reset": "Volver al estándar",
+      "preview": "Vista previa del logo",
+      "loading": "Generando",
+      "failed": "No se ha podido generar el logo. Revisa el nombre.",
+      "downloadPng": "Descargar PNG (2000 px)"
+    },
+    "downloadEps": "Descargar EPS",
+    "internationalHeading": "IAESTE internacional",
+    "internationalBody": "Para materiales sobre IAESTE en general, sin país. En lo que publique un comité, usa su logo o el de IAESTE España.",
+    "internationalNames": {
+      "international": "IAESTE",
+      "tagline": "IAESTE con el lema",
+      "emblem": "Emblema",
+      "full-name": "IAESTE con el nombre completo"
+    }
+  },
+  "BrandPosts": {
+    "metaTitle": "Publicaciones para redes",
+    "metaDescription": "Crea publicaciones e historias de Instagram con las experiencias, testimonios, ofertas y eventos de IAESTE España y descárgalas en PNG.",
+    "back": "Volver a la guía de marca",
+    "template": "Plantilla",
+    "templates": {
+      "experience": {
+        "name": "Experiencia",
+        "description": "La foto, el país y la empresa de alguien que ya ha ido."
+      },
+      "testimonial": {
+        "name": "Testimonio",
+        "description": "La cita de una experiencia publicada o una que escribas tú."
+      },
+      "offer": {
+        "name": "Oferta",
+        "description": "Unas prácticas abiertas, con disciplina, país y plazo."
+      },
+      "event": {
+        "name": "Evento",
+        "description": "Fecha, hora y lugar de un evento publicado en la web."
+      }
+    },
+    "format": "Formato",
+    "formats": {
+      "feed": "Publicación 4:5",
+      "story": "Historia 9:16"
+    },
+    "fields": {
+      "experience": "Experiencia",
+      "event": "Evento",
+      "source": "Cita",
+      "ownQuote": "Escribir una cita",
+      "quote": "Cita",
+      "quoteHint": "Hasta 300 caracteres, sin comillas. La plantilla ya las pone.",
+      "name": "Nombre",
+      "detail": "Detalle",
+      "detailPlaceholder": "Prácticas en Alemania · Siemens",
+      "discipline": "Disciplina",
+      "disciplinePlaceholder": "Ingeniería química",
+      "country": "País",
+      "countryPlaceholder": "Elige un país",
+      "duration": "Duración",
+      "durationPlaceholder": "12 semanas",
+      "pay": "Remuneración",
+      "payPlaceholder": "800 € al mes",
+      "deadline": "Plazo para solicitarla"
+    },
+    "background": "Fondo",
+    "backgrounds": {
+      "photo": "Foto",
+      "navy": "Marino",
+      "blue": "Azul",
+      "green": "Verde",
+      "upload": "Tu imagen"
+    },
+    "upload": {
+      "choose": "Elegir imagen",
+      "change": "Cambiar imagen",
+      "hint": "JPG, PNG o WebP, hasta 8 MB.",
+      "invalid": "Usa una imagen JPG, PNG o WebP de hasta 8 MB."
+    },
+    "optional": "opcional",
+    "empty": {
+      "experience": "Aún no hay experiencias publicadas. Cuando se publique una, aparecerá aquí.",
+      "event": "Aún no hay eventos publicados. Cuando se publique uno, aparecerá aquí."
+    },
+    "preview": "Vista previa de la publicación",
+    "incomplete": "Rellena los campos para ver la vista previa.",
+    "incompleteUpload": "Elige una imagen para ver la vista previa.",
+    "loading": "Creando la imagen…",
+    "failed": "No hemos podido crear la imagen. Revisa los campos o elige otra opción.",
+    "failedUpload": "No hemos podido crear la imagen con tu foto. Prueba con otra imagen.",
+    "download": "Descargar PNG",
+    "openInNewTab": "Abrir en una pestaña nueva",
+    "captionTitle": "El texto que la acompaña."
+  },
+  "BrandComponents": {
+    "surfaces": {
+      "light": "Sección clara",
+      "night": "Banda oscura"
+    },
+    "sample": {
+      "eyebrow": "Para estudiantes",
+      "title": "Prácticas pagadas en el extranjero",
+      "lead": "De seis semanas a un año en una empresa de otro país, con un sueldo que cubre alojamiento, comida y transporte.",
+      "primary": "Quiero información",
+      "secondary": "Cómo funciona",
+      "ghost": "Ver todas",
+      "busy": "Enviando…",
+      "tag": "Prácticas"
+    },
+    "buttonKinds": {
+      "primary": "Principal",
+      "outline": "Con contorno",
+      "ghost": "Sin borde",
+      "disabled": "Desactivado"
+    },
+    "link": "Antes de dejar tus datos, lee <link>cómo funciona el intercambio</link> y habla con tu comité.",
+    "post": {
+      "tagA": "Prácticas",
+      "tagB": "Candidaturas",
+      "title": "Cómo preparar tu candidatura para marzo"
+    },
+    "cards": {
+      "studentsTitle": "Estudiantes",
+      "studentsBody": "Prácticas pagadas en una empresa de otro país, de seis semanas a un año.",
+      "studentsCta": "Vete de prácticas",
+      "companiesTitle": "Empresas",
+      "companiesBody": "Acoge a un estudiante de ingeniería o ciencias de otro país en tu equipo.",
+      "companiesCta": "Acoge a un estudiante"
+    },
+    "fields": {
+      "email": "Correo electrónico",
+      "emailPlaceholder": "nombre@universidad.es",
+      "emailHint": "Te enviaremos un enlace para confirmarlo.",
+      "year": "Curso",
+      "yearPlaceholder": "Elige tu curso",
+      "yearOption": "Tercero",
+      "name": "Nombre y apellidos",
+      "nameError": "Escribe tu nombre."
+    },
+    "icons": {
+      "arrowRight": "Ir a otra página",
+      "arrowUpRight": "Tarjeta o web externa",
+      "arrowLeft": "Volver",
+      "download": "Descargar",
+      "mapPin": "Lugar",
+      "mail": "Correo",
+      "search": "Buscar",
+      "menu": "Menú"
+    },
+    "corners": {
+      "fields": "Campos",
+      "photos": "Fotos",
+      "cards": "Tarjetas",
+      "pills": "Botones y etiquetas",
+      "rest": "En reposo",
+      "hover": "Al pasar por encima"
     }
   }
 }

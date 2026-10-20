@@ -47,8 +47,9 @@ Abre **cms.iaeste.es/admin**. Si tu correo es una cuenta de Google, pulsa **Entr
 1. **Contenido:** noticias, experiencias, eventos, preguntas frecuentes, equipo, etiquetas e imágenes.
 2. **Red de comités:** los comités locales, sus webs y sus páginas.
 3. **Ajustes:** usuarios y ajustes del sitio.
-4. **Páginas:** las páginas fijas de iaeste.es.
-5. **Comunicación:** contactos y envíos.
+4. **Marca:** los textos y los archivos de la guía de marca de la web.
+5. **Páginas:** las páginas fijas de iaeste.es.
+6. **Comunicación:** contactos y envíos.
 
 > Con una cuenta de comité solo ves lo de tu comité.
 

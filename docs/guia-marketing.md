@@ -33,6 +33,7 @@ Para las tareas más habituales hay guías paso a paso con capturas, en PDF, en 
 12. [SEO y la imagen al compartir](#12-seo-y-la-imagen-al-compartir)
 13. [Dudas frecuentes y a quién escribir](#13-dudas-frecuentes-y-a-quién-escribir)
 14. [Webs de los comités locales](#14-webs-de-los-comités-locales)
+15. [Guía de marca](#15-guía-de-marca)
 
 ---
 
@@ -61,6 +62,7 @@ El menú de la izquierda agrupa las secciones:
 - **Red de comités.** Los comités locales, sus webs y sus páginas (sección 14).
 - **Contactos** y **Envíos.** Dos vistas especiales, no son colecciones normales; se explican en las secciones 10 y 11.
 - **Ajustes.** Ajustes del sitio (correos, redes sociales, pie de página, SEO por defecto) y usuarios.
+- **Marca.** Los textos de la guía de marca de la web y los archivos que se descargan desde ella (sección 15).
 
 Todo el panel está en español, independientemente del idioma en el que escribas el contenido.
 
@@ -140,6 +142,8 @@ El país de destino coloca la experiencia en el mapa del mundo de la página Exp
 Cada comité tiene nombre, ciudad, comunidad autónoma, año de fundación (opcional), sus universidades, un correo y web de contacto, redes sociales, una presentación breve (opcional) y las coordenadas de su campus principal para el mapa. Las universidades salen en el formulario de interés, y los contactos de esas universidades llegan al correo del comité (sección 10). Por eso cada universidad solo puede estar en un comité: si añades una que ya está en otro, por nombre o por siglas, el panel no te deja guardar y te dice en cuál está. Para sacar las coordenadas en Google Maps: clic derecho sobre el punto en el mapa y pulsa las coordenadas que aparecen arriba para copiarlas; la primera cifra es la latitud.
 
 La casilla **«Activo»** decide si el comité aparece en el mapa y en el formulario de interés. Desmárcala para ocultarlo temporalmente sin borrarlo, por ejemplo si un comité deja de estar operativo una temporada.
+
+El logo de cada comité se hace en el generador de logos (`/marca/generador-de-logos`), escribiendo su nombre. El certificado de reconocimiento lleva además el logo del comité en el formato oficial, que no sale del panel (sección 15): si das de alta un comité o le cambias el nombre, pide a quien mantiene la web que lo dibuje.
 
 ### Preguntas frecuentes
 
@@ -276,3 +280,13 @@ Cada comité local puede tener su propia web, por ejemplo **lleida.iaeste.es**. 
 **Páginas propias.** En **Red de comités → Páginas de comités** crea una página con su título, su cabecera y sus secciones, igual que en tu web. La dirección se genera a partir del título en cada idioma; no puede coincidir con la de una página de la web (empresas, blog, contacto…) ni con la de otra página de tu comité, en ningún idioma, aunque esa página esté en la papelera. Para ponerla en el menú, elígela en **Páginas en el menú**, en la barra lateral de tu web: caben dos, en el orden en que las dejes. Todas las páginas publicadas salen en el pie de la web.
 
 **Publicar.** Funciona como en el resto del panel (sección 8). El panel guarda tus cambios como borrador y la web cambia cuando pulsas **Publicar**. Antes de publicar, revisa los cambios con **Vista previa**, que se abre en la dirección de tu comité, igual que la de tus noticias, eventos y experiencias. Lo que publicas sale en la web de tu comité; si algo sale también en iaeste.es lo decide la oficina nacional. Activar la web, desactivarla o moverla a la papelera también es cosa suya.
+
+## 15. Guía de marca
+
+La guía de marca (`iaeste.es/es/marca`) explica cómo se ve y cómo escribe la web, para que lo que se publica en ella y en redes encaje con el resto. Desde ella se llega a tres herramientas, las publicaciones para redes, el generador de logos (para comités, grupos de trabajo y proyectos) y los certificados, y a la página de logos. Está en el menú **Marca** y solo la ven los editores de la oficina nacional y los administradores.
+
+**Guía de marca** guarda todos los textos, ordenados en pestañas como la página: portada, logo, color y letra, componentes, tono y web, fotos y redes, y la cabecera de cada herramienta. Tiene borrador, vista previa y versiones, como las páginas fijas. Lo que no se cambia aquí son los valores de los colores, los ejemplos en vivo de los componentes y los logos, que están en el código. En **Colores** y **Componentes** se elige de una lista qué color o qué ejemplo acompaña a cada texto.
+
+**Archivos de marca** son las fotos, las portadas de perfil y los documentos que se descargan desde la guía. Cada archivo lleva título, una descripción corta, dónde aparece (fotos, redes sociales o «Más archivos») y la casilla **«El archivo tiene texto en inglés»** cuando corresponda. Para un PDF elige también una imagen de vista previa; las imágenes se previsualizan solas. Arrastra las filas para cambiar el orden. La sección «Más archivos» solo aparece en la guía cuando tiene alguno.
+
+Los logos de IAESTE España y de IAESTE internacional no están en el panel, porque usan la letra del logo, que tiene licencia. El de cada comité se hace en el generador de logos. El certificado lleva el logo del comité en el formato oficial, que se dibuja con un script a partir de los archivos oficiales y de la lista de comités del código. Para un comité nuevo o que cambia de nombre, pide a quien mantiene la web que añada el comité a `packages/content-seed/src/committees.ts` y vuelva a ejecutar `apps/web/scripts/build-committee-logos.ts`.

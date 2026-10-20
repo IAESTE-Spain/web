@@ -9,6 +9,7 @@
  */
 import type { Locale } from "@iaeste/validators/locale";
 
+import type { BrandFile, BrandGuide } from "./brand";
 import type {
   CommitteePage,
   CommitteePageLink,
@@ -17,6 +18,7 @@ import type {
 } from "./committee";
 
 export type { Locale };
+export type * from "./brand";
 export type * from "./committee";
 
 /** A slug per locale. Slugs are localised in the CMS. */
@@ -455,6 +457,10 @@ export interface ContentSource {
   listCommittees: (locale: Locale) => Promise<Committee[]>;
   listFaqs: (locale: Locale, category?: FaqCategory) => Promise<FaqItem[]>;
   listTeam: (locale: Locale) => Promise<TeamMember[]>;
+
+  getBrandGuide: (locale: Locale) => Promise<BrandGuide>;
+  /** In the order editors gave them in the CMS. */
+  listBrandFiles: (locale: Locale) => Promise<BrandFile[]>;
 }
 
 /**

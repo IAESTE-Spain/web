@@ -31,7 +31,8 @@
     "events": "Esdeveniments",
     "faq": "Preguntes freqüents",
     "contact": "Contacte",
-    "privacy": "Privadesa"
+    "privacy": "Privadesa",
+    "brand": "Marca"
   },
   "Footer": {
     "tagline": "Pràctiques tècniques remunerades a l'estranger, gestionades per estudiants voluntaris a universitats d'arreu d'Espanya.",
@@ -292,6 +293,296 @@
       "emailFailed": "No hem pogut enviar el correu a aquesta adreça. Revisa-la o prova'n una altra.",
       "unavailable": "No hem pogut enviar les teves dades. Torna-ho a provar d'aquí a uns minuts o escriu-nos a office@iaeste.es.",
       "invalid": "Alguna cosa no quadra al formulari. Revisa les dades i torna a enviar-lo."
+    }
+  },
+  "PostImage": {
+    "experience": "Experiència",
+    "testimonial": "Testimoni",
+    "event": "Esdeveniment",
+    "offerHeading": "Pràctiques a {country}",
+    "duration": "Durada",
+    "pay": "Remuneració",
+    "deadline": "Termini",
+    "cta": "Sol·licita-la a {host}"
+  },
+  "Brand": {
+    "metaTitle": "Marca",
+    "metaDescription": "Com es veu i com escriu iaeste.es: logo, colors, lletra, components, to i plantilles per a xarxes.",
+    "navLabel": "Seccions de la guia",
+    "tools": {
+      "title": "Eines"
+    },
+    "colour": {
+      "copy": "Copiar {hex}",
+      "copied": "Copiat",
+      "gradients": {
+        "blue": "Degradat blau",
+        "green": "Degradat verd"
+      }
+    },
+    "type": {
+      "download": "Descarregar Geist"
+    },
+    "voice": {
+      "exampleTitle": "Un exemple",
+      "beforeLabel": "Així no",
+      "afterLabel": "Així sí"
+    },
+    "photos": {
+      "pexels": "Obrir Pexels"
+    },
+    "files": {
+      "english": "En anglès",
+      "expand": "Amplia {title}",
+      "close": "Tanca",
+      "download": "Descarrega"
+    }
+  },
+  "BrandCertificate": {
+    "metaTitle": "Certificats de reconeixement",
+    "metaDescription": "Prepara un certificat de reconeixement d'IAESTE Espanya o del teu comitè local i desa'l com a PDF.",
+    "back": "Torna a la guia de marca",
+    "form": {
+      "recipient": "Qui el rep",
+      "committee": "Qui l'atorga",
+      "national": "IAESTE Espanya",
+      "reason": "Motiu",
+      "reasonHint": "Canvia el text entre claudàtors.",
+      "date": "Data",
+      "signerName": "Qui el signa",
+      "signerRole": "Càrrec de qui signa"
+    },
+    "recipientPlaceholder": "Nom i cognoms",
+    "signerPlaceholder": "Nom i cognoms",
+    "signerRolePlaceholder": "Presidència del comitè",
+    "reasonDefault": "per la seva feina voluntària a [esdeveniment o projecte] entre el [data] i el [data].",
+    "heading": "Certificat de reconeixement",
+    "awardedTo": "S'atorga a",
+    "print": "Desa com a PDF",
+    "printHint": "A la finestra d'impressió, tria «Desa com a PDF» com a destinació i l'orientació horitzontal.",
+    "preview": "Previsualització del certificat"
+  },
+  "BrandLogos": {
+    "metaTitle": "Logos d'IAESTE Espanya",
+    "metaDescription": "Descarrega el logo d'IAESTE Espanya i els d'IAESTE internacional en SVG, PNG o EPS.",
+    "back": "Torna a la guia de marca",
+    "layout": {
+      "label": "Disposició",
+      "horizontal": "Horitzontal",
+      "vertical": "Vertical"
+    },
+    "colour": {
+      "label": "Color",
+      "navy": "Blau sobre clar",
+      "white": "Blanc sobre fosc"
+    },
+    "nationalHeading": "IAESTE Espanya",
+    "national": "IAESTE Espanya",
+    "downloadSvg": "Descarrega l'SVG",
+    "downloadPng": "Descarrega el PNG",
+    "pngFailed": "No s'ha pogut crear el PNG. Descarrega l'SVG.",
+    "generator": {
+      "metaTitle": "Generador de logos d'IAESTE Espanya",
+      "metaDescription": "Crea el logo d'un comitè, un grup de treball o un projecte i descarrega'l en SVG o PNG.",
+      "name": "Nom",
+      "nameHint": "Sense «IAESTE», que ja és al logo. Fins a 40 caràcters.",
+      "namePlaceholder": "LC Lleida",
+      "empty": "Escriu un nom per descarregar el logo.",
+      "frame": {
+        "label": "Fons",
+        "none": "Transparent",
+        "noneDescription": "Per posar-lo sobre una foto o un color.",
+        "background": "Amb fons",
+        "backgroundDescription": "Blanc o blau, amb marge al voltant.",
+        "square": "Foto de perfil",
+        "squareDescription": "Quadrat, i hi cap sencer en un retall rodó."
+      },
+      "mode": {
+        "label": "Ajustos del text",
+        "standard": "Estàndard",
+        "custom": "Personalitzat"
+      },
+      "standardNote": "El nom porta la mida, l'espaiat i les majúscules de la línia oficial. Gairebé qualsevol logo s'hauria de quedar així.",
+      "customNote": "Canvia només el que el nom necessiti. Un punt blau marca el que ja no és estàndard.",
+      "line2": "Segona línia",
+      "optional": "opcional",
+      "position": {
+        "label": "Posició del nom",
+        "below": "A sota",
+        "beside": "Al costat"
+      },
+      "case": {
+        "label": "Majúscules",
+        "capitals": "Tot en majúscules",
+        "typed": "Com ho escrius",
+        "title": "Inicial de cada paraula",
+        "lower": "Tot en minúscules"
+      },
+      "weight": {
+        "label": "Gruix",
+        "400": "Normal",
+        "600": "Seminegreta",
+        "700": "Negreta"
+      },
+      "size": "Mida del text",
+      "tracking": "Espai entre lletres",
+      "percent": "{value} %",
+      "changed": "diferent de l'estàndard",
+      "reset": "Torna a l'estàndard",
+      "preview": "Previsualització del logo",
+      "loading": "Generant",
+      "failed": "No s'ha pogut generar el logo. Revisa el nom.",
+      "downloadPng": "Descarrega el PNG (2000 px)"
+    },
+    "downloadEps": "Descarrega l'EPS",
+    "internationalHeading": "IAESTE internacional",
+    "internationalBody": "Per a materials sobre IAESTE en general, sense país. En el que publiqui un comitè, fes servir el seu logo o el d'IAESTE Espanya.",
+    "internationalNames": {
+      "international": "IAESTE",
+      "tagline": "IAESTE amb el lema",
+      "emblem": "Emblema",
+      "full-name": "IAESTE amb el nom complet"
+    }
+  },
+  "BrandPosts": {
+    "metaTitle": "Publicacions per a xarxes",
+    "metaDescription": "Crea publicacions i històries d'Instagram amb les experiències, testimonis, ofertes i esdeveniments d'IAESTE Espanya i descarrega-les en PNG.",
+    "back": "Torna a la guia de marca",
+    "template": "Plantilla",
+    "templates": {
+      "experience": {
+        "name": "Experiència",
+        "description": "La foto, el país i l'empresa d'algú que ja hi ha anat."
+      },
+      "testimonial": {
+        "name": "Testimoni",
+        "description": "La cita d'una experiència publicada o una que escriguis tu."
+      },
+      "offer": {
+        "name": "Oferta",
+        "description": "Unes pràctiques obertes, amb disciplina, país i termini."
+      },
+      "event": {
+        "name": "Esdeveniment",
+        "description": "Data, hora i lloc d'un esdeveniment publicat al web."
+      }
+    },
+    "format": "Format",
+    "formats": {
+      "feed": "Publicació 4:5",
+      "story": "Història 9:16"
+    },
+    "fields": {
+      "experience": "Experiència",
+      "event": "Esdeveniment",
+      "source": "Cita",
+      "ownQuote": "Escriure una cita",
+      "quote": "Cita",
+      "quoteHint": "Fins a 300 caràcters, sense cometes. La plantilla ja les posa.",
+      "name": "Nom",
+      "detail": "Detall",
+      "detailPlaceholder": "Pràctiques a Alemanya · Siemens",
+      "discipline": "Disciplina",
+      "disciplinePlaceholder": "Enginyeria química",
+      "country": "País",
+      "countryPlaceholder": "Tria un país",
+      "duration": "Durada",
+      "durationPlaceholder": "12 setmanes",
+      "pay": "Remuneració",
+      "payPlaceholder": "800 € al mes",
+      "deadline": "Termini per sol·licitar-la"
+    },
+    "background": "Fons",
+    "backgrounds": {
+      "photo": "Foto",
+      "navy": "Marí",
+      "blue": "Blau",
+      "green": "Verd",
+      "upload": "La teva imatge"
+    },
+    "upload": {
+      "choose": "Triar imatge",
+      "change": "Canviar imatge",
+      "hint": "JPG, PNG o WebP, fins a 8 MB.",
+      "invalid": "Fes servir una imatge JPG, PNG o WebP de fins a 8 MB."
+    },
+    "optional": "opcional",
+    "empty": {
+      "experience": "Encara no hi ha experiències publicades. Quan se'n publiqui una, apareixerà aquí.",
+      "event": "Encara no hi ha esdeveniments publicats. Quan se'n publiqui un, apareixerà aquí."
+    },
+    "preview": "Previsualització de la publicació",
+    "incomplete": "Omple els camps per veure la previsualització.",
+    "incompleteUpload": "Tria una imatge per veure la previsualització.",
+    "loading": "Creant la imatge…",
+    "failed": "No hem pogut crear la imatge. Revisa els camps o tria una altra opció.",
+    "failedUpload": "No hem pogut crear la imatge amb la teva foto. Prova amb una altra imatge.",
+    "download": "Descarregar PNG",
+    "openInNewTab": "Obrir en una pestanya nova",
+    "captionTitle": "El text que l'acompanya."
+  },
+  "BrandComponents": {
+    "surfaces": {
+      "light": "Secció clara",
+      "night": "Franja fosca"
+    },
+    "sample": {
+      "eyebrow": "Per a estudiants",
+      "title": "Pràctiques pagades a l'estranger",
+      "lead": "De sis setmanes a un any en una empresa d'un altre país, amb un sou que cobreix allotjament, menjar i transport.",
+      "primary": "Vull informació",
+      "secondary": "Com funciona",
+      "ghost": "Veure-les totes",
+      "busy": "Enviant…",
+      "tag": "Pràctiques"
+    },
+    "buttonKinds": {
+      "primary": "Principal",
+      "outline": "Amb contorn",
+      "ghost": "Sense vora",
+      "disabled": "Desactivat"
+    },
+    "link": "Abans de deixar les teves dades, llegeix <link>com funciona l'intercanvi</link> i parla amb el teu comitè.",
+    "post": {
+      "tagA": "Pràctiques",
+      "tagB": "Candidatures",
+      "title": "Com preparar la teva candidatura per al març"
+    },
+    "cards": {
+      "studentsTitle": "Estudiants",
+      "studentsBody": "Pràctiques pagades en una empresa d'un altre país, de sis setmanes a un any.",
+      "studentsCta": "Vés de pràctiques",
+      "companiesTitle": "Empreses",
+      "companiesBody": "Acull un estudiant d'enginyeria o ciències d'un altre país al teu equip.",
+      "companiesCta": "Acull un estudiant"
+    },
+    "fields": {
+      "email": "Correu electrònic",
+      "emailPlaceholder": "nom@universitat.cat",
+      "emailHint": "T'enviarem un enllaç per confirmar-lo.",
+      "year": "Curs",
+      "yearPlaceholder": "Tria el teu curs",
+      "yearOption": "Tercer",
+      "name": "Nom i cognoms",
+      "nameError": "Escriu el teu nom."
+    },
+    "icons": {
+      "arrowRight": "Anar a una altra pàgina",
+      "arrowUpRight": "Targeta o web externa",
+      "arrowLeft": "Tornar",
+      "download": "Descarregar",
+      "mapPin": "Lloc",
+      "mail": "Correu",
+      "search": "Cercar",
+      "menu": "Menú"
+    },
+    "corners": {
+      "fields": "Camps",
+      "photos": "Fotos",
+      "cards": "Targetes",
+      "pills": "Botons i etiquetes",
+      "rest": "En repòs",
+      "hover": "En passar-hi per sobre"
     }
   }
 }

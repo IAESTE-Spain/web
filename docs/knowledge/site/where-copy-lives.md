@@ -17,6 +17,8 @@ Production reads the CMS. Development and tests read fixtures. Both start from t
 | Committee posts, events and testimonials | `committee-posts.ts`, `committee-events.ts`, `committee-experiences.ts`                                                                   |
 | Images                                   | `images.ts`, plus the portraits in `experiences.ts`, the intern photos in `intern-stories.json` and the committee logos in `committees.ts`; the files are in `apps/web/public/images` |
 | Legal texts                              | `legal.ts` (the seed saves them as a draft)                                                                                               |
+| Brand guide                              | `brand-es.ts`, `brand-en.ts`, `brand-ca.ts`, `brand-components.ts`, merged in `brand.ts`                                                  |
+| Brand guide files                        | `brand-files.ts`; the files are in `apps/web/public/brand/files`                                                                          |
 | Exchange steps on the home page          | `apps/web/messages/es.json`, `en.json`, `ca.json` under `Home.steps`                                                                      |
 | Everything else in the UI                | `apps/web/messages/es.json`, `en.json`, `ca.json`                                                                                         |
 

@@ -97,3 +97,48 @@
 .on-night .rail {
   scrollbar-color: oklch(1 0 0 / 0.3) transparent;
 }
+
+/*
+ * Printable documents such as the certificate. While an element with
+ * `data-print-root` is on the page, it prints alone on one A4 landscape sheet.
+ * The named page keeps every other page's print settings as they are.
+ */
+@page print-root {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+  /* Hide everything that neither holds the document nor sits inside it. */
+  body:has([data-print-root])
+    :not(:has([data-print-root]), [data-print-root], [data-print-root] *) {
+    display: none !important;
+  }
+
+  /* Its ancestors lose their layout, so it starts at the page's corner. */
+  body:has([data-print-root]),
+  body:has([data-print-root]) :has([data-print-root]) {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+  }
+
+  [data-print-root] {
+    page: print-root;
+    width: 297mm;
+    height: 210mm;
+    break-inside: avoid;
+    print-color-adjust: exact;
+  }
+}
+
+/* The page behind an open modal dialog stays put. */
+html:has(dialog:modal) {
+  overflow: hidden;
+}

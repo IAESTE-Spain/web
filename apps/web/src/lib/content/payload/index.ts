@@ -16,6 +16,7 @@ import type {
   SiteScope,
   SiteSettings,
 } from "../types";
+import type { WireBrandFile } from "./brand";
 import type { Query } from "./client";
 import type { MapContext } from "./shared";
 import type { ScopedCollection } from "./sites";
@@ -38,14 +39,17 @@ import { committeeHome, committeeStaticPage } from "../committee";
 import { isListingPage, listingPage } from "../listing-pages";
 import { sortEvents } from "../sort";
 import { collectionTag, documentTag, globalTag, slugTag } from "../tags";
+import { mapBrandFile, mapBrandGuide } from "./brand";
 import { cmsGet, CmsUnavailableError, draftGet, previewTarget } from "./client";
 import {
+  EVENT_LIST_FIELDS,
   mapCommittee,
   mapEvent,
   mapExperience,
   mapFaq,
   mapPost,
   mapTeamMember,
+  POST_LIST_FIELDS,
 } from "./collections";
 import { mapHome, mapSettings, mapStaticPage, PAGE_GLOBALS } from "./globals";
 import { mapCommitteePage, mapPageSummary } from "./sections";
@@ -223,34 +227,6 @@ async function readDetail<C extends DetailCollection, R>(
   ]);
   return doc ? map(doc, slugs ?? undefined, ctx) : null;
 }
-
-const POST_LIST_FIELDS = [
-  "title",
-  "slug",
-  "excerpt",
-  "cover",
-  "publishedAt",
-  "tags",
-  "author",
-  "committee",
-  "seo",
-  "updatedAt",
-  "createdAt",
-];
-
-const EVENT_LIST_FIELDS = [
-  "title",
-  "slug",
-  "startsAt",
-  "endsAt",
-  "excerpt",
-  "location",
-  "registrationUrl",
-  "committee",
-  "cover",
-  "seo",
-  "updatedAt",
-];
 
 async function nationalSettings(locale: Locale): Promise<SiteSettings> {
   const [settings, contact] = await Promise.all([
@@ -509,5 +485,13 @@ export function payloadSource(scope: SiteScope): ContentSource {
       const ctx = context(locale);
       return docs.flatMap((doc) => mapTeamMember(doc, ctx) ?? []);
     },
+
+    getBrandGuide: async (locale) =>
+      mapBrandGuide(await readGlobal("brand", locale)),
+
+    listBrandFiles: async (locale) =>
+      (
+        await list<WireBrandFile>("brand-files", locale, { sort: "_order" })
+      ).flatMap((doc) => mapBrandFile(doc, env.CMS_PUBLIC_URL) ?? []),
   };
 }
