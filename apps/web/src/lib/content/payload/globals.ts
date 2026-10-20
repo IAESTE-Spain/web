@@ -415,6 +415,10 @@ export function mapSettings(
       about: str(settings.footer?.about),
       legalName: str(settings.footer?.legalName),
     }),
+    cookieBanner: compact({
+      title: str(settings.cookieBanner?.title),
+      text: str(settings.cookieBanner?.text),
+    }),
     office:
       lines.length > 0 || officeName
         ? compact({ name: officeName, lines })

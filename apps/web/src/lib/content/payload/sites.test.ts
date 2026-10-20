@@ -145,6 +145,7 @@ describe("committeeSettings", () => {
       socials: [],
       applicationUrl: "https://apply.test",
       footer: { legalName: "IAESTE España", about: "Nacional" },
+      cookieBanner: { text: "Usamos cookies." },
       office: { lines: ["Valencia"] },
     };
     const settings = committeeSettings(national, site);
@@ -153,5 +154,6 @@ describe("committeeSettings", () => {
     assert.equal(settings.applicationUrl, "https://apply.test");
     assert.equal(settings.footer.legalName, "IAESTE España");
     assert.equal(settings.office, undefined);
+    assert.deepEqual(settings.cookieBanner, { text: "Usamos cookies." });
   });
 });

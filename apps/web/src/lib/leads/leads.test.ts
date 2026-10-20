@@ -10,7 +10,12 @@ import {
   leadInputFromFormData,
   universityPrefill,
 } from "./form";
-import { parseUtmCookie, serializeUtm, utmFromSearchParams } from "./utm";
+import {
+  parseUtmCookie,
+  serializeUtm,
+  utmFromFormData,
+  utmFromSearchParams,
+} from "./utm";
 import { validateLead } from "./validate";
 
 const t: LeadErrorTranslator = (key, values) =>
@@ -35,10 +40,10 @@ const filled = {
 
 describe("leadInputFromFormData and validateLead", () => {
   it("builds a lead the shared schema accepts, with UTMs and locale", () => {
-    const input = leadInputFromFormData(form(filled), {
-      locale: "en",
-      utm: { utmSource: "instagram" },
-    });
+    const input = leadInputFromFormData(
+      form({ ...filled, utm_source: "instagram" }),
+      { locale: "en" },
+    );
     const result = validateLead(input, t);
     assert.ok(result.ok);
     assert.equal(result.data.email, "ana@example.com");
@@ -57,7 +62,7 @@ describe("leadInputFromFormData and validateLead", () => {
         name: "",
         email: "nope",
       }),
-      { locale: "es", utm: {} },
+      { locale: "es" },
     );
     const result = validateLead(input, t);
     assert.ok(!result.ok);
@@ -72,7 +77,7 @@ describe("leadInputFromFormData and validateLead", () => {
       validateLead(
         leadInputFromFormData(
           form({ ...filled, university: "other", universityOther }),
-          { locale: "es", utm: {} },
+          { locale: "es" },
         ),
         t,
       );
@@ -87,7 +92,7 @@ describe("leadInputFromFormData and validateLead", () => {
   it("reads the newsletter opt-out box", () => {
     const input = leadInputFromFormData(
       form({ ...filled, newsletterOptOut: "on" }),
-      { locale: "es", utm: {} },
+      { locale: "es" },
     );
     const result = validateLead(input, t);
     assert.ok(result.ok);
@@ -248,6 +253,27 @@ describe("utm", () => {
     assert.deepEqual(parseUtmCookie("{not json"), {});
     assert.deepEqual(parseUtmCookie('{"utmSource":42}'), {});
     assert.deepEqual(parseUtmCookie(undefined), {});
+  });
+
+  it("prefers the stored first-touch UTMs over the form's own", () => {
+    const formData = form({ ...filled, utm_source: "page" });
+    const stored = leadInputFromFormData(formData, {
+      locale: "es",
+      utm: { utmSource: "cookie" },
+    });
+    assert.equal(stored.utmSource, "cookie");
+    assert.equal(
+      leadInputFromFormData(formData, { locale: "es" }).utmSource,
+      "page",
+    );
+  });
+
+  it("reads the hidden form fields and ignores junk", () => {
+    assert.deepEqual(
+      utmFromFormData(form({ utm_source: " ig ", utm_medium: "", x: "1" })),
+      { utmSource: "ig" },
+    );
+    assert.deepEqual(utmFromFormData(form({})), {});
   });
 });
 

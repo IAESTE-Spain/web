@@ -254,12 +254,14 @@ describe("mapSettings", () => {
           { platform: "myspace", url: "https://myspace.com/iaeste" },
         ],
         footer: { about: "Sobre IAESTE" },
+        cookieBanner: { title: "", text: "Usamos cookies." },
       },
       { office: { name: "Oficina", address: "Línea 1\n\n 46022 Valencia " } },
       es,
     );
     assert.deepEqual(settings.emails, { general: "office@iaeste.es" });
     assert.equal(settings.description, "Sobre IAESTE");
+    assert.deepEqual(settings.cookieBanner, { text: "Usamos cookies." });
     assert.deepEqual(settings.office, {
       name: "Oficina",
       lines: ["Línea 1", "46022 Valencia"],

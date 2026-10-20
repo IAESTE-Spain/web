@@ -18,6 +18,7 @@ import { absoluteUrl } from "@/lib/site";
 import { Lockup } from "../brand/logo";
 import { SOCIAL_NETWORKS, SocialIcon } from "../brand/social-icon";
 import { Container } from "../sections/container";
+import { CookieSettingsButton } from "./cookie-banner";
 import {
   committeeNav,
   pageHref,
@@ -186,6 +187,7 @@ export async function CommitteeFooter({
           >
             {t("Nav.privacy")}
           </a>
+          <CookieSettingsButton label={t("Footer.cookies")} />
           <SiteCredit label={t("Footer.credit")} />
         </p>
         <p>

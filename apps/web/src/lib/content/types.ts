@@ -366,6 +366,8 @@ export interface SiteSettings {
   /** Where students apply to internships abroad. */
   applicationUrl?: string;
   footer: { about?: string; legalName?: string };
+  /** Overrides for the cookie banner's title and text. */
+  cookieBanner?: { title?: string; text?: string };
   /** The national office, one line per row of the postal address. */
   office?: { name?: string; lines: string[] };
   /** Default image for social cards. */

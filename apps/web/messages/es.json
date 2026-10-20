@@ -43,7 +43,8 @@
     "partOf": "Miembro de IAESTE, la red internacional de prácticas técnicas desde 1948.",
     "rights": "© {year} IAESTE España",
     "committeePartOf": "{name} es un comité local de <link>IAESTE España</link>.",
-    "credit": "Web creada por"
+    "credit": "Web creada por",
+    "cookies": "Configurar cookies"
   },
   "Common": {
     "readMore": "Leer más",
@@ -269,7 +270,7 @@
       "company": "Acoger a un estudiante en mi empresa"
     },
     "newsletterOptOut": "No quiero recibir la newsletter de IAESTE",
-    "privacy": "Lee cómo tratamos tus datos en la <link>política de privacidad</link>. Puedes darte de baja de la newsletter desde cualquier correo.",
+    "privacy": "IAESTE España usa tus datos para responder a tu solicitud y solo te envía la newsletter si la confirmas desde el correo que te mandamos. Lo explica la <link>política de privacidad</link>, y puedes darte de baja desde cualquier correo.",
     "honeypot": "Deja este campo vacío",
     "optional": "opcional",
     "submit": "Quiero información",
@@ -584,5 +585,12 @@
       "rest": "En reposo",
       "hover": "Al pasar por encima"
     }
+  },
+  "CookieBanner": {
+    "title": "Cookies",
+    "body": "Usamos cookies propias para recordar tus preferencias y saber cómo nos has conocido. Puedes aceptarlas o rechazarlas, y la web funciona igual.",
+    "reject": "Rechazar",
+    "accept": "Aceptar",
+    "more": "Más información"
   }
 }

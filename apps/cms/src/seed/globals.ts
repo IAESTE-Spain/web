@@ -1,13 +1,14 @@
 import type { Payload, PayloadRequest } from "payload";
 
 import type { PageCopy } from "@iaeste/content-seed/pages-es";
-import { legalEs } from "@iaeste/content-seed/legal";
+import { legalCopy } from "@iaeste/content-seed/legal";
 import { deepMerge } from "@iaeste/content-seed/merge";
 import { pageSlots } from "@iaeste/content-seed/page-slots";
 import { pagesCa } from "@iaeste/content-seed/pages-ca";
 import { pagesEn } from "@iaeste/content-seed/pages-en";
 import { pagesEs } from "@iaeste/content-seed/pages-es";
 import { settingsCopy } from "@iaeste/content-seed/settings";
+import { locales } from "@iaeste/validators/locale";
 
 import { translations, withRowIds } from "./localize";
 import { seedMedia } from "./media";
@@ -99,13 +100,15 @@ async function seedLegal(payload: Payload, req: PayloadRequest) {
     payload.logger.info("Seed: los textos legales ya existen");
     return;
   }
-  await payload.updateGlobal({
-    slug: "legal",
-    req,
-    locale: "es",
-    draft: true,
-    data: { ...legalEs, _status: "draft" },
-  });
+  for (const locale of locales) {
+    await payload.updateGlobal({
+      slug: "legal",
+      req,
+      locale,
+      draft: true,
+      data: { ...legalCopy[locale], _status: "draft" },
+    });
+  }
   payload.logger.warn(
     "Seed: textos legales guardados como borrador; necesitan revisión legal antes de publicarse",
   );

@@ -1,6 +1,6 @@
 import type { PageCopy } from "@iaeste/content-seed/pages-es";
 import { IMAGES } from "@iaeste/content-seed/images";
-import { legalEs } from "@iaeste/content-seed/legal";
+import { legalCopy } from "@iaeste/content-seed/legal";
 import { deepMerge } from "@iaeste/content-seed/merge";
 import { pageSlots } from "@iaeste/content-seed/page-slots";
 import { pagesCa } from "@iaeste/content-seed/pages-ca";
@@ -47,7 +47,11 @@ export function homeFor(locale: Locale): HomePage {
 export function staticPageFor(key: GlobalPageKey, locale: Locale): StaticPage {
   const ctx = fixtureContext(locale);
   if (key === "privacy") {
-    return mapStaticPage(key, { ...legalEs, updatedAt: UPDATED_AT }, ctx);
+    return mapStaticPage(
+      key,
+      { ...legalCopy[locale], updatedAt: UPDATED_AT },
+      ctx,
+    );
   }
   const slug = key === "get-involved" ? "join" : key;
   return mapStaticPage(key, pageGlobal(slug, locale), ctx);

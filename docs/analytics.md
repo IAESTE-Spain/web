@@ -1,6 +1,6 @@
 # Analytics
 
-The public site reports to a self-hosted Umami (version 3.3) at `https://analytics.joeltaylor.business`, in the website "IAESTE España" of the team `iaeste`. One Umami website covers every host: iaeste.es and every committee site. Umami uses no cookies and stores no IP address. The privacy policy says so under "Estadísticas de uso" (`packages/content-seed/src/legal.ts`).
+The public site reports to a self-hosted Umami (version 3.3) at `https://analytics.joeltaylor.business`, in the website "IAESTE España" of the team `iaeste`. One Umami website covers every host: iaeste.es and every committee site. Umami uses no cookies and stores no IP address. The privacy policy describes it under "Estadísticas de uso" (`packages/content-seed/src/legal.ts`).
 
 ## How the site sends data
 
@@ -19,40 +19,40 @@ Clicks on `mailto:` links and on links to another host are tracked without any a
 
 Do not use Umami's own `data-umami-event` attribute. On a link it cancels the click and navigates once the event is sent, which turns a Next.js `Link` into a full page load.
 
-Event data never holds personal data: no names, email addresses or free text typed into the lead form.
+Event data never holds personal data: no names, email addresses or free text typed into the lead form or the finder.
 
 ## Events
 
-| Event | Sent when | Data |
-| --- | --- | --- |
-| `lead-form-start` | First focus inside the lead form | |
-| `lead-form-invalid` | The browser-side check stops a submission | `fields` (comma-separated field names) |
-| `lead-submit` | A submission passes the browser-side check | `interest`, `university` (the selected value, `other` when not listed), `newsletter` |
-| `lead-sent` | The API accepted the lead | same as `lead-submit` |
-| `lead-error` | The server rejected the submission | `fields`, or `form` for a problem with the whole submission (rate limit, API down) |
-| `newsletter-confirmed` | The confirm page shows a successful confirmation | `result` |
-| `newsletter-confirm-failed` | The confirm page shows any other outcome | `result` (`expired`, `invalid`, `error`) |
-| `newsletter-unsubscribed` | The unsubscribe page shows an outcome | `result` |
-| `finder-search` | The finder's search text stops changing for a second | `query`, `results` (committees shown; 0 means there is demand where there is no committee) |
-| `finder-region` | The finder's region filter changes | `region` |
-| `finder-view` | The finder switches between list and map | `view` |
-| `finder-select` | A committee is picked on the map or with "show on map" | `committee` |
-| `map-error` | A map fails to load | `map` (`finder`, `experiences`) |
-| `experiences-filter` | A country is picked on the experiences page | `country` |
-| `certificate-print` | "Save as PDF" is clicked on the certificate page | `committee` (slug, `national` for IAESTE Spain) |
-| `post-download` | "Download PNG" is clicked on the post studio page | `template` (`experience`, `testimonial`, `offer`, `event`), `format` (`feed`, `story`), `background` (`photo`, `navy`, `blue`, `green`, `upload`) |
-| `logo-download` | A logo's SVG or PNG download is clicked on the logos page | `committee` (`national` for IAESTE Spain; `international`, `tagline`, `emblem`, `full-name` for IAESTE international's logos), `layout` (`horizontal`, `vertical`), `colour` (`navy`, `white`), `format` (`svg`, `png`, `eps`) |
-| `logo-generator-download` | A logo made in the logo generator is downloaded | `layout` (`horizontal`, `vertical`), `colour` (`navy`, `white`), `format` (`svg`, `png`), `frame` (`none`, `background`, `square`), `custom` (whether custom text settings were used). Never the name. |
-| `brand-file` | A file is downloaded from the brand page | `file` (its file name in the CMS) |
-| `cta-click` | A call to action is clicked | `place` (`header`, `mobile-menu`, `hero`, `cta-band`, `audiences`, `exchange`, `network`, `page`, `committee-page`, `committee-block`, `committees`, `get-involved`, `missing-city`), `href` |
-| `locale-switch` | The language switcher is used | `to` |
-| `menu-open` | The mobile menu opens | |
-| `faq-open` | An FAQ answer is opened | `question` |
-| `event-register` | An event's registration link is clicked | `event` (slug) |
-| `email-click` | Any `mailto:` link | `to` |
-| `outbound-click` | Any link to another host, committee sites included | `host`, `url` |
-| `not-found` | A 404 page is shown | |
-| `page-error` | The error page is shown | `digest` |
+| Event                       | Sent when                                                 | Data                                                                                                                                                                                                                           |
+| --------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `lead-form-start`           | First focus inside the lead form                          |                                                                                                                                                                                                                                |
+| `lead-form-invalid`         | The browser-side check stops a submission                 | `fields` (comma-separated field names)                                                                                                                                                                                         |
+| `lead-submit`               | A submission passes the browser-side check                | `interest`, `university` (the selected value, `other` when not listed), `newsletter`                                                                                                                                           |
+| `lead-sent`                 | The API accepted the lead                                 | same as `lead-submit`                                                                                                                                                                                                          |
+| `lead-error`                | The server rejected the submission                        | `fields`, or `form` for a problem with the whole submission (rate limit, API down)                                                                                                                                             |
+| `newsletter-confirmed`      | The confirm page shows a successful confirmation          | `result`                                                                                                                                                                                                                       |
+| `newsletter-confirm-failed` | The confirm page shows any other outcome                  | `result` (`expired`, `invalid`, `error`)                                                                                                                                                                                       |
+| `newsletter-unsubscribed`   | The unsubscribe page shows an outcome                     | `result`                                                                                                                                                                                                                       |
+| `finder-search`             | The finder's search text stops changing for a second      | `results` (committees shown; 0 means there is demand where there is no committee). The text itself is not sent: people type free text and it could hold personal data                                                          |
+| `finder-region`             | The finder's region filter changes                        | `region`                                                                                                                                                                                                                       |
+| `finder-view`               | The finder switches between list and map                  | `view`                                                                                                                                                                                                                         |
+| `finder-select`             | A committee is picked on the map or with "show on map"    | `committee`                                                                                                                                                                                                                    |
+| `map-error`                 | A map fails to load                                       | `map` (`finder`, `experiences`)                                                                                                                                                                                                |
+| `experiences-filter`        | A country is picked on the experiences page               | `country`                                                                                                                                                                                                                      |
+| `certificate-print`         | "Save as PDF" is clicked on the certificate page          | `committee` (slug, `national` for IAESTE Spain)                                                                                                                                                                                |
+| `post-download`             | "Download PNG" is clicked on the post studio page         | `template` (`experience`, `testimonial`, `offer`, `event`), `format` (`feed`, `story`), `background` (`photo`, `navy`, `blue`, `green`, `upload`)                                                                              |
+| `logo-download`             | A logo's SVG or PNG download is clicked on the logos page | `committee` (`national` for IAESTE Spain; `international`, `tagline`, `emblem`, `full-name` for IAESTE international's logos), `layout` (`horizontal`, `vertical`), `colour` (`navy`, `white`), `format` (`svg`, `png`, `eps`) |
+| `logo-generator-download`   | A logo made in the logo generator is downloaded           | `layout` (`horizontal`, `vertical`), `colour` (`navy`, `white`), `format` (`svg`, `png`), `frame` (`none`, `background`, `square`), `custom` (whether custom text settings were used). Never the name.                         |
+| `brand-file`                | A file is downloaded from the brand page                  | `file` (its file name in the CMS)                                                                                                                                                                                              |
+| `cta-click`                 | A call to action is clicked                               | `place` (`header`, `mobile-menu`, `hero`, `cta-band`, `audiences`, `exchange`, `network`, `page`, `committee-page`, `committee-block`, `committees`, `get-involved`, `missing-city`), `href`                                   |
+| `locale-switch`             | The language switcher is used                             | `to`                                                                                                                                                                                                                           |
+| `menu-open`                 | The mobile menu opens                                     |                                                                                                                                                                                                                                |
+| `faq-open`                  | An FAQ answer is opened                                   | `question`                                                                                                                                                                                                                     |
+| `event-register`            | An event's registration link is clicked                   | `event` (slug)                                                                                                                                                                                                                 |
+| `email-click`               | Any `mailto:` link                                        | `to`                                                                                                                                                                                                                           |
+| `outbound-click`            | Any link to another host, committee sites included        | `host`, `url`                                                                                                                                                                                                                  |
+| `not-found`                 | A 404 page is shown                                       |                                                                                                                                                                                                                                |
+| `page-error`                | The error page is shown                                   | `digest`                                                                                                                                                                                                                       |
 
 When you add an event, add it here. If you rename one, update the goals, funnels and cohorts that use it in Umami as well.
 
@@ -89,6 +89,46 @@ localStorage.setItem("umami.disabled", "1");
 ```
 
 To count your visits again, run `localStorage.removeItem("umami.disabled")`. Any value turns tracking off, `"0"` included.
+
+## Privacy rules
+
+Umami relies on the AEPD's exemption for audience measurement (art. 22.2 LSSI), so it runs without asking for consent. That holds only while all of this stays true:
+
+- Umami stores nothing on the visitor's device. The tracker only reads the `umami.disabled` entry of `localStorage`.
+- Umami is used only for audience measurement, only by IAESTE España, and its data is not combined with the leads database or shared with anyone.
+- Event data holds no free text.
+- No session replays, heatmaps or email-open pixels.
+
+The site's own cookies, all listed in the privacy policy:
+
+| Cookie           | Set by                                                                                              | Lifetime        | Consent                                    |
+| ---------------- | --------------------------------------------------------------------------------------------------- | --------------- | ------------------------------------------ |
+| `iaeste_consent` | The cookie banner (`apps/web/src/components/layout/cookie-banner.tsx`)                              | 1 year          | Not needed: it only stores the answer      |
+| `NEXT_LOCALE`    | next-intl, when the visitor is on a language that differs from their browser's                      | Browser session | Not needed: a preference the visitor chose |
+| `iaeste_utm`     | The proxy, on a page with `utm_*` once consent exists; the banner, on the page where it is accepted | Browser session | Needed: set only after the visitor accepts |
+
+Rejecting the banner deletes `iaeste_utm`, and the footer's cookie settings link reopens the banner. Without that cookie, campaign tags still reach a lead through hidden fields filled from the address of the page the form is on.
+
+Adding any other cookie or storage, a third-party script or a tracking pixel needs consent through the banner (or a documented exemption) and an update to the privacy policy.
+
+Umami's server is run by Joel Taylor for IAESTE España, who is the data controller. Umami therefore needs a data processing agreement (art. 28 GDPR) between them and the privacy policy lists the server's region. The visitor ID is a hash of IP address and browser type with a key that rotates, so the data is pseudonymous, not anonymous.
+
+## Assessment against the AEPD guide
+
+The AEPD's "Guía uso de cookies para herramientas de medición de audiencia" (January 2024) exempts audience measurement from consent when its conditions hold. This is the documented check the guide asks for (section III.C.2). Redo it when the Umami setup or the events change.
+
+| Condition                                            | Status                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Purpose limited to measuring the site's audience     | Met. Nothing else reads the data.                                                                                                                                                                                                                                                                                                                                                                      |
+| Done on behalf of the publisher only, with no reuse  | Met in practice. Needs a written data processing agreement with the Umami operator that forbids reuse (art. 28 GDPR).                                                                                                                                                                                                                                                                                  |
+| Not combined with other processing, no third parties | Met. Umami data is not joined with the leads database. The only third-party resource a page loads is the Umami script from our own instance.                                                                                                                                                                                                                                                           |
+| No tracking across different sites                   | Met. No identifier is stored on the device. The visitor value includes the Umami website id, so it differs per website. One website covers iaeste.es and the committee sites, which belong to the same publisher.                                                                                                                                                                                      |
+| Only the measurements the guide lists                | Mostly met. Page views, referrers, device and browser, load times, clicks and selections, and country are on the list. Goals, funnels, journeys, retention, cohorts and UTM attribution follow one visitor across pages and visits, which is more than the guide's per-page daily figures. They rest on the pseudonymous visitor value, so they carry the most risk. Drop them if a regulator objects. |
+| Users informed, for example in the privacy policy    | Met by the "Estadísticas de uso" and "Cookies" sections of the privacy policy.                                                                                                                                                                                                                                                                                                                         |
+| Device storage lasts at most 13 months               | Not applicable. The tracker only reads the `umami.disabled` entry of `localStorage` and writes nothing. No cookies.                                                                                                                                                                                                                                                                                    |
+| Data kept at most 25 months                          | Not enforced. Umami has no automatic deletion, so delete older data by hand (or with a scheduled SQL job) every few months.                                                                                                                                                                                                                                                                            |
+| Periodic review of lifetimes and retention           | Review this table once a year.                                                                                                                                                                                                                                                                                                                                                                         |
+| Transfers outside the EU follow the GDPR             | Met for Umami (Hetzner, Falkenstein, Germany). Resend, which only handles email and not analytics, stores data in the United States under standard contractual clauses.                                                                                                                                                                                                                                |
 
 ## Not tracked
 

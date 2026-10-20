@@ -10,6 +10,7 @@ import { Lockup } from "../brand/logo";
 import { SOCIAL_NETWORKS, SocialIcon } from "../brand/social-icon";
 import { Container } from "../sections/container";
 import { CommitteeFooter } from "./committee-footer";
+import { CookieSettingsButton } from "./cookie-banner";
 import { footerNav } from "./nav";
 import { SiteCredit } from "./site-credit";
 
@@ -112,6 +113,7 @@ export async function Footer({ locale }: { locale: Locale }) {
               ? `© ${String(new Date().getFullYear())} ${settings.footer.legalName}`
               : t("Footer.rights", { year: new Date().getFullYear() })}
           </span>
+          <CookieSettingsButton label={t("Footer.cookies")} />
           <SiteCredit label={t("Footer.credit")} />
         </p>
         <p>

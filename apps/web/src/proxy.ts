@@ -7,6 +7,7 @@ import { env } from "@iaeste/env/web";
 import { isCommitteeSite } from "@iaeste/validators/site";
 
 import { routing } from "./i18n/routing";
+import { CONSENT_COOKIE } from "./lib/consent";
 import { serializeUtm, UTM_COOKIE, utmFromSearchParams } from "./lib/leads/utm";
 import { markdownRewrite } from "./lib/markdown/negotiate";
 import { matchPath } from "./lib/routes";
@@ -27,9 +28,9 @@ const handleI18nRouting = createMiddleware(routing);
  *    the locale prefix. Its result is then rewritten under `/<site>`, the
  *    first segment of every page route, so each site is rendered and cached
  *    on its own.
- * 4. The first page of a session that carries `utm_*` parameters stores them
- *    in a session cookie, so a lead sent later credits the campaign that
- *    brought the visitor.
+ * 4. Once the visitor has accepted cookies, the first page of a session that
+ *    carries `utm_*` parameters stores them in a session cookie, so a lead
+ *    sent later credits the campaign that brought the visitor.
  *
  * Pages answer differently depending on `Accept`, so every response varies on
  * it and caches keep the HTML and markdown versions apart. With `WEB_NOINDEX`
@@ -71,11 +72,12 @@ function route(request: NextRequest): NextResponse {
   const response = underSite(handleI18nRouting(request), request, site);
   response.headers.append("Vary", "Accept");
 
+  const accepted = request.cookies.get(CONSENT_COOKIE)?.value === "accepted";
   const utm = utmFromSearchParams(request.nextUrl.searchParams);
-  if (utm && !request.cookies.has(UTM_COOKIE)) {
-    // No `maxAge`: the cookie ends with the browser session.
+  if (accepted && utm && !request.cookies.has(UTM_COOKIE)) {
+    // No `maxAge`: the cookie ends with the browser session. Readable from
+    // the page so the cookie banner can delete it when consent is withdrawn.
     response.cookies.set(UTM_COOKIE, serializeUtm(utm), {
-      httpOnly: true,
       sameSite: "lax",
       secure: request.nextUrl.protocol === "https:",
       path: "/",

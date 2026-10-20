@@ -95,6 +95,7 @@ export function committeeSettings(
       about: committee.description,
       legalName: national.footer.legalName,
     }),
+    cookieBanner: national.cookieBanner,
     image: site.seo?.image ?? national.image,
   });
 }

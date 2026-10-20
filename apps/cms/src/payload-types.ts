@@ -3576,7 +3576,7 @@ export interface Legal {
   createdAt?: string | null;
 }
 /**
- * Correos, redes sociales, pie de página y textos por defecto para buscadores. Los cambios se publican al guardar.
+ * Correos, redes sociales, pie de página, aviso de cookies y textos por defecto para buscadores. Los cambios se publican al guardar.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
@@ -3609,6 +3609,16 @@ export interface SiteSetting {
      * Aparece junto al año en el aviso de copyright.
      */
     legalName?: string | null;
+  };
+  /**
+   * El aviso que pide permiso para las cookies. Los botones y el enlace a la política de privacidad no cambian. Si dejas un campo vacío, se usa el texto por defecto.
+   */
+  cookieBanner?: {
+    title?: string | null;
+    /**
+     * Di para qué se usan las cookies. Si añades cookies nuevas, actualiza también la política de privacidad.
+     */
+    text?: string | null;
   };
   /**
    * Se usa en las páginas que no tienen sus propios textos para buscadores.
@@ -4515,6 +4525,12 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | {
         about?: T;
         legalName?: T;
+      };
+  cookieBanner?:
+    | T
+    | {
+        title?: T;
+        text?: T;
       };
   seo?:
     | T

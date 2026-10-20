@@ -3,6 +3,7 @@ import type { Locale } from "@iaeste/validators/locale";
 
 import type { Utm } from "./utm";
 import { normalize } from "../text";
+import { utmFromFormData } from "./utm";
 
 /**
  * Value of the university select for a university with no committee. Its
@@ -61,11 +62,12 @@ function text(formData: FormData, name: string): string | undefined {
 /**
  * Turns a submitted form into the shape `createLeadFormSchema` parses.
  * Optional fields left empty are dropped, so they validate as absent rather
- * than as empty strings.
+ * than as empty strings. Without `utm`, the UTMs come from the form's hidden
+ * fields.
  */
 export function leadInputFromFormData(
   formData: FormData,
-  { locale, utm }: { locale: Locale; utm: Utm },
+  { locale, utm = utmFromFormData(formData) }: { locale: Locale; utm?: Utm },
 ): Record<keyof LeadFormInput, unknown> {
   const optional = (name: string) => {
     const value = text(formData, name)?.trim();

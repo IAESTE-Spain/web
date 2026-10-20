@@ -10,6 +10,7 @@ import { fontVariables } from "@iaeste/ui/lib/fonts";
 import { NATIONAL_SITE } from "@iaeste/validators/site";
 
 import { Analytics } from "@/components/analytics/analytics";
+import { CookieBanner } from "@/components/layout/cookie-banner";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { PreviewBar } from "@/components/preview/preview-bar";
@@ -107,6 +108,11 @@ export default async function LocaleLayout({
             {children}
           </main>
           <Footer locale={locale} />
+          <CookieBanner
+            title={settings.cookieBanner?.title}
+            text={settings.cookieBanner?.text}
+            privacyHref={absoluteUrl(localizedPath(locale, "/privacy"))}
+          />
           {draft.isEnabled ? <PreviewBar locale={locale} /> : null}
         </NextIntlClientProvider>
         <JsonLd
