@@ -53,6 +53,8 @@ Cada cuenta tiene uno de estos dos roles. Un editor puede estar además ligado a
 
 Nadie fuera de estos dos roles puede entrar al panel. Si necesitas borrar los datos de una persona (por ejemplo, porque lo pide ella misma) y no eres administrador, pide a uno que lo haga.
 
+Un agente de IA, como Claude, también puede editar el contenido, con una clave API en una cuenta propia de **Editor**. Hace lo mismo que esa cuenta y nada más: un agente con un comité solo toca el contenido de ese comité. Solo un administrador puede crear la clave (guía 07 de `docs/guias`).
+
 ## 3. Cómo está organizado el panel
 
 El menú de la izquierda agrupa las secciones:
