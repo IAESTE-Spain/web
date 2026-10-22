@@ -11,7 +11,7 @@ import { COVERS, LOGO_ASPECT } from "@/lib/covers/networks";
 import { parseCoverQuery } from "@/lib/covers/params";
 import { loadEmblem, loadOgFonts } from "@/lib/og/assets";
 import { loadLibraryPhoto } from "@/lib/posts/library";
-import { limitRender } from "@/lib/posts/render-limit";
+import { renderLimit } from "@/lib/posts/render-limit";
 import {
   readUploadBody,
   uploadedBackdrop,
@@ -29,7 +29,9 @@ interface RouteContext {
  * is in `lib/covers/params.ts`; `download=1` makes the browser save the PNG.
  */
 export function GET(request: Request, context: RouteContext) {
-  return limitRender(request, () => get(request, context));
+  return (
+    renderLimit.admit(request) ?? renderLimit.run(() => get(request, context))
+  );
 }
 
 async function get(request: Request, { params }: RouteContext) {
@@ -42,15 +44,21 @@ async function get(request: Request, { params }: RouteContext) {
  * background for `background=upload`, and `logoImage`, the logo for
  * `logo=upload` (JPEG, PNG or WebP, up to 8 MB each).
  */
-export function POST(request: Request, context: RouteContext) {
-  return limitRender(request, () => post(request, context));
-}
-
-async function post(request: Request, { params }: RouteContext) {
-  const { network } = await params;
+export async function POST(request: Request, context: RouteContext) {
+  const refused = renderLimit.admit(request);
+  if (refused) return refused;
   const read = await readUploadBody(request, 2);
   if (!read.ok) return new Response(read.error, { status: read.status });
-  const form = await new Response(read.body, {
+  return renderLimit.run(() => post(request, context, read.body));
+}
+
+async function post(
+  request: Request,
+  { params }: RouteContext,
+  body: Uint8Array<ArrayBuffer>,
+) {
+  const { network } = await params;
+  const form = await new Response(body, {
     headers: { "Content-Type": request.headers.get("content-type") ?? "" },
   })
     .formData()

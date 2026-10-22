@@ -11,9 +11,10 @@ interface RenderLimitOptions {
 
 /**
  * Guards a route that draws images. Each render decodes uploads and holds a
- * PNG in memory, so a burst of them can exhaust the server: this answers 429
- * past an address's share and 503 once the queue is full. State lives in
- * memory, since the site runs as a single container.
+ * PNG in memory, so a burst of them can exhaust the server: `admit` answers
+ * 429 past an address's share and `run` 503 once the queue is full. Read an
+ * upload between the two, so a slow upload does not hold a slot. State lives
+ * in memory, since the site runs as a single container.
  */
 export function createRenderLimit({
   perMinute,
@@ -25,11 +26,7 @@ export function createRenderLimit({
   let running = 0;
   const waiting: (() => void)[] = [];
 
-  return async function limit(
-    request: Request,
-    render: () => Promise<Response>,
-    now = Date.now(),
-  ): Promise<Response> {
+  function admit(request: Request, now = Date.now()): Response | undefined {
     const minute = Math.floor(now / 60_000);
     if (minute !== current) {
       current = minute;
@@ -44,7 +41,10 @@ export function createRenderLimit({
         headers: { "Retry-After": String(60 - Math.floor((now / 1000) % 60)) },
       });
     }
+    return undefined;
+  }
 
+  async function run(render: () => Promise<Response>): Promise<Response> {
     if (running >= concurrent) {
       if (waiting.length >= queued) {
         return new Response("Busy, try again in a moment", {
@@ -64,11 +64,13 @@ export function createRenderLimit({
       if (next) next();
       else running--;
     }
-  };
+  }
+
+  return { admit, run };
 }
 
 /** Shared by the post and cover routes, which draw on the same server. */
-export const limitRender = createRenderLimit({
+export const renderLimit = createRenderLimit({
   perMinute: 120,
   concurrent: 4,
   queued: 16,

@@ -6,7 +6,7 @@ import { loadEmblem, loadOgFonts } from "@/lib/og/assets";
 import { siteFrameTexts } from "@/lib/posts/content-texts";
 import { buildPost } from "@/lib/posts/data";
 import { parsePostQuery } from "@/lib/posts/params";
-import { limitRender } from "@/lib/posts/render-limit";
+import { renderLimit } from "@/lib/posts/render-limit";
 import { OFFER_STRIP_WIDTH, POST_SIZES } from "@/lib/posts/types";
 import { readUploadBody, uploadedBackdrop } from "@/lib/posts/upload";
 import { publishedSiteForRequest } from "@/lib/sites/request";
@@ -23,7 +23,9 @@ interface RouteContext {
  * the browser save the PNG.
  */
 export function GET(request: Request, context: RouteContext) {
-  return limitRender(request, () => get(request, context));
+  return (
+    renderLimit.admit(request) ?? renderLimit.run(() => get(request, context))
+  );
 }
 
 async function get(request: Request, { params }: RouteContext) {
@@ -38,16 +40,22 @@ type UploadName = keyof PostUploads;
  * PNG or WebP, up to 8 MB each): `image`, the background for
  * `background=upload`, and the offer's `disciplinePhoto` and `countryPhoto`.
  */
-export function POST(request: Request, context: RouteContext) {
-  return limitRender(request, () => post(request, context));
-}
-
-async function post(request: Request, { params }: RouteContext) {
-  const { template } = await params;
+export async function POST(request: Request, context: RouteContext) {
+  const refused = renderLimit.admit(request);
+  if (refused) return refused;
   // An offer takes two images; the other templates one.
   const read = await readUploadBody(request, 2);
   if (!read.ok) return new Response(read.error, { status: read.status });
-  const form = await new Response(read.body, {
+  return renderLimit.run(() => post(request, context, read.body));
+}
+
+async function post(
+  request: Request,
+  { params }: RouteContext,
+  body: Uint8Array<ArrayBuffer>,
+) {
+  const { template } = await params;
+  const form = await new Response(body, {
     headers: { "Content-Type": request.headers.get("content-type") ?? "" },
   })
     .formData()

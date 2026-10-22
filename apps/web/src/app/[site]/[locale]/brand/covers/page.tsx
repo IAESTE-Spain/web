@@ -5,13 +5,14 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@iaeste/validators/locale";
 import { committees } from "@iaeste/content-seed/committees";
 import { IMAGE_LIBRARY } from "@iaeste/content-seed/image-library";
+import { NATIONAL_SITE } from "@iaeste/validators/site";
 
 import { CoverStudio } from "@/components/brand/covers/cover-studio";
 import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { Link } from "@/i18n/navigation";
 import { siteContent } from "@/lib/content";
-import { siteOrigin } from "@/lib/site";
+import { siteFrameTexts } from "@/lib/posts/content-texts";
 
 interface PageProps {
   params: Promise<{ locale: Locale }>;
@@ -40,7 +41,6 @@ export default async function CoversPage({ params }: PageProps) {
     content.getBrandGuide(locale),
     content.getSiteSettings(locale).catch(() => null),
   ]);
-  const instagram = settings?.socials.find((s) => s.network === "instagram");
 
   return (
     <>
@@ -68,10 +68,7 @@ export default async function CoversPage({ params }: PageProps) {
           committees={committees
             .map(({ slug, name }) => ({ slug, name }))
             .sort((a, b) => a.name.localeCompare(b.name, locale))}
-          host={new URL(siteOrigin()).host}
-          handle={
-            instagram?.handle ? `@${instagram.handle.replace(/^@/, "")}` : ""
-          }
+          {...siteFrameTexts(NATIONAL_SITE, settings)}
         />
       </Container>
     </>
