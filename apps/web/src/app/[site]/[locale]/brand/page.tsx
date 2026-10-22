@@ -92,7 +92,11 @@ export default async function BrandPage({ params }: PageProps) {
           <VoiceSection copy={copy.voice} />
           <WebSection copy={copy.web} />
           <PhotosSection copy={copy.photos} files={files("photos")} />
-          <SocialSection copy={copy.social} files={files("social")} />
+          <SocialSection
+            copy={copy.social}
+            files={files("social")}
+            coversCta={copy.tools.covers.cta}
+          />
           {shown.includes("documents") ? (
             <DocumentsSection
               copy={copy.documents}

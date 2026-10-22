@@ -5,6 +5,8 @@
  */
 import type { Locale } from "@iaeste/validators/locale";
 
+import { IMAGE_LIBRARY, stock } from "./image-library";
+
 export type LocalizedText = Record<Locale, string>;
 
 export interface ImageSpec {
@@ -50,29 +52,206 @@ const lleidaLogo = (
   }) satisfies ImageSpec;
 
 export const IMAGES = {
-  heroHome: placeholder("placeholder-hero-1.jpg", 2400, 1500),
-  heroCta: placeholder("placeholder-hero-2.jpg", 2400, 1500),
-  heroAbout: placeholder("placeholder-hero-3.jpg", 2400, 1350),
-  heroStudentsOrJoin: placeholder("placeholder-hero-4.jpg", 2400, 1350),
-  heroCompaniesOrUniversities: placeholder(
-    "placeholder-hero-5.jpg",
+  heroHome: stock(
+    "stock-students-reading-map.jpg",
     2400,
     1350,
+    "Vitaly Gariev",
+    {
+      es: "Cuatro jóvenes con mochila consultan un mapa en una calle de una ciudad",
+      en: "Four young people with backpacks reading a map on a city street",
+      ca: "Quatre joves amb motxilla consulten un mapa en un carrer d'una ciutat",
+    },
   ),
-  cardPost: placeholder("placeholder-card-1.jpg", 1200, 750),
-  cardOnline: placeholder("placeholder-card-2.jpg", 1200, 750),
-  cardEvent: placeholder("placeholder-card-3.jpg", 1200, 750),
-  cardExample: placeholder("placeholder-card-4.jpg", 1200, 750),
-  section: {
-    filename: "placeholder-section-1.jpg",
+  heroCta: stock(
+    "stock-travellers-pointing.jpg",
+    2400,
+    1600,
+    "Ketut Subiyanto",
+    {
+      es: "Dos jóvenes viajeras con mochila sonríen y señalan algo mientras miran el móvil",
+      en: "Two young travellers with backpacks smile and point at something while checking a phone",
+      ca: "Dues joves viatgeres amb motxilla somriuen i assenyalen alguna cosa mentre miren el mòbil",
+    },
+  ),
+  heroAbout: {
+    ...stock("stock-student-group-outdoors.jpg", 2400, 1600, "Marwen Larafa", {
+      es: "Un grupo de estudiantes posa al aire libre delante de un campus",
+      en: "A group of students posing outdoors in front of a campus",
+      ca: "Un grup d'estudiants posa a l'aire lliure davant d'un campus",
+    }),
+    focal: { x: 50, y: 30 },
+  },
+  heroStudents: stock("stock-workshop-robot.jpg", 2400, 1600, "Mikhail Nilov", {
+    es: "Tres estudiantes con gafas de protección montan un robot en un taller",
+    en: "Three students in safety glasses building a robot in a workshop",
+    ca: "Tres estudiants amb ulleres de protecció munten un robot en un taller",
+  }),
+  heroCompanies: stock(
+    "stock-engineer-lab-equipment.jpg",
+    2400,
+    1601,
+    "ThisIsEngineering",
+    {
+      es: "Una ingeniera sonríe mientras ajusta un equipo de laboratorio",
+      en: "An engineer smiling as she adjusts a piece of lab equipment",
+      ca: "Una enginyera somriu mentre ajusta un equip de laboratori",
+    },
+  ),
+  heroJoin: stock(
+    "stock-campus-laughing.jpg",
+    2000,
+    1333,
+    "RDNE Stock project",
+    {
+      es: "Cuatro estudiantes se ríen mientras caminan por el campus",
+      en: "Four students laughing as they walk across campus",
+      ca: "Quatre estudiants riuen mentre caminen pel campus",
+    },
+  ),
+  heroUniversities: stock("stock-library-group.jpg", 2000, 1333, "Yan Krukau", {
+    es: "Un grupo de estudiantes trabaja con un profesor en una biblioteca",
+    en: "A group of students working with a lecturer in a library",
+    ca: "Un grup d'estudiants treballa amb un professor en una biblioteca",
+  }),
+  heroExperiences: stock(
+    "stock-hikers-selfie.jpg",
+    2000,
+    1125,
+    "Vitaly Gariev",
+    {
+      es: "Cuatro amigos se hacen una foto durante una excursión por el bosque",
+      en: "Four friends taking a photo on a hike through the woods",
+      ca: "Quatre amics es fan una foto durant una excursió pel bosc",
+    },
+  ),
+  heroCommittees: stock(
+    "stock-campus-group.jpg",
+    2000,
+    1333,
+    "RDNE Stock project",
+    {
+      es: "Seis estudiantes sonríen delante de un edificio de cristal del campus",
+      en: "Six students smiling in front of a glass campus building",
+      ca: "Sis estudiants somriuen davant d'un edifici de vidre del campus",
+    },
+  ),
+  section: stock(
+    "stock-students-on-bridge.jpg",
+    1200,
+    800,
+    "RDNE Stock project",
+    {
+      es: "Cuatro estudiantes charlan apoyados en la barandilla de un puente",
+      en: "Four students chatting while leaning on a bridge railing",
+      ca: "Quatre estudiants xerren recolzats a la barana d'un pont",
+    },
+  ),
+  audienceStudents: stock(
+    "stock-backpackers-laughing.jpg",
+    1200,
+    800,
+    "Ketut Subiyanto",
+    {
+      es: "Dos jóvenes con mochila de viaje se ríen en la calle",
+      en: "Two young people with travel backpacks laughing in the street",
+      ca: "Dues joves amb motxilla de viatge riuen al carrer",
+    },
+  ),
+  audienceCompanies: stock(
+    "stock-engineer-3d-printer.jpg",
+    1200,
+    800,
+    "Yusuf Çelik",
+    {
+      es: "Una joven con bata blanca junto a una impresora 3D en un laboratorio",
+      en: "A young woman in a white lab coat next to a 3D printer in a lab",
+      ca: "Una jove amb bata blanca al costat d'una impressora 3D en un laboratori",
+    },
+  ),
+  coverExchange: stock(
+    "stock-departures-board.jpg",
+    1200,
+    800,
+    "Ketut Subiyanto",
+    {
+      es: "Dos viajeras con mochila hablan delante de un panel de salidas",
+      en: "Two travellers with backpacks talking in front of a departures board",
+      ca: "Dues viatgeres amb motxilla parlen davant d'un plafó de sortides",
+    },
+  ),
+  coverCalendar: stock(
+    "stock-students-writing.jpg",
+    1200,
+    800,
+    "MART PRODUCTION",
+    {
+      es: "Dos estudiantes toman notas en una mesa con libros",
+      en: "Two students taking notes at a table with books",
+      ca: "Dos estudiants prenen notes en una taula amb llibres",
+    },
+  ),
+  coverAuction: stock("stock-lecture-hall.jpg", 1200, 800, "Yan Krukau", {
+    es: "Estudiantes con portátiles escuchan a un profesor en un aula",
+    en: "Students with laptops listening to a lecturer in a lecture hall",
+    ca: "Estudiants amb portàtils escolten un professor en una aula",
+  }),
+  coverCost: stock(
+    "stock-students-tablet.jpg",
+    1200,
+    800,
+    "RDNE Stock project",
+    {
+      es: "Dos estudiantes miran juntas una tableta en una mesa al aire libre",
+      en: "Two students looking at a tablet together at an outdoor table",
+      ca: "Dues estudiants miren juntes una tauleta en una taula a l'aire lliure",
+    },
+  ),
+  coverCommittee: stock(
+    "stock-students-round-table.jpg",
+    1200,
+    800,
+    "RDNE Stock project",
+    {
+      es: "Un grupo de estudiantes conversa alrededor de una mesa en un patio",
+      en: "A group of students talking around a table in a courtyard",
+      ca: "Un grup d'estudiants conversa al voltant d'una taula en un pati",
+    },
+  ),
+  coverHosting: stock("stock-workshop-mentor.jpg", 1200, 800, "Mikhail Nilov", {
+    es: "Un técnico supervisa a dos estudiantes que montan una máquina en un taller",
+    en: "A technician supervising two students assembling a machine in a workshop",
+    ca: "Un tècnic supervisa dos estudiants que munten una màquina en un taller",
+  }),
+  coverAfterAuction: stock(
+    "stock-airport-lounge.jpg",
+    1200,
+    800,
+    "Ketut Subiyanto",
+    {
+      es: "Dos viajeras esperan con sus mochilas en la sala de un aeropuerto",
+      en: "Two travellers waiting with their backpacks in an airport lounge",
+      ca: "Dues viatgeres esperen amb les motxilles a la sala d'un aeroport",
+    },
+  ),
+  coverHistory: stock("stock-vintage-lab.jpg", 1200, 829, "Suzy Hazelwood", {
+    es: "Fotografía antigua en blanco y negro de estudiantes en un laboratorio",
+    en: "An old black-and-white photograph of students in a laboratory",
+    ca: "Fotografia antiga en blanc i negre d'estudiants en un laboratori",
+  }),
+  audienceUniversities: {
+    filename: "iaeste-teacher-students.jpg",
     width: 1200,
     height: 800,
+    credit: "IAESTE",
     alt: {
-      es: "Ilustración decorativa con el emblema de IAESTE sobre fondo azul",
-      en: "Decorative illustration with the IAESTE emblem on a navy background",
-      ca: "Il·lustració decorativa amb l'emblema d'IAESTE sobre fons blau",
+      es: "Un profesor revisa un proyecto con estudiantes de diseño industrial",
+      en: "A lecturer reviews a project with industrial design students",
+      ca: "Un professor revisa un projecte amb estudiants de disseny industrial",
     },
   },
+  cardEvent: placeholder("placeholder-card-3.jpg", 1200, 750),
+  cardExample: placeholder("placeholder-card-4.jpg", 1200, 750),
   lleidaHero: {
     ...LLEIDA,
     filename: "lleida-hero.webp",
@@ -153,6 +332,7 @@ export const IMAGES = {
     404,
   ),
   logoPaeria: lleidaLogo("logo-paeria.png", "Ajuntament de Lleida", 1135, 568),
+  ...IMAGE_LIBRARY,
 } satisfies Record<string, ImageSpec>;
 
 export type ImageKey = keyof typeof IMAGES;

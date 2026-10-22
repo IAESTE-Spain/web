@@ -20,7 +20,7 @@ export const programmePosts: PostSeed[] = [
       ca: "Cada pràctica que un comitè aconsegueix a la seva ciutat per a un estudiant estranger es canvia per una plaça en un altre país. Així es reparteixen, i així te la guanyes.",
     },
     tags: [tags.students, tags.programme],
-    cover: "cardPost",
+    cover: "coverExchange",
     publishedAt: "2026-09-01T09:00:00.000Z",
     body: {
       es: [
@@ -84,7 +84,7 @@ export const programmePosts: PostSeed[] = [
       ca: "De les sessions informatives de setembre als vols d'estiu. Què passa cada mes a IAESTE Espanya i quins terminis no pots deixar passar.",
     },
     tags: [tags.students, tags.programme],
-    cover: "cardEvent",
+    cover: "coverCalendar",
     publishedAt: "2026-09-03T09:00:00.000Z",
     body: {
       es: [
@@ -160,7 +160,7 @@ export const programmePosts: PostSeed[] = [
       ca: "Com es puntua cada oferta, com es calcula quantes places toquen a cada centre i en quin ordre es trien.",
     },
     tags: [tags.students, tags.committees],
-    cover: "cardExample",
+    cover: "coverAuction",
     publishedAt: "2026-09-05T09:00:00.000Z",
     body: {
       es: [
@@ -227,7 +227,7 @@ export const programmePosts: PostSeed[] = [
       ca: "La quota, el que et tornen segons el cas, el que pagues tu i el que paga l'empresa.",
     },
     tags: [tags.students],
-    cover: "cardOnline",
+    cover: "coverCost",
     publishedAt: "2026-09-08T09:00:00.000Z",
     body: {
       es: [

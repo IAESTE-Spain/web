@@ -284,7 +284,7 @@ function IconsDemo() {
               <Icon aria-hidden className="size-4 shrink-0" />
               <span className="text-sm">{t(key)}</span>
             </span>
-            <span className="text-ink-soft mt-1 block font-mono text-xs">
+            <span className="text-ink-soft tabular mt-1 block text-xs">
               {name}
             </span>
           </li>
@@ -316,7 +316,7 @@ function CornersDemo() {
               )}
             />
             <p className="text-ink mt-2.5 text-sm font-semibold">{t(key)}</p>
-            <p className="text-ink-soft font-mono text-xs">{size}</p>
+            <p className="text-ink-soft tabular text-xs">{size}</p>
           </li>
         ))}
       </ul>
@@ -330,7 +330,7 @@ function CornersDemo() {
               )}
             />
             <p className="text-ink mt-3 text-sm font-semibold">{t(key)}</p>
-            <p className="text-ink-soft font-mono text-xs">
+            <p className="text-ink-soft tabular text-xs">
               {key === "rest" ? "shadow-soft" : "shadow-lift"}
             </p>
           </li>

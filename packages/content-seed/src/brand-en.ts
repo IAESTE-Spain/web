@@ -10,7 +10,7 @@ export const brandEn: BrandCopy = {
   tools: {
     posts: {
       title: "Social media posts",
-      body: "Turn an experience, a testimonial, an offer or an event from the site into an Instagram post or story in the site's style.",
+      body: "An Instagram post or story from an experience, a testimonial, an offer or an event on the site, or from your own photo and text.",
       cta: "Create a post",
     },
     generator: {
@@ -22,6 +22,11 @@ export const brandEn: BrandCopy = {
       title: "Certificates",
       body: "A certificate of recognition for volunteers, speakers or attendees, ready to save as a PDF.",
       cta: "Create a certificate",
+    },
+    covers: {
+      title: "Profile covers",
+      body: "Your committee's LinkedIn, Facebook, YouTube or X cover, with your photo, your logo and your text.",
+      cta: "Make a cover",
     },
   },
   logo: {
@@ -101,14 +106,14 @@ export const brandEn: BrandCopy = {
   },
   type: {
     heading: "Type",
-    lead: "The site uses one family. Another lives only inside the logo.",
-    geist: {
-      title: "Geist",
-      body: "The typeface of the whole site. Use it in posts, slides and documents too. Headings in bold (700), body text in regular (400) and labels in semibold (600). It's free to download from Google Fonts.",
+    lead: "The site uses one family, Jost. Futura, IAESTE's own, stays in the logo.",
+    typeface: {
+      title: "Jost",
+      body: "The typeface of the whole site, drawn after Futura. Use it in posts, slides and documents too. The opening line in medium (500), headings in semibold (600), body text in regular (400) or light (300) for the lead under it and buttons in bold (700). It's free to download from Google Fonts.",
     },
     futura: {
       title: "Futura",
-      body: "The logo's typeface. Don't use it for headings or text. Committee names are already drawn into the logo files.",
+      body: "IAESTE's typeface and the logo's. It needs a paid licence, so the site uses Jost. You don't need it: committee names are already drawn into the logo files.",
     },
     sentenceCase: {
       title: "Sentence case",
@@ -242,5 +247,9 @@ export const brandEn: BrandCopy = {
   certificatePage: {
     heading: "Certificates of recognition",
     lead: "To thank volunteers, speakers and attendees for their work. Fill in the details, check the preview and save the certificate as a PDF.",
+  },
+  coversPage: {
+    heading: "Profile covers",
+    lead: "Pick the network, add your photo, logo and text, and download the cover at the exact size. Logo and text stay inside what phones show.",
   },
 };

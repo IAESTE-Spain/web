@@ -8,7 +8,7 @@
  *   covers for a committee's pages, each keeping logo and text inside the
  *   area every device shows.
  *
- * Text is drawn as Geist outlines, so the result does not depend on the
+ * Text is drawn as Jost outlines, so the result does not depend on the
  * fonts installed. Run after changing the photo, the logo or the copy:
  *
  *   pnpm --filter @iaeste/web exec tsx scripts/build-brand-images.ts
@@ -20,7 +20,10 @@ import type { Sharp } from "sharp";
 import opentype from "opentype.js";
 import sharp from "sharp";
 
+import type { CoverSpec, Rect } from "../src/lib/covers/networks";
 import { layoutLine } from "../src/lib/brand/committee-logos";
+import { inside } from "../src/lib/covers/layout";
+import { COVERS } from "../src/lib/covers/networks";
 
 const web = path.join(import.meta.dirname, "..");
 const files = path.join(web, "public/brand/files");
@@ -36,10 +39,7 @@ const colours = {
 
 function loadFont(weight: 400 | 600 | 700): Font {
   const file = readFileSync(
-    path.join(
-      web,
-      `assets/fonts/geist-sans-latin-${String(weight)}-normal.woff`,
-    ),
+    path.join(web, `assets/fonts/jost-latin-${String(weight)}-normal.woff`),
   );
   return opentype.parse(
     file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength),
@@ -98,19 +98,8 @@ async function navyPhoto(): Promise<Sharp> {
   });
 }
 
-interface Rect {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
-
-interface Cover {
+interface Cover extends Pick<CoverSpec, "width" | "height" | "safe"> {
   name: string;
-  width: number;
-  height: number;
-  /** What every device shows; logo and text must stay inside it. */
-  safe: Rect;
   /** The photo fills the canvas from `left` and fades in over `fade` px. */
   photo: { left: number; fade: number; position: string };
   /** Top-left of the content block. */
@@ -127,9 +116,7 @@ const covers: Cover[] = [
   {
     // LinkedIn pages crop to 1128x191, the middle 268 px of the height.
     name: "cover-linkedin",
-    width: 1584,
-    height: 396,
-    safe: { x: 396, y: 64, width: 1188, height: 268 },
+    ...COVERS.linkedin,
     photo: { left: 900, fade: 360, position: "attention" },
     x: 440,
     y: 104,
@@ -141,9 +128,7 @@ const covers: Cover[] = [
   {
     // Facebook's phone app shows the centred 16:9 crop.
     name: "cover-facebook",
-    width: 1640,
-    height: 624,
-    safe: { x: 265, y: 0, width: 1110, height: 624 },
+    ...COVERS.facebook,
     photo: { left: 860, fade: 380, position: "attention" },
     x: 330,
     y: 150,
@@ -154,9 +139,7 @@ const covers: Cover[] = [
   {
     // YouTube shows only the centred 1235x338 on phones.
     name: "cover-youtube",
-    width: 2048,
-    height: 1152,
-    safe: { x: 406, y: 407, width: 1235, height: 338 },
+    ...COVERS.youtube,
     photo: { left: 1060, fade: 420, position: "attention" },
     x: 452,
     y: 432,
@@ -210,15 +193,6 @@ function logo(
     `<svg x="${String(x)}" y="${String(y)}" width="${width.toFixed(2)}" height="${String(height)}" `,
   );
   return { svg, box: { x, y, width, height } };
-}
-
-function inside(box: Rect, area: Rect): boolean {
-  return (
-    box.x >= area.x &&
-    box.y >= area.y &&
-    box.x + box.width <= area.x + area.width &&
-    box.y + box.height <= area.y + area.height
-  );
 }
 
 /** Logo, headline, sub line and host, stacked from (x, y). */

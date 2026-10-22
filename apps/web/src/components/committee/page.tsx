@@ -41,7 +41,7 @@ export function CommitteePageView({
         image={hero.image}
         before={
           hero.eyebrow ? (
-            <p className="text-sky text-sm font-semibold">{hero.eyebrow}</p>
+            <p className="text-sm font-semibold text-white">{hero.eyebrow}</p>
           ) : undefined
         }
       >

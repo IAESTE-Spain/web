@@ -11,6 +11,8 @@ import * as migration_20261010_004557_committee_sections from './20261010_004557
 import * as migration_20261010_013513_committee_logos from './20261010_013513_committee_logos';
 import * as migration_20261020_214455_brand from './20261020_214455_brand';
 import * as migration_20261020_225240_cookie_banner from './20261020_225240_cookie_banner';
+import * as migration_20261021_231853_brand_typeface from './20261021_231853_brand_typeface';
+import * as migration_20261022_002027_brand_covers from './20261022_002027_brand_covers';
 
 export const migrations = [
   {
@@ -76,6 +78,16 @@ export const migrations = [
   {
     up: migration_20261020_225240_cookie_banner.up,
     down: migration_20261020_225240_cookie_banner.down,
-    name: '20261020_225240_cookie_banner'
+    name: '20261020_225240_cookie_banner',
+  },
+  {
+    up: migration_20261021_231853_brand_typeface.up,
+    down: migration_20261021_231853_brand_typeface.down,
+    name: '20261021_231853_brand_typeface',
+  },
+  {
+    up: migration_20261022_002027_brand_covers.up,
+    down: migration_20261022_002027_brand_covers.down,
+    name: '20261022_002027_brand_covers'
   },
 ];

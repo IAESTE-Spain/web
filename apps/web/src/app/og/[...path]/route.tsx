@@ -6,7 +6,7 @@ import { OgCard } from "@/lib/og/card";
 import { resolvePage } from "@/lib/pages";
 import { matchPath } from "@/lib/routes";
 import { OG_IMAGE_SIZE } from "@/lib/seo/metadata";
-import { absoluteUrl, siteOrigin } from "@/lib/site";
+import { siteOrigin } from "@/lib/site";
 import { publishedSiteForRequest } from "@/lib/sites/request";
 
 /**
@@ -34,9 +34,7 @@ export async function GET(
     loadOgFonts(),
     loadEmblem(),
     page.image
-      ? loadPhoto(
-          absoluteUrl((page.image.sizes?.wide ?? page.image).url, site.key),
-        )
+      ? loadPhoto((page.image.sizes?.wide ?? page.image).url, site.key)
       : undefined,
   ]);
   const png = new ImageResponse(

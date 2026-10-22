@@ -23,7 +23,7 @@ export function NightBand({
   children: ReactNode;
   className?: string;
   /** Where the scrim is darkest, to keep text readable over the photo. */
-  scrim?: "bottom" | "left" | "even";
+  scrim?: "bottom" | "left" | "even" | "wash";
   as?: "section" | "div" | "header";
   "aria-labelledby"?: string;
 }) {
@@ -50,6 +50,7 @@ export function NightBand({
           scrim === "left" &&
             "bg-[linear-gradient(90deg,oklch(0.2_0.05_238/0.94)_0%,oklch(0.2_0.05_238/0.7)_50%,oklch(0.2_0.05_238/0.25)_100%)]",
           scrim === "even" && "bg-night/70",
+          scrim === "wash" && "bg-wash",
         )}
       />
       {children}

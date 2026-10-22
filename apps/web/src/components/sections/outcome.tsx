@@ -35,10 +35,12 @@ export function Outcome({
         <span className="bg-sky/15 text-sky grid size-14 place-items-center rounded-full">
           <Icon aria-hidden className="size-7" />
         </span>
-        <h1 className="type-display text-display-sm lg:text-display-md mt-8 max-w-[20ch] text-white">
+        <h1 className="type-statement text-display-sm lg:text-display-md mt-8 max-w-[20ch] text-white">
           {title}
         </h1>
-        <p className="text-lead mt-5 max-w-xl text-white/80">{body}</p>
+        <p className="text-lead mt-5 max-w-xl font-light text-white/90 before:mb-5 before:block before:h-px before:w-16 before:bg-white/70">
+          {body}
+        </p>
         <Actions className="mt-9">
           {children}
           {action ? (

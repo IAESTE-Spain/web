@@ -20,7 +20,7 @@ const page: CSSProperties = {
   alignItems: "center",
   background: "oklch(0.2 0.05 238)",
   color: "#fff",
-  fontFamily: "var(--font-geist), system-ui, sans-serif",
+  fontFamily: "var(--font-jost), system-ui, sans-serif",
 };
 const layout: CSSProperties = {
   display: "grid",

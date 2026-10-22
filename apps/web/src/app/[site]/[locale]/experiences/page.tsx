@@ -48,7 +48,12 @@ export default async function ExperiencesPage({ params }: PageProps) {
 
   return (
     <>
-      <PageHero title={page.title} lead={page.lead} size="compact" />
+      <PageHero
+        title={page.title}
+        lead={page.lead}
+        image={page.heroImage}
+        size="compact"
+      />
       <Container className="py-section">
         {experiences.length === 0 ? (
           <>
@@ -78,6 +83,7 @@ export default async function ExperiencesPage({ params }: PageProps) {
                   tone="paper"
                   sizes="(min-width: 1024px) 26rem, (min-width: 640px) 50vw, 100vw"
                   placeholderLabel={t("Common.photoPlaceholder")}
+                  readMoreLabel={t("Common.readMore")}
                   {...origin(experience)}
                 />
               ),

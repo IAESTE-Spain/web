@@ -65,23 +65,26 @@ export default async function HomePage({ params }: HomeProps) {
     );
   }
 
-  const [t, home, featured, committees, events] = await Promise.all([
+  const [t, home, featured, latest, committees, events] = await Promise.all([
     getTranslations({ locale, namespace: "Home" }),
     content.getHomePage(locale),
     content.listExperiences(locale, { featured: true, limit: 3 }),
+    content.listExperiences(locale, { limit: 12 }),
     content.listCommittees(locale),
     content.listEvents(locale, { limit: 1 }),
   ]);
   // Featured experiences lead; without any, the latest ones.
-  const experiences =
-    featured.length > 0
-      ? featured
-      : await content.listExperiences(locale, { limit: 3 });
+  const experiences = featured.length > 0 ? featured : latest.slice(0, 3);
+  // The hero says where each person went, so it needs both.
+  const travelled = latest.filter(
+    (experience) => experience.photo && experience.country,
+  );
 
   return (
     <>
       <HomeHero
         hero={home.hero}
+        experiences={travelled}
         notice={
           <NextEvent
             event={events[0]}

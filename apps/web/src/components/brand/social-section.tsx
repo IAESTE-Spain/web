@@ -1,6 +1,10 @@
+import { ArrowRightIcon } from "lucide-react";
+
+import { Button } from "@iaeste/ui/components/button";
 import { cn } from "@iaeste/ui/lib/utils";
 
 import type { BrandFile, BrandGuide } from "@/lib/content";
+import { Link } from "@/i18n/navigation";
 import { FileGrid } from "./files";
 import { GuideSection, inlineLink, Note, SubHeading } from "./guide-parts";
 
@@ -37,13 +41,19 @@ function withHandles(text: string) {
   );
 }
 
-/** The post and story formats, who to tag, alt text and profile covers. */
+/**
+ * The post and story formats, who to tag, alt text, and the profile covers
+ * with a link to the cover maker.
+ */
 export function SocialSection({
   copy,
   files,
+  coversCta,
 }: {
   copy: BrandGuide["social"];
   files: BrandFile[];
+  /** The label of the link to the cover maker. */
+  coversCta: string;
 }) {
   return (
     <GuideSection id="social" title={copy.heading} lead={copy.lead}>
@@ -70,7 +80,7 @@ export function SocialSection({
                     />
                   </>
                 ) : null}
-                <span className="text-navy/70 font-mono text-sm font-semibold">
+                <span className="text-navy/70 tabular text-sm font-semibold">
                   {ratio}
                 </span>
               </div>
@@ -89,12 +99,16 @@ export function SocialSection({
           <Note title={copy.alt.title} body={copy.alt.body} />
         </div>
       </div>
-      {files.length > 0 ? (
-        <div>
-          <SubHeading title={copy.coversHeading} body={copy.coversBody} />
-          <FileGrid files={files} />
-        </div>
-      ) : null}
+      <div>
+        <SubHeading title={copy.coversHeading} body={copy.coversBody} />
+        <Button asChild variant="outline" className="mb-6">
+          <Link href="/brand/covers">
+            {coversCta}
+            <ArrowRightIcon />
+          </Link>
+        </Button>
+        {files.length > 0 ? <FileGrid files={files} /> : null}
+      </div>
     </GuideSection>
   );
 }

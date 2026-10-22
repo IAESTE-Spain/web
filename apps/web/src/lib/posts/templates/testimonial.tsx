@@ -1,24 +1,17 @@
 import type { PostFrame, TestimonialPost } from "../types";
-import type { Washes } from "./frame";
-import { COLORS, fitSize, PostCanvas } from "./frame";
+import { COLORS, fitSize, PHOTO_WASH, PostCanvas, Rule } from "./frame";
 
 const QUOTE_SIZES: [number, number][] = [
-  [80, 76],
-  [140, 64],
-  [200, 56],
-  [Infinity, 50],
+  [80, 72],
+  [140, 60],
+  [200, 52],
+  [Infinity, 46],
 ];
 
-const PORTRAIT = 128;
+const PORTRAIT = 120;
 
-/** The quote fills the middle of the post, so the washes cover all of it. */
-const WASHES: Washes = {
-  navy: `radial-gradient(110% 70% at 0% 100%, ${COLORS.secondary} 0%, ${COLORS.navy} 45%, ${COLORS.night} 85%)`,
-  gradient:
-    "linear-gradient(180deg, rgba(0,24,42,0.22) 0%, rgba(0,24,42,0.32) 50%, rgba(0,24,42,0.5) 100%)",
-  image:
-    "linear-gradient(180deg, rgba(0,24,42,0.75) 0%, rgba(0,24,42,0.62) 35%, rgba(0,24,42,0.7) 65%, rgba(0,24,42,0.9) 100%)",
-};
+/** A long quote can run past the corner wash, so the whole photo is darkened too. */
+const WASH = `${PHOTO_WASH}, linear-gradient(rgba(8,48,84,0.55), rgba(8,48,84,0.55))`;
 
 /** First and last name initials, so "María de los Ángeles Ruiz" gives "MR". */
 function initials(name: string): string {
@@ -41,6 +34,7 @@ function Portrait({ photo, person }: { photo?: string; person: string }) {
           height: PORTRAIT,
           borderRadius: 999,
           objectFit: "cover",
+          border: `3px solid ${COLORS.white}`,
         }}
       />
     );
@@ -54,10 +48,10 @@ function Portrait({ photo, person }: { photo?: string; person: string }) {
         width: PORTRAIT,
         height: PORTRAIT,
         borderRadius: 999,
-        backgroundColor: COLORS.blue,
-        fontSize: 48,
-        fontWeight: 700,
-        letterSpacing: -1,
+        backgroundColor: COLORS.white,
+        color: COLORS.secondary,
+        fontSize: 46,
+        fontWeight: 500,
       }}
     >
       {initials(person)}
@@ -65,6 +59,7 @@ function Portrait({ photo, person }: { photo?: string; person: string }) {
   );
 }
 
+/** IAESTE's testimonial card: the quote, then who said it and where they went. */
 export function TestimonialTemplate({
   data,
   frame,
@@ -77,79 +72,55 @@ export function TestimonialTemplate({
       frame={frame}
       label={data.label}
       backdrop={data.backdrop}
-      washes={WASHES}
+      wash={WASH}
     >
       <div
         style={{
           display: "flex",
-          flexDirection: "column",
-          flexGrow: 1,
-          justifyContent: "center",
+          height: 96,
+          fontSize: 200,
+          fontWeight: 300,
+          lineHeight: 1,
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            height: 120,
-            fontSize: 240,
-            fontWeight: 700,
-            lineHeight: 1,
-            color: COLORS.sky,
-          }}
-        >
-          “
-        </div>
-        <div
-          style={{
-            display: "flex",
-            fontSize: fitSize(data.quote, QUOTE_SIZES),
-            fontWeight: 600,
-            lineHeight: 1.18,
-            letterSpacing: -1.5,
-          }}
-        >
-          {data.quote}
-        </div>
+        “
       </div>
       <div
         style={{
           display: "flex",
-          alignItems: "center",
-          gap: 32,
-          paddingTop: 48,
+          fontSize: fitSize(data.quote, QUOTE_SIZES),
+          fontWeight: 300,
+          lineHeight: 1.22,
+          letterSpacing: -0.5,
         }}
       >
+        {data.quote}
+      </div>
+      <Rule />
+      <div style={{ display: "flex", alignItems: "center", gap: 32 }}>
         {/* The initials only stand in for a photo; over an image they add nothing. */}
         {data.photo || data.backdrop.kind !== "image" ? (
-          <Portrait photo={data.photo} person={data.person} />
+          <Portrait photo={data.photo} person={data.name} />
         ) : null}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: 6,
+            gap: 4,
             flexShrink: 1,
           }}
         >
           <div
             style={{
               display: "flex",
-              fontSize: data.person.length > 28 ? 32 : 38,
-              fontWeight: 700,
-              letterSpacing: -0.5,
+              fontSize: data.name.length > 28 ? 34 : 40,
+              fontWeight: 500,
             }}
           >
-            {data.person}
+            {data.name}
           </div>
           {data.detail ? (
-            <div
-              style={{
-                display: "flex",
-                fontSize: 28,
-                fontWeight: 400,
-                color: COLORS.muted,
-              }}
-            >
+            <div style={{ display: "flex", fontSize: 30, fontWeight: 300 }}>
               {data.detail}
             </div>
           ) : null}

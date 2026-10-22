@@ -20,7 +20,7 @@ export const networkPosts: PostSeed[] = [
       ca: "Un comitè local és el grup d'estudiants d'una escola o facultat membre. Què fa, qui el forma i què cal per crear-ne un on no n'hi ha.",
     },
     tags: [tags.committees],
-    cover: "cardPost",
+    cover: "coverCommittee",
     publishedAt: "2026-09-10T09:00:00.000Z",
     body: {
       es: [
@@ -108,7 +108,7 @@ export const networkPosts: PostSeed[] = [
       ca: "Del formulari d'oferta a l'informe final. Què emplenes, què pagues, què fa IAESTE i què pots esperar de l'estudiant.",
     },
     tags: [tags.companies],
-    cover: "cardEvent",
+    cover: "coverHosting",
     publishedAt: "2026-09-12T09:00:00.000Z",
     body: {
       es: [
@@ -178,7 +178,7 @@ export const networkPosts: PostSeed[] = [
       ca: "Terminis de resposta, visat, allotjament, arribada, primer dia, informe i certificat. El que passa després de la subhasta.",
     },
     tags: [tags.students],
-    cover: "cardExample",
+    cover: "coverAfterAuction",
     publishedAt: "2026-09-15T09:00:00.000Z",
     body: {
       es: [
@@ -275,7 +275,7 @@ export const networkPosts: PostSeed[] = [
       ca: "Deu països a l'Imperial College de Londres, dues escoles d'enginyers a Espanya i 374 000 estudiants després.",
     },
     tags: [tags.history],
-    cover: "cardOnline",
+    cover: "coverHistory",
     publishedAt: "2026-09-18T09:00:00.000Z",
     body: {
       es: [

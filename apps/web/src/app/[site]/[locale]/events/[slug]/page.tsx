@@ -81,7 +81,7 @@ export default async function EventPage({ params }: PageProps) {
         before={
           <Link
             href="/events"
-            className="inline-flex items-center gap-2 text-sm font-bold text-white/75 hover:text-white"
+            className="inline-flex items-center gap-2 text-sm font-bold text-white/90 hover:text-white"
           >
             <ArrowLeftIcon aria-hidden className="size-4" />
             {t("backTo", { section: section.title })}

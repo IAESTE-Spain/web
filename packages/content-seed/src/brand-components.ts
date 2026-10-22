@@ -32,7 +32,7 @@ export const componentsCopy: Record<Locale, ComponentsCopy> = {
       {
         key: "surfaces",
         title: "Fondos",
-        body: "La web alterna secciones claras con bandas en azul noche, a menudo con una foto detrás. En una banda oscura, títulos, botones y etiquetas cambian de color solos: blanco y celeste en lugar de azul marino y azul.",
+        body: "La web alterna secciones claras con bandas oscuras. Si la banda lleva foto, la cubre un degradado azul IAESTE que sale del lado del texto, como en las plantillas de Instagram de IAESTE; si no, es azul noche. En una banda oscura, títulos, botones y etiquetas cambian de color solos: blanco y celeste en lugar de azul marino y azul.",
       },
       {
         key: "headings",
@@ -83,7 +83,7 @@ export const componentsCopy: Record<Locale, ComponentsCopy> = {
       {
         key: "surfaces",
         title: "Backgrounds",
-        body: "The site alternates light sections with night-blue bands, often with a photo behind. On a dark band, headings, buttons and tags change colour by themselves: white and light blue instead of navy and blue.",
+        body: "The site alternates light sections with dark bands. A band with a photo gets an IAESTE blue gradient over it, coming from the side the text sits on, as in IAESTE's Instagram templates; one without is night blue. On a dark band, headings, buttons and tags change colour by themselves: white and light blue instead of navy and blue.",
       },
       {
         key: "headings",
@@ -134,7 +134,7 @@ export const componentsCopy: Record<Locale, ComponentsCopy> = {
       {
         key: "surfaces",
         title: "Fons",
-        body: "El web alterna seccions clares amb franges en blau nit, sovint amb una foto al darrere. En una franja fosca, títols, botons i etiquetes canvien de color sols: blanc i blau cel en lloc de blau marí i blau.",
+        body: "El web alterna seccions clares amb franges fosques. Si la franja porta foto, la cobreix un degradat blau IAESTE que surt del costat del text, com a les plantilles d'Instagram d'IAESTE; si no, és blau nit. En una franja fosca, títols, botons i etiquetes canvien de color sols: blanc i blau cel en lloc de blau marí i blau.",
       },
       {
         key: "headings",

@@ -65,7 +65,7 @@ export function RichText({
               return (
                 <h2
                   key={index}
-                  className="type-display text-display-xs text-ink on-night:text-white pt-6"
+                  className="type-display text-display-xs text-navy on-night:text-white pt-6"
                 >
                   {block.text}
                 </h2>
@@ -74,7 +74,7 @@ export function RichText({
             return block.level === 3 ? (
               <h3
                 key={index}
-                className="text-ink on-night:text-white pt-3 text-lg font-bold"
+                className="text-navy on-night:text-white pt-3 text-lg font-bold"
               >
                 {block.text}
               </h3>
@@ -121,7 +121,7 @@ export function RichText({
             return (
               <blockquote
                 key={index}
-                className="type-display border-navy text-display-xs text-navy on-night:border-sky on-night:text-white border-t-2 pt-5"
+                className="type-statement border-navy text-display-xs text-navy on-night:border-sky on-night:text-white border-t-2 pt-5"
               >
                 <p>{block.text}</p>
                 {block.cite ? (

@@ -4,7 +4,6 @@ import {
   CircleAlertIcon,
   DownloadIcon,
   ExternalLinkIcon,
-  ImageIcon,
   LoaderCircleIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -21,7 +20,7 @@ import type {
 import { track } from "@/lib/analytics";
 import { POST_SIZES } from "@/lib/posts/types";
 
-type PreviewStatus = "empty" | "loading" | "ready" | "failed";
+type PreviewStatus = "loading" | "ready" | "failed";
 
 /**
  * The renderer's PNG at the post's aspect ratio, so the page keeps its
@@ -36,15 +35,12 @@ export function PostPreview({
   format,
   background,
   alt,
-  incomplete,
 }: {
   image: PostImage;
   template: PostTemplate;
   format: PostFormat;
   background: PostBackground;
   alt: string;
-  /** Why there is nothing to show yet. */
-  incomplete: string;
 }) {
   const t = useTranslations("BrandPosts");
   const { src } = image;
@@ -55,13 +51,11 @@ export function PostPreview({
     ? "failed"
     : image.pending
       ? "loading"
-      : !src
-        ? "empty"
-        : settled?.src !== src
-          ? "loading"
-          : settled.ok
-            ? "ready"
-            : "failed";
+      : !src || settled?.src !== src
+        ? "loading"
+        : settled.ok
+          ? "ready"
+          : "failed";
   const settle = (ok: boolean) => {
     if (!src) return;
     setSettled({ src, ok });
@@ -110,7 +104,7 @@ export function PostPreview({
                 <LoaderCircleIcon aria-hidden className="size-4 animate-spin" />
                 {t("loading")}
               </span>
-            ) : status === "failed" ? (
+            ) : (
               <>
                 <CircleAlertIcon
                   aria-hidden
@@ -119,11 +113,6 @@ export function PostPreview({
                 <p className="text-ink max-w-56">
                   {t(image.local ? "failedUpload" : "failed")}
                 </p>
-              </>
-            ) : (
-              <>
-                <ImageIcon aria-hidden className="text-ink-soft size-6" />
-                <p className="text-ink-soft max-w-56">{incomplete}</p>
               </>
             )}
           </div>

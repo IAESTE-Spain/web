@@ -65,7 +65,7 @@ export async function PostRow({
         </div>
         <Heading
           className={cn(
-            "text-ink mt-3 font-bold",
+            "mt-3 font-bold",
             featured ? "type-display text-display-sm" : "text-xl leading-snug",
           )}
         >
@@ -73,7 +73,7 @@ export async function PostRow({
             route="/blog/[slug]"
             slug={post.slug}
             away={away}
-            className="group-hover:text-blue-strong after:absolute after:inset-0"
+            className="text-navy group-hover:text-blue-strong after:absolute after:inset-0"
           >
             {post.title}
           </DocLink>

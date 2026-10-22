@@ -1,30 +1,32 @@
 import type { Locale } from "@iaeste/validators/locale";
 
 import type {
+  ExperienceLayout,
   PostBackground,
   PostFormat,
   PostTemplate,
 } from "@/lib/posts/types";
 import { templateBackgrounds } from "@/lib/posts/types";
 
+/** A template's texts, or the frame's (brand, host, handle). */
+export type TextGroup = PostTemplate | "frame";
+
+/** Every text the studio holds, by group and key, as typed. */
+export type StudioTexts = Record<TextGroup, Record<string, string>>;
+
 /** What the studio's form holds, for every template at once. */
 export interface PostFields {
+  /** The slugs of the experience and event the posts are made from. */
   experience: string;
   event: string;
-  /** The slug of the experience whose quote is used, or "" to type one. */
+  /** The slug of the experience a testimonial takes its photo from, or "". */
   source: string;
-  quote: string;
-  name: string;
-  detail: string;
-  discipline: string;
-  /** ISO 3166-1 alpha-2. */
-  country: string;
-  duration: string;
-  pay: string;
-  /** `YYYY-MM-DD`. */
-  deadline: string;
+  layout: ExperienceLayout;
+  /** A key of the site's photo library. */
+  photo: string;
   /** Kept across templates; one a template lacks gives way to its default. */
   background: PostBackground;
+  texts: StudioTexts;
 }
 
 /** The background a template shows for the studio's choice. */
@@ -36,39 +38,27 @@ export function backgroundFor(
   return offered.includes(chosen) ? chosen : (offered[0] ?? chosen);
 }
 
-function queryFor(
+function sourceFor(
   template: PostTemplate,
   f: PostFields,
-): { params: Record<string, string>; required: string[] } {
+): Record<string, string> {
   switch (template) {
     case "experience":
-      return { params: { slug: f.experience }, required: ["slug"] };
+      return { slug: f.experience, layout: f.layout };
     case "event":
-      return { params: { slug: f.event }, required: ["slug"] };
+      return { slug: f.event };
     case "testimonial":
-      return f.source
-        ? { params: { slug: f.source }, required: ["slug"] }
-        : {
-            params: { quote: f.quote, name: f.name, detail: f.detail },
-            required: ["quote", "name"],
-          };
+      return { slug: f.source };
     case "offer":
-      return {
-        params: {
-          discipline: f.discipline,
-          country: f.country,
-          duration: f.duration,
-          pay: f.pay,
-          deadline: f.deadline,
-        },
-        required: ["discipline", "country"],
-      };
+    case "announcement":
+      return { photo: f.photo };
   }
 }
 
 /**
- * The path of the post renderer (`app/post/[template]`) for these fields, or
- * null while a field the template needs is still empty. With
+ * The path of the post renderer (`app/post/[template]`) for these fields.
+ * Every text goes along, blank ones too, since the renderer leaves a blank
+ * optional text out and fills a blank required one with its default. With
  * `background=upload` the renderer needs the image too, sent by POST.
  */
 export function postUrl(
@@ -76,16 +66,19 @@ export function postUrl(
   format: PostFormat,
   locale: Locale,
   fields: PostFields,
-): string | null {
-  const { params, required } = queryFor(template, fields);
-  if (required.some((key) => !params[key]?.trim())) return null;
+): string {
   const search = new URLSearchParams({
     format,
     locale,
     background: backgroundFor(template, fields.background),
   });
+  const params: Record<string, string> = {
+    ...sourceFor(template, fields),
+    ...fields.texts[template],
+    ...fields.texts.frame,
+  };
   for (const [key, value] of Object.entries(params)) {
-    if (value.trim()) search.set(key, value.trim());
+    search.set(key, value);
   }
   return `/post/${template}?${search.toString()}`;
 }

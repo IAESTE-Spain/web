@@ -86,6 +86,82 @@
       transform: none;
     }
   }
+
+  /*
+   * Marquee columns in the home hero. Each track holds its items twice, so
+   * sliding it by half its height loops without a seam. Only `transform`
+   * moves, so the compositor runs it without layout or paint. Hovering,
+   * focusing inside, the pause button, leaving the screen or hiding the tab
+   * stops every column in the group.
+   */
+  .marquee {
+    animation: marquee var(--marquee-duration, 60s) linear
+      var(--marquee-delay, 0s) infinite;
+    will-change: transform;
+  }
+
+  .marquee-reverse {
+    animation-direction: reverse;
+  }
+
+  .marquee-x {
+    animation-name: marquee-x;
+  }
+
+  .marquee-group:is(
+      :hover,
+      :focus-within,
+      [data-paused],
+      [data-offscreen],
+      [data-hidden]
+    )
+    .marquee {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translate3d(0, -50%, 0);
+    }
+  }
+
+  @keyframes marquee-x {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  /* Each column also drifts by its own `--drift` as the page scrolls away. */
+  @supports (animation-timeline: scroll()) {
+    .scroll-drift {
+      animation: scroll-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+
+  @keyframes scroll-drift {
+    to {
+      transform: translate3d(0, var(--drift, 0), 0);
+    }
+  }
+
+  /*
+   * Each column fades in once, one after another, drifting a short way from
+   * the side it moves away from (`--lane-from`). A small offset keeps the
+   * hero still enough that the entrance never reads as the layout jumping.
+   */
+  .lane-in {
+    animation: lane-in 900ms var(--ease-out-expo) both;
+    animation-delay: calc(var(--lane-index, 0) * 120ms + 250ms);
+  }
+
+  @keyframes lane-in {
+    from {
+      opacity: 0;
+      transform: var(--lane-from, translate3d(0, 2rem, 0));
+    }
+  }
 }
 
 /* Horizontal rails: a thin scrollbar in the surface's colours. */

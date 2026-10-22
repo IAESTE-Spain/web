@@ -56,7 +56,7 @@ export const brandFiles: BrandFileSeed[] = [
   {
     filename: "cover-linkedin.jpg",
     section: "social",
-    bytes: 40038,
+    bytes: 38576,
     width: 1584,
     height: 396,
     title: {
@@ -73,7 +73,7 @@ export const brandFiles: BrandFileSeed[] = [
   {
     filename: "cover-facebook.jpg",
     section: "social",
-    bytes: 64579,
+    bytes: 61867,
     width: 1640,
     height: 624,
     title: {
@@ -90,7 +90,7 @@ export const brandFiles: BrandFileSeed[] = [
   {
     filename: "cover-youtube.jpg",
     section: "social",
-    bytes: 94007,
+    bytes: 91855,
     width: 2048,
     height: 1152,
     title: {

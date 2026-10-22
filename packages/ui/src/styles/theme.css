@@ -2,8 +2,9 @@
  * Design tokens for every app that renders @iaeste/ui.
  *
  * One colour scheme: a quiet off-white ground with IAESTE navy for headings,
- * and full-bleed dark "night" bands (hero, experiences, calls to action) that
- * carry the white emblem. Components reference the semantic names
+ * full-bleed dark "night" bands (experiences, calls to action) that carry the
+ * white emblem, and photo heroes washed in IAESTE blue, as on IAESTE's social
+ * posts. Components reference the semantic names
  * (`bg-primary`, `text-muted-foreground`, ...); the brand scale is for layout
  * pieces that need a specific surface (`bg-night`, `text-sky`).
  *
@@ -20,8 +21,8 @@
  * `blue-strong` (#1776C0, 4.8:1 on white) for links and filled buttons.
  *
  * Fonts are loaded by `@iaeste/ui/lib/fonts` (next/font), which sets
- * `--font-geist` and `--font-geist-mono` on <html>. Text is always set in
- * sentence case, never transformed to capitals.
+ * `--font-jost` on <html>. Text is always set in sentence case, never
+ * transformed to capitals.
  */
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -92,8 +93,7 @@
 
 @theme inline {
   /* Type */
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
 
   --text-2xs: 0.75rem;
   --text-2xs--line-height: 1.1rem;
@@ -224,12 +224,51 @@
   }
 }
 
-/* The display voice: Geist, heavy, tightly tracked, sentence case. */
+/* The display voice: Jost semibold, lightly tracked. */
 @utility type-display {
   font-family: var(--font-sans);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  font-feature-settings: "ss01";
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* The statement voice of IAESTE's posts: Jost medium, an italic for emphasis. */
+@utility type-statement {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+
+  & em {
+    font-style: italic;
+  }
+}
+
+/*
+ * IAESTE blue washed over a photo, with a navy veil at the top for the
+ * header. Text sits in the left half on wide screens and across the whole
+ * band on phones; there the blue is dense enough that white body text keeps
+ * 4.5:1 over the lightest part of any photo, and the photo shows through on
+ * the right.
+ */
+@utility bg-wash {
+  background-image:
+    linear-gradient(180deg, oklch(0.2 0.05 238 / 0.5) 0%, transparent 28%),
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--blue-deep) 86%, transparent) 0%,
+      color-mix(in oklab, var(--blue-deep) 93%, transparent) 45%
+    );
+
+  @media (width >= 64rem) {
+    background-image:
+      linear-gradient(180deg, oklch(0.2 0.05 238 / 0.5) 0%, transparent 28%),
+      linear-gradient(
+        90deg,
+        color-mix(in oklab, var(--blue-deep) 94%, transparent) 0%,
+        color-mix(in oklab, var(--blue-deep) 91%, transparent) 52%,
+        color-mix(in oklab, var(--blue-secondary) 45%, transparent) 78%,
+        color-mix(in oklab, var(--blue) 15%, transparent) 100%
+      );
+  }
 }
 
 @utility tabular {

@@ -42,7 +42,9 @@ export async function StaticPageView({
         image={page.heroImage}
         before={
           page.eyebrow ? (
-            <p className="text-sky text-sm font-semibold">{page.eyebrow}</p>
+            <p className="text-blue-strong w-fit rounded-full bg-white px-3 py-1 text-sm font-bold">
+              {page.eyebrow}
+            </p>
           ) : undefined
         }
       >

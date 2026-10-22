@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 1247" aria-hidden="true">
+  <defs>
+    <linearGradient id="orange">
+      <stop offset="0" stop-color="#DB5444"/>
+      <stop offset="1" stop-color="#E78F41"/>
+    </linearGradient>
+    <linearGradient id="diamond">
+      <stop offset="0" stop-color="#5475B8"/>
+      <stop offset="0.5" stop-color="#72A5DA"/>
+      <stop offset="1" stop-color="#86BAB6"/>
+    </linearGradient>
+    <linearGradient id="slope">
+      <stop offset="0" stop-color="#5B83C0"/>
+      <stop offset="0.5" stop-color="#72A5DA"/>
+      <stop offset="1" stop-color="#7FB3C1"/>
+    </linearGradient>
+    <pattern id="dots-upper" x="282" y="510" width="29" height="29" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" rx="1.5" fill="#DE6640"/>
+    </pattern>
+    <pattern id="dots-lower" x="60" y="1042" width="29" height="29" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" rx="1.5" fill="#DE6640"/>
+    </pattern>
+  </defs>
+  <path d="M612 0H750V268L547 65Z" fill="url(#orange)"/>
+  <path d="M436 0H612L422 190L750 518V694L246 190Z" fill="#263E58"/>
+  <path d="M361 717L750 328V505L538 717L750 929V1106Z" fill="#1C75B9"/>
+  <path d="M371 374L506 509L371 644L236 509Z" fill="url(#diamond)"/>
+  <rect x="282" y="510" width="93" height="93" fill="url(#dots-upper)"/>
+  <path d="M273 786L336 849L273 912L210 849Z" fill="#263E58"/>
+  <path d="M368 880L735 1247H1Z" fill="url(#slope)"/>
+  <path d="M368 1056L560 1248H176Z" fill="#263E58" stroke="#FFF" stroke-width="2.5"/>
+  <path d="M466 887L570 991L466 1095L362 991Z" fill="url(#orange)"/>
+  <rect x="60" y="1042" width="180" height="64" fill="url(#dots-lower)"/>
+</svg>

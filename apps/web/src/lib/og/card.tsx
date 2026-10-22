@@ -41,7 +41,7 @@ export function OgCard({ title, eyebrow, emblem, photo, host }: OgCardProps) {
           : {
               backgroundImage: `radial-gradient(120% 90% at 85% 0%, ${OG_COLORS.blue} 0%, ${OG_COLORS.navy} 40%, ${OG_COLORS.night} 80%)`,
             }),
-        fontFamily: "Geist",
+        fontFamily: "Jost",
         color: "white",
       }}
     >
@@ -122,7 +122,7 @@ export function OgCard({ title, eyebrow, emblem, photo, host }: OgCardProps) {
               fontWeight: 700,
               fontSize: titleSize(title),
               lineHeight: 1.02,
-              letterSpacing: -2.5,
+              letterSpacing: -1,
               maxWidth: 1000,
             }}
           >

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowLeftIcon } from "lucide-react";
+import { ArrowLeftIcon, HomeIcon, PlaneIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
@@ -67,11 +67,12 @@ export default async function ExperiencePage({ params }: PageProps) {
   const more = others.filter((other) => other.id !== doc.id).slice(0, 3);
   const facts = [
     { label: t("role"), value: doc.role },
-    { label: t("university"), value: doc.homeUniversity },
+    { label: t("university"), value: doc.homeUniversity, icon: HomeIcon },
     { label: t("degree"), value: doc.degree },
     {
       label: t("place"),
       value: [doc.city, doc.country].filter(Boolean).join(", ") || undefined,
+      icon: PlaneIcon,
     },
     { label: t("hostOrganisation"), value: doc.hostOrganisation },
     {
@@ -80,8 +81,9 @@ export default async function ExperiencePage({ params }: PageProps) {
         (committee) => committee.slug === doc.committeeSlug,
       )?.name,
     },
-  ].filter((fact): fact is { label: string; value: string } =>
-    Boolean(fact.value),
+  ].filter(
+    (fact): fact is { label: string; value: string; icon?: typeof HomeIcon } =>
+      Boolean(fact.value),
   );
 
   return (
@@ -91,20 +93,18 @@ export default async function ExperiencePage({ params }: PageProps) {
           <div>
             <Link
               href="/experiences"
-              className="rise inline-flex items-center gap-2 text-sm font-bold text-white/75 hover:text-white"
+              className="rise inline-flex items-center gap-2 text-sm font-bold text-white/90 hover:text-white"
             >
               <ArrowLeftIcon aria-hidden className="size-4" />
               {t("backTo", { section: section.title })}
             </Link>
-            <h1 className="rise type-display text-display-md lg:text-display-lg mt-5 text-white lg:mt-6">
+            <h1 className="rise type-statement text-display-md lg:text-display-lg mt-5 text-white lg:mt-6">
               {doc.title}
             </h1>
-            <p className="rise text-lead mt-6 text-white/85">
+            <p className="rise text-lead mt-6 font-light text-white/90 before:mb-5 before:block before:h-px before:w-16 before:bg-white/70">
               <span className="font-bold text-white">{doc.person}</span>
               {(doc.role ?? doc.degree) ? (
-                <span className="block text-white/70">
-                  {doc.role ?? doc.degree}
-                </span>
+                <span className="block">{doc.role ?? doc.degree}</span>
               ) : null}
             </p>
           </div>
@@ -127,7 +127,13 @@ export default async function ExperiencePage({ params }: PageProps) {
           <dl className="border-navy flex flex-col gap-5 border-t-2 pt-6 md:sticky md:top-[calc(var(--header-height)+2rem)] md:self-start">
             {facts.map((fact) => (
               <div key={fact.label}>
-                <dt className="text-ink-soft text-sm font-medium">
+                <dt className="text-ink-soft inline-flex items-center gap-1.5 text-sm font-medium">
+                  {fact.icon ? (
+                    <fact.icon
+                      aria-hidden
+                      className="text-blue-strong size-3.5 shrink-0"
+                    />
+                  ) : null}
                   {fact.label}
                 </dt>
                 <dd className="text-ink mt-1 font-semibold">{fact.value}</dd>
@@ -138,7 +144,7 @@ export default async function ExperiencePage({ params }: PageProps) {
           <div />
         )}
         <div>
-          <blockquote className="type-display text-display-sm text-navy">
+          <blockquote className="type-statement text-display-sm text-navy">
             <p>“{doc.quote}”</p>
           </blockquote>
           <RichText value={doc.body} className="mt-10" />
@@ -160,6 +166,7 @@ export default async function ExperiencePage({ params }: PageProps) {
                   tone="paper"
                   sizes="(min-width: 1024px) 26rem, (min-width: 640px) 50vw, 100vw"
                   placeholderLabel={t("photoPlaceholder")}
+                  readMoreLabel={t("readMore")}
                 />
               </li>
             ))}

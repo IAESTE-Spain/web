@@ -7,8 +7,8 @@ import { Container } from "./container";
 import { NightBand } from "./night-band";
 
 /**
- * The opening band of every inner page: title in the display face, a lead,
- * and room for actions or facts below. On phones it is as tall as its text;
+ * The opening band of every inner page: title in the statement face, a lead,
+ * and room for actions or facts below. A photo is washed in IAESTE blue. On phones it is as tall as its text;
  * from `lg` it takes a fixed share of the viewport.
  */
 export function PageHero({
@@ -29,7 +29,12 @@ export function PageHero({
   size?: "default" | "compact";
 }) {
   return (
-    <NightBand image={image} priority as="header" scrim="bottom">
+    <NightBand
+      image={image}
+      priority
+      as="header"
+      scrim={image ? "wash" : "bottom"}
+    >
       <Container
         className={cn(
           "flex flex-col justify-end pt-[calc(var(--header-height)+2rem)] lg:pt-[calc(var(--header-height)+3rem)]",
@@ -40,14 +45,14 @@ export function PageHero({
       >
         {before ? <div className="rise mb-5">{before}</div> : null}
         <h1
-          className="rise type-display text-display-md lg:text-display-lg max-w-[18ch] text-white"
+          className="rise type-statement text-display-md lg:text-display-lg max-w-[18ch] text-white"
           style={{ "--rise-index": 1 } as React.CSSProperties}
         >
           {title}
         </h1>
         {lead ? (
           <p
-            className="rise text-lead mt-5 max-w-2xl text-white/82 lg:mt-6"
+            className="rise text-lead mt-5 max-w-2xl font-light text-white/90 before:mb-5 before:block before:h-px before:w-16 before:bg-white/70 lg:mt-6 lg:before:mb-6"
             style={{ "--rise-index": 2 } as React.CSSProperties}
           >
             {lead}

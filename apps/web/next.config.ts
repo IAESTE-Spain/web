@@ -50,6 +50,13 @@ const nextConfig: NextConfig = {
       "./public/brand/emblem-white.svg",
       "./assets/fonts/*.woff",
     ],
+    "/cover/[network]": [
+      "./public/brand/emblem-white.svg",
+      "./public/brand/spain-horizontal-white.svg",
+      "./public/brand/committees/*-horizontal-white.svg",
+      "./public/images/stock-*.jpg",
+      "./assets/fonts/*.woff",
+    ],
   },
   // Workspace packages ship TypeScript source.
   transpilePackages: [

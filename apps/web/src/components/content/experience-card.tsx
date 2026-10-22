@@ -1,3 +1,5 @@
+import { PlaneIcon } from "lucide-react";
+
 import { cn } from "@iaeste/ui/lib/utils";
 
 import type { Experience } from "@/lib/content";
@@ -5,18 +7,11 @@ import { initials, Photo } from "../media/photo";
 import { DocLink } from "./doc-link";
 
 /**
- * Smaller type the longer the quote, so one of up to 240 characters (the
- * CMS limit) still fits over the photo instead of running off its top.
+ * Quotes get one size and are clamped to the same number of lines, so every
+ * card matches; a quote longer than this is likely cut at the narrowest card
+ * width (CSS can't report a clamp), so it gets the read-more cue.
  */
-function quoteSize(quote: string) {
-  if (quote.length <= 110) {
-    return "text-[clamp(1.5rem,1.2rem+1vw,2rem)] leading-[1.08]";
-  }
-  if (quote.length <= 170) {
-    return "text-[clamp(1.25rem,1.1rem+0.5vw,1.5rem)] leading-[1.12]";
-  }
-  return "text-[clamp(1.0625rem,1rem+0.25vw,1.1875rem)] leading-[1.18]";
-}
+const CLAMP_FROM = 140;
 
 /**
  * A first-person story: portrait, the quote over it, who said it and where.
@@ -30,6 +25,7 @@ export function ExperienceCard({
   sizes,
   className,
   placeholderLabel,
+  readMoreLabel,
   committee,
   away,
 }: {
@@ -38,6 +34,7 @@ export function ExperienceCard({
   sizes: string;
   className?: string;
   placeholderLabel: string;
+  readMoreLabel: string;
   committee?: string;
   away?: string | null;
 }) {
@@ -55,13 +52,18 @@ export function ExperienceCard({
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(180deg,transparent_30%,oklch(0.2_0.05_238/0.92)_100%)]"
         />
-        <blockquote
-          className={cn(
-            "type-display absolute inset-x-0 bottom-0 p-6 text-white",
-            quoteSize(experience.quote),
-          )}
-        >
-          <p>“{experience.quote}”</p>
+        <blockquote className="absolute inset-x-0 bottom-0 p-6 text-white">
+          <p className="type-statement line-clamp-6 text-[clamp(1.1875rem,1.05rem+0.4vw,1.375rem)] leading-[1.15]">
+            “{experience.quote}”
+          </p>
+          {experience.quote.length > CLAMP_FROM ? (
+            <p
+              aria-hidden
+              className="mt-2 text-sm font-bold underline decoration-white/50 underline-offset-4"
+            >
+              {readMoreLabel}
+            </p>
+          ) : null}
         </blockquote>
       </div>
       <h3 className="mt-4 text-lg leading-snug font-bold">
@@ -87,10 +89,17 @@ export function ExperienceCard({
       </p>
       <p
         className={cn(
-          "text-sm",
+          "inline-flex items-center gap-1.5 text-sm",
           tone === "night" ? "text-white/70" : "text-ink-soft",
         )}
       >
+        <PlaneIcon
+          aria-hidden
+          className={cn(
+            "size-3.5 shrink-0",
+            tone === "night" ? "text-sky" : "text-blue-strong",
+          )}
+        />
         {[experience.city, experience.country].filter(Boolean).join(", ")}
       </p>
       {committee ? (

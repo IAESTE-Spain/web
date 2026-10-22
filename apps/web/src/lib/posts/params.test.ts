@@ -19,19 +19,50 @@ describe("parsePostQuery", () => {
     assert.ok(r.ok && r.query.download && r.query.format === "story");
   });
 
-  it("rejects an unknown template and a missing slug", () => {
+  it("rejects an unknown template and takes any template with nothing filled in", () => {
     assert.equal(parsePostQuery("nope", q("")).ok, false);
-    assert.equal(parsePostQuery("experience", q("slug=")).ok, false);
+    for (const template of [
+      "experience",
+      "testimonial",
+      "offer",
+      "event",
+      "announcement",
+    ]) {
+      assert.ok(parsePostQuery(template, q("")).ok, template);
+    }
+    const r = parsePostQuery("experience", q("slug="));
+    assert.ok(
+      r.ok && r.template === "experience" && r.query.slug === undefined,
+    );
   });
 
-  it("accepts a typed testimonial and rejects a long quote", () => {
-    assert.ok(parsePostQuery("testimonial", q("quote=Hola&name=Ana")).ok);
-    assert.ok(parsePostQuery("testimonial", q("slug=ana")).ok);
-    assert.equal(parsePostQuery("testimonial", q("quote=Hola")).ok, false);
+  it("keeps a blank text blank and rejects one past its length", () => {
+    const r = parsePostQuery("testimonial", q("quote=&name=Ana"));
+    assert.ok(r.ok && r.template === "testimonial");
+    assert.equal(r.query.quote, "");
+    assert.equal(r.query.name, "Ana");
     assert.equal(
-      parsePostQuery("testimonial", q(`quote=${"a".repeat(301)}&name=Ana`)).ok,
+      parsePostQuery("testimonial", q(`quote=${"a".repeat(301)}`)).ok,
       false,
     );
+    assert.equal(
+      parsePostQuery("offer", q(`discipline=${"a".repeat(91)}`)).ok,
+      false,
+    );
+    assert.equal(
+      parsePostQuery("event", q(`handle=${"a".repeat(41)}`)).ok,
+      false,
+    );
+  });
+
+  it("reads the experience layout, headline unless told", () => {
+    const layout = (query: string) => {
+      const r = parsePostQuery("experience", q(query));
+      return r.ok && r.template === "experience" ? r.query.layout : null;
+    };
+    assert.equal(layout(""), "headline");
+    assert.equal(layout("layout=portrait"), "portrait");
+    assert.equal(layout("layout=square"), null);
   });
 
   it("defaults the background per template and rejects one it lacks", () => {
@@ -43,29 +74,7 @@ describe("parsePostQuery", () => {
     assert.equal(bg("testimonial", "slug=a"), "navy");
     assert.equal(bg("event", "slug=a&background=upload"), "upload");
     assert.equal(bg("testimonial", "slug=a&background=photo"), null);
-    assert.equal(bg("offer", "discipline=x&country=DE&background=photo"), null);
+    assert.equal(bg("offer", "background=photo"), null);
     assert.equal(bg("experience", "slug=a&background=red"), null);
-  });
-
-  it("validates offers", () => {
-    const ok = parsePostQuery(
-      "offer",
-      q("discipline=Chemistry&country=DE&deadline=2026-11-15"),
-    );
-    assert.ok(
-      ok.ok && ok.template === "offer" && ok.query.background === "blue",
-    );
-    const base = "discipline=Chemistry";
-    assert.equal(parsePostQuery("offer", q(`${base}&country=de`)).ok, false);
-    assert.equal(parsePostQuery("offer", q(`${base}&country=DEU`)).ok, false);
-    assert.equal(parsePostQuery("offer", q("country=DE")).ok, false);
-    assert.equal(
-      parsePostQuery("offer", q(`${base}&country=DE&deadline=15-11`)).ok,
-      false,
-    );
-    assert.equal(
-      parsePostQuery("offer", q(`discipline=${"a".repeat(91)}&country=DE`)).ok,
-      false,
-    );
   });
 });

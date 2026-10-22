@@ -38,7 +38,7 @@ export function CopyHex({
         variant="ghost"
         size="sm"
         aria-label={label}
-        className={cn("-ml-3 font-mono", className)}
+        className={cn("tabular -ml-3", className)}
         onClick={() => {
           navigator.clipboard.writeText(hex).then(
             () => {

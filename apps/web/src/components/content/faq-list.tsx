@@ -14,7 +14,7 @@ export function FaqList({ items }: { items: FaqItem[] }) {
           data-track-question={item.question}
           className="group border-ink/15 border-b [&_summary::-webkit-details-marker]:hidden"
         >
-          <summary className="text-ink hover:text-blue-strong flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-lg font-bold transition-colors">
+          <summary className="text-navy hover:text-blue-strong flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-lg font-bold transition-colors">
             {item.question}
             <PlusIcon
               aria-hidden

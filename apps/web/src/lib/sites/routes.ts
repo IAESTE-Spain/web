@@ -30,6 +30,7 @@ export const routeAvailability = {
   "/brand/logos": "national",
   "/brand/logo-generator": "national",
   "/brand/certificate": "national",
+  "/brand/covers": "national",
   "/[slug]": "all",
 } as const satisfies Record<AppPathname, "all" | "national">;
 

@@ -121,7 +121,7 @@ export function MobileNav({
                     onClick={close}
                     current={current}
                     className={cn(
-                      "flex items-center gap-3 py-1.5 text-2xl font-bold tracking-tight transition-colors",
+                      "type-statement flex items-center gap-3 py-1.5 text-2xl transition-colors",
                       current ? "text-sky" : "hover:text-sky text-white",
                     )}
                   />

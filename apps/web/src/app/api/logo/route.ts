@@ -21,7 +21,7 @@ function loadFonts(): Promise<LogoFonts> {
       const file = await readFile(
         path.join(
           process.cwd(),
-          `assets/fonts/geist-sans-latin-${String(weight)}-normal.woff`,
+          `assets/fonts/jost-latin-${String(weight)}-normal.woff`,
         ),
       );
       return [

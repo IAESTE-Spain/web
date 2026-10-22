@@ -1,10 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { LightbulbIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
-import type { StudioLists, UpdateFields } from "./post-fields";
+import type { Strips, StudioLists, UpdateFields } from "./post-fields";
 import type { PostFields as Fields } from "./post-url";
 import type { PostUpload } from "./use-post-image";
 import type { PostFormat, PostTemplate } from "@/lib/posts/types";
@@ -35,25 +35,34 @@ export function PostStudio({
   const [template, setTemplate] = useState<PostTemplate>("experience");
   const [format, setFormat] = useState<PostFormat>("feed");
 
+  const firstExperience = lists.experiences[0];
+  const firstQuote = lists.experiences.find((e) => e.hasQuote);
   const initial: Fields = {
-    experience: lists.experiences[0]?.slug ?? "",
+    experience: firstExperience?.slug ?? "",
     event: lists.events[0]?.slug ?? "",
-    source: lists.experiences.find((e) => e.hasQuote)?.slug ?? "",
-    quote: "",
-    name: "",
-    detail: "",
-    discipline: "",
-    country: "",
-    duration: "",
-    pay: "",
-    deadline: "",
+    source: firstQuote?.slug ?? "",
+    layout: "headline",
+    photo: lists.library[0]?.slug ?? "",
     background: "photo",
+    texts: {
+      ...lists.defaults,
+      experience: {
+        ...lists.defaults.experience,
+        ...firstExperience?.texts,
+      },
+      event: { ...lists.defaults.event, ...lists.events[0]?.texts },
+      testimonial: {
+        ...lists.defaults.testimonial,
+        ...firstQuote?.testimonial,
+      },
+    },
   };
   const [fields, setFields] = useState(initial);
   // What the preview shows: picks apply at once, typing after a pause.
   const [settled, setSettled] = useState(initial);
   const timer = useRef<number | undefined>(undefined);
   const [upload, setUpload] = useState<PostUpload | null>(null);
+  const [strips, setStrips] = useState<Strips>({});
   const background = backgroundFor(template, settled.background);
   const photo =
     template === "experience"
@@ -62,10 +71,16 @@ export function PostStudio({
         ? lists.events.find((e) => e.slug === fields.event)?.photo
         : undefined;
   const url = postUrl(template, format, locale, settled);
-  const image = usePostImage(
-    background === "upload" && !upload ? null : url,
-    background === "upload" ? upload : null,
+  const files = useMemo(
+    () =>
+      template === "offer"
+        ? strips
+        : background === "upload" && upload
+          ? { image: upload }
+          : {},
+    [template, strips, background, upload],
   );
+  const image = usePostImage(url, files);
 
   const update: UpdateFields = (patch, typed = false) => {
     const next = { ...fields, ...patch };
@@ -120,6 +135,11 @@ export function PostStudio({
           }}
           upload={upload}
           onUpload={setUpload}
+          library={lists.library}
+          libraryPhoto={fields.photo}
+          onLibraryPhoto={(photo) => {
+            update({ photo });
+          }}
         />
         <div className="border-line flex flex-col gap-6 border-t pt-8">
           <PostFields
@@ -127,6 +147,8 @@ export function PostStudio({
             fields={fields}
             update={update}
             lists={lists}
+            strips={strips}
+            onStrips={setStrips}
           />
         </div>
       </form>
@@ -138,9 +160,6 @@ export function PostStudio({
           format={format}
           background={background}
           alt={t("preview")}
-          incomplete={t(
-            url && background === "upload" ? "incompleteUpload" : "incomplete",
-          )}
         />
         <aside className="bg-sky-tint text-ink mx-auto mt-8 flex max-w-sm gap-3 rounded-md p-4 text-sm leading-relaxed">
           <LightbulbIcon

@@ -18,30 +18,41 @@ export interface PostImage {
 }
 
 /**
- * The preview for a renderer URL. Without an upload that is the URL itself.
- * With one, the URL's query goes to the renderer by POST along with the
- * image, since a file cannot travel in a query string, and the PNG comes
- * back as an object URL.
+ * The preview for a renderer URL. Without uploads that is the URL itself.
+ * With them, the URL's query goes to the renderer by POST along with the
+ * images, keyed by their form field, since a file cannot travel in a query
+ * string, and the PNG comes back as an object URL. Keep `files` stable
+ * between renders (memoise it), as a new object sends the request again.
  */
-export function usePostImage(
+export function usePostImage<Field extends string>(
   url: string | null,
-  upload: PostUpload | null,
+  files: Partial<Record<Field, PostUpload>>,
 ): PostImage {
-  const key = url && upload ? `${String(upload.id)} ${url}` : null;
+  const sent = Object.entries<PostUpload | undefined>(files).filter(
+    (entry): entry is [string, PostUpload] => entry[1] !== undefined,
+  );
+  const key =
+    url && sent.length > 0
+      ? `${sent.map(([name, upload]) => `${name}:${String(upload.id)}`).join(" ")} ${url}`
+      : null;
   const [result, setResult] = useState<{
     key: string;
     src: string | null;
   } | null>(null);
 
   useEffect(() => {
-    if (!key || !url || !upload) return;
+    if (!key || !url) return;
     const controller = new AbortController();
     const [path = "", query] = url.split("?");
     const body = new FormData();
     for (const [name, value] of new URLSearchParams(query)) {
       body.set(name, value);
     }
-    body.set("image", upload.file);
+    for (const [name, upload] of Object.entries<PostUpload | undefined>(
+      files,
+    )) {
+      if (upload) body.set(name, upload.file);
+    }
     fetch(path, { method: "POST", body, signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error(String(response.status));
@@ -56,7 +67,7 @@ export function usePostImage(
     return () => {
       controller.abort();
     };
-  }, [key, url, upload]);
+  }, [key, url, files]);
 
   // Frees each object URL once a newer one replaces it, and the last on unmount.
   const shown = result?.src;

@@ -41,18 +41,18 @@ export async function EventRow({
         dateTime={event.startsAt}
         className={cn(
           "flex flex-col items-center rounded-lg py-3 text-center",
-          past ? "bg-paper-deep text-ink-soft" : "bg-navy text-white",
+          past ? "bg-paper-deep text-ink-soft" : "bg-blue-strong text-white",
         )}
       >
         <span className="type-display tabular text-display-sm leading-none">
           {format.dateTime(start, { day: "numeric" })}
         </span>
-        <span className="mt-1 font-mono text-xs font-medium">
+        <span className="tabular mt-1 text-xs font-medium">
           {format.dateTime(start, { month: "short" })}
         </span>
       </time>
       <div>
-        <h3 className="text-ink text-xl leading-snug font-bold">
+        <h3 className="text-navy text-xl leading-snug font-bold">
           <DocLink
             route="/events/[slug]"
             slug={event.slug}
@@ -84,7 +84,7 @@ export async function EventRow({
       </div>
       <span
         aria-hidden
-        className="border-ink/20 group-hover:bg-navy hidden size-11 place-items-center rounded-full border transition-[background-color,color,rotate] duration-300 group-hover:rotate-45 group-hover:text-white sm:grid"
+        className="border-ink/20 group-hover:bg-blue-strong group-hover:border-blue-strong hidden size-11 place-items-center rounded-full border transition-[background-color,color,rotate] duration-300 group-hover:rotate-45 group-hover:text-white sm:grid"
       >
         <ArrowUpRightIcon className="size-4" />
       </span>

@@ -111,13 +111,14 @@ const tabs: Tab[] = [
         label: "Herramientas",
         admin: {
           description:
-            "Las tres tarjetas del principio. Cada una lleva a su herramienta.",
+            "Las tarjetas del principio. Cada una lleva a su herramienta.",
         },
         fields: (
           [
             ["posts", "Publicaciones para redes"],
             ["generator", "Generador de logos"],
             ["certificate", "Certificados"],
+            ["covers", "Portadas de perfil"],
           ] as const
         ).map(([name, label]) =>
           note(name, label, [text("cta", "Texto del botón")]),
@@ -181,7 +182,7 @@ const tabs: Tab[] = [
       group("type", [
         heading(),
         lead(),
-        note("geist", "Geist"),
+        note("typeface", "Letra de la web"),
         note("futura", "Futura"),
         note("sentenceCase", "Mayúsculas"),
         text("sample", "Frase de muestra"),
@@ -309,6 +310,12 @@ const tabs: Tab[] = [
         name: "certificatePage",
         type: "group",
         label: "Certificados",
+        fields: [heading(), lead()],
+      },
+      {
+        name: "coversPage",
+        type: "group",
+        label: "Portadas de perfil",
         fields: [heading(), lead()],
       },
     ],
