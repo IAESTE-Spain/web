@@ -20,7 +20,7 @@ const PREGUNTA = "¿Puedo hacer las prácticas después de acabar la carrera?";
 const PERSONA = "Jordi Serra";
 const FOTO = path.resolve(
   import.meta.dirname,
-  "../../../../apps/web/public/images/experience-xosep.jpg",
+  "../../../../apps/web/public/images/stock-students-park.jpg",
 );
 
 export const preguntasYEquipo: Guia = {

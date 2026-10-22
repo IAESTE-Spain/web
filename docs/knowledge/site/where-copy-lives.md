@@ -15,7 +15,7 @@ Production reads the CMS. Development and tests read fixtures. Both start from t
 | Committees                               | `committees.ts`, with evidence in `committees.md`                                                                                         |
 | Committee sites and committee pages      | `committee-sites.ts`, `committee-pages.ts`, `committee-gallery.ts`; shape in `committee-copy.ts`                                          |
 | Committee posts, events and testimonials | `committee-posts.ts`, `committee-events.ts`, `committee-experiences.ts`                                                                   |
-| Images                                   | `images.ts`, plus the portraits in `experiences.ts`, the intern photos in `intern-stories.json` and the committee logos in `committees.ts`; the files are in `apps/web/public/images` |
+| Images                                   | `images.ts`, plus the committee logos in `committees.ts`; the files are in `apps/web/public/images`. Every experience uses the placeholder photo; the people's own photos are kept outside the repository |
 | Legal texts                              | `legal.ts` (the seed saves them as a draft)                                                                                               |
 | Brand guide                              | `brand-es.ts`, `brand-en.ts`, `brand-ca.ts`, `brand-components.ts`, merged in `brand.ts`                                                  |
 | Brand guide files                        | `brand-files.ts`; the files are in `apps/web/public/brand/files`                                                                          |
