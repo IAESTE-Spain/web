@@ -7,28 +7,12 @@
  * every year. The seed publishes them with the consent box ticked because
  * each person put the same text and photo on the previous site.
  *
- * The photos are the ones each person published with their text; see
- * `apps/web/public/images/SOURCES.md`.
+ * Every experience starts with the placeholder photo. The people's own photos
+ * are kept outside this repository and added in the CMS.
  */
 
 import type { ImageSpec } from "./images";
-
-/** A person's photo, described in every language. */
-const portrait = (
-  filename: string,
-  name: string,
-  width: number,
-  height: number,
-): ImageSpec => ({
-  filename,
-  width,
-  height,
-  alt: {
-    es: `Retrato de ${name}`,
-    en: `Portrait of ${name}`,
-    ca: `Retrat de ${name}`,
-  },
-});
+import { IMAGES } from "./images";
 
 export interface ExperienceSeed {
   /** Name as it appears on the card. First names come from the photo files. */
@@ -56,7 +40,7 @@ export const experiences: ExperienceSeed[] = [
     committeeSlug: "zaragoza",
     city: "Zaragoza",
     featured: true,
-    photo: portrait("experience-irene.jpg", "Irene Delgado", 600, 507),
+    photo: IMAGES.cardExample,
     role: {
       es: "De voluntaria en Zaragoza a Secretaria Nacional",
       en: "From volunteer in Zaragoza to National Secretary",
@@ -102,7 +86,7 @@ export const experiences: ExperienceSeed[] = [
   },
   {
     studentName: "Poyatos",
-    photo: portrait("experience-poyatos.jpg", "Poyatos", 600, 600),
+    photo: IMAGES.cardExample,
     role: {
       es: "Coordinadora de Marketing de IAESTE España",
       en: "Marketing Coordinator, IAESTE Spain",
@@ -148,7 +132,7 @@ export const experiences: ExperienceSeed[] = [
   },
   {
     studentName: "Javi",
-    photo: portrait("experience-javi.jpg", "Javi", 600, 600),
+    photo: IMAGES.cardExample,
     role: {
       es: "Voluntario de IAESTE España",
       en: "IAESTE Spain volunteer",
@@ -195,7 +179,7 @@ export const experiences: ExperienceSeed[] = [
   {
     studentName: "Naty",
     featured: true,
-    photo: portrait("experience-naty.jpg", "Naty", 375, 600),
+    photo: IMAGES.cardExample,
     role: {
       es: "Voluntaria de IAESTE España",
       en: "IAESTE Spain volunteer",
@@ -244,7 +228,7 @@ export const experiences: ExperienceSeed[] = [
     committeeSlug: "valencia",
     city: "Valencia",
     homeUniversity: "Universitat Politècnica de València",
-    photo: portrait("experience-blanca.jpg", "Blanca Marquina", 547, 600),
+    photo: IMAGES.cardExample,
     degree: {
       es: "Ingeniería Industrial",
       en: "Industrial Engineering",
@@ -299,7 +283,7 @@ export const experiences: ExperienceSeed[] = [
     city: "Valencia",
     homeUniversity: "Universitat Politècnica de València",
     featured: true,
-    photo: portrait("experience-xosep.jpg", "Xosep", 600, 600),
+    photo: IMAGES.cardExample,
     role: {
       es: "Delegado de IAESTE en la Comunitat Valenciana",
       en: "IAESTE delegate for the Valencian Community",

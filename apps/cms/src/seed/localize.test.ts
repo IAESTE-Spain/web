@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { fillBlanks, withRowIds } from "./localize";
+import { withRowIds } from "./localize";
 
 describe("withRowIds", () => {
   it("copies row ids from the stored document, including nested rows", () => {
@@ -37,33 +37,5 @@ describe("withRowIds", () => {
       ),
       { items: [{ id: "1", title: "A" }, { title: "B" }], body },
     );
-  });
-});
-
-describe("fillBlanks", () => {
-  it("fills missing, null and empty fields and keeps what was written", () => {
-    const stored = {
-      hero: { heading: "Editada", lead: null },
-      tools: { posts: { title: "Posts" }, covers: { title: "" } },
-      steps: [{ id: "a", title: "Uno" }],
-    };
-    const seed = {
-      hero: { heading: "Semilla", lead: "Entrada" },
-      tools: {
-        posts: { title: "Otro" },
-        covers: { title: "Portadas", body: "Texto" },
-      },
-      steps: [{ title: "Semilla" }, { title: "Dos" }],
-      coversPage: { heading: "Portadas" },
-    };
-    assert.deepEqual(fillBlanks(stored, seed), {
-      hero: { heading: "Editada", lead: "Entrada" },
-      tools: {
-        posts: { title: "Posts" },
-        covers: { title: "Portadas", body: "Texto" },
-      },
-      steps: [{ id: "a", title: "Uno" }],
-      coversPage: { heading: "Portadas" },
-    });
   });
 });

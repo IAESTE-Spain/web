@@ -20,7 +20,7 @@ const id = "04-publicar-experiencia";
 const TITULO = "Seis meses en un laboratorio de Múnich";
 const FOTO = path.resolve(
   import.meta.dirname,
-  "../../../../apps/web/public/images/experience-irene.jpg",
+  "../../../../apps/web/public/images/stock-lab-colleagues.jpg",
 );
 
 export const publicarExperiencia: Guia = {

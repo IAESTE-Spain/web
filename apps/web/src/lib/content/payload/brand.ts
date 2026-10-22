@@ -39,25 +39,6 @@ export function mapBrandGuide(wire: unknown): BrandGuide {
   return conform<BrandGuide>(brandCopy.es, wire);
 }
 
-/**
- * `guide` with each blank text taken from `fallback`, so fields added to the
- * guide after the CMS was seeded show the starting copy. Lists stay as the
- * CMS has them, since a row may be blank or removed on purpose.
- */
-export function fillBlanks<T>(guide: T, fallback: T): T {
-  if (typeof guide === "string") return guide || fallback;
-  if (typeof guide !== "object" || guide === null || Array.isArray(guide)) {
-    return guide;
-  }
-  const backup = fallback as Record<string, unknown>;
-  return Object.fromEntries(
-    Object.entries(guide).map(([key, value]) => [
-      key,
-      fillBlanks(value, backup[key]),
-    ]),
-  ) as T;
-}
-
 export interface WireBrandFile {
   id: number | string;
   title?: Maybe<string>;
