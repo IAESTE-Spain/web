@@ -30,6 +30,7 @@ import { Legal } from "./globals/Legal";
 import { SiteSettings } from "./globals/SiteSettings";
 import { emailAdapter } from "./lib/email";
 import { richTextEditor } from "./lib/lexical";
+import { agentAccess } from "./lib/mcp";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -104,6 +105,7 @@ export const createConfig = (options: ConfigOptions) =>
       Brand,
     ],
     editor: richTextEditor,
+    plugins: [agentAccess],
     email: emailAdapter(env.RESEND_API_KEY, env.CMS_EMAIL_FROM, {
       production: env.NODE_ENV === "production",
     }),

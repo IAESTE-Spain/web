@@ -83,6 +83,9 @@ export async function entrar(page: Page, cuenta: Cuenta): Promise<void> {
   await page.goto(`${CMS}/admin/login?token=${await tokenDeAcceso(cuenta)}`);
   await page.getByRole("button", { name: "Entrar", exact: true }).click();
   await page.waitForURL((url) => !url.pathname.endsWith("/login"));
+  // The URL changes before the panel loads; a script run straight away dies
+  // with the page it started on.
+  await page.locator(".template-default").waitFor();
 }
 
 /** Opens the side menu if it is closed. Payload remembers it per account. */

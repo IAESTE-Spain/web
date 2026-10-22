@@ -58,6 +58,8 @@ To start the development database over, run `pnpm --filter @iaeste/cms with-env 
 | `src/components/`            | Admin components: logo, icon, per-language completeness panel.                                                                                                |
 | `src/admin/`                 | Contactos and Envíos views on the API's `/v1/admin` endpoints. See "Leads and broadcasts" below.                                                              |
 | `src/seed/`                  | The seed: writes the starting content in `@iaeste/content-seed` into the database.                                                                            |
+| `src/lib/mcp.ts`             | The MCP server at `/api/mcp` and which tools it offers. Agents and `scripts/` sign in with a user's API key (`docs/cms-agent.md`).                            |
+| `scripts/`                   | Scripts that work on any CMS over REST as an API key's user: `media:upload`, `experiences:import-photos`.                                                     |
 
 ## Content model
 
