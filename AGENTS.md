@@ -51,6 +51,7 @@ Scope to one workspace while iterating: `pnpm --filter @iaeste/validators test`,
 | SEO surface and its checks                | `docs/seo.md`                                                     |
 | Analytics events and the Umami setup      | `docs/analytics.md`                                               |
 | Editor guides (PDF) and their screenshots | `docs/guias` (see its README)                                     |
+| Agent (MCP) and script access to the CMS  | `docs/cms-agent.md`                                               |
 | Starting content (seed and fixtures)      | `@iaeste/content-seed`, `docs/knowledge/site/where-copy-lives.md` |
 
 ## Rules

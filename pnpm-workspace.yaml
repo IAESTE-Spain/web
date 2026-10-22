@@ -33,6 +33,7 @@ catalog:
   "@payloadcms/translations": 3.90.2
   "@payloadcms/ui": 3.90.2
   "@payloadcms/live-preview-react": 3.90.2
+  "@payloadcms/plugin-mcp": 3.90.2
   graphql: 16.14.2
   # The version Payload signs its session tokens with.
   jose: 5.10.0

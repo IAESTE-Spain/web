@@ -31,7 +31,9 @@
     "CMS_GOOGLE_CLIENT_ID",
     "CMS_GOOGLE_CLIENT_SECRET",
     "CMS_SEED_ADMIN_EMAIL",
-    "CMS_TEST_DATABASE_URL"
+    "CMS_TEST_DATABASE_URL",
+    "CMS_URL",
+    "CMS_API_KEY"
   ],
   "globalPassThroughEnv": ["CI", "npm_lifecycle_event"],
   "tasks": {

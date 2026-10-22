@@ -15,10 +15,12 @@ export const Users: CollectionConfig = {
   labels: { singular: "Usuario", plural: "Usuarios" },
   // Signing in is with Google or a link sent by email (`lib/sign-in.ts`), so
   // there is no password to guess or phish. The auth fields stay, which is
-  // where the emailed links keep their tokens.
+  // where the emailed links keep their tokens. API keys are for agents and
+  // scripts (`docs/cms-agent.md`).
   auth: {
     disableLocalStrategy: { enableFields: true, optionalPassword: true },
     strategies: [session],
+    useAPIKey: true,
     tokenExpiration: 8 * 60 * 60,
     cookies: { secure: env.CMS_PUBLIC_URL.startsWith("https:") },
   },
@@ -86,6 +88,17 @@ export const Users: CollectionConfig = {
           "Vacío: edita toda la web. Con un comité: solo ve y edita el contenido de ese comité.",
         condition: (_data, siblingData: { role?: string }) =>
           siblingData.role === "editor",
+      },
+    },
+    {
+      // Payload's own API key field, given stricter access: only an
+      // administrator can issue a key, and only on a saved account, so the
+      // form for a new person shows none.
+      name: "apiKey",
+      type: "text",
+      access: {
+        create: () => false,
+        update: administratorsOnlyField,
       },
     },
   ],

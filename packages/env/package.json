@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "exports": {
+    "./agent": "./src/agent.ts",
     "./api": "./src/api.ts",
     "./cms": "./src/cms.ts",
     "./db": "./src/db.ts",
