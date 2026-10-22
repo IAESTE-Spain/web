@@ -11,6 +11,14 @@ allowBuilds:
   "@swc/core": false
   esbuild: true
 
+# Dependencies a package imports without declaring them. Development finds
+# them through pnpm's hoisting, but the production images prune to the
+# declared tree and fail at boot without these.
+packageExtensions:
+  "@payloadcms/plugin-mcp":
+    dependencies:
+      typescript: 5.9.3 # the catalog version; catalog: is not allowed here
+
 # Shared versions. Workspaces reference these with `"catalog:"` so a bump
 # happens in one place. Every Payload package must stay on the same exact
 # version; they are released in lockstep and mixing them breaks the admin.
