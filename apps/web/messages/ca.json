@@ -109,6 +109,8 @@
     "committeeCount": "{count, plural, one {# comitè local} other {# comitès locals}}",
     "networkMapLabel": "Mapa d'Espanya amb els comitès locals d'IAESTE",
     "experiencesRail": "Experiències, desplaça't en horitzontal",
+    "pauseExperiences": "Atura les experiències",
+    "playExperiences": "Reprèn les experiències",
     "networkCta": "Uneix-te a un comitè o funda'n un",
     "legendCanaries": "Illes Canàries",
     "mapCredit": "Geometria: Natural Earth (domini públic) i límits autonòmics © Instituto Geográfico Nacional (CC BY 4.0)."
@@ -296,16 +298,6 @@
       "invalid": "Alguna cosa no quadra al formulari. Revisa les dades i torna a enviar-lo."
     }
   },
-  "PostImage": {
-    "experience": "Experiència",
-    "testimonial": "Testimoni",
-    "event": "Esdeveniment",
-    "offerHeading": "Pràctiques a {country}",
-    "duration": "Durada",
-    "pay": "Remuneració",
-    "deadline": "Termini",
-    "cta": "Sol·licita-la a {host}"
-  },
   "Brand": {
     "metaTitle": "Marca",
     "metaDescription": "Com es veu i com escriu iaeste.es: logo, colors, lletra, components, to i plantilles per a xarxes.",
@@ -322,7 +314,7 @@
       }
     },
     "type": {
-      "download": "Descarregar Geist"
+      "download": "Descarregar Jost"
     },
     "voice": {
       "exampleTitle": "Un exemple",
@@ -344,6 +336,8 @@
     "metaDescription": "Prepara un certificat de reconeixement d'IAESTE Espanya o del teu comitè local i desa'l com a PDF.",
     "back": "Torna a la guia de marca",
     "form": {
+      "title": "Dades del certificat",
+      "lead": "Qui el rep, qui l'atorga i el text del reconeixement.",
       "recipient": "Qui el rep",
       "committee": "Qui l'atorga",
       "national": "IAESTE Espanya",
@@ -357,11 +351,11 @@
     "signerPlaceholder": "Nom i cognoms",
     "signerRolePlaceholder": "Presidència del comitè",
     "reasonDefault": "per la seva feina voluntària a [esdeveniment o projecte] entre el [data] i el [data].",
-    "heading": "Certificat de reconeixement",
-    "awardedTo": "S'atorga a",
-    "print": "Desa com a PDF",
-    "printHint": "A la finestra d'impressió, tria «Desa com a PDF» com a destinació i l'orientació horitzontal.",
-    "preview": "Previsualització del certificat"
+    "heading": "Certificat",
+    "awardedTo": "Aquest certificat s'atorga a",
+    "print": "Desa en PDF",
+    "printHint": "A la finestra d'impressió, tria «Desa com a PDF» com a destinació.",
+    "preview": "Previsualització"
   },
   "BrandLogos": {
     "metaTitle": "Logos d'IAESTE Espanya",
@@ -466,6 +460,10 @@
       "event": {
         "name": "Esdeveniment",
         "description": "Data, hora i lloc d'un esdeveniment publicat al web."
+      },
+      "announcement": {
+        "name": "Anunci",
+        "description": "Un titular amb una línia en cursiva, un text i una crida a l'acció, sobre una foto o un color."
       }
     },
     "format": "Format",
@@ -473,33 +471,150 @@
       "feed": "Publicació 4:5",
       "story": "Història 9:16"
     },
+    "layouts": {
+      "headline": "Titular",
+      "portrait": "Retrat amb cita"
+    },
     "fields": {
       "experience": "Experiència",
       "event": "Esdeveniment",
       "source": "Cita",
       "ownQuote": "Escriure una cita",
-      "quote": "Cita",
-      "quoteHint": "Fins a 300 caràcters, sense cometes. La plantilla ja les posa.",
-      "name": "Nom",
-      "detail": "Detall",
-      "detailPlaceholder": "Pràctiques a Alemanya · Siemens",
-      "discipline": "Disciplina",
-      "disciplinePlaceholder": "Enginyeria química",
-      "country": "País",
-      "countryPlaceholder": "Tria un país",
-      "duration": "Durada",
-      "durationPlaceholder": "12 setmanes",
-      "pay": "Remuneració",
-      "payPlaceholder": "800 € al mes",
-      "deadline": "Termini per sol·licitar-la"
+      "libraryPhoto": "Tria una foto",
+      "disciplinePhoto": "Foto de la disciplina",
+      "disciplinePhotoHint": "Una foto del banc o la teva. La plantilla la passa a blau.",
+      "countryPhoto": "Foto del país",
+      "countryPhotoHint": "Una foto teva del país, millor en vertical. Sense ella, el degradat ocupa aquest costat.",
+      "layout": "Disseny"
     },
+    "texts": {
+      "name": "Nom",
+      "label": "Etiqueta",
+      "place": "Lloc",
+      "role": "Què va fer",
+      "committee": "Comitè",
+      "organisation": "Empresa o centre",
+      "home": "País d'origen",
+      "country": "País",
+      "quote": "Cita",
+      "tagline": "Lema",
+      "detail": "Detall",
+      "discipline": "Disciplina",
+      "internshipIn": "Unió entre disciplina i país",
+      "payLabel": "Títol de la remuneració",
+      "pay": "Remuneració",
+      "durationLabel": "Títol de la durada",
+      "duration": "Durada",
+      "deadlineLabel": "Títol del termini",
+      "deadline": "Termini",
+      "referenceLabel": "Títol de la referència",
+      "reference": "Referència",
+      "title": "Títol",
+      "date": "Data",
+      "time": "Hora",
+      "where": "Ciutat i comitè",
+      "headline": "Titular",
+      "italic": "Segona línia, en cursiva",
+      "lead": "Text",
+      "chip": "Crida a l'acció",
+      "brand": "Nom al costat de l'emblema",
+      "host": "Web",
+      "handle": "Usuari"
+    },
+    "textsHint": "Buida un text opcional per treure'l de la imatge.",
+    "frameTexts": "Capçalera i peu",
     "background": "Fons",
     "backgrounds": {
       "photo": "Foto",
       "navy": "Marí",
       "blue": "Blau",
       "green": "Verd",
+      "upload": "La teva imatge",
+      "library": "Banc de fotos"
+    },
+    "upload": {
+      "choose": "Triar imatge",
+      "change": "Canviar imatge",
+      "hint": "JPG, PNG o WebP, fins a 8 MB.",
+      "invalid": "Fes servir una imatge JPG, PNG o WebP de fins a 8 MB.",
+      "remove": "Treure"
+    },
+    "optional": "opcional",
+    "preview": "Previsualització de la publicació",
+    "loading": "Creant la imatge…",
+    "failed": "No hem pogut crear la imatge. Revisa els camps o tria una altra opció.",
+    "failedUpload": "No hem pogut crear la imatge amb la teva foto. Prova amb una altra imatge.",
+    "download": "Descarregar PNG",
+    "openInNewTab": "Obrir en una pestanya nova",
+    "captionTitle": "El text que l'acompanya.",
+    "defaults": {
+      "experience": {
+        "name": "Laura",
+        "label": "Experiència",
+        "place": "Munic, Alemanya",
+        "role": "Pràctiques de dotze setmanes a Munic",
+        "committee": "IAESTE LC València",
+        "organisation": "Siemens",
+        "home": "Espanya",
+        "country": "Alemanya",
+        "quote": "Vaig tornar sabent que puc treballar a qualsevol lloc del món.",
+        "tagline": "Work. Experience. Discover."
+      },
+      "testimonial": {
+        "quote": "Va ser la millor experiència de la meva vida professional. Hi tornaria demà mateix.",
+        "name": "Laura Pérez",
+        "detail": "Pràctiques a Alemanya · Siemens",
+        "label": "Testimoni"
+      },
+      "offer": {
+        "discipline": "Enginyeria química",
+        "country": "Alemanya",
+        "internshipIn": "pràctiques a",
+        "payLabel": "Remuneració bruta",
+        "pay": "800 € al mes",
+        "durationLabel": "Durada",
+        "duration": "12 setmanes",
+        "deadlineLabel": "Termini",
+        "deadline": "15 de novembre",
+        "referenceLabel": "Número de referència",
+        "reference": "DE-2026-001"
+      },
+      "event": {
+        "title": "Sessió informativa sobre pràctiques",
+        "label": "Esdeveniment",
+        "date": "dj., 14 de nov.",
+        "time": "18:00",
+        "place": "Aula magna",
+        "where": "València · IAESTE LC València"
+      },
+      "announcement": {
+        "headline": "Pràctiques arreu del món",
+        "italic": "aquest estiu",
+        "lead": "Hi ha places a més de 80 països. Informa't al web.",
+        "chip": "Llisca per veure'n més"
+      },
+      "frame": {
+        "brand": "IAESTE Espanya"
+      }
+    }
+  },
+  "BrandCovers": {
+    "metaTitle": "Portades de perfil",
+    "metaDescription": "Crea la portada de LinkedIn, Facebook, YouTube o X del teu comitè amb la teva foto, el teu logo i el teu text, i descarrega-la en PNG.",
+    "back": "Torna a la guia de marca",
+    "network": "Xarxa",
+    "background": "Fons",
+    "backgrounds": {
+      "photo": "Foto",
+      "navy": "Marí",
+      "blue": "Blau",
       "upload": "La teva imatge"
+    },
+    "photo": "Foto de la biblioteca",
+    "logo": "Logo",
+    "logos": {
+      "spain": "IAESTE Espanya",
+      "upload": "Pujar el meu logo"
     },
     "upload": {
       "choose": "Triar imatge",
@@ -507,20 +622,35 @@
       "hint": "JPG, PNG o WebP, fins a 8 MB.",
       "invalid": "Fes servir una imatge JPG, PNG o WebP de fins a 8 MB."
     },
-    "optional": "opcional",
-    "empty": {
-      "experience": "Encara no hi ha experiències publicades. Quan se'n publiqui una, apareixerà aquí.",
-      "event": "Encara no hi ha esdeveniments publicats. Quan se'n publiqui un, apareixerà aquí."
+    "logoUpload": {
+      "choose": "Triar logo",
+      "change": "Canviar logo",
+      "hint": "Un PNG blanc o clar amb fons transparent. JPG, PNG o WebP, fins a 8 MB.",
+      "invalid": "Fes servir una imatge JPG, PNG o WebP de fins a 8 MB."
     },
-    "preview": "Previsualització de la publicació",
-    "incomplete": "Omple els camps per veure la previsualització.",
-    "incompleteUpload": "Tria una imatge per veure la previsualització.",
+    "fields": {
+      "title": "Titular",
+      "italic": "Segona línia, en cursiva",
+      "lead": "Frase curta",
+      "host": "Web",
+      "handle": "Usuari"
+    },
+    "optional": "opcional",
+    "defaults": {
+      "title": "Pràctiques remunerades",
+      "italic": "a l'estranger",
+      "lead": "Per a estudiants de carreres tècniques"
+    },
+    "safeArea": "Mostrar la zona segura",
+    "safeAreaHint": "Fora de la línia discontínua, la xarxa pot retallar la imatge o tapar-la amb la foto de perfil.",
+    "preview": "Previsualització de la portada",
+    "incomplete": "Escriu un titular per veure la previsualització.",
+    "incompleteUpload": "Tria la teva imatge o el teu logo per veure la previsualització.",
     "loading": "Creant la imatge…",
     "failed": "No hem pogut crear la imatge. Revisa els camps o tria una altra opció.",
-    "failedUpload": "No hem pogut crear la imatge amb la teva foto. Prova amb una altra imatge.",
+    "failedUpload": "No hem pogut crear la imatge amb el teu fitxer. Prova amb una altra imatge.",
     "download": "Descarregar PNG",
-    "openInNewTab": "Obrir en una pestanya nova",
-    "captionTitle": "El text que l'acompanya."
+    "openInNewTab": "Obrir en una pestanya nova"
   },
   "BrandComponents": {
     "surfaces": {

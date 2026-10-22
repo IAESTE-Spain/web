@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import {
   ArrowRightIcon,
   AwardIcon,
+  PanelsTopLeftIcon,
   PenToolIcon,
   SmartphoneIcon,
 } from "lucide-react";
@@ -14,10 +15,15 @@ import { GuideSection } from "./guide-parts";
 
 const tools: {
   key: keyof BrandGuide["tools"];
-  href: "/brand/posts" | "/brand/logo-generator" | "/brand/certificate";
+  href:
+    | "/brand/posts"
+    | "/brand/covers"
+    | "/brand/logo-generator"
+    | "/brand/certificate";
   icon: LucideIcon;
 }[] = [
   { key: "posts", href: "/brand/posts", icon: SmartphoneIcon },
+  { key: "covers", href: "/brand/covers", icon: PanelsTopLeftIcon },
   { key: "generator", href: "/brand/logo-generator", icon: PenToolIcon },
   { key: "certificate", href: "/brand/certificate", icon: AwardIcon },
 ];
@@ -32,7 +38,7 @@ export function ToolsSection({
 }) {
   return (
     <GuideSection id="tools" title={title}>
-      <ul className="grid gap-4 md:grid-cols-3">
+      <ul className="grid gap-4 sm:grid-cols-2">
         {tools.map(({ key, href, icon: Icon }, index) => (
           <li key={key}>
             <Card

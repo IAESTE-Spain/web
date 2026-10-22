@@ -171,7 +171,7 @@ export function Quote({
     <Band tone={tone}>
       <Container className="py-section">
         <figure className="max-w-4xl">
-          <blockquote className="type-display text-display-sm lg:text-display-md text-navy on-night:text-white">
+          <blockquote className="type-statement text-display-sm lg:text-display-md text-navy on-night:text-white">
             <p>“{quote}”</p>
           </blockquote>
           {name || role ? (

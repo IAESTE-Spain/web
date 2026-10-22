@@ -10,7 +10,7 @@ export const brandCa: BrandCopy = {
   tools: {
     posts: {
       title: "Publicacions per a xarxes",
-      body: "Converteix una experiència, un testimoni, una oferta o un esdeveniment de la web en un post o una història d'Instagram amb l'estil de la web.",
+      body: "Un post o una història d'Instagram a partir d'una experiència, un testimoni, una oferta o un esdeveniment de la web, o amb la teva pròpia foto i el teu text.",
       cta: "Crear publicació",
     },
     generator: {
@@ -22,6 +22,11 @@ export const brandCa: BrandCopy = {
       title: "Certificats",
       body: "Un certificat de reconeixement per a voluntaris, ponents o assistents, a punt per desar en PDF.",
       cta: "Crear certificat",
+    },
+    covers: {
+      title: "Portades de perfil",
+      body: "La portada de LinkedIn, Facebook, YouTube o X del comitè, amb la vostra foto, el vostre logo i el vostre text.",
+      cta: "Crear portada",
     },
   },
   logo: {
@@ -97,14 +102,14 @@ export const brandCa: BrandCopy = {
   },
   type: {
     heading: "Lletra",
-    lead: "La web fa servir una sola família. N'hi ha una altra que només viu dins del logo.",
-    geist: {
-      title: "Geist",
-      body: "La lletra de tota la web. Fes-la servir també en publicacions, presentacions i documents. Titulars en negreta (700), text en regular (400) i etiquetes en seminegreta (600). És gratuïta i es descarrega de Google Fonts.",
+    lead: "La web fa servir una sola família, Jost. Futura, la d'IAESTE, es queda al logo.",
+    typeface: {
+      title: "Jost",
+      body: "La lletra de tota la web, dibuixada a partir de Futura. Fes-la servir també en publicacions, presentacions i documents. La frase de portada en mitjana (500), titulars en seminegreta (600), text en regular (400) o fina (300) per a l'entradeta i botons en negreta (700). És gratuïta i es descarrega de Google Fonts.",
     },
     futura: {
       title: "Futura",
-      body: "És la lletra del logo. No la facis servir per a titulars ni textos. Els noms dels comitès ja van dibuixats als fitxers de logos.",
+      body: "És la lletra d'IAESTE i la del logo. És de pagament, per això la web fa servir Jost. No et cal: els noms dels comitès ja van dibuixats als fitxers de logos.",
     },
     sentenceCase: {
       title: "Majúscula només al principi",
@@ -238,5 +243,9 @@ export const brandCa: BrandCopy = {
   certificatePage: {
     heading: "Certificats de reconeixement",
     lead: "Per agrair la feina a voluntaris, ponents i assistents. Omple les dades, revisa la previsualització i desa el certificat com a PDF.",
+  },
+  coversPage: {
+    heading: "Portades de perfil",
+    lead: "Tria la xarxa, posa-hi la foto, el logo i el text, i descarrega la portada a la mida exacta. El logo i el text queden dins del que es veu al mòbil.",
   },
 };

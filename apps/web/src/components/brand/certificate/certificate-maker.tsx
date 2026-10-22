@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, useSyncExternalStore } from "react";
-import { PrinterIcon } from "lucide-react";
+import { FileDownIcon, FileTextIcon } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 
 import { Button } from "@iaeste/ui/components/button";
@@ -53,104 +53,131 @@ export function CertificateMaker({
   };
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-start lg:gap-12">
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:items-start xl:gap-14">
       <form
-        className="flex flex-col gap-6"
+        aria-labelledby={`${id}-title`}
+        className="bg-card shadow-soft overflow-clip rounded-xl"
         onSubmit={(event) => {
           event.preventDefault();
           print();
         }}
       >
-        <Field id={`${id}-recipient`} label={t("form.recipient")}>
-          <Input
-            id={`${id}-recipient`}
-            value={recipient}
-            onChange={(event) => {
-              setRecipient(event.target.value);
-            }}
-            placeholder={t("recipientPlaceholder")}
-            autoComplete="off"
-          />
-        </Field>
-        <Field id={`${id}-committee`} label={t("form.committee")}>
-          <NativeSelect
-            id={`${id}-committee`}
-            value={committeeSlug}
-            onChange={(event) => {
-              setCommitteeSlug(event.target.value);
-            }}
-          >
-            <option value="">{t("form.national")}</option>
-            {committees.map((c) => (
-              <option key={c.slug} value={c.slug}>
-                {c.name}
-              </option>
-            ))}
-          </NativeSelect>
-        </Field>
-        <Field
-          id={`${id}-reason`}
-          label={t("form.reason")}
-          hint={t("form.reasonHint")}
-        >
-          <textarea
+        <header className="border-line bg-sky-tint/60 flex items-start gap-4 border-b px-5 py-5 sm:px-6">
+          <span className="bg-blue grid size-10 shrink-0 place-items-center rounded-lg text-white">
+            <FileTextIcon aria-hidden className="size-5" />
+          </span>
+          <div>
+            <h2 id={`${id}-title`} className="text-navy font-semibold">
+              {t("form.title")}
+            </h2>
+            <p className="text-ink-soft mt-0.5 text-sm">{t("form.lead")}</p>
+          </div>
+        </header>
+        <div className="flex flex-col gap-6 px-5 py-6 sm:px-6">
+          <Field id={`${id}-recipient`} label={t("form.recipient")}>
+            <Input
+              id={`${id}-recipient`}
+              value={recipient}
+              onChange={(event) => {
+                setRecipient(event.target.value);
+              }}
+              placeholder={t("recipientPlaceholder")}
+              maxLength={60}
+              autoComplete="off"
+            />
+          </Field>
+          <Field id={`${id}-committee`} label={t("form.committee")}>
+            <NativeSelect
+              id={`${id}-committee`}
+              value={committeeSlug}
+              onChange={(event) => {
+                setCommitteeSlug(event.target.value);
+              }}
+            >
+              <option value="">{t("form.national")}</option>
+              {committees.map((c) => (
+                <option key={c.slug} value={c.slug}>
+                  {c.name}
+                </option>
+              ))}
+            </NativeSelect>
+          </Field>
+          <Field
             id={`${id}-reason`}
-            aria-describedby={`${id}-reason-hint`}
-            value={reason}
-            onChange={(event) => {
-              setReason(event.target.value);
-            }}
-            rows={4}
-            className={cn(fieldClassName, "resize-y py-3 leading-relaxed")}
-          />
-        </Field>
-        <Field id={`${id}-date`} label={t("form.date")}>
-          <Input
-            id={`${id}-date`}
-            type="date"
-            value={date}
-            onChange={(event) => {
-              setPickedDate(event.target.value);
-            }}
-          />
-        </Field>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
-          <Field id={`${id}-signer`} label={t("form.signerName")}>
-            <Input
-              id={`${id}-signer`}
-              value={signerName}
+            label={t("form.reason")}
+            hint={t("form.reasonHint")}
+          >
+            <textarea
+              id={`${id}-reason`}
+              aria-describedby={`${id}-reason-hint`}
+              value={reason}
               onChange={(event) => {
-                setSignerName(event.target.value);
+                setReason(event.target.value);
               }}
-              placeholder={t("signerPlaceholder")}
-              autoComplete="name"
+              rows={5}
+              maxLength={320}
+              className={cn(fieldClassName, "resize-y py-3 leading-relaxed")}
             />
           </Field>
-          <Field id={`${id}-role`} label={t("form.signerRole")}>
+          <Field id={`${id}-date`} label={t("form.date")}>
             <Input
-              id={`${id}-role`}
-              value={signerRole}
+              id={`${id}-date`}
+              type="date"
+              value={date}
               onChange={(event) => {
-                setSignerRole(event.target.value);
+                setPickedDate(event.target.value);
               }}
-              placeholder={t("signerRolePlaceholder")}
-              autoComplete="organization-title"
             />
           </Field>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
+            <Field id={`${id}-signer`} label={t("form.signerName")}>
+              <Input
+                id={`${id}-signer`}
+                value={signerName}
+                onChange={(event) => {
+                  setSignerName(event.target.value);
+                }}
+                placeholder={t("signerPlaceholder")}
+                maxLength={60}
+                autoComplete="name"
+              />
+            </Field>
+            <Field id={`${id}-role`} label={t("form.signerRole")}>
+              <Input
+                id={`${id}-role`}
+                value={signerRole}
+                onChange={(event) => {
+                  setSignerRole(event.target.value);
+                }}
+                placeholder={t("signerRolePlaceholder")}
+                maxLength={80}
+                autoComplete="organization-title"
+              />
+            </Field>
+          </div>
         </div>
-        <div className="flex flex-col gap-3">
-          <Button type="submit" size="lg" className="w-full sm:w-auto">
-            <PrinterIcon aria-hidden />
+        <footer className="border-line flex flex-col gap-3 border-t px-5 py-5 sm:px-6">
+          <Button type="submit" size="lg" className="w-full">
+            <FileDownIcon aria-hidden />
             {t("print")}
           </Button>
           <p className="text-ink-soft text-sm">{t("printHint")}</p>
-        </div>
+        </footer>
       </form>
 
-      <section aria-label={t("preview")} className="lg:sticky lg:top-28">
+      <section
+        aria-labelledby={`${id}-preview`}
+        className="flex flex-col gap-3 lg:sticky lg:top-28"
+      >
+        <h2
+          id={`${id}-preview`}
+          className="text-ink-soft text-sm font-semibold"
+        >
+          {t("preview")}
+        </h2>
         <div
           data-print-root
-          className="shadow-lift ring-line @container overflow-hidden rounded-sm ring-1 print:rounded-none print:shadow-none print:ring-0"
+          className="shadow-lift ring-line @container overflow-hidden rounded-md ring-1 print:rounded-none print:shadow-none print:ring-0"
         >
           <Certificate
             committee={committee}

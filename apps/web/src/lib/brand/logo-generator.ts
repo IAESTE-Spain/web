@@ -1,6 +1,6 @@
 /**
  * Draws a committee logo from the official IAESTE Spain artwork: the
- * «SPAIN» line comes out and the name goes in, set in Geist as outlines so
+ * «SPAIN» line comes out and the name goes in, set in Jost as outlines so
  * the file needs no font. The standard setting matches the official line's
  * cap height and tracking; the custom options scale from there.
  */

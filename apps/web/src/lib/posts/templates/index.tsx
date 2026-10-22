@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 
 import type { PostData, PostFrame, PostTemplate } from "../types";
+import { AnnouncementTemplate } from "./announcement";
 import { EventTemplate } from "./event";
 import { ExperienceTemplate } from "./experience";
 import { OfferTemplate } from "./offer";
@@ -16,6 +17,7 @@ const templates: { [T in PostTemplate]: TemplateComponent<T> } = {
   testimonial: TestimonialTemplate,
   offer: OfferTemplate,
   event: EventTemplate,
+  announcement: AnnouncementTemplate,
 };
 
 /** The Satori element for a post; the caller sizes it with `POST_SIZES`. */

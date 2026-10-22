@@ -77,7 +77,7 @@ export function Photo({
       {monogram ? (
         <span
           className={cn(
-            "type-display absolute right-[6%] bottom-[2%] text-[clamp(4rem,18vw,9rem)] leading-none select-none",
+            "absolute right-[6%] bottom-[2%] text-[clamp(4rem,18vw,9rem)] leading-none font-light tracking-tight select-none",
             tone === "night" ? "text-white/12" : "text-navy/10",
           )}
         >

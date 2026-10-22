@@ -3,21 +3,24 @@ import { describe, it } from "node:test";
 
 import type { PostFields } from "./post-url";
 import { parsePostQuery } from "@/lib/posts/params";
+import { postTemplates } from "@/lib/posts/types";
 import { postUrl } from "./post-url";
 
 const empty: PostFields = {
   experience: "",
   event: "",
   source: "",
-  quote: "",
-  name: "",
-  detail: "",
-  discipline: "",
-  country: "",
-  duration: "",
-  pay: "",
-  deadline: "",
+  layout: "headline",
+  photo: "",
   background: "photo",
+  texts: {
+    experience: {},
+    testimonial: {},
+    offer: {},
+    event: {},
+    announcement: {},
+    frame: {},
+  },
 };
 
 const parse = (url: string) => {
@@ -26,52 +29,42 @@ const parse = (url: string) => {
 };
 
 describe("postUrl", () => {
-  it("is null until the template's required fields are filled", () => {
-    assert.equal(postUrl("experience", "feed", "es", empty), null);
-    assert.equal(
-      postUrl("testimonial", "feed", "es", { ...empty, quote: "Hola" }),
-      null,
-    );
-    assert.equal(
-      postUrl("offer", "feed", "es", { ...empty, discipline: " " }),
-      null,
-    );
-  });
-
-  it("builds URLs the renderer accepts", () => {
-    const urls = [
-      postUrl("experience", "story", "en", { ...empty, experience: "ana" }),
-      postUrl("event", "feed", "ca", { ...empty, event: "feria" }),
-      postUrl("testimonial", "feed", "es", { ...empty, source: "ana" }),
-      postUrl("testimonial", "feed", "es", {
-        ...empty,
-        quote: "Hola",
-        name: "Ana",
-      }),
-      postUrl("offer", "story", "es", {
-        ...empty,
-        discipline: " Química ",
-        country: "DE",
-        deadline: "2026-11-15",
-        background: "green",
-      }),
-    ];
-    for (const url of urls) {
-      assert.ok(url);
-      const parsed = parse(url);
-      assert.ok(parsed.ok, url);
+  it("builds a URL the renderer accepts for every template, even with nothing filled in", () => {
+    for (const template of postTemplates) {
+      const parsed = parse(postUrl(template, "feed", "es", empty));
+      assert.ok(parsed.ok, template);
     }
   });
 
-  it("leaves out empty optional fields and trims the rest", () => {
-    const url = postUrl("offer", "feed", "es", {
+  it("sends every text of the template and the frame, blank ones too", () => {
+    const url = postUrl("announcement", "story", "en", {
       ...empty,
-      discipline: " Química ",
-      country: "DE",
+      photo: "libraryMicroscopes",
+      background: "library",
+      texts: {
+        ...empty.texts,
+        announcement: { headline: "Prácticas", chip: "" },
+        offer: { discipline: "Química" },
+        frame: { handle: "@iaeste_lleida" },
+      },
     });
     assert.equal(
       url,
-      "/post/offer?format=feed&locale=es&background=blue&discipline=Qu%C3%ADmica&country=DE",
+      "/post/announcement?format=story&locale=en&background=library&photo=libraryMicroscopes&headline=Pr%C3%A1cticas&chip=&handle=%40iaeste_lleida",
+    );
+    assert.ok(parse(url).ok);
+  });
+
+  it("names the content and the experience's layout", () => {
+    const url = postUrl("experience", "feed", "es", {
+      ...empty,
+      experience: "ana",
+      layout: "portrait",
+      texts: { ...empty.texts, experience: { home: "Túnez" } },
+    });
+    assert.equal(
+      url,
+      "/post/experience?format=feed&locale=es&background=photo&slug=ana&layout=portrait&home=T%C3%BAnez",
     );
   });
 
@@ -79,15 +72,9 @@ describe("postUrl", () => {
     const url = (
       template: "testimonial" | "event",
       background: "photo" | "green",
-    ) =>
-      postUrl(template, "feed", "es", {
-        ...empty,
-        source: "ana",
-        event: "feria",
-        background,
-      });
-    assert.match(url("testimonial", "photo") ?? "", /background=navy/);
-    assert.match(url("event", "photo") ?? "", /background=photo/);
-    assert.match(url("testimonial", "green") ?? "", /background=green/);
+    ) => postUrl(template, "feed", "es", { ...empty, background });
+    assert.match(url("testimonial", "photo"), /background=navy/);
+    assert.match(url("event", "photo"), /background=photo/);
+    assert.match(url("testimonial", "green"), /background=green/);
   });
 });

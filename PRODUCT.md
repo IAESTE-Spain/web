@@ -45,7 +45,7 @@ IAESTE Spain is the Spanish member of IAESTE, a student-run exchange network tha
 - The site has one colour scheme. There is no dark mode toggle.
 - Official IAESTE colours: navy #0B3D59 (the fill of the logo master), blue #1A84D7 (hover #1776C0), secondary blue #1B75BB, light blue #6AB3ED, and the neutrals #F9F9F9, #E1E1E1, #7A7A7A and #1A1A1A from iaeste.org's production stylesheet. Other tones are derived from these; tokens and sources live in `packages/ui/src/styles/theme.css`.
 - Sentence case everywhere: no all-caps headings, labels, navigation or buttons, and no `uppercase` styling. Lettering inside the supplied logo keeps its original form. A test in `apps/web` enforces this.
-- Type is Geist, with Geist Mono only for small figures, dates and source notes.
+- Type is Jost, a free face drawn after Futura, which IAESTE uses but needs a paid licence. Futura appears only inside the logo files. Page titles are medium weight, headings semibold, text regular.
 - Photography of real IAESTE groups and members is preferred over stock. Stock is never hotlinked.
 
 ## Evidence on Hand

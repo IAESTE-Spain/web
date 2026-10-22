@@ -35,11 +35,11 @@ export async function FactList({
         <Container className="py-6 lg:py-7">
           <dl className="grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-4">
             {facts.map((fact) => (
-              <div key={fact.label} className="flex flex-col-reverse gap-0.5">
-                <dt className="text-ink-soft text-sm leading-snug">
+              <div key={fact.label} className="flex flex-col gap-0.5">
+                <dt className="text-ink-soft order-2 text-sm leading-snug">
                   {fact.label}
                 </dt>
-                <dd className="type-display tabular text-display-xs text-navy">
+                <dd className="type-display tabular text-display-xs text-navy order-1">
                   {fact.value}
                 </dd>
               </div>

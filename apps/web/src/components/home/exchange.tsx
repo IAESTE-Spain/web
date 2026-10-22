@@ -43,7 +43,7 @@ export async function Exchange({
           >
             <span
               aria-hidden
-              className="type-display bg-navy grid size-10 shrink-0 place-items-center rounded-full text-lg text-white md:size-12 md:text-xl"
+              className="type-display bg-blue-strong grid size-10 shrink-0 place-items-center rounded-full text-lg text-white md:size-12 md:text-xl"
             >
               {index + 1}
             </span>

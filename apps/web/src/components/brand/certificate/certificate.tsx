@@ -3,8 +3,6 @@ import { useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
-import { cn } from "@iaeste/ui/lib/utils";
-
 import { committeeLogo, spainLogos } from "@/lib/brand/guide";
 
 export interface CertificateCommittee {
@@ -79,12 +77,17 @@ function Logo({ committee }: { committee?: CertificateCommittee }) {
       onError={() => {
         setFailed(wanted);
       }}
-      className="h-16 w-auto self-start"
+      className="h-24 w-auto self-start"
     />
   );
 }
 
-/** A certificate of recognition on one A4 landscape sheet. */
+/**
+ * A certificate of recognition on one A4 landscape sheet, after IAESTE's own
+ * certificate: the lockup, the heading, the recipient over a short gradient
+ * rule, the reason, a signature line, the emblem, and the geometric artwork
+ * down the right edge.
+ */
 export function Certificate({
   committee,
   recipient,
@@ -94,54 +97,69 @@ export function Certificate({
   signerRole,
 }: CertificateProps) {
   const t = useTranslations("BrandCertificate");
+  const issuer = committee?.name ?? t("form.national");
   return (
     <article
       style={sheetUnit}
-      className="text-ink relative aspect-[297/210] w-full overflow-hidden bg-white"
+      className="text-navy relative aspect-[297/210] w-full overflow-hidden bg-white"
     >
-      <div className="border-navy absolute inset-8 flex flex-col rounded-[calc(var(--spacing)*2)] border-[calc(var(--spacing)*0.5)] px-20 pt-16 pb-14">
+      <Image
+        src="/brand/certificate-art.svg"
+        alt=""
+        width={750}
+        height={1247}
+        unoptimized
+        loading="eager"
+        className="absolute top-0 right-0 h-full w-auto"
+      />
+
+      <div className="relative flex h-full max-w-190 flex-col pt-13 pl-18">
         <Logo committee={committee} />
 
-        <div className="mt-auto">
-          <p className="text-blue-strong flex items-center gap-4 text-[calc(var(--spacing)*5)] font-semibold">
-            <span aria-hidden className="bg-blue h-1 w-10 rounded-full" />
-            {t("heading")}
-          </p>
-          <p className="text-ink-soft mt-12 text-[calc(var(--spacing)*4.5)]">
-            {t("awardedTo")}
-          </p>
-          <p className="text-navy mt-2 text-[calc(var(--spacing)*15)] leading-[1.05] font-semibold tracking-[-0.02em] text-balance">
-            <Filled value={recipient} placeholder={t("recipientPlaceholder")} />
-          </p>
-          <p className="mt-7 max-w-200 text-[calc(var(--spacing)*5.2)] leading-[1.45] text-pretty">
-            {withPlaceholders(reason)}
-          </p>
-        </div>
+        <p className="mt-15 text-[calc(var(--spacing)*13)] leading-none font-bold tracking-[-0.01em]">
+          {t("heading")}
+        </p>
+        <p className="mt-5 text-[calc(var(--spacing)*6)] font-light">
+          {t("awardedTo")}
+        </p>
 
-        <div className="mt-auto flex items-end justify-between gap-16">
-          <p className="text-ink-soft text-[calc(var(--spacing)*4.2)]">
-            {[committee?.city, date].filter(Boolean).join(", ")}
-          </p>
-          <div
-            className={cn(
-              "border-navy w-80 shrink-0 border-t-[calc(var(--spacing)*0.35)] pt-3",
-              "text-[calc(var(--spacing)*4.2)]",
-            )}
-          >
-            <p className="text-navy font-semibold">
-              <Filled value={signerName} placeholder={t("signerPlaceholder")} />
-            </p>
-            <p className="text-ink-soft mt-0.5">
-              <Filled
-                value={signerRole}
-                placeholder={t("signerRolePlaceholder")}
-              />
-            </p>
-          </div>
-        </div>
+        <p className="mt-10 max-w-165 text-[calc(var(--spacing)*10.5)] leading-[1.12] font-medium tracking-[-0.01em] text-balance">
+          <Filled value={recipient} placeholder={t("recipientPlaceholder")} />
+        </p>
+        <span
+          aria-hidden
+          className="mt-4 h-[calc(var(--spacing)*0.9)] w-46 shrink-0 bg-linear-to-r from-[#527AB7] to-[#7CC0B1]"
+        />
 
-        <p className="text-ink-soft absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 bg-white px-4 text-[calc(var(--spacing)*3.4)]">
-          iaeste.es
+        <p className="text-ink mt-5 max-w-156 text-[calc(var(--spacing)*4.4)] leading-[1.5] text-pretty">
+          {withPlaceholders(reason)}
+        </p>
+        <p className="text-ink-soft mt-3 text-[calc(var(--spacing)*3.8)]">
+          {[committee?.city, date].filter(Boolean).join(", ")}
+        </p>
+      </div>
+
+      <div className="absolute bottom-14 left-18 w-64 border-t-[calc(var(--spacing)*0.3)] border-[#CFD4DA] pt-2.5 text-[calc(var(--spacing)*3.8)] leading-snug">
+        <p className="font-semibold">
+          <Filled value={signerName} placeholder={t("signerPlaceholder")} />
+        </p>
+        <p className="text-ink-soft">
+          <Filled value={signerRole} placeholder={t("signerRolePlaceholder")} />
+        </p>
+      </div>
+
+      <div className="absolute bottom-11 left-105 flex w-60 -translate-x-1/2 flex-col items-center gap-2.5 text-center">
+        <Image
+          src="/brand/emblem-navy.svg"
+          alt=""
+          width={602}
+          height={647}
+          unoptimized
+          loading="eager"
+          className="h-30 w-auto"
+        />
+        <p className="text-[calc(var(--spacing)*4.8)] leading-tight">
+          {issuer}
         </p>
       </div>
     </article>

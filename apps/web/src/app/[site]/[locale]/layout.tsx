@@ -13,6 +13,7 @@ import { Analytics } from "@/components/analytics/analytics";
 import { CookieBanner } from "@/components/layout/cookie-banner";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { PreviewBar } from "@/components/preview/preview-bar";
 import { routing } from "@/i18n/routing";
 import { contentFor, loadSiteSettings, prerenderAtBuild } from "@/lib/content";
@@ -114,6 +115,7 @@ export default async function LocaleLayout({
             privacyHref={absoluteUrl(localizedPath(locale, "/privacy"))}
           />
           {draft.isEnabled ? <PreviewBar locale={locale} /> : null}
+          <SmoothScroll />
         </NextIntlClientProvider>
         <JsonLd
           data={[organizationJsonLd(settings, site), websiteJsonLd(site)]}

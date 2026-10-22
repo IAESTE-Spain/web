@@ -109,6 +109,8 @@
     "committeeCount": "{count, plural, one {# comité local} other {# comités locales}}",
     "networkMapLabel": "Mapa de España con los comités locales de IAESTE",
     "experiencesRail": "Experiencias, desplázate en horizontal",
+    "pauseExperiences": "Pausar las experiencias",
+    "playExperiences": "Reanudar las experiencias",
     "networkCta": "Únete o funda un comité",
     "legendCanaries": "Islas Canarias",
     "mapCredit": "Geometría: Natural Earth (dominio público) y límites autonómicos © Instituto Geográfico Nacional (CC BY 4.0)."
@@ -296,16 +298,6 @@
       "invalid": "Algo no cuadra en el formulario. Revisa los datos y vuelve a enviarlo."
     }
   },
-  "PostImage": {
-    "experience": "Experiencia",
-    "testimonial": "Testimonio",
-    "event": "Evento",
-    "offerHeading": "Prácticas en {country}",
-    "duration": "Duración",
-    "pay": "Remuneración",
-    "deadline": "Plazo",
-    "cta": "Solicítala en {host}"
-  },
   "Brand": {
     "metaTitle": "Marca",
     "metaDescription": "Cómo se ve y cómo escribe iaeste.es: logo, colores, letra, componentes, tono y plantillas para redes.",
@@ -322,7 +314,7 @@
       }
     },
     "type": {
-      "download": "Descargar Geist"
+      "download": "Descargar Jost"
     },
     "voice": {
       "exampleTitle": "Un ejemplo",
@@ -344,6 +336,8 @@
     "metaDescription": "Prepara un certificado de reconocimiento de IAESTE España o de tu comité local y guárdalo como PDF.",
     "back": "Volver a la guía de marca",
     "form": {
+      "title": "Datos del certificado",
+      "lead": "Quién lo recibe, quién lo otorga y el texto del reconocimiento.",
       "recipient": "Quién lo recibe",
       "committee": "Quién lo otorga",
       "national": "IAESTE España",
@@ -357,11 +351,11 @@
     "signerPlaceholder": "Nombre y apellidos",
     "signerRolePlaceholder": "Presidencia del comité",
     "reasonDefault": "por su trabajo voluntario en [evento o proyecto] entre [fecha] y [fecha].",
-    "heading": "Certificado de reconocimiento",
-    "awardedTo": "Se otorga a",
-    "print": "Guardar como PDF",
-    "printHint": "En la ventana de impresión, elige «Guardar como PDF» como destino y la orientación horizontal.",
-    "preview": "Vista previa del certificado"
+    "heading": "Certificado",
+    "awardedTo": "Este certificado se otorga a",
+    "print": "Guardar en PDF",
+    "printHint": "En la ventana de impresión, elige «Guardar como PDF» como destino.",
+    "preview": "Vista previa"
   },
   "BrandLogos": {
     "metaTitle": "Logos de IAESTE España",
@@ -466,6 +460,10 @@
       "event": {
         "name": "Evento",
         "description": "Fecha, hora y lugar de un evento publicado en la web."
+      },
+      "announcement": {
+        "name": "Anuncio",
+        "description": "Un titular con una línea en cursiva, un texto y una llamada a la acción, sobre una foto o un color."
       }
     },
     "format": "Formato",
@@ -473,33 +471,150 @@
       "feed": "Publicación 4:5",
       "story": "Historia 9:16"
     },
+    "layouts": {
+      "headline": "Titular",
+      "portrait": "Retrato con cita"
+    },
     "fields": {
       "experience": "Experiencia",
       "event": "Evento",
       "source": "Cita",
       "ownQuote": "Escribir una cita",
-      "quote": "Cita",
-      "quoteHint": "Hasta 300 caracteres, sin comillas. La plantilla ya las pone.",
-      "name": "Nombre",
-      "detail": "Detalle",
-      "detailPlaceholder": "Prácticas en Alemania · Siemens",
-      "discipline": "Disciplina",
-      "disciplinePlaceholder": "Ingeniería química",
-      "country": "País",
-      "countryPlaceholder": "Elige un país",
-      "duration": "Duración",
-      "durationPlaceholder": "12 semanas",
-      "pay": "Remuneración",
-      "payPlaceholder": "800 € al mes",
-      "deadline": "Plazo para solicitarla"
+      "libraryPhoto": "Elige una foto",
+      "disciplinePhoto": "Foto de la disciplina",
+      "disciplinePhotoHint": "Una foto del banco o la tuya. La plantilla la pasa a azul.",
+      "countryPhoto": "Foto del país",
+      "countryPhotoHint": "Una foto tuya del país, mejor en vertical. Sin ella, el degradado ocupa ese lado.",
+      "layout": "Diseño"
     },
+    "texts": {
+      "name": "Nombre",
+      "label": "Etiqueta",
+      "place": "Lugar",
+      "role": "Qué hizo",
+      "committee": "Comité",
+      "organisation": "Empresa o centro",
+      "home": "País de origen",
+      "country": "País",
+      "quote": "Cita",
+      "tagline": "Lema",
+      "detail": "Detalle",
+      "discipline": "Disciplina",
+      "internshipIn": "Unión entre disciplina y país",
+      "payLabel": "Título de la remuneración",
+      "pay": "Remuneración",
+      "durationLabel": "Título de la duración",
+      "duration": "Duración",
+      "deadlineLabel": "Título del plazo",
+      "deadline": "Plazo",
+      "referenceLabel": "Título de la referencia",
+      "reference": "Referencia",
+      "title": "Título",
+      "date": "Fecha",
+      "time": "Hora",
+      "where": "Ciudad y comité",
+      "headline": "Titular",
+      "italic": "Segunda línea, en cursiva",
+      "lead": "Texto",
+      "chip": "Llamada a la acción",
+      "brand": "Nombre junto al emblema",
+      "host": "Web",
+      "handle": "Usuario"
+    },
+    "textsHint": "Vacía un texto opcional para quitarlo de la imagen.",
+    "frameTexts": "Cabecera y pie",
     "background": "Fondo",
     "backgrounds": {
       "photo": "Foto",
       "navy": "Marino",
       "blue": "Azul",
       "green": "Verde",
+      "upload": "Tu imagen",
+      "library": "Banco de fotos"
+    },
+    "upload": {
+      "choose": "Elegir imagen",
+      "change": "Cambiar imagen",
+      "hint": "JPG, PNG o WebP, hasta 8 MB.",
+      "invalid": "Usa una imagen JPG, PNG o WebP de hasta 8 MB.",
+      "remove": "Quitar"
+    },
+    "optional": "opcional",
+    "preview": "Vista previa de la publicación",
+    "loading": "Creando la imagen…",
+    "failed": "No hemos podido crear la imagen. Revisa los campos o elige otra opción.",
+    "failedUpload": "No hemos podido crear la imagen con tu foto. Prueba con otra imagen.",
+    "download": "Descargar PNG",
+    "openInNewTab": "Abrir en una pestaña nueva",
+    "captionTitle": "El texto que la acompaña.",
+    "defaults": {
+      "experience": {
+        "name": "Laura",
+        "label": "Experiencia",
+        "place": "Múnich, Alemania",
+        "role": "Prácticas de doce semanas en Múnich",
+        "committee": "IAESTE LC Valencia",
+        "organisation": "Siemens",
+        "home": "España",
+        "country": "Alemania",
+        "quote": "Volví sabiendo que puedo trabajar en cualquier parte del mundo.",
+        "tagline": "Work. Experience. Discover."
+      },
+      "testimonial": {
+        "quote": "Fue la mejor experiencia de mi vida profesional. Volvería mañana mismo.",
+        "name": "Laura Pérez",
+        "detail": "Prácticas en Alemania · Siemens",
+        "label": "Testimonio"
+      },
+      "offer": {
+        "discipline": "Ingeniería química",
+        "country": "Alemania",
+        "internshipIn": "prácticas en",
+        "payLabel": "Remuneración bruta",
+        "pay": "800 € al mes",
+        "durationLabel": "Duración",
+        "duration": "12 semanas",
+        "deadlineLabel": "Plazo",
+        "deadline": "15 de noviembre",
+        "referenceLabel": "Número de referencia",
+        "reference": "DE-2026-001"
+      },
+      "event": {
+        "title": "Sesión informativa sobre prácticas",
+        "label": "Evento",
+        "date": "jue, 14 nov",
+        "time": "18:00",
+        "place": "Aula magna",
+        "where": "Valencia · IAESTE LC Valencia"
+      },
+      "announcement": {
+        "headline": "Prácticas por todo el mundo",
+        "italic": "este verano",
+        "lead": "Hay plazas en más de 80 países. Infórmate en la web.",
+        "chip": "Desliza para ver más"
+      },
+      "frame": {
+        "brand": "IAESTE España"
+      }
+    }
+  },
+  "BrandCovers": {
+    "metaTitle": "Portadas de perfil",
+    "metaDescription": "Crea la portada de LinkedIn, Facebook, YouTube o X de tu comité con tu foto, tu logo y tu texto, y descárgala en PNG.",
+    "back": "Volver a la guía de marca",
+    "network": "Red",
+    "background": "Fondo",
+    "backgrounds": {
+      "photo": "Foto",
+      "navy": "Marino",
+      "blue": "Azul",
       "upload": "Tu imagen"
+    },
+    "photo": "Foto de la biblioteca",
+    "logo": "Logo",
+    "logos": {
+      "spain": "IAESTE España",
+      "upload": "Subir mi logo"
     },
     "upload": {
       "choose": "Elegir imagen",
@@ -507,20 +622,35 @@
       "hint": "JPG, PNG o WebP, hasta 8 MB.",
       "invalid": "Usa una imagen JPG, PNG o WebP de hasta 8 MB."
     },
-    "optional": "opcional",
-    "empty": {
-      "experience": "Aún no hay experiencias publicadas. Cuando se publique una, aparecerá aquí.",
-      "event": "Aún no hay eventos publicados. Cuando se publique uno, aparecerá aquí."
+    "logoUpload": {
+      "choose": "Elegir logo",
+      "change": "Cambiar logo",
+      "hint": "Un PNG blanco o claro con fondo transparente. JPG, PNG o WebP, hasta 8 MB.",
+      "invalid": "Usa una imagen JPG, PNG o WebP de hasta 8 MB."
     },
-    "preview": "Vista previa de la publicación",
-    "incomplete": "Rellena los campos para ver la vista previa.",
-    "incompleteUpload": "Elige una imagen para ver la vista previa.",
+    "fields": {
+      "title": "Titular",
+      "italic": "Segunda línea, en cursiva",
+      "lead": "Frase corta",
+      "host": "Web",
+      "handle": "Usuario"
+    },
+    "optional": "opcional",
+    "defaults": {
+      "title": "Prácticas remuneradas",
+      "italic": "en el extranjero",
+      "lead": "Para estudiantes de carreras técnicas"
+    },
+    "safeArea": "Mostrar la zona segura",
+    "safeAreaHint": "Fuera de la línea discontinua, la red puede recortar la imagen o taparla con la foto de perfil.",
+    "preview": "Vista previa de la portada",
+    "incomplete": "Escribe un titular para ver la vista previa.",
+    "incompleteUpload": "Elige tu imagen o tu logo para ver la vista previa.",
     "loading": "Creando la imagen…",
     "failed": "No hemos podido crear la imagen. Revisa los campos o elige otra opción.",
-    "failedUpload": "No hemos podido crear la imagen con tu foto. Prueba con otra imagen.",
+    "failedUpload": "No hemos podido crear la imagen con tu archivo. Prueba con otra imagen.",
     "download": "Descargar PNG",
-    "openInNewTab": "Abrir en una pestaña nueva",
-    "captionTitle": "El texto que la acompaña."
+    "openInNewTab": "Abrir en una pestaña nueva"
   },
   "BrandComponents": {
     "surfaces": {

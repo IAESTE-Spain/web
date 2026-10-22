@@ -18,10 +18,7 @@ import { logoQuery, parseLogoQuery } from "./logo-options";
 const app = path.join(import.meta.dirname, "../../..");
 const font = (weight: number) => {
   const file = readFileSync(
-    path.join(
-      app,
-      `assets/fonts/geist-sans-latin-${String(weight)}-normal.woff`,
-    ),
+    path.join(app, `assets/fonts/jost-latin-${String(weight)}-normal.woff`),
   );
   return opentype.parse(
     file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength),
@@ -110,7 +107,8 @@ describe("applyCase", () => {
 describe("drawLogo", () => {
   it("keeps every corner of a stem thinner than one unit", () => {
     const line = layoutLine(fonts[400], "I", 0, { fontSize: 10, tracking: 0 });
-    assert.equal(line.glyphs[0]?.d.match(/[ML]/g)?.length, 4);
+    const corners = line.glyphs[0]?.d.match(/[ML][^ML]*/g) ?? [];
+    assert.equal(new Set(corners.map((c) => c.slice(1))).size, 4);
   });
   it("keeps the emblem and wordmark and adds the name as outlines", () => {
     const official = removeNameLine(base("horizontal"), "horizontal").svg;

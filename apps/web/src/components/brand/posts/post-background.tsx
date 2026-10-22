@@ -1,39 +1,37 @@
 import type { CSSProperties } from "react";
-import { useId, useState } from "react";
+import { useId } from "react";
 import { ImageIcon, ImageUpIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { buttonVariants } from "@iaeste/ui/components/button";
 import { cn } from "@iaeste/ui/lib/utils";
 
+import type { StudioOption } from "./post-fields";
 import type { PostUpload } from "./use-post-image";
 import type { Media } from "@/lib/content";
 import type {
   PostBackground as Background,
   PostTemplate,
 } from "@/lib/posts/types";
-import { FieldError } from "@/components/leads/fields";
 import { Photo } from "@/components/media/photo";
-import { GRADIENTS, NIGHT_GRADIENT } from "@/lib/posts/templates/frame";
-import { MAX_UPLOAD_BYTES, templateBackgrounds } from "@/lib/posts/types";
+import { COLORS, GRADIENTS } from "@/lib/posts/templates/frame";
+import { templateBackgrounds } from "@/lib/posts/types";
+import { LibraryPicker } from "./library-picker";
 import { backgroundFor } from "./post-url";
-
-const ACCEPT = "image/jpeg,image/png,image/webp";
+import { UploadPicker } from "./upload-picker";
 
 const swatches: Record<Background, CSSProperties | null> = {
   photo: null,
-  navy: { backgroundImage: NIGHT_GRADIENT },
+  library: null,
+  navy: { backgroundColor: COLORS.navy },
   blue: { backgroundImage: GRADIENTS.blue },
   green: { backgroundImage: GRADIENTS.green },
   upload: null,
 };
 
-let uploads = 0;
-
 /**
- * The backgrounds a template offers as tiles, and a file picker under them
- * once the user's own image is chosen. The photo tile shows the picked
- * content's photo, which the post uses.
+ * The backgrounds a template offers as tiles, with the library's photos or
+ * a file picker under them once one of those is chosen. The photo tiles show
+ * the photo the post uses.
  */
 export function PostBackground({
   template,
@@ -42,6 +40,9 @@ export function PostBackground({
   onChoose,
   upload,
   onUpload,
+  library,
+  libraryPhoto,
+  onLibraryPhoto,
 }: {
   template: PostTemplate;
   chosen: Background;
@@ -49,10 +50,13 @@ export function PostBackground({
   onChoose: (background: Background) => void;
   upload: PostUpload | null;
   onUpload: (upload: PostUpload) => void;
+  library: StudioOption[];
+  /** The library photo's key. */
+  libraryPhoto: string;
+  onLibraryPhoto: (key: string) => void;
 }) {
   const t = useTranslations("BrandPosts");
   const id = useId();
-  const [invalid, setInvalid] = useState(false);
   const value = backgroundFor(template, chosen);
 
   return (
@@ -63,8 +67,13 @@ export function PostBackground({
       <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5">
         {templateBackgrounds[template].map((background) => {
           const swatch = swatches[background];
-          const shown = background === "photo" ? photo : undefined;
-          const Icon = background === "photo" ? ImageIcon : ImageUpIcon;
+          const shown =
+            background === "photo"
+              ? photo
+              : background === "library"
+                ? library.find((p) => p.slug === libraryPhoto)?.photo
+                : undefined;
+          const Icon = background === "upload" ? ImageUpIcon : ImageIcon;
           return (
             <label
               key={background}
@@ -104,45 +113,16 @@ export function PostBackground({
         })}
       </div>
       {value === "upload" ? (
-        <div className="mt-2 flex flex-col gap-2">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <label
-              className={cn(
-                buttonVariants({ variant: "outline" }),
-                "has-focus-visible:ring-blue/25 has-focus-visible:ring-3",
-              )}
-            >
-              <ImageUpIcon aria-hidden />
-              {t(upload ? "upload.change" : "upload.choose")}
-              <input
-                type="file"
-                accept={ACCEPT}
-                aria-describedby={`${id}-hint${invalid ? ` ${id}-error` : ""}`}
-                className="sr-only"
-                onChange={(event) => {
-                  const file = event.target.files?.[0];
-                  event.target.value = "";
-                  if (!file) return;
-                  const ok =
-                    ACCEPT.split(",").includes(file.type) &&
-                    file.size <= MAX_UPLOAD_BYTES;
-                  setInvalid(!ok);
-                  if (ok) onUpload({ file, id: ++uploads });
-                }}
-              />
-            </label>
-            {upload ? (
-              <span className="text-ink min-w-0 truncate text-sm">
-                {upload.file.name}
-              </span>
-            ) : null}
-          </div>
-          <p id={`${id}-hint`} className="text-ink-soft text-sm">
-            {t("upload.hint")}
-          </p>
-          <FieldError
-            id={id}
-            error={invalid ? t("upload.invalid") : undefined}
+        <div className="mt-2">
+          <UploadPicker upload={upload} onUpload={onUpload} />
+        </div>
+      ) : value === "library" ? (
+        <div className="mt-4">
+          <LibraryPicker
+            legend={t("fields.libraryPhoto")}
+            photos={library}
+            value={libraryPhoto}
+            onChange={onLibraryPhoto}
           />
         </div>
       ) : null}

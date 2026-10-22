@@ -1,9 +1,13 @@
+import type { ImageKey } from "@iaeste/content-seed/images";
+import { IMAGES } from "@iaeste/content-seed/images";
+
 import type {
   ListingPageKey,
   Locale,
   StaticPage,
   StaticPageKey,
 } from "./types";
+import { image } from "./fixtures/media";
 
 type ListingCopy = Pick<StaticPage, "title" | "lead" | "cta">;
 
@@ -140,6 +144,12 @@ const committeePages: Record<
   },
 };
 
+/** The national site's hero photos; committee sites show none of these. */
+const heroImages: Partial<Record<ListingPageKey, ImageKey>> = {
+  experiences: "heroExperiences",
+  committees: "heroCommittees",
+};
+
 const LISTING_KEYS = new Set<StaticPageKey>(
   Object.keys(pages.es) as ListingPageKey[],
 );
@@ -160,5 +170,12 @@ export function listingPage(
   const copy =
     (committee && committeePages[locale][key]?.(committee.name)) ??
     pages[locale][key];
-  return { key, sections: [], updatedAt: UPDATED_AT, ...copy };
+  const hero = committee ? undefined : heroImages[key];
+  return {
+    key,
+    sections: [],
+    updatedAt: UPDATED_AT,
+    ...copy,
+    ...(hero ? { heroImage: image(IMAGES[hero], locale) } : {}),
+  };
 }

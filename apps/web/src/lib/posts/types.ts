@@ -1,3 +1,5 @@
+import type { PostTexts } from "./texts";
+
 /**
  * Social media posts rendered from the site's content: the shapes the route
  * handler (`src/app/post/[template]/route.tsx`) passes to the Satori
@@ -9,6 +11,7 @@ export const postTemplates = [
   "testimonial",
   "offer",
   "event",
+  "announcement",
 ] as const;
 export type PostTemplate = (typeof postTemplates)[number];
 
@@ -26,11 +29,13 @@ export const offerGradients = ["blue", "green"] as const;
 export type OfferGradient = (typeof offerGradients)[number];
 
 /**
- * What a post can sit on: the content's own photo, the navy look, one of the
- * offer gradients or an image sent with the request (POST only).
+ * What a post can sit on: the content's own photo, a photo from the site's
+ * library, the navy look, one of the offer gradients or an image sent with
+ * the request (POST only).
  */
 export const postBackgrounds = [
   "photo",
+  "library",
   "navy",
   ...offerGradients,
   "upload",
@@ -42,7 +47,8 @@ export const templateBackgrounds = {
   experience: ["photo", "navy", "blue", "green", "upload"],
   event: ["photo", "navy", "blue", "green", "upload"],
   testimonial: ["navy", "blue", "green", "upload"],
-  offer: ["blue", "green", "navy", "upload"],
+  offer: ["blue", "green"],
+  announcement: ["library", "navy", "blue", "green", "upload"],
 } as const satisfies Record<
   PostTemplate,
   readonly [PostBackground, ...PostBackground[]]
@@ -62,74 +68,53 @@ export interface PostFrame {
   format: PostFormat;
   /** The white IAESTE emblem as a data URI. */
   emblem: string;
+  /** The name beside the emblem, e.g. "IAESTE España". */
+  brand?: string;
   /** The site's host without protocol, e.g. `iaeste.es`. */
-  host: string;
+  host?: string;
   /** The Instagram handle with its `@`, e.g. `@iaeste_spain`. */
   handle?: string;
 }
 
-export interface ExperiencePost {
-  person: string;
-  /** What they did, e.g. "Internship in chemical engineering". */
-  role?: string;
-  /** Country name in the post's language. */
-  country?: string;
-  city?: string;
-  hostOrganisation?: string;
-  backdrop: Backdrop;
-  /** The committee that sent them, e.g. "IAESTE LC Lleida". */
-  committee?: string;
-  /** e.g. "Experiencia" / "Experience", the small label on the post. */
-  label: string;
-}
+/**
+ * How an experience post is laid out: the name and place as a headline, or
+ * the photo with a curved blue panel holding the name, countries and quote.
+ */
+export const experienceLayouts = ["headline", "portrait"] as const;
+export type ExperienceLayout = (typeof experienceLayouts)[number];
 
-export interface TestimonialPost {
-  quote: string;
-  person: string;
-  /** One line under the name, e.g. "Prácticas en Alemania · Siemens". */
-  detail?: string;
+export type ExperiencePost = PostTexts<"experience"> & {
+  layout: ExperienceLayout;
+  backdrop: Backdrop;
+};
+
+export type TestimonialPost = PostTexts<"testimonial"> & {
   /** JPEG data URI, square, for the round portrait. */
   photo?: string;
   backdrop: Backdrop;
-  label: string;
-}
+};
 
-export interface OfferPost {
-  discipline: string;
-  /** Country name in the post's language. */
-  country: string;
-  duration?: string;
-  pay?: string;
-  /** Already formatted for display, e.g. "15 de noviembre". */
-  deadline?: string;
-  backdrop: Backdrop;
-  labels: {
-    /** e.g. "Prácticas en {country}" already filled in. */
-    heading: string;
-    duration: string;
-    pay: string;
-    deadline: string;
-    /** e.g. "Solicítala en iaeste.es". */
-    cta: string;
-  };
-}
+export type OfferPost = PostTexts<"offer"> & {
+  gradient: OfferGradient;
+  /** JPEG data URIs for the strips beside the gradient, cropped to `OFFER_STRIP_WIDTH` wide. */
+  disciplinePhoto?: string;
+  countryPhoto?: string;
+};
 
-export interface EventPost {
-  title: string;
-  /** Already formatted, e.g. "jue 14 nov". */
-  date: string;
-  /** Already formatted, e.g. "18:00". */
-  time?: string;
-  place: string;
-  city?: string;
-  committee?: string;
+/** The width of the offer's photo strips, a fifth of the post as on IAESTE's offers. */
+export const OFFER_STRIP_WIDTH = 216;
+
+export type EventPost = PostTexts<"event"> & { backdrop: Backdrop };
+
+/** A post typed from scratch, for anything that is not on the site. */
+export type AnnouncementPost = PostTexts<"announcement"> & {
   backdrop: Backdrop;
-  label: string;
-}
+};
 
 export interface PostData {
   experience: ExperiencePost;
   testimonial: TestimonialPost;
   offer: OfferPost;
   event: EventPost;
+  announcement: AnnouncementPost;
 }

@@ -11,17 +11,17 @@ export function pageSlots<T>(image: (key: ImageKey) => T) {
     home: {
       ...hero("heroHome"),
       audiences: {
-        students: { image: image("cardPost") },
-        companies: { image: image("cardEvent") },
-        universities: { image: image("cardExample") },
+        students: { image: image("audienceStudents") },
+        companies: { image: image("audienceCompanies") },
+        universities: { image: image("audienceUniversities") },
       },
       cta: { image: image("heroCta") },
     },
     about: { ...hero("heroAbout"), whoWeAre: { image: image("section") } },
-    students: hero("heroStudentsOrJoin"),
-    join: hero("heroStudentsOrJoin"),
-    companies: hero("heroCompaniesOrUniversities"),
-    universities: hero("heroCompaniesOrUniversities"),
+    students: hero("heroStudents"),
+    join: hero("heroJoin"),
+    companies: hero("heroCompanies"),
+    universities: hero("heroUniversities"),
     contact: {
       office: {
         name: "Secretaría General de IAESTE España",

@@ -3644,7 +3644,7 @@ export interface Brand {
     lead: string;
   };
   /**
-   * Las tres tarjetas del principio. Cada una lleva a su herramienta.
+   * Las tarjetas del principio. Cada una lleva a su herramienta.
    */
   tools: {
     posts: {
@@ -3658,6 +3658,11 @@ export interface Brand {
       cta: string;
     };
     certificate: {
+      title: string;
+      body: string;
+      cta: string;
+    };
+    covers: {
       title: string;
       body: string;
       cta: string;
@@ -3710,7 +3715,7 @@ export interface Brand {
   type: {
     heading: string;
     lead: string;
-    geist: {
+    typeface: {
       title: string;
       body: string;
     };
@@ -3821,6 +3826,10 @@ export interface Brand {
     captionTip: string;
   };
   certificatePage: {
+    heading: string;
+    lead: string;
+  };
+  coversPage: {
     heading: string;
     lead: string;
   };
@@ -4578,6 +4587,13 @@ export interface BrandSelect<T extends boolean = true> {
               body?: T;
               cta?: T;
             };
+        covers?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+              cta?: T;
+            };
       };
   logo?:
     | T
@@ -4633,7 +4649,7 @@ export interface BrandSelect<T extends boolean = true> {
     | {
         heading?: T;
         lead?: T;
-        geist?:
+        typeface?:
           | T
           | {
               title?: T;
@@ -4767,6 +4783,12 @@ export interface BrandSelect<T extends boolean = true> {
         captionTip?: T;
       };
   certificatePage?:
+    | T
+    | {
+        heading?: T;
+        lead?: T;
+      };
+  coversPage?:
     | T
     | {
         heading?: T;

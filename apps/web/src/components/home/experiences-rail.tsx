@@ -54,6 +54,7 @@ export async function ExperiencesRail({
             experience={experience}
             sizes="(min-width: 1024px) 26rem, 80vw"
             placeholderLabel={t("Common.photoPlaceholder")}
+            readMoreLabel={t("Common.readMore")}
             className="w-[min(80vw,22rem)] shrink-0 snap-start lg:w-auto"
           />
         ))}

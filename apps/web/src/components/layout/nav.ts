@@ -97,7 +97,7 @@ export const programmeNav: NavItem[] =
 /** The look of a header link; the current page keeps its underline. */
 export const navLinkClass = [
   "relative block rounded-full px-3 py-2 text-[0.9375rem] font-semibold whitespace-nowrap transition-colors",
-  "after:bg-sky after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:transition-transform after:duration-300 after:ease-(--ease-out-expo)",
+  "after:bg-white after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:transition-transform after:duration-300 after:ease-(--ease-out-expo)",
   "hover:after:scale-x-100 aria-[current=page]:after:scale-x-100",
 ].join(" ");
 

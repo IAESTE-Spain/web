@@ -60,14 +60,14 @@ export default async function PostPage({ params }: PageProps) {
         before={
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-sm font-bold text-white/75 hover:text-white"
+            className="inline-flex items-center gap-2 text-sm font-bold text-white/90 hover:text-white"
           >
             <ArrowLeftIcon aria-hidden className="size-4" />
             {t("backTo", { section: section.title })}
           </Link>
         }
       >
-        <div className="flex flex-wrap items-center gap-3 text-sm text-white/75">
+        <div className="flex flex-wrap items-center gap-3 text-sm text-white/90">
           <time dateTime={doc.publishedAt}>
             {t("published", {
               date: format.dateTime(new Date(doc.publishedAt), {

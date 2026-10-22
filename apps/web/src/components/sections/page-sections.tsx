@@ -20,7 +20,7 @@ export function ListBody({
           <li key={item.title} className="flex gap-4">
             <span
               aria-hidden
-              className="type-display bg-navy grid size-10 shrink-0 place-items-center rounded-full text-lg text-white"
+              className="type-display bg-blue-strong grid size-10 shrink-0 place-items-center rounded-full text-lg text-white"
             >
               {index + 1}
             </span>
@@ -66,7 +66,7 @@ export function ListBody({
   return (
     <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
       {section.items.map((item) => (
-        <li key={item.title} className="border-navy border-t-2 pt-4">
+        <li key={item.title} className="border-blue border-t-2 pt-4">
           <h3 className="text-ink text-lg font-bold">{item.title}</h3>
           {item.description ? (
             <p className="text-ink-soft mt-2">{item.description}</p>

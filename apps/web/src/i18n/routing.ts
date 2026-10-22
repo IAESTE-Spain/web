@@ -46,8 +46,8 @@ export const pathnames = {
   // Outcome pages for the links in lead emails; the API redirects here.
   "/confirmed": { es: "/confirmado", en: "/confirmed", ca: "/confirmat" },
   "/unsubscribed": { es: "/baja", en: "/unsubscribed", ca: "/baixa" },
-  // The brand kit: design guide, post templates, logos, the logo generator
-  // and certificates.
+  // The brand kit: design guide, post templates, logos, the logo generator,
+  // certificates and profile covers.
   "/brand": { es: "/marca", en: "/brand", ca: "/marca" },
   "/brand/posts": {
     es: "/marca/publicaciones",
@@ -68,6 +68,11 @@ export const pathnames = {
     es: "/marca/certificado",
     en: "/brand/certificate",
     ca: "/marca/certificat",
+  },
+  "/brand/covers": {
+    es: "/marca/portadas",
+    en: "/brand/covers",
+    ca: "/marca/portades",
   },
   // A committee's own pages. Last, so every route above wins over a slug;
   // the CMS keeps their first segments out of page slugs

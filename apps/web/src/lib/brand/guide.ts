@@ -75,7 +75,7 @@ export const iaesteLogos = {
 } as const;
 
 export const brandLinks = {
-  geist: "https://fonts.google.com/specimen/Geist",
+  jost: "https://fonts.google.com/specimen/Jost",
   pexels: "https://www.pexels.com",
 } as const;
 

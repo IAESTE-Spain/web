@@ -109,6 +109,8 @@
     "committeeCount": "{count, plural, one {# local committee} other {# local committees}}",
     "networkMapLabel": "Map of Spain with the IAESTE local committees",
     "experiencesRail": "Experiences, scroll sideways",
+    "pauseExperiences": "Pause the experiences",
+    "playExperiences": "Resume the experiences",
     "networkCta": "Join or start a committee",
     "legendCanaries": "Canary Islands",
     "mapCredit": "Geometry: Natural Earth (public domain) and regional boundaries © Instituto Geográfico Nacional (CC BY 4.0)."
@@ -296,16 +298,6 @@
       "invalid": "Something in the form does not add up. Check your details and send it again."
     }
   },
-  "PostImage": {
-    "experience": "Experience",
-    "testimonial": "Testimonial",
-    "event": "Event",
-    "offerHeading": "Internship in {country}",
-    "duration": "Duration",
-    "pay": "Pay",
-    "deadline": "Apply by",
-    "cta": "Apply at {host}"
-  },
   "Brand": {
     "metaTitle": "Brand",
     "metaDescription": "How iaeste.es looks and writes: logo, colours, type, components, voice and social media templates.",
@@ -322,7 +314,7 @@
       }
     },
     "type": {
-      "download": "Download Geist"
+      "download": "Download Jost"
     },
     "voice": {
       "exampleTitle": "An example",
@@ -344,6 +336,8 @@
     "metaDescription": "Prepare a certificate of recognition from IAESTE Spain or your local committee and save it as a PDF.",
     "back": "Back to the brand guide",
     "form": {
+      "title": "Certificate details",
+      "lead": "Who receives it, who awards it and the text of the recognition.",
       "recipient": "Who receives it",
       "committee": "Who awards it",
       "national": "IAESTE Spain",
@@ -357,11 +351,11 @@
     "signerPlaceholder": "Full name",
     "signerRolePlaceholder": "Committee president",
     "reasonDefault": "for their volunteer work at [event or project] between [date] and [date].",
-    "heading": "Certificate of recognition",
-    "awardedTo": "Awarded to",
+    "heading": "Certificate",
+    "awardedTo": "This certificate is awarded to",
     "print": "Save as PDF",
-    "printHint": "In the print window, choose “Save as PDF” as the destination and landscape orientation.",
-    "preview": "Certificate preview"
+    "printHint": "In the print window, choose “Save as PDF” as the destination.",
+    "preview": "Preview"
   },
   "BrandLogos": {
     "metaTitle": "IAESTE Spain logos",
@@ -466,6 +460,10 @@
       "event": {
         "name": "Event",
         "description": "Date, time and place of an event published on the site."
+      },
+      "announcement": {
+        "name": "Announcement",
+        "description": "A headline with an italic line, a short text and a call to action, over a photo or a colour."
       }
     },
     "format": "Format",
@@ -473,33 +471,150 @@
       "feed": "Post 4:5",
       "story": "Story 9:16"
     },
+    "layouts": {
+      "headline": "Headline",
+      "portrait": "Portrait with quote"
+    },
     "fields": {
       "experience": "Experience",
       "event": "Event",
       "source": "Quote",
       "ownQuote": "Write a quote",
-      "quote": "Quote",
-      "quoteHint": "Up to 300 characters, without quotation marks. The template adds them.",
-      "name": "Name",
-      "detail": "Detail",
-      "detailPlaceholder": "Internship in Germany · Siemens",
-      "discipline": "Discipline",
-      "disciplinePlaceholder": "Chemical engineering",
-      "country": "Country",
-      "countryPlaceholder": "Pick a country",
-      "duration": "Duration",
-      "durationPlaceholder": "12 weeks",
-      "pay": "Pay",
-      "payPlaceholder": "800 € a month",
-      "deadline": "Apply by"
+      "libraryPhoto": "Pick a photo",
+      "disciplinePhoto": "Discipline photo",
+      "disciplinePhotoHint": "A photo from the library or your own. The template tints it blue.",
+      "countryPhoto": "Country photo",
+      "countryPhotoHint": "Your own photo of the country, ideally portrait. Without one, the gradient fills that side.",
+      "layout": "Design"
     },
+    "texts": {
+      "name": "Name",
+      "label": "Label",
+      "place": "Place",
+      "role": "What they did",
+      "committee": "Committee",
+      "organisation": "Company or institution",
+      "home": "Home country",
+      "country": "Country",
+      "quote": "Quote",
+      "tagline": "Tagline",
+      "detail": "Detail",
+      "discipline": "Discipline",
+      "internshipIn": "Words between discipline and country",
+      "payLabel": "Pay heading",
+      "pay": "Pay",
+      "durationLabel": "Duration heading",
+      "duration": "Duration",
+      "deadlineLabel": "Deadline heading",
+      "deadline": "Deadline",
+      "referenceLabel": "Reference heading",
+      "reference": "Reference",
+      "title": "Title",
+      "date": "Date",
+      "time": "Time",
+      "where": "City and committee",
+      "headline": "Headline",
+      "italic": "Second line, in italics",
+      "lead": "Text",
+      "chip": "Call to action",
+      "brand": "Name next to the emblem",
+      "host": "Website",
+      "handle": "Handle"
+    },
+    "textsHint": "Empty an optional text to take it off the image.",
+    "frameTexts": "Header and footer",
     "background": "Background",
     "backgrounds": {
       "photo": "Photo",
       "navy": "Navy",
       "blue": "Blue",
       "green": "Green",
+      "upload": "Your image",
+      "library": "Photo library"
+    },
+    "upload": {
+      "choose": "Choose an image",
+      "change": "Change image",
+      "hint": "JPG, PNG or WebP, up to 8 MB.",
+      "invalid": "Use a JPG, PNG or WebP image of up to 8 MB.",
+      "remove": "Remove"
+    },
+    "optional": "optional",
+    "preview": "Post preview",
+    "loading": "Creating the image…",
+    "failed": "We could not create the image. Check the fields or pick another option.",
+    "failedUpload": "We could not create the image with your photo. Try another image.",
+    "download": "Download PNG",
+    "openInNewTab": "Open in a new tab",
+    "captionTitle": "The caption.",
+    "defaults": {
+      "experience": {
+        "name": "Laura",
+        "label": "Experience",
+        "place": "Munich, Germany",
+        "role": "Twelve-week internship in Munich",
+        "committee": "IAESTE LC Valencia",
+        "organisation": "Siemens",
+        "home": "Spain",
+        "country": "Germany",
+        "quote": "I came back knowing I can work anywhere in the world.",
+        "tagline": "Work. Experience. Discover."
+      },
+      "testimonial": {
+        "quote": "It was the best experience of my working life. I would go again tomorrow.",
+        "name": "Laura Pérez",
+        "detail": "Internship in Germany · Siemens",
+        "label": "Testimonial"
+      },
+      "offer": {
+        "discipline": "Chemical engineering",
+        "country": "Germany",
+        "internshipIn": "internship in",
+        "payLabel": "Gross pay",
+        "pay": "€800 a month",
+        "durationLabel": "Duration",
+        "duration": "12 weeks",
+        "deadlineLabel": "Apply by",
+        "deadline": "15 November",
+        "referenceLabel": "Reference number",
+        "reference": "DE-2026-001"
+      },
+      "event": {
+        "title": "Internship information session",
+        "label": "Event",
+        "date": "Thu, 14 Nov",
+        "time": "18:00",
+        "place": "Main hall",
+        "where": "Valencia · IAESTE LC Valencia"
+      },
+      "announcement": {
+        "headline": "Internships all over the world",
+        "italic": "this summer",
+        "lead": "There are places in more than 80 countries. Find out more on the website.",
+        "chip": "Swipe to see more"
+      },
+      "frame": {
+        "brand": "IAESTE Spain"
+      }
+    }
+  },
+  "BrandCovers": {
+    "metaTitle": "Profile covers",
+    "metaDescription": "Make your committee's LinkedIn, Facebook, YouTube or X cover with your photo, logo and text, and download it as a PNG.",
+    "back": "Back to the brand guide",
+    "network": "Network",
+    "background": "Background",
+    "backgrounds": {
+      "photo": "Photo",
+      "navy": "Navy",
+      "blue": "Blue",
       "upload": "Your image"
+    },
+    "photo": "Photo from the library",
+    "logo": "Logo",
+    "logos": {
+      "spain": "IAESTE Spain",
+      "upload": "Upload my logo"
     },
     "upload": {
       "choose": "Choose an image",
@@ -507,20 +622,35 @@
       "hint": "JPG, PNG or WebP, up to 8 MB.",
       "invalid": "Use a JPG, PNG or WebP image of up to 8 MB."
     },
-    "optional": "optional",
-    "empty": {
-      "experience": "No experiences have been published yet. They will appear here once one is.",
-      "event": "No events have been published yet. They will appear here once one is."
+    "logoUpload": {
+      "choose": "Choose a logo",
+      "change": "Change logo",
+      "hint": "A white or light PNG with a transparent background. JPG, PNG or WebP, up to 8 MB.",
+      "invalid": "Use a JPG, PNG or WebP image of up to 8 MB."
     },
-    "preview": "Post preview",
-    "incomplete": "Fill in the fields to see the preview.",
-    "incompleteUpload": "Choose an image to see the preview.",
+    "fields": {
+      "title": "Headline",
+      "italic": "Second line, in italics",
+      "lead": "Short line",
+      "host": "Website",
+      "handle": "Handle"
+    },
+    "optional": "optional",
+    "defaults": {
+      "title": "Paid internships",
+      "italic": "abroad",
+      "lead": "For students of technical degrees"
+    },
+    "safeArea": "Show the safe area",
+    "safeAreaHint": "Outside the dashed line, the network may crop the image or cover it with the profile picture.",
+    "preview": "Cover preview",
+    "incomplete": "Write a headline to see the preview.",
+    "incompleteUpload": "Choose your image or logo to see the preview.",
     "loading": "Creating the image…",
-    "failed": "We could not create the image. Check the fields or pick another option.",
-    "failedUpload": "We could not create the image with your photo. Try another image.",
+    "failed": "We couldn't create the image. Check the fields or pick another option.",
+    "failedUpload": "We couldn't create the image with your file. Try another image.",
     "download": "Download PNG",
-    "openInNewTab": "Open in a new tab",
-    "captionTitle": "The caption."
+    "openInNewTab": "Open in a new tab"
   },
   "BrandComponents": {
     "surfaces": {

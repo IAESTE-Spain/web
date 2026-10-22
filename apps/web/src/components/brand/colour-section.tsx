@@ -30,7 +30,7 @@ export function ColourSection({ copy }: { copy: BrandGuide["colour"] }) {
               style={{ backgroundColor: hex }}
             />
             <div className="flex flex-1 flex-col gap-1 p-4 sm:p-5">
-              <h3 className="text-navy font-semibold">{name}</h3>
+              <h3 className="text-navy font-bold">{name}</h3>
               <p className="text-ink-soft text-sm">{use}</p>
               <div className="mt-auto pt-2">
                 <CopyHex
@@ -57,10 +57,8 @@ export function ColourSection({ copy }: { copy: BrandGuide["colour"] }) {
                 style={{ backgroundImage: gradientCss(stops) }}
               />
               <div className="p-4 sm:p-5">
-                <h4 className="text-navy font-semibold">
-                  {t(`gradients.${key}`)}
-                </h4>
-                <p className="text-ink-soft mt-1 font-mono text-sm">
+                <h4 className="text-navy font-bold">{t(`gradients.${key}`)}</h4>
+                <p className="text-ink-soft tabular mt-1 text-sm">
                   {stops.join(" · ")}
                 </p>
               </div>

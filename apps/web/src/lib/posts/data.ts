@@ -1,19 +1,30 @@
 import type { ReactElement } from "react";
-import { getTranslations } from "next-intl/server";
+import { getMessages } from "next-intl/server";
 
 import type { SiteKey } from "@iaeste/validators/site";
 
 import type { PostQueryResult } from "./params";
+import type { PostDefaults } from "./texts";
 import type { Backdrop, PostBackground, PostFrame } from "./types";
 import type { Media } from "@/lib/content";
-import { timeZone } from "@/i18n/routing";
 import { contentFor } from "@/lib/content";
-import { loadPhoto } from "@/lib/og/assets";
-import { absoluteUrl } from "@/lib/site";
+import { loadEmblem, loadPhoto } from "@/lib/og/assets";
+import { eventTexts, experienceTexts, testimonialTexts } from "./content-texts";
+import { libraryKeys, loadLibraryPhoto } from "./library";
 import { renderPost } from "./templates";
-import { POST_SIZES } from "./types";
+import { FRAME_TEXTS, POST_TEXTS, resolveTexts } from "./texts";
+import { OFFER_STRIP_WIDTH, POST_SIZES } from "./types";
 
 type ParsedQuery = Extract<PostQueryResult, { ok: true }>;
+
+/** Images sent with the request, checked and cropped, as data URIs. */
+export interface PostUploads {
+  /** The background, for `background=upload`. */
+  image?: string;
+  /** The offer's strips. */
+  disciplinePhoto?: string;
+  countryPhoto?: string;
+}
 
 export interface BuiltPost {
   element: ReactElement;
@@ -26,13 +37,13 @@ const SQUARE = { width: 400, height: 400 };
 function photoOf(media: Media | undefined, site: SiteKey, size: typeof SQUARE) {
   if (!media) return undefined;
   const source = media.sizes?.hero ?? media.sizes?.wide ?? media;
-  return loadPhoto(absoluteUrl(source.url, site), size);
+  return loadPhoto(source.url, site, size);
 }
 
 /**
- * The background a query asked for: `photo` is the content's own photo and
- * `upload` the image sent with the request; either falls back to navy when
- * there is none.
+ * The background a query asked for: `photo` is the content's own photo,
+ * `library` the library's, and `upload` the image sent with the request;
+ * each falls back to navy when there is none.
  */
 async function backdropOf(
   background: PostBackground,
@@ -42,7 +53,7 @@ async function backdropOf(
   if (background === "blue" || background === "green")
     return { kind: "gradient", gradient: background };
   const src =
-    background === "photo"
+    background === "photo" || background === "library"
       ? await photo?.()
       : background === "upload"
         ? upload
@@ -60,141 +71,145 @@ const slugify = (value: string) =>
     .slice(0, 40);
 
 /**
- * The post's element for a validated query, or null when its slug is unknown.
- * `upload` is the checked background image as a data URI, if one was sent.
+ * The post's element for a validated query. Each text comes from the query,
+ * else from the content `slug` names, else from the defaults, so any query
+ * draws a post.
  */
 export async function buildPost(
   parsed: ParsedQuery,
   site: SiteKey,
   frame: PostFrame,
-  upload?: string,
-): Promise<BuiltPost | null> {
+  uploads: PostUploads = {},
+): Promise<BuiltPost> {
+  const upload = uploads.image;
   const { locale, format, background } = parsed.query;
   const content = contentFor(site);
-  const t = await getTranslations({ locale, namespace: "PostImage" });
+  const defaults: PostDefaults = (await getMessages({ locale })).BrandPosts
+    .defaults;
   const size = POST_SIZES[format];
+  const framed: PostFrame = {
+    ...frame,
+    ...resolveTexts(FRAME_TEXTS, parsed.query, {
+      brand: defaults.frame.brand,
+      host: frame.host ?? "",
+      handle: frame.handle ?? "",
+    }),
+  };
 
   switch (parsed.template) {
     case "experience": {
-      const e = await content.getExperience(locale, parsed.query.slug);
-      if (!e) return null;
+      const e = parsed.query.slug
+        ? await content.getExperience(locale, parsed.query.slug)
+        : undefined;
+      const texts = resolveTexts(
+        POST_TEXTS.experience,
+        parsed.query,
+        defaults.experience,
+        e ? experienceTexts(e) : undefined,
+      );
       return {
-        name: parsed.query.slug,
+        name: e?.slug ?? slugify(texts.name),
         element: renderPost(
           "experience",
           {
-            person: e.person,
-            role: e.role,
-            country: e.country,
-            city: e.city,
-            hostOrganisation: e.hostOrganisation,
+            ...texts,
+            layout: parsed.query.layout,
             backdrop: await backdropOf(background, upload, () =>
-              photoOf(e.photo, site, size),
+              photoOf(e?.photo, site, size),
             ),
-            committee: e.committee?.name,
-            label: t("experience"),
           },
-          frame,
+          framed,
         ),
       };
     }
     case "testimonial": {
-      const { slug, quote, name, detail } = parsed.query;
-      if (slug === undefined) {
-        return {
-          name: slugify(name ?? ""),
-          element: renderPost(
-            "testimonial",
-            {
-              quote: quote ?? "",
-              person: name ?? "",
-              detail,
-              backdrop: await backdropOf(background, upload),
-              label: t("testimonial"),
-            },
-            frame,
-          ),
-        };
-      }
-      const e = await content.getExperience(locale, slug);
-      if (!e) return null;
+      const e = parsed.query.slug
+        ? await content.getExperience(locale, parsed.query.slug)
+        : undefined;
+      const texts = resolveTexts(
+        POST_TEXTS.testimonial,
+        parsed.query,
+        defaults.testimonial,
+        e ? testimonialTexts(e) : undefined,
+      );
       return {
-        name: slug,
+        name: e?.slug ?? slugify(texts.name),
         element: renderPost(
           "testimonial",
           {
-            quote: e.quote,
-            person: e.person,
-            detail:
-              [e.role, e.country, e.hostOrganisation]
-                .filter(Boolean)
-                .join(" · ") || undefined,
-            photo: await photoOf(e.photo, site, SQUARE),
+            ...texts,
+            photo: await photoOf(e?.photo, site, SQUARE),
             backdrop: await backdropOf(background, upload),
-            label: t("testimonial"),
           },
-          frame,
+          framed,
         ),
       };
     }
     case "offer": {
       const q = parsed.query;
-      const country =
-        new Intl.DisplayNames([locale], { type: "region" }).of(q.country) ??
-        q.country;
-      const deadline = q.deadline
-        ? new Intl.DateTimeFormat(locale, {
-            day: "numeric",
-            month: "long",
-            timeZone: "UTC",
-          }).format(new Date(`${q.deadline}T00:00:00Z`))
-        : undefined;
+      const texts = resolveTexts(POST_TEXTS.offer, q, defaults.offer);
+      const strip = { width: OFFER_STRIP_WIDTH, height: size.height };
       return {
-        name: `${q.country.toLowerCase()}-${slugify(q.discipline)}`,
+        name: slugify(`${texts.country} ${texts.discipline}`),
         element: renderPost(
           "offer",
           {
-            discipline: q.discipline,
-            country,
-            duration: q.duration,
-            pay: q.pay,
-            deadline,
-            backdrop: await backdropOf(background, upload),
-            labels: {
-              heading: t("offerHeading", { country }),
-              duration: t("duration"),
-              pay: t("pay"),
-              deadline: t("deadline"),
-              cta: t("cta", { host: frame.host }),
-            },
+            ...texts,
+            gradient: q.background,
+            disciplinePhoto:
+              uploads.disciplinePhoto ??
+              (await loadLibraryPhoto(q.photo ?? libraryKeys[0], strip, true)),
+            countryPhoto: uploads.countryPhoto,
           },
-          frame,
+          // Green takes dark text, so the emblem goes navy with it.
+          q.background === "green"
+            ? { ...framed, emblem: await loadEmblem("navy") }
+            : framed,
         ),
       };
     }
     case "event": {
-      const ev = await content.getEvent(locale, parsed.query.slug);
-      if (!ev) return null;
-      const when = new Date(ev.startsAt);
-      const part = (options: Intl.DateTimeFormatOptions) =>
-        new Intl.DateTimeFormat(locale, { ...options, timeZone }).format(when);
+      const ev = parsed.query.slug
+        ? await content.getEvent(locale, parsed.query.slug)
+        : undefined;
+      const texts = resolveTexts(
+        POST_TEXTS.event,
+        parsed.query,
+        defaults.event,
+        ev ? eventTexts(ev, locale) : undefined,
+      );
       return {
-        name: parsed.query.slug,
+        name: ev?.slug ?? slugify(texts.title),
         element: renderPost(
           "event",
           {
-            title: ev.title,
-            date: part({ weekday: "short", day: "numeric", month: "short" }),
-            time: part({ hour: "2-digit", minute: "2-digit" }),
-            place: ev.place,
-            city: ev.city,
-            committee: ev.committee?.name,
+            ...texts,
             backdrop: await backdropOf(background, upload, () =>
-              photoOf(ev.cover, site, size),
+              photoOf(ev?.cover, site, size),
             ),
-            label: t("event"),
           },
-          frame,
+          framed,
+        ),
+      };
+    }
+    case "announcement": {
+      const q = parsed.query;
+      const texts = resolveTexts(
+        POST_TEXTS.announcement,
+        q,
+        defaults.announcement,
+      );
+      return {
+        name: slugify(texts.headline),
+        element: renderPost(
+          "announcement",
+          {
+            ...texts,
+            backdrop: await backdropOf(background, upload, () =>
+              loadLibraryPhoto(q.photo ?? libraryKeys[0], size),
+            ),
+          },
+          framed,
         ),
       };
     }

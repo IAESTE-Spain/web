@@ -33,6 +33,7 @@ export interface BrandCopy {
     posts: BrandTool;
     generator: BrandTool;
     certificate: BrandTool;
+    covers: BrandTool;
   };
   logo: {
     heading: string;
@@ -55,7 +56,7 @@ export interface BrandCopy {
   type: {
     heading: string;
     lead: string;
-    geist: BrandNote;
+    typeface: BrandNote;
     futura: BrandNote;
     sentenceCase: BrandNote;
     sample: string;
@@ -90,6 +91,7 @@ export interface BrandCopy {
   generatorPage: { heading: string; lead: string };
   postsPage: { heading: string; lead: string; captionTip: string };
   certificatePage: { heading: string; lead: string };
+  coversPage: { heading: string; lead: string };
 }
 
 export const brandEs: BrandCopy = {
@@ -101,7 +103,7 @@ export const brandEs: BrandCopy = {
   tools: {
     posts: {
       title: "Publicaciones para redes",
-      body: "Convierte una experiencia, un testimonio, una oferta o un evento de la web en un post o una historia de Instagram con el estilo de la web.",
+      body: "Un post o una historia de Instagram a partir de una experiencia, un testimonio, una oferta o un evento de la web, o con tu propia foto y tu texto.",
       cta: "Crear publicación",
     },
     generator: {
@@ -113,6 +115,11 @@ export const brandEs: BrandCopy = {
       title: "Certificados",
       body: "Un certificado de reconocimiento para voluntarios, ponentes o asistentes, listo para guardar en PDF.",
       cta: "Crear certificado",
+    },
+    covers: {
+      title: "Portadas de perfil",
+      body: "La portada de LinkedIn, Facebook, YouTube o X del comité, con vuestra foto, vuestro logo y vuestro texto.",
+      cta: "Crear portada",
     },
   },
   logo: {
@@ -188,14 +195,14 @@ export const brandEs: BrandCopy = {
   },
   type: {
     heading: "Letra",
-    lead: "La web usa una sola familia. Hay otra que solo vive dentro del logo.",
-    geist: {
-      title: "Geist",
-      body: "La letra de toda la web. Úsala también en publicaciones, presentaciones y documentos. Titulares en negrita (700), texto en regular (400) y etiquetas en seminegrita (600). Es gratuita y se descarga de Google Fonts.",
+    lead: "La web usa una sola familia, Jost. Futura, la de IAESTE, se queda en el logo.",
+    typeface: {
+      title: "Jost",
+      body: "La letra de toda la web, dibujada a partir de Futura. Úsala también en publicaciones, presentaciones y documentos. La frase de portada en media (500), títulos en seminegrita (600), texto en regular (400) o fina (300) para la entradilla y botones en negrita (700). Es gratuita y se descarga de Google Fonts.",
     },
     futura: {
       title: "Futura",
-      body: "Es la letra del logo. No la uses para titulares ni textos. Los nombres de los comités ya van dibujados en los archivos de logos.",
+      body: "Es la letra de IAESTE y la del logo. Es de pago, por eso la web usa Jost. No te hace falta: los nombres de los comités ya van dibujados en los archivos de logos.",
     },
     sentenceCase: {
       title: "Mayúscula solo al principio",
@@ -329,5 +336,9 @@ export const brandEs: BrandCopy = {
   certificatePage: {
     heading: "Certificados de reconocimiento",
     lead: "Para agradecer su trabajo a voluntarios, ponentes y asistentes. Rellena los datos, revisa la vista previa y guarda el certificado como PDF.",
+  },
+  coversPage: {
+    heading: "Portadas de perfil",
+    lead: "Elige la red, pon tu foto, tu logo y tu texto, y descarga la portada a la medida exacta. El logo y el texto quedan dentro de lo que se ve en el móvil.",
   },
 };

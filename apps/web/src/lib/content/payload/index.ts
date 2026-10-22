@@ -40,7 +40,7 @@ import { brandFilesFor, brandGuideFor } from "../fixtures/brand";
 import { isListingPage, listingPage } from "../listing-pages";
 import { sortEvents } from "../sort";
 import { collectionTag, documentTag, globalTag, slugTag } from "../tags";
-import { mapBrandFile, mapBrandGuide } from "./brand";
+import { fillBlanks, mapBrandFile, mapBrandGuide } from "./brand";
 import { cmsGet, CmsUnavailableError, draftGet, previewTarget } from "./client";
 import {
   EVENT_LIST_FIELDS,
@@ -492,7 +492,8 @@ export function payloadSource(scope: SiteScope): ContentSource {
     // so a CMS that was never seeded doesn't serve an empty guide.
     getBrandGuide: async (locale) => {
       const guide = mapBrandGuide(await readGlobal("brand", locale));
-      return guide.hero.heading ? guide : brandGuideFor(locale);
+      const seed = brandGuideFor(locale);
+      return guide.hero.heading ? fillBlanks(guide, seed) : seed;
     },
 
     listBrandFiles: async (locale) => {

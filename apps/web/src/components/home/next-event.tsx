@@ -9,8 +9,8 @@ import { Link } from "@/i18n/navigation";
 import { isUpcoming } from "@/lib/content/sort";
 
 /**
- * One line announcing the next event, if there is one. It sits inside the
- * hero, under the buttons, so it is on the first screen.
+ * The next event, if there is one, as a date tile and its title. It sits
+ * inside the hero, under the buttons, so it is on the first screen.
  */
 export async function NextEvent({
   event,
@@ -27,28 +27,48 @@ export async function NextEvent({
     getFormatter({ locale }),
   ]);
 
+  const start = new Date(event.startsAt);
+
   return (
     <Link
       href={{ pathname: "/events/[slug]", params: { slug: event.slug } }}
       className={cn(
-        "group inline-flex max-w-full items-center gap-x-3 rounded-full bg-white/10 py-1.5 pr-4 pl-1.5 text-sm text-white ring-1 ring-white/15 transition-colors hover:bg-white/15",
+        "group inline-flex max-w-full items-center gap-4 text-white",
         className,
       )}
     >
-      <span className="bg-sky text-navy rounded-full px-2.5 py-1 text-xs font-bold whitespace-nowrap">
-        {t("nextEvent")}
-      </span>
       <time
         dateTime={event.startsAt}
-        className="tabular font-semibold whitespace-nowrap"
+        className="text-blue-strong flex size-14 shrink-0 flex-col items-center justify-center rounded-lg bg-white"
       >
-        {format.dateTime(new Date(event.startsAt), {
-          day: "numeric",
-          month: "short",
-        })}
+        <span className="type-display tabular text-2xl leading-none">
+          {format.dateTime(start, { day: "numeric" })}
+        </span>
+        <span className="tabular text-xs font-semibold">
+          {format.dateTime(start, { month: "short" })}
+        </span>
       </time>
-      <span className="min-w-0 truncate">{event.title}</span>
-      <ArrowRightIcon className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5" />
+      <span className="min-w-0">
+        <span className="block text-sm">
+          {t("nextEvent")} ·{" "}
+          <span className="tabular">
+            {format.dateTime(start, {
+              weekday: "long",
+              hour: "2-digit",
+              minute: "2-digit",
+            })}
+          </span>
+        </span>
+        <span className="flex items-center gap-2 font-bold">
+          <span className="truncate underline-offset-4 group-hover:underline">
+            {event.title}
+          </span>
+          <ArrowRightIcon
+            aria-hidden
+            className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5"
+          />
+        </span>
+      </span>
     </Link>
   );
 }

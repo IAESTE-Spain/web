@@ -41,3 +41,20 @@ export function withRowIds(value: unknown, stored: unknown): unknown {
   }
   return value;
 }
+
+/**
+ * `stored` with each blank (missing, null or "") filled from `seed`, so a
+ * field added after a document was seeded gets its starting copy and what
+ * editors wrote stays. Arrays and rich text are kept as stored.
+ */
+export function fillBlanks(stored: unknown, seed: unknown): unknown {
+  if (stored === undefined || stored === null || stored === "") return seed;
+  if (!isPlainObject(stored) || !isPlainObject(seed) || "root" in seed) {
+    return stored;
+  }
+  const filled = { ...stored };
+  for (const [key, value] of Object.entries(seed)) {
+    filled[key] = fillBlanks(stored[key], value);
+  }
+  return filled;
+}

@@ -61,7 +61,7 @@ export function SubHeading({
 }) {
   return (
     <div className={cn("mb-5 max-w-2xl", className)}>
-      <h3 className="text-navy text-lg font-semibold">{title}</h3>
+      <h3 className="text-navy text-lg font-bold">{title}</h3>
       {body ? <p className="text-ink-soft mt-2">{body}</p> : null}
     </div>
   );
@@ -71,7 +71,7 @@ export function SubHeading({
 export function Note({ title, body }: { title: string; body: ReactNode }) {
   return (
     <div>
-      <h3 className="text-navy font-semibold">{title}</h3>
+      <h3 className="text-navy font-bold">{title}</h3>
       <p className="text-ink-soft mt-1.5">{body}</p>
     </div>
   );

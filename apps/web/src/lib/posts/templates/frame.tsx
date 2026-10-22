@@ -5,160 +5,182 @@ import { OG_COLORS } from "@/lib/og/card";
 import { POST_SIZES } from "../types";
 
 /**
- * Shared pieces of the post templates. Satori supports a subset of CSS
- * (flexbox, no grid, no classes), so everything is inline styles and the
+ * Shared pieces of the post templates, after IAESTE's own Instagram posts: a
+ * photo washed in blue from one corner, a light headline with an italic line,
+ * a short rule, a light lead and a white pill. Satori supports a subset of
+ * CSS (flexbox, no grid, no classes), so everything is inline styles and the
  * hex values are the official IAESTE colours.
  */
 export const COLORS = {
   ...OG_COLORS,
   secondary: "#1B75BB",
   white: "#FFFFFF",
-  muted: "rgba(255,255,255,0.74)",
-  hairline: "rgba(255,255,255,0.22)",
 } as const;
 
 /** Instagram draws its own UI over a story's top ~250px and bottom ~340px. */
-const SAFE_AREA: Record<
+export const SAFE_AREA: Record<
   PostFormat,
   { top: number; bottom: number; side: number }
 > = {
-  feed: { top: 72, bottom: 72, side: 72 },
+  feed: { top: 72, bottom: 72, side: 80 },
   story: { top: 264, bottom: 360, side: 80 },
 };
 
-/** The narrower content width of the two formats (the story's). */
+/** The width text can take on both formats. */
 const CONTENT_WIDTH = 920;
 
 /**
  * The first size whose length limit fits `text`, else the smallest, capped
- * so the longest word fits on one line: Satori wraps at spaces only, so a long
- * compound word would run off the post. Geist bold measures about 0.5em a glyph.
+ * so the longest word fits on one line of `width`: Satori wraps at spaces
+ * only, so a long compound word would run off the post. Jost's widest weight
+ * used here (500) measures under 0.5em a glyph in real words.
  */
 export function fitSize(
   text: string,
   steps: readonly [number, number][],
+  width = CONTENT_WIDTH,
 ): number {
   const size =
     steps.find(([max]) => text.length <= max)?.[1] ??
     Math.min(...steps.map(([, step]) => step));
   const longestWord = Math.max(...text.split(/\s+/).map((word) => word.length));
-  return Math.min(size, Math.floor(CONTENT_WIDTH / (longestWord * 0.54)));
+  return Math.min(size, Math.floor(width / (longestWord * 0.5)));
 }
 
-export const NIGHT_GRADIENT = `radial-gradient(120% 75% at 90% 0%, ${COLORS.blue} 0%, ${COLORS.navy} 42%, ${COLORS.night} 82%)`;
-
-/**
- * IAESTE's official offer gradients, run from the light stop at the bottom
- * right to the dark stop at the top left, where the brand bar sits. White on
- * the green's dark stop is still under 3:1, so green gets a navy wash over
- * that corner.
- */
-export const GRADIENTS: Record<OfferGradient, string> = {
-  blue: "linear-gradient(315deg, #49C0B5 0%, #27A9E1 35%, #1B75BB 100%)",
-  green:
-    "linear-gradient(315deg, rgba(0,24,42,0) 20%, rgba(0,24,42,0.6) 100%), linear-gradient(315deg, #D6DF23 0%, #8CC63E 35%, #38B449 100%)",
+/** IAESTE's official offer gradients, light stop first. */
+export const GRADIENT_STOPS: Record<OfferGradient, string> = {
+  blue: "#49C0B5 0%, #27A9E1 35%, #1B75BB 100%",
+  green: "#D6DF23 0%, #8CC63E 35%, #38B449 100%",
 };
 
-/** A scrim that keeps white text at the bottom of a photo legible. */
-export const PHOTO_SCRIM =
-  "linear-gradient(180deg, rgba(0,24,42,0.6) 0%, rgba(0,24,42,0) 24%, rgba(0,24,42,0.1) 42%, rgba(0,24,42,0.82) 68%, rgba(0,24,42,0.97) 100%)";
+/**
+ * The gradients as most posts use them: from the dark stop at the top left,
+ * where the text starts, to the light one at the bottom right.
+ */
+export const GRADIENTS: Record<OfferGradient, string> = {
+  blue: `linear-gradient(315deg, ${GRADIENT_STOPS.blue})`,
+  green: `linear-gradient(315deg, ${GRADIENT_STOPS.green})`,
+};
 
 /**
- * A navy wash for the gradients under text at the bottom: white on their
- * light stops is under 3:1 without it.
+ * White on the gradients' light stops is under 3:1, so they get a wash that
+ * brings white to 4.5:1 wherever text can reach; green is lighter throughout
+ * and needs more of it. The footer band covers the lightest corner.
  */
-export const GRADIENT_BOTTOM_WASH =
-  "linear-gradient(180deg, rgba(0,24,42,0.2) 0%, rgba(0,24,42,0) 22%, rgba(0,24,42,0.45) 52%, rgba(0,24,42,0.6) 100%)";
+const GRADIENT_WASH: Record<OfferGradient, string> = {
+  blue: "linear-gradient(160deg, rgba(11,61,89,0.45) 0%, rgba(11,61,89,0.42) 50%, rgba(11,61,89,0.36) 75%, rgba(11,61,89,0.3) 100%)",
+  green:
+    "linear-gradient(160deg, rgba(0,40,30,0.62) 0%, rgba(0,40,30,0.56) 45%, rgba(0,40,30,0.47) 75%, rgba(0,40,30,0.5) 100%)",
+};
 
-/** How a template darkens each kind of background for its white text. */
-export interface Washes {
-  /** Over a photo or an uploaded image. */
-  image: string;
-  /** Over the gradients; none leaves them as they are. */
-  gradient?: string;
-  /** The navy look; NIGHT_GRADIENT if not given. */
-  navy?: string;
+/**
+ * IAESTE blue washed over a photo from its top left corner, where the text
+ * sits. Up to where the text reaches it is dark enough for white text on a
+ * white sky.
+ */
+export const PHOTO_WASH =
+  "radial-gradient(190% 110% at 0% 0%, rgba(8,48,84,0.95) 0%, rgba(14,78,134,0.9) 50%, rgba(27,117,187,0.55) 72%, rgba(27,117,187,0.15) 100%)";
+
+/**
+ * The colour of the band behind the footer, which sits low where the washes
+ * above are lightest: on the gradients it adds to their wash, on a photo it
+ * has to stand alone.
+ */
+const FOOTER_BAND = {
+  gradient: "rgba(11,61,89,0.35)",
+  image: "rgba(8,48,80,0.85)",
+};
+
+/** A band from the bottom edge to just above the footer, which moves with the format's safe area. */
+function footerBand(format: PostFormat, color: string): string {
+  const { height } = POST_SIZES[format];
+  const { bottom } = SAFE_AREA[format];
+  const solid = ((bottom + 70) / height) * 100;
+  const fade = ((bottom + 420) / height) * 100;
+  return `linear-gradient(0deg, ${color} 0%, ${color} ${solid.toFixed(1)}%, transparent ${fade.toFixed(1)}%)`;
 }
 
-/** A full-bleed photo under a scrim. */
-function PhotoBackdrop({
-  src,
+/** The background of a post, with its wash, behind the content. */
+function Background({
+  backdrop,
   format,
-  scrim,
+  emblem,
+  wash,
 }: {
-  src: string;
+  backdrop: Backdrop;
   format: PostFormat;
-  scrim?: string;
+  emblem: string;
+  wash: string;
 }) {
   const { width, height } = POST_SIZES[format];
+  const fill = {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    width,
+    height,
+  } as const;
+  if (backdrop.kind === "navy") {
+    // The emblem, large and faint, so the flat navy is not an empty field.
+    const size = format === "story" ? 1100 : 940;
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- Satori renders plain <img>.
+      <img
+        src={emblem}
+        alt=""
+        width={size}
+        height={Math.round((size * 647) / 602)}
+        style={{
+          position: "absolute",
+          right: -Math.round(size * 0.36),
+          bottom: format === "story" ? 220 : 40,
+          opacity: 0.07,
+        }}
+      />
+    );
+  }
+  if (backdrop.kind === "gradient") {
+    return (
+      <div
+        style={{
+          ...fill,
+          display: "flex",
+          backgroundImage: `${footerBand(format, FOOTER_BAND.gradient)}, ${GRADIENT_WASH[backdrop.gradient]}, ${GRADIENTS[backdrop.gradient]}`,
+        }}
+      />
+    );
+  }
   return (
-    <div
-      style={{
-        position: "absolute",
-        top: 0,
-        left: 0,
-        width,
-        height,
-        display: "flex",
-      }}
-    >
+    <div style={{ ...fill, display: "flex" }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- Satori renders plain <img>. */}
       <img
-        src={src}
+        src={backdrop.src}
         alt=""
         width={width}
         height={height}
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          width,
-          height,
-          objectFit: "cover",
-        }}
+        style={{ ...fill, objectFit: "cover" }}
       />
       <div
         style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          width,
-          height,
+          ...fill,
           display: "flex",
-          backgroundImage: scrim,
+          backgroundImage: `${footerBand(format, FOOTER_BAND.image)}, ${wash}`,
         }}
       />
     </div>
   );
 }
 
-/** The emblem, large and faint, so a post without a photo is not a flat field. */
-function EmblemWatermark({
+/** The emblem and its name, e.g. "IAESTE España", with the template's name on the right. */
+export function BrandBar({
   emblem,
-  format,
+  brand,
+  label,
 }: {
   emblem: string;
-  format: PostFormat;
+  brand?: string;
+  label?: string;
 }) {
-  const size = format === "story" ? 1100 : 940;
-  return (
-    // eslint-disable-next-line @next/next/no-img-element -- Satori renders plain <img>.
-    <img
-      src={emblem}
-      alt=""
-      width={size}
-      height={Math.round((size * 647) / 602)}
-      style={{
-        position: "absolute",
-        right: -Math.round(size * 0.36),
-        top: format === "story" ? 140 : 40,
-        opacity: 0.06,
-      }}
-    />
-  );
-}
-
-function BrandBar({ emblem, label }: { emblem: string; label?: string }) {
   return (
     <div
       style={{
@@ -167,32 +189,17 @@ function BrandBar({ emblem, label }: { emblem: string; label?: string }) {
         justifyContent: "space-between",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
         {/* eslint-disable-next-line @next/next/no-img-element -- Satori renders plain <img>. */}
-        <img src={emblem} alt="" width={64} height={69} />
-        <div
-          style={{
-            display: "flex",
-            fontSize: 34,
-            fontWeight: 700,
-            letterSpacing: -0.5,
-          }}
-        >
-          IAESTE España
-        </div>
+        <img src={emblem} alt="" width={60} height={64} />
+        {brand ? (
+          <div style={{ display: "flex", fontSize: 34, fontWeight: 500 }}>
+            {brand}
+          </div>
+        ) : null}
       </div>
       {label ? (
-        <div
-          style={{
-            display: "flex",
-            fontSize: 26,
-            fontWeight: 600,
-            padding: "10px 24px",
-            borderRadius: 999,
-            border: `2px solid ${COLORS.hairline}`,
-            backgroundColor: "rgba(0,24,42,0.28)",
-          }}
-        >
+        <div style={{ display: "flex", fontSize: 28, fontWeight: 300 }}>
           {label}
         </div>
       ) : null}
@@ -200,52 +207,156 @@ function BrandBar({ emblem, label }: { emblem: string; label?: string }) {
   );
 }
 
-export function Footer({ host, handle }: { host: string; handle?: string }) {
+export function Footer({ host, handle }: { host?: string; handle?: string }) {
+  if (!host && !handle) return null;
   return (
     <div
       style={{
         display: "flex",
-        justifyContent: "space-between",
+        justifyContent: host && handle ? "space-between" : "center",
+        gap: 32,
         fontSize: 26,
-        fontWeight: 600,
-        color: COLORS.muted,
+        fontWeight: 400,
       }}
     >
-      <div style={{ display: "flex" }}>{host}</div>
+      {host ? <div style={{ display: "flex" }}>{host}</div> : null}
       {handle ? <div style={{ display: "flex" }}>{handle}</div> : null}
     </div>
   );
 }
 
+/** The short thin rule between headline and lead. */
+export function Rule() {
+  return (
+    <div
+      style={{
+        display: "flex",
+        width: 112,
+        height: 3,
+        margin: "40px 0",
+        backgroundColor: COLORS.white,
+      }}
+    />
+  );
+}
+
+/** The white pill with bold blue text and an arrow. */
+export function Chip({ children }: { children: string }) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        alignSelf: "flex-end",
+        gap: 16,
+        marginTop: 48,
+        padding: "16px 30px 18px 34px",
+        borderRadius: 999,
+        backgroundColor: COLORS.white,
+        // Blue-secondary: the brand blue is under 4.5:1 on white.
+        color: COLORS.secondary,
+        fontSize: 30,
+        fontWeight: 700,
+      }}
+    >
+      {children}
+      {/* Jost has no arrow glyph. */}
+      <svg width="34" height="20" viewBox="0 0 34 20" fill="none">
+        <path
+          d="M2 10h28M22 2l8 8-8 8"
+          stroke={COLORS.secondary}
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </div>
+  );
+}
+
 /**
- * The post canvas: background, brand bar, the template's content pushed to
- * the bottom of the safe area, and the footer. `footer={false}` lets a
- * template place host and handle itself.
+ * The statement: a light headline with an optional italic line, the rule, a
+ * light lead and the chip. The headline's size fits the longer of its lines.
+ */
+export function Statement({
+  headline,
+  italic,
+  lead,
+  chip,
+  sizes,
+}: {
+  headline: string;
+  italic?: string;
+  lead?: ReactNode;
+  chip?: string;
+  sizes: readonly [number, number][];
+}) {
+  const fontSize = Math.min(
+    fitSize(headline, sizes),
+    italic ? fitSize(italic, sizes) : Infinity,
+  );
+  return (
+    <div style={{ display: "flex", flexDirection: "column" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          fontSize,
+          fontWeight: 300,
+          lineHeight: 1.1,
+          letterSpacing: -1,
+        }}
+      >
+        <div style={{ display: "flex" }}>{headline}</div>
+        {italic ? (
+          <div
+            style={{ display: "flex", fontWeight: 400, fontStyle: "italic" }}
+          >
+            {italic}
+          </div>
+        ) : null}
+      </div>
+      {/* Satori lays a fragment out as a row, so the rule and lead stay separate. */}
+      {lead ? <Rule /> : null}
+      {lead ? (
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 6,
+            fontSize: 38,
+            fontWeight: 300,
+            lineHeight: 1.3,
+            maxWidth: 820,
+          }}
+        >
+          {lead}
+        </div>
+      ) : null}
+      {chip ? <Chip>{chip}</Chip> : null}
+    </div>
+  );
+}
+
+/**
+ * The post canvas: the background and its wash, the brand bar, the
+ * template's content under it and the footer at the bottom of the safe area.
  */
 export function PostCanvas({
   frame,
   label,
   backdrop,
-  washes,
-  footer = true,
+  wash = PHOTO_WASH,
   children,
 }: {
   frame: PostFrame;
   label?: string;
   backdrop: Backdrop;
-  washes: Washes;
-  footer?: boolean;
+  /** The wash over an image; PHOTO_WASH unless the template needs more. */
+  wash?: string;
   children: ReactNode;
 }) {
   const safe = SAFE_AREA[frame.format];
-  const backgroundImage =
-    backdrop.kind === "gradient"
-      ? [washes.gradient, GRADIENTS[backdrop.gradient]]
-          .filter(Boolean)
-          .join(", ")
-      : backdrop.kind === "navy"
-        ? (washes.navy ?? NIGHT_GRADIENT)
-        : undefined;
   return (
     <div
       style={{
@@ -253,22 +364,17 @@ export function PostCanvas({
         height: "100%",
         display: "flex",
         position: "relative",
-        fontFamily: "Geist",
+        fontFamily: "Jost",
         color: COLORS.white,
-        backgroundColor: COLORS.night,
-        ...(backgroundImage ? { backgroundImage } : {}),
+        backgroundColor: COLORS.navy,
       }}
     >
-      {backdrop.kind === "image" ? (
-        <PhotoBackdrop
-          src={backdrop.src}
-          format={frame.format}
-          scrim={washes.image}
-        />
-      ) : null}
-      {backdrop.kind === "navy" ? (
-        <EmblemWatermark emblem={frame.emblem} format={frame.format} />
-      ) : null}
+      <Background
+        backdrop={backdrop}
+        format={frame.format}
+        emblem={frame.emblem}
+        wash={wash}
+      />
       <div
         style={{
           position: "relative",
@@ -278,25 +384,22 @@ export function PostCanvas({
           padding: `${String(safe.top)}px ${String(safe.side)}px ${String(safe.bottom)}px`,
         }}
       >
-        <BrandBar emblem={frame.emblem} label={label} />
+        <BrandBar emblem={frame.emblem} brand={frame.brand} label={label} />
         <div
           style={{
             display: "flex",
             flexDirection: "column",
             flexGrow: 1,
-            justifyContent: "flex-end",
-            paddingTop: 48,
+            paddingTop: frame.format === "story" ? 120 : 88,
           }}
         >
           {children}
         </div>
-        {footer ? (
-          <div
-            style={{ display: "flex", flexDirection: "column", paddingTop: 56 }}
-          >
-            <Footer host={frame.host} handle={frame.handle} />
-          </div>
-        ) : null}
+        <div
+          style={{ display: "flex", flexDirection: "column", paddingTop: 48 }}
+        >
+          <Footer host={frame.host} handle={frame.handle} />
+        </div>
       </div>
     </div>
   );

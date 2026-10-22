@@ -1,15 +1,21 @@
-import type { ReactNode } from "react";
 import { useId } from "react";
 import { useTranslations } from "next-intl";
 
-import { fieldClassName, Input } from "@iaeste/ui/components/input";
-import { cn } from "@iaeste/ui/lib/utils";
-
-import type { CountryOption } from "./countries";
-import type { PostFields as Fields } from "./post-url";
+import type { PostFields as Fields, StudioTexts, TextGroup } from "./post-url";
+import type { PostUpload } from "./use-post-image";
 import type { Media } from "@/lib/content";
 import type { PostTemplate } from "@/lib/posts/types";
 import { Field, NativeSelect } from "@/components/leads/fields";
+import {
+  EXPERIENCE_LAYOUT_TEXTS,
+  FRAME_TEXTS,
+  POST_TEXTS,
+} from "@/lib/posts/texts";
+import { experienceLayouts } from "@/lib/posts/types";
+import { Choices } from "../choices";
+import { LibraryPicker } from "./library-picker";
+import { PostTexts } from "./post-texts";
+import { UploadPicker } from "./upload-picker";
 
 export interface StudioOption {
   slug: string;
@@ -19,190 +25,210 @@ export interface StudioOption {
 }
 
 export interface StudioLists {
-  experiences: (StudioOption & { hasQuote: boolean })[];
-  events: StudioOption[];
-  countries: CountryOption[];
+  /** `texts` fills an experience post, `testimonial` a testimonial. */
+  experiences: (StudioOption & {
+    hasQuote: boolean;
+    texts: Record<string, string>;
+    testimonial: Record<string, string>;
+  })[];
+  events: (StudioOption & { texts: Record<string, string> })[];
+  /** The site's photo library; `slug` is the photo's key. */
+  library: StudioOption[];
+  /** What each text starts as without content. */
+  defaults: StudioTexts;
+}
+
+/** The offer's photo strips the user uploaded. */
+export interface Strips {
+  disciplinePhoto?: PostUpload;
+  countryPhoto?: PostUpload;
 }
 
 /** `typed` marks a change from typing, which the preview waits on. */
 export type UpdateFields = (patch: Partial<Fields>, typed?: boolean) => void;
 
-const Empty = ({ children }: { children: string }) => (
-  <p className="border-line text-ink-soft rounded-md border border-dashed p-4 text-sm">
-    {children}
-  </p>
-);
-
-/** The inputs one template needs. */
+/** The inputs one template needs, then the header and footer texts. */
 export function PostFields({
   template,
   fields,
   update,
   lists,
+  strips,
+  onStrips,
 }: {
   template: PostTemplate;
   fields: Fields;
   update: UpdateFields;
   lists: StudioLists;
+  strips: Strips;
+  onStrips: (strips: Strips) => void;
 }) {
   const t = useTranslations("BrandPosts");
   const id = useId();
-  const optional = (label: string) => (
-    <>
-      {label}{" "}
-      <span className="text-ink-soft font-normal">({t("optional")})</span>
-    </>
+
+  /** Puts a picked experience's or event's texts over the ones typed so far. */
+  const fill = (group: TextGroup, texts: Record<string, string>) => ({
+    ...fields.texts,
+    [group]: { ...fields.texts[group], ...texts },
+  });
+  const texts = (group: TextGroup, keys: readonly string[]) => (
+    <PostTexts
+      group={group}
+      keys={keys}
+      values={fields.texts[group]}
+      defaults={lists.defaults[group]}
+      onChange={(key, value) => {
+        update({ texts: fill(group, { [key]: value }) }, true);
+      }}
+    />
   );
-  const text = (
-    key: "quote" | "name" | "detail" | "discipline" | "duration" | "pay",
-    max: number,
-    label: ReactNode,
-    placeholder?: string,
+  const picker = (
+    name: "experience" | "event" | "source",
+    options: (StudioOption & { texts?: Record<string, string> })[],
+    onPick: (slug: string) => void,
+    none?: string,
   ) => (
-    <Field id={`${id}-${key}`} label={label}>
-      <Input
-        id={`${id}-${key}`}
-        value={fields[key]}
-        maxLength={max}
-        placeholder={placeholder}
-        autoComplete="off"
+    <Field id={`${id}-${name}`} label={t(`fields.${name}`)}>
+      <NativeSelect
+        id={`${id}-${name}`}
+        value={fields[name]}
         onChange={(event) => {
-          update({ [key]: event.target.value }, true);
+          onPick(event.target.value);
         }}
-      />
+      >
+        {options.map((item) => (
+          <option key={item.slug} value={item.slug}>
+            {item.label}
+          </option>
+        ))}
+        {none ? <option value="">{none}</option> : null}
+      </NativeSelect>
     </Field>
   );
 
-  switch (template) {
-    case "experience":
-    case "event": {
-      const list = template === "experience" ? lists.experiences : lists.events;
-      if (list.length === 0) return <Empty>{t(`empty.${template}`)}</Empty>;
-      return (
-        <Field id={`${id}-${template}`} label={t(`fields.${template}`)}>
-          <NativeSelect
-            id={`${id}-${template}`}
-            value={fields[template]}
-            onChange={(event) => {
-              update({ [template]: event.target.value });
-            }}
-          >
-            {list.map((item) => (
-              <option key={item.slug} value={item.slug}>
-                {item.label}
-              </option>
-            ))}
-          </NativeSelect>
-        </Field>
-      );
-    }
-    case "testimonial":
-      return (
-        <>
-          <Field id={`${id}-source`} label={t("fields.source")}>
-            <NativeSelect
-              id={`${id}-source`}
-              value={fields.source}
-              onChange={(event) => {
-                update({ source: event.target.value });
+  const own = (() => {
+    switch (template) {
+      case "experience":
+        return (
+          <>
+            <Choices
+              variant="segmented"
+              legend={t("fields.layout")}
+              name="layout"
+              value={fields.layout}
+              onChange={(layout) => {
+                update({ layout });
               }}
-            >
-              {lists.experiences
-                .filter((e) => e.hasQuote)
-                .map((e) => (
-                  <option key={e.slug} value={e.slug}>
-                    {e.label}
-                  </option>
-                ))}
-              <option value="">{t("fields.ownQuote")}</option>
-            </NativeSelect>
-          </Field>
-          {fields.source ? null : (
-            <>
-              <Field
-                id={`${id}-quote`}
-                label={t("fields.quote")}
-                hint={t("fields.quoteHint")}
-              >
-                <textarea
-                  id={`${id}-quote`}
-                  aria-describedby={`${id}-quote-hint`}
-                  value={fields.quote}
-                  maxLength={300}
-                  rows={4}
-                  onChange={(event) => {
-                    update({ quote: event.target.value }, true);
-                  }}
-                  className={cn(
-                    fieldClassName,
-                    "resize-y py-3 leading-relaxed",
-                  )}
-                />
-              </Field>
-              {text("name", 80, t("fields.name"))}
-              {text(
-                "detail",
-                100,
-                optional(t("fields.detail")),
-                t("fields.detailPlaceholder"),
-              )}
-            </>
-          )}
-        </>
-      );
-    case "offer":
-      return (
-        <>
-          {text(
-            "discipline",
-            90,
-            t("fields.discipline"),
-            t("fields.disciplinePlaceholder"),
-          )}
-          <Field id={`${id}-country`} label={t("fields.country")}>
-            <NativeSelect
-              id={`${id}-country`}
-              value={fields.country}
-              required
-              onChange={(event) => {
-                update({ country: event.target.value });
-              }}
-            >
-              <option value="" disabled>
-                {t("fields.countryPlaceholder")}
-              </option>
-              {lists.countries.map((c) => (
-                <option key={c.code} value={c.code}>
-                  {c.name}
-                </option>
-              ))}
-            </NativeSelect>
-          </Field>
-          <div className="grid gap-6 sm:grid-cols-2">
-            {text(
-              "duration",
-              40,
-              optional(t("fields.duration")),
-              t("fields.durationPlaceholder"),
-            )}
-            {text(
-              "pay",
-              40,
-              optional(t("fields.pay")),
-              t("fields.payPlaceholder"),
-            )}
-          </div>
-          <Field id={`${id}-deadline`} label={optional(t("fields.deadline"))}>
-            <Input
-              id={`${id}-deadline`}
-              type="date"
-              value={fields.deadline}
-              onChange={(event) => {
-                update({ deadline: event.target.value }, true);
-              }}
+              options={experienceLayouts.map((value) => ({
+                value,
+                label: t(`layouts.${value}`),
+              }))}
             />
-          </Field>
-        </>
-      );
-  }
+            {lists.experiences.length > 0
+              ? picker("experience", lists.experiences, (slug) => {
+                  const item = lists.experiences.find((e) => e.slug === slug);
+                  update({
+                    experience: slug,
+                    texts: fill("experience", item?.texts ?? {}),
+                  });
+                })
+              : null}
+            {texts("experience", EXPERIENCE_LAYOUT_TEXTS[fields.layout])}
+          </>
+        );
+      case "event":
+        return (
+          <>
+            {lists.events.length > 0
+              ? picker("event", lists.events, (slug) => {
+                  const item = lists.events.find((e) => e.slug === slug);
+                  update({
+                    event: slug,
+                    texts: fill("event", item?.texts ?? {}),
+                  });
+                })
+              : null}
+            {texts("event", Object.keys(POST_TEXTS.event))}
+          </>
+        );
+      case "testimonial":
+        return (
+          <>
+            {picker(
+              "source",
+              lists.experiences.filter((e) => e.hasQuote),
+              (slug) => {
+                const item = lists.experiences.find((e) => e.slug === slug);
+                update({
+                  source: slug,
+                  texts: fill("testimonial", item?.testimonial ?? {}),
+                });
+              },
+              t("fields.ownQuote"),
+            )}
+            {texts("testimonial", Object.keys(POST_TEXTS.testimonial))}
+          </>
+        );
+      case "offer":
+        return (
+          <>
+            {texts("offer", Object.keys(POST_TEXTS.offer))}
+            <div className="flex flex-col gap-4">
+              <LibraryPicker
+                legend={t("fields.disciplinePhoto")}
+                photos={lists.library}
+                value={strips.disciplinePhoto ? "" : fields.photo}
+                onChange={(photo) => {
+                  onStrips({ ...strips, disciplinePhoto: undefined });
+                  update({ photo });
+                }}
+              />
+              <UploadPicker
+                upload={strips.disciplinePhoto}
+                onUpload={(disciplinePhoto) => {
+                  onStrips({ ...strips, disciplinePhoto });
+                }}
+                onRemove={() => {
+                  onStrips({ ...strips, disciplinePhoto: undefined });
+                }}
+                hint={t("fields.disciplinePhotoHint")}
+              />
+            </div>
+            <fieldset className="flex flex-col gap-2">
+              <legend className="text-ink mb-2 text-sm font-semibold">
+                {t("fields.countryPhoto")}{" "}
+                <span className="text-ink-soft font-normal">
+                  ({t("optional")})
+                </span>
+              </legend>
+              <UploadPicker
+                upload={strips.countryPhoto}
+                onUpload={(countryPhoto) => {
+                  onStrips({ ...strips, countryPhoto });
+                }}
+                onRemove={() => {
+                  onStrips({ ...strips, countryPhoto: undefined });
+                }}
+                hint={t("fields.countryPhotoHint")}
+              />
+            </fieldset>
+          </>
+        );
+      case "announcement":
+        return texts("announcement", Object.keys(POST_TEXTS.announcement));
+    }
+  })();
+
+  return (
+    <>
+      <p className="text-ink-soft text-sm">{t("textsHint")}</p>
+      {own}
+      <fieldset className="border-line flex flex-col gap-4 border-t pt-6">
+        <legend className="text-ink mb-2 text-sm font-semibold">
+          {t("frameTexts")}
+        </legend>
+        {texts("frame", Object.keys(FRAME_TEXTS))}
+      </fieldset>
+    </>
+  );
 }

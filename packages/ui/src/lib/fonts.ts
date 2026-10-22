@@ -1,21 +1,16 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Jost } from "next/font/google";
 
 /**
- * Geist for everything: text at regular weights, headings heavy and tightly
- * tracked. Latin Extended covers Spanish and Catalan names.
+ * Jost for everything: a free face drawn after Futura, IAESTE's typeface.
+ * Statement headlines light, headings semibold, text regular. Latin Extended
+ * covers Spanish and Catalan names.
  */
-const sans = Geist({
+const sans = Jost({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-geist",
+  style: ["normal", "italic"],
+  variable: "--font-jost",
   display: "swap",
 });
 
-/** Geist Mono, used sparingly for dates, figures and source notes. */
-const mono = Geist_Mono({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-geist-mono",
-  display: "swap",
-});
-
-/** Class names that declare both font variables. Put them on `<html>`. */
-export const fontVariables = `${sans.variable} ${mono.variable}`;
+/** Class names that declare the font variable. Put them on `<html>`. */
+export const fontVariables = sans.variable;
