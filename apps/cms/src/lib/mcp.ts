@@ -3,9 +3,10 @@ import type {
   GlobalSlug,
   PayloadRequest,
   Plugin,
+  SanitizedPermissions,
 } from "payload";
 import { mcpPlugin } from "@payloadcms/plugin-mcp";
-import { UnauthorizedError } from "payload";
+import { getAccessResults, UnauthorizedError } from "payload";
 
 import type { MCPAccessSettings } from "@payloadcms/plugin-mcp";
 
@@ -46,12 +47,45 @@ const globals = [
 const camel = (slug: string) =>
   slug.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase());
 
-const permissions: Record<string, Record<string, boolean>> = {
-  ...Object.fromEntries(
-    Object.entries(collections).map(([slug, ops]) => [camel(slug), ops]),
-  ),
-  ...Object.fromEntries(globals.map((slug) => [camel(slug), editable])),
-};
+type Operation = "find" | "create" | "update";
+
+/** The access operation Payload checks for each MCP operation. */
+const accessFor = { find: "read", create: "create", update: "update" } as const;
+
+/**
+ * The tools `access` lets the user use: each configured operation that
+ * Payload's access rules allow, even if only on some documents (a committee
+ * editor's own posts). The rest are not offered, so an agent never sees a
+ * tool it would be refused.
+ */
+export function toolPermissions(
+  access: SanitizedPermissions,
+): Record<string, Partial<Record<Operation, boolean>>> {
+  const allowed = (
+    ops: Partial<Record<Operation, true>>,
+    granted: Partial<Record<"read" | "create" | "update", unknown>> = {},
+  ) =>
+    Object.fromEntries(
+      (Object.keys(ops) as Operation[]).map((op) => [
+        op,
+        Boolean(granted[accessFor[op]]),
+      ]),
+    );
+  return {
+    ...Object.fromEntries(
+      Object.entries(collections).map(([slug, ops]) => [
+        camel(slug),
+        allowed(ops, access.collections?.[slug]),
+      ]),
+    ),
+    ...Object.fromEntries(
+      globals.map((slug) => [
+        camel(slug),
+        allowed(editable, access.globals?.[slug]),
+      ]),
+    ),
+  };
+}
 
 /**
  * Lets an MCP client act as the user whose API key it sends
@@ -60,7 +94,9 @@ const permissions: Record<string, Record<string, boolean>> = {
  * Session cookies are refused so that a page open in the admin cannot drive
  * the endpoint.
  */
-export function mcpAccess(req: PayloadRequest): MCPAccessSettings {
+export async function mcpAccess(
+  req: PayloadRequest,
+): Promise<MCPAccessSettings> {
   const user = req.user;
   if (
     user?.collection !== "users" ||
@@ -68,7 +104,7 @@ export function mcpAccess(req: PayloadRequest): MCPAccessSettings {
   ) {
     throw new UnauthorizedError();
   }
-  return { ...permissions, user };
+  return { ...toolPermissions(await getAccessResults({ req })), user };
 }
 
 const instructions = `The IAESTE Spain website CMS. You act as the CMS user that owns your API key, with that user's permissions.

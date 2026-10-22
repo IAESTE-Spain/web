@@ -35,7 +35,11 @@ The server describes itself and its tools to the agent. In short:
 - Find `committees` and `brand-files`.
 - Nothing deletes. Deleting stays in the admin, where it goes to the trash. Users, committees and leads are not reachable.
 
-The tools are listed in `apps/cms/src/lib/mcp.ts`. Every call runs with the user's access, so a committee editor's key only sees and changes that committee's content.
+The tools are listed in `apps/cms/src/lib/mcp.ts`; a new field shows up in them by itself, and only a new collection or global has to be added there. Every call runs with the user's access, and on each request the server offers only the tools that access allows, worked out by Payload from the same rules the admin uses:
+
+- A national editor gets all of them.
+- A committee editor gets that committee's posts, events, experiences, team, committee pages and site, and can only find and change its own documents. Pages of iaeste.es, site settings, the brand guide, FAQ and tags are read-only to it.
+- An administrator gets the same tools as a national editor, since none of them manage users or delete, but its key also works on the REST API with full rights. Give agents an editor account.
 
 Content is in Spanish, English and Catalan. Each call reads or writes one language (`locale`), and Spanish is the source the other two fall back to. Collections and globals with versions take `draft: true`, which saves a draft for an editor to review and publish in the admin; without it a change is published at once and the site revalidates.
 
