@@ -5,10 +5,10 @@ An AI agent (Claude Code or any other MCP client) and the scripts in `apps/cms/s
 ## Give an agent an account
 
 1. In the admin, an administrator creates a user under Ajustes › Usuarios: name «Agente IA» (or the agent's purpose), role Editor, and an email address the team reads, since the account invitation goes there. Leave Comité local empty for the national site, or pick a committee to keep the agent inside that committee's content. Never give an agent the administrator role.
-2. Save, and on the saved user's page press «Generar Nueva Clave API» under «Clave API», copy the key and save again. The admin shows the key only once. Only administrators see this button, and only on a saved account, so nobody can issue a key for themselves.
+2. Save. On the saved user's page, press «Generar Nueva Clave API» under «Clave API» and confirm with «Generar». The key is saved at once and shown only this time: copy it with the icon next to «Clave API». Only administrators see the button, and only on a saved account, so nobody can issue a key for themselves.
 3. Keep the key in a secret manager. It is the account's password, so it never goes in the repository, a `.env` file or a chat.
 
-To replace a key, generate a new one on the same page; the old one stops working when you save. To cut an agent off, delete its user.
+To replace a key, press the circular arrows to the right of it; the old one stops working at once. «Revoke API key» removes it. Guide 07 in `docs/guias` shows these steps with screenshots.
 
 ## Connect Claude Code
 

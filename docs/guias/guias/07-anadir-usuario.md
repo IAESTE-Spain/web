@@ -126,6 +126,79 @@ Abre la cuenta. Pulsa los tres puntos junto a **Guardar** y elige **Eliminar**.
 ---
 
 <!-- _class: aparte -->
+<!-- _header: Agente de IA -->
+
+## Una cuenta para un agente de IA
+
+Un agente de IA, como Claude, puede editar el contenido del panel con una clave API, sin entrar con un correo. Puede hacer lo mismo que la cuenta de la clave, y nada más.
+
+Dale siempre una cuenta propia con el rol **Editor**. No le des la clave de tu cuenta ni la de otro administrador.
+
+---
+
+<!-- _class: ancho -->
+<!-- _header: Agente · Paso 1 -->
+
+## Crea la cuenta del agente
+
+Crea una cuenta como en los pasos 2 a 6. En **Nombre**, escribe **Agente IA**. En **Rol**, elige **Editor**. En **Correo electrónico**, escribe un correo que lea el equipo: le llega la invitación, que no hace falta aceptar.
+
+> Deja **Comité local** vacío para que edite toda la web, o elige un comité para que solo toque el contenido de ese comité.
+
+![](../capturas/07-anadir-usuario/10-agente.png)
+
+---
+
+<!-- _class: ancho -->
+<!-- _header: Agente · Paso 2 -->
+
+## Genera la clave
+
+En la cuenta guardada, pulsa **Generar Nueva Clave API**, debajo de **Clave API**.
+
+![](../capturas/07-anadir-usuario/11-generar.png)
+
+---
+
+<!-- _class: ancho -->
+<!-- _header: Agente · Paso 3 -->
+
+## Confirma
+
+Pulsa **Generar**. La clave se guarda en ese momento: no hace falta pulsar **Guardar**.
+
+![](../capturas/07-anadir-usuario/12-confirmar.png)
+
+---
+
+<!-- _class: ancho -->
+<!-- _header: Agente · Paso 4 -->
+
+## Copia la clave
+
+Pulsa el icono de copiar, junto a **Clave API**. Guarda la clave en un gestor de contraseñas y dásela a quien vaya a conectar el agente.
+
+> La clave solo se ve ahora. Sirve como una contraseña: no la mandes por correo ni por chat.
+
+![](../capturas/07-anadir-usuario/13-copiar.png)
+
+---
+
+<!-- _class: ancho -->
+<!-- _header: Agente · Cambiar o quitar la clave -->
+
+## Cambia o quita la clave
+
+1. Las flechas en círculo crean una clave nueva. La anterior deja de funcionar en ese momento.
+2. **Revoke API key** quita la clave. El agente ya no puede entrar.
+
+> Haz una de las dos si crees que otra persona tiene la clave.
+
+![](../capturas/07-anadir-usuario/14-cambiar.png)
+
+---
+
+<!-- _class: aparte -->
 
 ## Listo
 

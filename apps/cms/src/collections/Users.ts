@@ -96,6 +96,7 @@ export const Users: CollectionConfig = {
       // form for a new person shows none.
       name: "apiKey",
       type: "text",
+      label: "Clave API",
       access: {
         create: () => false,
         update: administratorsOnlyField,
