@@ -29,6 +29,7 @@ export const reservedPageSlugs: ReadonlySet<string> = new Set([
   "get-involved",
   "unete",
   "uneix-te",
+  "cocon",
   "contact",
   "contacto",
   "contacte",

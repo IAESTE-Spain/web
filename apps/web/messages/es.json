@@ -26,6 +26,7 @@
     "experiences": "Experiencias",
     "committees": "Comités",
     "getInvolved": "Únete",
+    "cocon": "CoCon",
     "about": "Sobre nosotros",
     "blog": "Blog",
     "events": "Eventos",
@@ -33,6 +34,102 @@
     "contact": "Contacto",
     "privacy": "Privacidad",
     "brand": "Marca"
+  },
+  "CoCon": {
+    "metaTitle": "CoCon",
+    "metaDescription": "Página en desarrollo para la próxima edición de CoCon, el encuentro de la comunidad de IAESTE España.",
+    "eyebrow": "Página en desarrollo",
+    "title": "CoCon",
+    "lead": "El encuentro para compartir ideas, aprender y conectar con la comunidad de IAESTE.",
+    "navLabel": "Secciones de CoCon",
+    "notice": "Esta es una maqueta de la próxima edición. La información final se publicará próximamente.",
+    "information": {
+      "title": "Información general",
+      "lead": "Todo lo necesario para preparar la asistencia.",
+      "first": { "title": "Fecha y sede", "body": "Valencia, 2027." },
+      "second": {
+        "title": "Llegada y transporte",
+        "body": "Aquí se publicarán los puntos de encuentro, traslados y recomendaciones de viaje."
+      },
+      "third": {
+        "title": "Alojamiento y comidas",
+        "body": "La información incluida en la cuota y las necesidades de alojamiento aparecerán aquí."
+      }
+    },
+    "programme": {
+      "title": "Programa",
+      "lead": "Una vista previa de los momentos que formarán el encuentro.",
+      "first": {
+        "title": "Antes de CoCon",
+        "body": "Actividades de bienvenida y propuestas para quienes lleguen antes."
+      },
+      "second": {
+        "title": "Durante el encuentro",
+        "body": "Sesiones, espacios de trabajo y momentos para conocer a participantes de toda la red."
+      },
+      "third": {
+        "title": "Después de CoCon",
+        "body": "Información para cerrar el encuentro y aprovechar la estancia."
+      }
+    },
+    "workshops": {
+      "title": "Talleres",
+      "lead": "Las sesiones prácticas se anunciarán con antelación.",
+      "first": {
+        "title": "Plan de talleres",
+        "body": "El programa detallará los talleres disponibles y sus horarios."
+      },
+      "second": {
+        "title": "Elección de sesión",
+        "body": "Las indicaciones para elegir o reservar talleres se añadirán cuando el programa esté cerrado."
+      },
+      "third": {
+        "title": "Aprendizaje compartido",
+        "body": "Un espacio para intercambiar experiencias y herramientas entre comités."
+      }
+    },
+    "team": {
+      "title": "Equipo CoCon",
+      "lead": "Las personas organizadoras y los canales de contacto aparecerán aquí.",
+      "first": { "title": "Coordinación", "body": "Pendiente de confirmar." },
+      "second": {
+        "title": "Logística y programa",
+        "body": "Pendiente de confirmar."
+      },
+      "third": {
+        "title": "Contacto",
+        "body": "El correo de contacto se publicará con la convocatoria."
+      }
+    },
+    "policies": {
+      "title": "Bienestar y normas",
+      "lead": "Un encuentro seguro, respetuoso e inclusivo para todas las personas.",
+      "first": {
+        "title": "Persona de confianza",
+        "body": "Se designará una persona de contacto confidencial para situaciones incómodas o inseguras."
+      },
+      "second": {
+        "title": "Código de conducta",
+        "body": "Las normas de convivencia y participación se publicarán antes del evento."
+      },
+      "third": {
+        "title": "Cancelación y responsabilidad",
+        "body": "Las condiciones aplicables se comunicarán junto con la inscripción."
+      }
+    },
+    "sponsors": {
+      "title": "Patrocinadores y colaboradores",
+      "lead": "Reconoceremos aquí a quienes hagan posible la próxima edición.",
+      "first": { "title": "Patrocinio", "body": "Pendiente de confirmar." },
+      "second": {
+        "title": "Colaboraciones",
+        "body": "Pendiente de confirmar."
+      },
+      "third": {
+        "title": "Cómo colaborar",
+        "body": "Las opciones de colaboración se publicarán cuando estén definidas."
+      }
+    }
   },
   "Footer": {
     "tagline": "Prácticas técnicas remuneradas en el extranjero, gestionadas por estudiantes voluntarios en universidades de toda España.",

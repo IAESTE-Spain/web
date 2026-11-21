@@ -26,6 +26,7 @@
     "experiences": "Experiences",
     "committees": "Committees",
     "getInvolved": "Get involved",
+    "cocon": "CoCon",
     "about": "About us",
     "blog": "Blog",
     "events": "Events",
@@ -33,6 +34,99 @@
     "contact": "Contact",
     "privacy": "Privacy",
     "brand": "Brand"
+  },
+  "CoCon": {
+    "metaTitle": "CoCon",
+    "metaDescription": "Page in development for the next CoCon edition, the IAESTE Spain community gathering.",
+    "eyebrow": "Page in development",
+    "title": "CoCon",
+    "lead": "The gathering to share ideas, learn and connect with the IAESTE community.",
+    "navLabel": "CoCon sections",
+    "notice": "This is a mock-up for the next edition. The final information will be published soon.",
+    "information": {
+      "title": "General information",
+      "lead": "Everything needed to prepare for attending.",
+      "first": { "title": "Dates and venue", "body": "Valencia, 2027." },
+      "second": {
+        "title": "Arrival and transport",
+        "body": "Meeting points, transfers and travel guidance will be published here."
+      },
+      "third": {
+        "title": "Accommodation and meals",
+        "body": "What the fee includes and accommodation details will appear here."
+      }
+    },
+    "programme": {
+      "title": "Programme",
+      "lead": "A preview of the moments that will make up the gathering.",
+      "first": {
+        "title": "Before CoCon",
+        "body": "Welcome activities and suggestions for early arrivals."
+      },
+      "second": {
+        "title": "During the gathering",
+        "body": "Sessions, working spaces and time to meet participants from across the network."
+      },
+      "third": {
+        "title": "After CoCon",
+        "body": "Information for wrapping up the gathering and making the most of the stay."
+      }
+    },
+    "workshops": {
+      "title": "Workshops",
+      "lead": "Practical sessions will be announced in advance.",
+      "first": {
+        "title": "Workshop plan",
+        "body": "The programme will list available workshops and their times."
+      },
+      "second": {
+        "title": "Choosing a session",
+        "body": "Instructions for choosing or booking workshops will be added when the programme is final."
+      },
+      "third": {
+        "title": "Shared learning",
+        "body": "A space to exchange experience and tools between committees."
+      }
+    },
+    "team": {
+      "title": "CoCon team",
+      "lead": "The organisers and contact channels will appear here.",
+      "first": { "title": "Coordination", "body": "To be confirmed." },
+      "second": {
+        "title": "Logistics and programme",
+        "body": "To be confirmed."
+      },
+      "third": {
+        "title": "Contact",
+        "body": "The contact email will be published with the call."
+      }
+    },
+    "policies": {
+      "title": "Wellbeing and policies",
+      "lead": "A safe, respectful and inclusive gathering for everyone.",
+      "first": {
+        "title": "Trust person",
+        "body": "A confidential contact person will be appointed for uncomfortable or unsafe situations."
+      },
+      "second": {
+        "title": "Code of conduct",
+        "body": "Participation and coexistence rules will be published before the event."
+      },
+      "third": {
+        "title": "Cancellation and liability",
+        "body": "Applicable conditions will be shared with registration."
+      }
+    },
+    "sponsors": {
+      "title": "Sponsors and partners",
+      "lead": "The people and organisations making the next edition possible will be recognised here.",
+      "first": { "title": "Sponsorship", "body": "To be confirmed." },
+      "second": { "title": "Partners", "body": "To be confirmed." },
+      "third": {
+        "title": "How to collaborate",
+        "body": "Collaboration options will be published when defined."
+      }
+    }
   },
   "Footer": {
     "tagline": "Paid technical internships abroad, run by student volunteers at universities across Spain.",

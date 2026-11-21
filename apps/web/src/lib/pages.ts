@@ -4,6 +4,8 @@
  * where its translations live. Metadata, Open Graph images, markdown and
  * `llms.txt` all read from here, so they never disagree.
  */
+import { getTranslations } from "next-intl/server";
+
 import type { Locale } from "@iaeste/validators/locale";
 import type { SiteKey } from "@iaeste/validators/site";
 import { locales } from "@iaeste/validators/locale";
@@ -136,6 +138,19 @@ export async function resolvePage(
       eyebrow: siteLabel,
       image: home.seo?.image ?? home.hero.image,
       updatedAt: home.updatedAt,
+    };
+  }
+
+  if (route === "/cocon") {
+    const t = await getTranslations({ locale, namespace: "CoCon" });
+    return {
+      ...base,
+      kind: "page",
+      alternates: everyLocale(route),
+      title: t("metaTitle"),
+      description: t("metaDescription"),
+      eyebrow: siteLabel,
+      updatedAt: "2026-11-21",
     };
   }
 

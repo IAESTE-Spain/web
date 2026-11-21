@@ -20,6 +20,7 @@ export const routeAvailability = {
   "/events/[slug]": "all",
   "/committees": "national",
   "/get-involved": "all",
+  "/cocon": "national",
   "/contact": "national",
   "/faq": "national",
   "/privacy": "national",
