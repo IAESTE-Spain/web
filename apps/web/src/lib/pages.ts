@@ -4,8 +4,6 @@
  * where its translations live. Metadata, Open Graph images, markdown and
  * `llms.txt` all read from here, so they never disagree.
  */
-import { getTranslations } from "next-intl/server";
-
 import type { Locale } from "@iaeste/validators/locale";
 import type { SiteKey } from "@iaeste/validators/site";
 import { locales } from "@iaeste/validators/locale";
@@ -57,6 +55,12 @@ const SITE_LABEL: Record<Locale, string> = {
   es: "IAESTE España",
   en: "IAESTE Spain",
   ca: "IAESTE Espanya",
+};
+
+const COCON_DESCRIPTION: Record<Locale, string> = {
+  es: "Página en desarrollo para la próxima edición de CoCon, el encuentro de la comunidad de IAESTE España.",
+  en: "Page in development for the next CoCon edition, the IAESTE Spain community gathering.",
+  ca: "Pàgina en desenvolupament per a la pròxima edició de CoCon, la trobada de la comunitat d'IAESTE Espanya.",
 };
 
 /**
@@ -142,13 +146,12 @@ export async function resolvePage(
   }
 
   if (route === "/cocon") {
-    const t = await getTranslations({ locale, namespace: "CoCon" });
     return {
       ...base,
       kind: "page",
       alternates: everyLocale(route),
-      title: t("metaTitle"),
-      description: t("metaDescription"),
+      title: "CoCon",
+      description: COCON_DESCRIPTION[locale],
       eyebrow: siteLabel,
       updatedAt: "2026-11-21",
     };
