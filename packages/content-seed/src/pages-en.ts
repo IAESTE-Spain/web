@@ -1,5 +1,6 @@
 import type { PageCopy } from "./pages-es";
 import { audiencesEn } from "./audiences-en";
+import { coconEn } from "./cocon";
 import { committeesLink, figures, interestForm } from "./page-parts";
 import { h, p, richText } from "./rich-text";
 
@@ -242,6 +243,7 @@ export const pagesEn = {
       button: interestForm("I want to take part"),
     },
   },
+  cocon: coconEn,
   contact: {
     hero: {
       heading: "Contact",

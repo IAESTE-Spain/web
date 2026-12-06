@@ -1,4 +1,5 @@
 import { audiencesEs } from "./audiences-es";
+import { coconEs } from "./cocon";
 import { committeesLink, figures, interestForm } from "./page-parts";
 import { h, p, richText } from "./rich-text";
 
@@ -248,6 +249,7 @@ export const pagesEs = {
       button: interestForm("Quiero participar"),
     },
   },
+  cocon: coconEs,
   contact: {
     hero: {
       heading: "Contacto",

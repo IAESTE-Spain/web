@@ -30,6 +30,7 @@ const SEEDED_WHEN: Record<PageSlug, [string, string]> = {
   companies: ["benefits", "heading"],
   universities: ["benefits", "heading"],
   join: ["volunteer", "heading"],
+  cocon: ["information", "heading"],
   contact: ["form", "heading"],
 };
 

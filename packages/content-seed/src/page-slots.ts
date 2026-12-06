@@ -20,6 +20,7 @@ export function pageSlots<T>(image: (key: ImageKey) => T) {
     about: { ...hero("heroAbout"), whoWeAre: { image: image("section") } },
     students: hero("heroStudents"),
     join: hero("heroJoin"),
+    cocon: hero("heroCoCon"),
     companies: hero("heroCompanies"),
     universities: hero("heroUniversities"),
     contact: {
