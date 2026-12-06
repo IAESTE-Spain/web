@@ -5,6 +5,7 @@ import type { Locale } from "@iaeste/validators/locale";
 import { Button } from "@iaeste/ui/components/button";
 import { Card, CardDescription, CardTitle } from "@iaeste/ui/components/card";
 
+import type { Media } from "@/lib/content";
 import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { SectionHeading } from "@/components/sections/section";
@@ -13,6 +14,13 @@ import { generatePageMetadata } from "@/lib/seo/metadata";
 interface PageProps {
   params: Promise<{ locale: Locale }>;
 }
+
+const COCON_HERO_IMAGE: Media = {
+  url: "/images/cocon_france.JPG",
+  alt: "CoCon IAESTE",
+  width: 1600,
+  height: 1200,
+};
 
 const SECTIONS = [
   "information",
@@ -42,12 +50,11 @@ export default async function CoConPage({ params }: PageProps) {
     <>
       <PageHero
         before={
-          <p className="text-sky text-sm font-semibold tracking-wide">
-            {t("eyebrow")}
-          </p>
+          <p className="text-sky text-sm font-semibold">{t("eyebrow")}</p>
         }
         title={t("title")}
         lead={t("lead")}
+        image={COCON_HERO_IMAGE}
       >
         <nav aria-label={t("navLabel")}>
           <ul className="flex flex-wrap gap-2">
@@ -76,18 +83,14 @@ export default async function CoConPage({ params }: PageProps) {
               size="sm"
             />
             <div className="mt-6 grid gap-4 md:grid-cols-3 lg:gap-6">
-              {(["first", "second", "third"] as const)
-                .filter((item) => t.has(`${section}.${item}.title`))
-                .map((item) => (
-                  <Card key={item} as="article">
-                    <CardTitle className="text-navy">
-                      {t(`${section}.${item}.title`)}
-                    </CardTitle>
-                    <CardDescription className="mt-2">
-                      {t(`${section}.${item}.body`)}
-                    </CardDescription>
-                  </Card>
-                ))}
+              {(["first", "second", "third"] as const).map((item) => (
+                <Card key={item} as="article">
+                  <CardTitle>{t(`${section}.${item}.title`)}</CardTitle>
+                  <CardDescription className="mt-2">
+                    {t(`${section}.${item}.body`)}
+                  </CardDescription>
+                </Card>
+              ))}
             </div>
           </section>
         ))}
