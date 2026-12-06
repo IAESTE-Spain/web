@@ -37,6 +37,7 @@ const globals = [
   "companies",
   "universities",
   "join",
+  "cocon",
   "contact",
   "legal",
   "site-settings",

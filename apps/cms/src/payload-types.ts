@@ -116,6 +116,7 @@ export interface Config {
     companies: Company;
     universities: University;
     join: Join;
+    cocon: Cocon;
     contact: Contact;
     legal: Legal;
     'site-settings': SiteSetting;
@@ -128,6 +129,7 @@ export interface Config {
     companies: CompaniesSelect<false> | CompaniesSelect<true>;
     universities: UniversitiesSelect<false> | UniversitiesSelect<true>;
     join: JoinSelect<false> | JoinSelect<true>;
+    cocon: CoconSelect<false> | CoconSelect<true>;
     contact: ContactSelect<false> | ContactSelect<true>;
     legal: LegalSelect<false> | LegalSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
@@ -3453,6 +3455,135 @@ export interface Join {
   createdAt?: string | null;
 }
 /**
+ * Encuentro de la comunidad de IAESTE España: información general, programa, talleres, equipo, normas y patrocinadores.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cocon".
+ */
+export interface Cocon {
+  id: number;
+  hero: {
+    /**
+     * Texto corto sobre el título. Opcional.
+     */
+    eyebrow?: string | null;
+    heading: string;
+    subheading?: string | null;
+    /**
+     * Foto real del grupo o de prácticas, en horizontal y de al menos 2000 px de ancho.
+     */
+    image?: (number | null) | Media;
+  };
+  /**
+   * Aviso opcional sobre el estado de la edición. Se muestra sobre las secciones.
+   */
+  notice?: string | null;
+  /**
+   * Fechas, sede, llegada, alojamiento y datos prácticos para preparar la asistencia.
+   */
+  information?: {
+    heading?: string | null;
+    intro?: string | null;
+    items?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Resumen de las actividades antes, durante y después.
+   */
+  programme?: {
+    heading?: string | null;
+    intro?: string | null;
+    items?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Sesiones prácticas, elección de talleres y aprendizaje.
+   */
+  workshops?: {
+    heading?: string | null;
+    intro?: string | null;
+    items?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Personas organizadoras y canales de contacto.
+   */
+  team?: {
+    heading?: string | null;
+    intro?: string | null;
+    items?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Persona de confianza, código de conducta y condiciones.
+   */
+  policies?: {
+    heading?: string | null;
+    intro?: string | null;
+    items?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Entidades colaboradoras y opciones de patrocinio.
+   */
+  sponsors?: {
+    heading?: string | null;
+    intro?: string | null;
+    items?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Opcional. Cómo aparece esta página en Google y al compartirla. Si lo dejas vacío se usan el título, el resumen y la imagen de la página.
+   */
+  seo?: {
+    /**
+     * Hasta 60 caracteres se muestran completos.
+     */
+    title?: string | null;
+    /**
+     * Entre 120 y 160 caracteres es lo ideal.
+     */
+    description?: string | null;
+    /**
+     * Sustituye la imagen generada automáticamente al compartir en WhatsApp, LinkedIn, etc.
+     */
+    image?: (number | null) | Media;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Formas de contacto. Los correos generales se editan en Ajustes del sitio.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -4426,6 +4557,110 @@ export interface JoinSelect<T extends boolean = true> {
               url?: T;
             };
         image?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cocon_select".
+ */
+export interface CoconSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        subheading?: T;
+        image?: T;
+      };
+  notice?: T;
+  information?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  programme?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  workshops?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  team?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  policies?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  sponsors?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
       };
   seo?:
     | T

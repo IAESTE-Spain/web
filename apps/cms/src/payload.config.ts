@@ -23,6 +23,7 @@ import { Users } from "./collections/Users";
 import { About } from "./globals/About";
 import { Companies, Students, Universities } from "./globals/audience-pages";
 import { Brand } from "./globals/Brand";
+import { CoCon } from "./globals/CoCon";
 import { Contact } from "./globals/Contact";
 import { Home } from "./globals/Home";
 import { Join } from "./globals/Join";
@@ -99,6 +100,7 @@ export const createConfig = (options: ConfigOptions) =>
       Companies,
       Universities,
       Join,
+      CoCon,
       Contact,
       Legal,
       SiteSettings,
