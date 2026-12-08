@@ -14,6 +14,7 @@ Para las tareas más habituales hay guías paso a paso con capturas, en PDF, en 
    - [Quiénes somos](#quiénes-somos)
    - [Estudiantes, empresas y universidades](#estudiantes-empresas-y-universidades)
    - [Participa](#participa)
+   - [CoCon](#cocon)
    - [Contacto](#contacto)
    - [Textos legales](#textos-legales)
    - [Ajustes del sitio](#ajustes-del-sitio)
@@ -45,11 +46,11 @@ El panel está en **cms.iaeste.es/admin**. No hay contraseña: si el correo de t
 
 Cada cuenta tiene uno de estos dos roles. Un editor puede estar además ligado a un comité local:
 
-| Rol                     | Puede                                                                                                                                                                                             |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Editor**              | Crear y editar todo el contenido (páginas, noticias, eventos, experiencias, comités, FAQ, equipo, imágenes), preparar y enviar correos a los contactos, y ver la lista de contactos y exportarla. |
+| Rol                     | Puede                                                                                                                                                                                                |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Editor**              | Crear y editar todo el contenido (páginas, noticias, eventos, experiencias, comités, FAQ, equipo, imágenes), preparar y enviar correos a los contactos, y ver la lista de contactos y exportarla.    |
 | **Editor de un comité** | Editar la web de su comité y crear noticias, eventos, experiencias, miembros del equipo e imágenes de su comité, y ver y exportar los contactos de su comité. No ve el resto del panel (sección 14). |
-| **Administrador**       | Todo lo que puede un editor, y además gestionar cuentas de usuario y borrar contactos por una solicitud de protección de datos.                                                                   |
+| **Administrador**       | Todo lo que puede un editor, y además gestionar cuentas de usuario y borrar contactos por una solicitud de protección de datos.                                                                      |
 
 Nadie fuera de estos dos roles puede entrar al panel. Si necesitas borrar los datos de una persona (por ejemplo, porque lo pide ella misma) y no eres administrador, pide a uno que lo haga.
 
@@ -59,7 +60,7 @@ Un agente de IA, como Claude, también puede editar el contenido, con una clave 
 
 El menú de la izquierda agrupa las secciones:
 
-- **Páginas.** Las páginas fijas de la web (Inicio, Quiénes somos, Estudiantes, Empresas, Universidades, Participa, Contacto, Textos legales). Cada una es un documento único: no se crean páginas nuevas de este tipo, se edita la que ya existe.
+- **Páginas.** Las páginas fijas de la web (Inicio, Quiénes somos, Estudiantes, Empresas, Universidades, Participa, CoCon, Contacto, Textos legales). Cada una es un documento único: no se crean páginas nuevas de este tipo, se edita la que ya existe.
 - **Contenido.** Lo que sí se crea y se borra libremente: noticias del blog, eventos, experiencias, preguntas frecuentes, equipo, etiquetas del blog e imágenes.
 - **Red de comités.** Los comités locales, sus webs y sus páginas (sección 14).
 - **Contactos** y **Envíos.** Dos vistas especiales, no son colecciones normales; se explican en las secciones 10 y 11.
@@ -80,6 +81,7 @@ Cada página fija de la web corresponde a un documento en **Páginas**. La tabla
 | Empresas              | `iaeste.es/es/empresas`                                                              |
 | Universidades         | `iaeste.es/es/universidades`                                                         |
 | Participa             | `iaeste.es/es/unete`                                                                 |
+| CoCon                 | `iaeste.es/es/cocon`                                                                 |
 | Contacto              | `iaeste.es/es/contacto`                                                              |
 | Textos legales        | `iaeste.es/es/privacidad` (política de privacidad y aviso legal, en la misma página) |
 | Ajustes del sitio     | No es una página; alimenta datos que aparecen en varias páginas (ver más abajo).     |
@@ -106,6 +108,10 @@ Las tres páginas de audiencia comparten la misma estructura: cabecera con dos b
 ### Participa
 
 Cabecera con dos botones, «hazte voluntario» (qué hace un voluntario, hasta 6 tareas), «funda un comité» (pasos para abrir uno en una ciudad sin comité), el mapa y buscador de comités (los comités se gestionan en **Red de comités**, no aquí) y la llamada a la acción final.
+
+### CoCon
+
+Cabecera con imagen, información general, cómo llegar, programa por días y franjas horarias, talleres, equipo organizador, bienestar y normas, y cuotas.
 
 ### Contacto
 

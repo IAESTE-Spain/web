@@ -14,7 +14,7 @@ import * as migration_20261020_225240_cookie_banner from './20261020_225240_cook
 import * as migration_20261021_231853_brand_typeface from './20261021_231853_brand_typeface';
 import * as migration_20261022_002027_brand_covers from './20261022_002027_brand_covers';
 import * as migration_20261022_210801_agent_api_keys from './20261022_210801_agent_api_keys';
-import * as migration_20261206_101551_cocon from './20261206_101551_cocon';
+import * as migration_20261207_171748_cocon from './20261207_171748_cocon';
 
 export const migrations = [
   {
@@ -98,8 +98,8 @@ export const migrations = [
     name: '20261022_210801_agent_api_keys',
   },
   {
-    up: migration_20261206_101551_cocon.up,
-    down: migration_20261206_101551_cocon.down,
-    name: '20261206_101551_cocon'
+    up: migration_20261207_171748_cocon.up,
+    down: migration_20261207_171748_cocon.down,
+    name: '20261207_171748_cocon'
   },
 ];

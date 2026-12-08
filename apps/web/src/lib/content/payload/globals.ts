@@ -16,6 +16,7 @@ import type {
   WireAbout,
   WireAudienceCard,
   WireAudiencePage,
+  WireCoCon,
   WireContact,
   WireGlobalBase,
   WireHero,
@@ -28,6 +29,7 @@ import type {
   WireSiteSettings,
 } from "./wire";
 import { timeZone } from "@/i18n/routing";
+import { mapCoCon } from "./cocon";
 import { LABELS } from "./labels";
 import { lexicalToBlocks, textToBlocks } from "./lexical";
 import { mapLink } from "./links";
@@ -42,6 +44,7 @@ export const PAGE_GLOBALS: Record<GlobalPageKey, string> = {
   companies: "companies",
   universities: "universities",
   "get-involved": "join",
+  cocon: "cocon",
   contact: "contact",
   privacy: "legal",
 };
@@ -134,7 +137,7 @@ export function mapItems(values: Maybe<WireItem[]>): ListItem[] {
 /** A list section; skipped when it has no heading or no items. */
 function listSection(
   id: string,
-  style: "cards" | "steps" | "timeline",
+  style: "cards" | "steps" | "timeline" | "bullets",
   section: Maybe<WireSection>,
   values: ListItem[],
 ): PageSection[] {
@@ -367,7 +370,12 @@ function mapLegal(wire: WireLegal, ctx: MapContext): StaticPage {
 /** Maps the global behind a fixed page (see `PAGE_GLOBALS`). */
 export function mapStaticPage(
   key: GlobalPageKey,
-  wire: WireAudiencePage & WireAbout & WireJoin & WireContact & WireLegal,
+  wire: WireAudiencePage &
+    WireAbout &
+    WireJoin &
+    WireCoCon &
+    WireContact &
+    WireLegal,
   ctx: MapContext,
 ): StaticPage {
   switch (key) {
@@ -379,6 +387,8 @@ export function mapStaticPage(
       return mapAbout(wire, ctx);
     case "get-involved":
       return mapJoin(wire, ctx);
+    case "cocon":
+      return mapCoCon(basePage("cocon", wire, ctx), wire);
     case "contact":
       return mapContact(wire, ctx);
     case "privacy":

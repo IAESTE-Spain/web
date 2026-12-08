@@ -31,7 +31,7 @@ claude mcp add-json -s local iaeste-cms '{
 The server describes itself and its tools to the agent. In short:
 
 - Find, create and update `posts`, `experiences`, `events`, `faq`, `team`, `tags` and `committee-pages`.
-- Find and update `committee-sites` and `media` (alt text, captions, credit), and every page global: `home`, `about`, `students`, `companies`, `universities`, `join`, `contact`, `legal`, `site-settings`, `brand`.
+- Find and update `committee-sites` and `media` (alt text, captions, credit), and every page global: `home`, `about`, `students`, `companies`, `universities`, `join`, `cocon`, `contact`, `legal`, `site-settings`, `brand`.
 - Find `committees` and `brand-files`.
 - Nothing deletes. Deleting stays in the admin, where it goes to the trash. Users, committees and leads are not reachable.
 
@@ -53,9 +53,9 @@ Run from the repository root. Each script targets `CMS_URL` (default `http://loc
 CMS_URL=https://<cms> CMS_API_KEY=<key> pnpm --filter @iaeste/cms <script> ...
 ```
 
-| Script                      | What it does                                                                                                                                                                                                                                                                                                                                                         |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `media:upload`              | `media:upload /abs/path/photo.jpg --alt-es "…" [--alt-en "…"] [--alt-ca "…"] [--caption-es "…"] [--credit "…"]`. Uploads one image with its alt text and prints the new media id, to set on a document in the admin or with an MCP update. MCP cannot carry files, so this is how an agent adds an image. Give the file as an absolute path.                         |
+| Script                      | What it does                                                                                                                                                                                                                                                                                                                                                                                   |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `media:upload`              | `media:upload /abs/path/photo.jpg --alt-es "…" [--alt-en "…"] [--alt-ca "…"] [--caption-es "…"] [--credit "…"]`. Uploads one image with its alt text and prints the new media id, to set on a document in the admin or with an MCP update. MCP cannot carry files, so this is how an agent adds an image. Give the file as an absolute path.                                                   |
 | `experiences:import-photos` | `experiences:import-photos <archive-dir> [--write]`. Gives each experience its person's photo from a photo archive: a folder with `photos/` and a `manifest.json` listing, per photo, the experience's Spanish `slug`, the `filename`, `alt` in es/en/ca and an optional `credit`. Without `--write` it only reports. Experiences already showing their photo are skipped, so it can be rerun. |
 
 The REST client they share is `apps/cms/scripts/lib/cms-client.ts`; a new script starts from it.

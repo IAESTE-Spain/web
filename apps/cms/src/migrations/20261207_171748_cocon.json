@@ -34152,8 +34152,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.cocon_programme_items": {
-      "name": "cocon_programme_items",
+    "public.cocon_arrival_items": {
+      "name": "cocon_arrival_items",
       "schema": "",
       "columns": {
         "_order": {
@@ -34176,8 +34176,8 @@
         }
       },
       "indexes": {
-        "cocon_programme_items_order_idx": {
-          "name": "cocon_programme_items_order_idx",
+        "cocon_arrival_items_order_idx": {
+          "name": "cocon_arrival_items_order_idx",
           "columns": [
             {
               "expression": "_order",
@@ -34191,8 +34191,8 @@
           "method": "btree",
           "with": {}
         },
-        "cocon_programme_items_parent_id_idx": {
-          "name": "cocon_programme_items_parent_id_idx",
+        "cocon_arrival_items_parent_id_idx": {
+          "name": "cocon_arrival_items_parent_id_idx",
           "columns": [
             {
               "expression": "_parent_id",
@@ -34208,9 +34208,9 @@
         }
       },
       "foreignKeys": {
-        "cocon_programme_items_parent_id_fk": {
-          "name": "cocon_programme_items_parent_id_fk",
-          "tableFrom": "cocon_programme_items",
+        "cocon_arrival_items_parent_id_fk": {
+          "name": "cocon_arrival_items_parent_id_fk",
+          "tableFrom": "cocon_arrival_items",
           "tableTo": "cocon",
           "columnsFrom": [
             "_parent_id"
@@ -34228,8 +34228,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.cocon_programme_items_locales": {
-      "name": "cocon_programme_items_locales",
+    "public.cocon_arrival_items_locales": {
+      "name": "cocon_arrival_items_locales",
       "schema": "",
       "columns": {
         "title": {
@@ -34265,8 +34265,8 @@
         }
       },
       "indexes": {
-        "cocon_programme_items_locales_locale_parent_id_unique": {
-          "name": "cocon_programme_items_locales_locale_parent_id_unique",
+        "cocon_arrival_items_locales_locale_parent_id_unique": {
+          "name": "cocon_arrival_items_locales_locale_parent_id_unique",
           "columns": [
             {
               "expression": "_locale",
@@ -34288,10 +34288,316 @@
         }
       },
       "foreignKeys": {
-        "cocon_programme_items_locales_parent_id_fk": {
-          "name": "cocon_programme_items_locales_parent_id_fk",
-          "tableFrom": "cocon_programme_items_locales",
-          "tableTo": "cocon_programme_items",
+        "cocon_arrival_items_locales_parent_id_fk": {
+          "name": "cocon_arrival_items_locales_parent_id_fk",
+          "tableFrom": "cocon_arrival_items_locales",
+          "tableTo": "cocon_arrival_items",
+          "columnsFrom": [
+            "_parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.cocon_programme_days_slots": {
+      "name": "cocon_programme_days_slots",
+      "schema": "",
+      "columns": {
+        "_order": {
+          "name": "_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "_parent_id": {
+          "name": "_parent_id",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "id": {
+          "name": "id",
+          "type": "varchar",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "time": {
+          "name": "time",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "cocon_programme_days_slots_order_idx": {
+          "name": "cocon_programme_days_slots_order_idx",
+          "columns": [
+            {
+              "expression": "_order",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cocon_programme_days_slots_parent_id_idx": {
+          "name": "cocon_programme_days_slots_parent_id_idx",
+          "columns": [
+            {
+              "expression": "_parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "cocon_programme_days_slots_parent_id_fk": {
+          "name": "cocon_programme_days_slots_parent_id_fk",
+          "tableFrom": "cocon_programme_days_slots",
+          "tableTo": "cocon_programme_days",
+          "columnsFrom": [
+            "_parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.cocon_programme_days_slots_locales": {
+      "name": "cocon_programme_days_slots_locales",
+      "schema": "",
+      "columns": {
+        "title": {
+          "name": "title",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "_locale": {
+          "name": "_locale",
+          "type": "_locales",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "_parent_id": {
+          "name": "_parent_id",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "cocon_programme_days_slots_locales_locale_parent_id_unique": {
+          "name": "cocon_programme_days_slots_locales_locale_parent_id_unique",
+          "columns": [
+            {
+              "expression": "_locale",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "_parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "cocon_programme_days_slots_locales_parent_id_fk": {
+          "name": "cocon_programme_days_slots_locales_parent_id_fk",
+          "tableFrom": "cocon_programme_days_slots_locales",
+          "tableTo": "cocon_programme_days_slots",
+          "columnsFrom": [
+            "_parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.cocon_programme_days": {
+      "name": "cocon_programme_days",
+      "schema": "",
+      "columns": {
+        "_order": {
+          "name": "_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "_parent_id": {
+          "name": "_parent_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "id": {
+          "name": "id",
+          "type": "varchar",
+          "primaryKey": true,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "cocon_programme_days_order_idx": {
+          "name": "cocon_programme_days_order_idx",
+          "columns": [
+            {
+              "expression": "_order",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cocon_programme_days_parent_id_idx": {
+          "name": "cocon_programme_days_parent_id_idx",
+          "columns": [
+            {
+              "expression": "_parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "cocon_programme_days_parent_id_fk": {
+          "name": "cocon_programme_days_parent_id_fk",
+          "tableFrom": "cocon_programme_days",
+          "tableTo": "cocon",
+          "columnsFrom": [
+            "_parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.cocon_programme_days_locales": {
+      "name": "cocon_programme_days_locales",
+      "schema": "",
+      "columns": {
+        "day": {
+          "name": "day",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "_locale": {
+          "name": "_locale",
+          "type": "_locales",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "_parent_id": {
+          "name": "_parent_id",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "cocon_programme_days_locales_locale_parent_id_unique": {
+          "name": "cocon_programme_days_locales_locale_parent_id_unique",
+          "columns": [
+            {
+              "expression": "_locale",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "_parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "cocon_programme_days_locales_parent_id_fk": {
+          "name": "cocon_programme_days_locales_parent_id_fk",
+          "tableFrom": "cocon_programme_days_locales",
+          "tableTo": "cocon_programme_days",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -34776,8 +35082,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.cocon_sponsors_items": {
-      "name": "cocon_sponsors_items",
+    "public.cocon_fees_items": {
+      "name": "cocon_fees_items",
       "schema": "",
       "columns": {
         "_order": {
@@ -34800,8 +35106,8 @@
         }
       },
       "indexes": {
-        "cocon_sponsors_items_order_idx": {
-          "name": "cocon_sponsors_items_order_idx",
+        "cocon_fees_items_order_idx": {
+          "name": "cocon_fees_items_order_idx",
           "columns": [
             {
               "expression": "_order",
@@ -34815,8 +35121,8 @@
           "method": "btree",
           "with": {}
         },
-        "cocon_sponsors_items_parent_id_idx": {
-          "name": "cocon_sponsors_items_parent_id_idx",
+        "cocon_fees_items_parent_id_idx": {
+          "name": "cocon_fees_items_parent_id_idx",
           "columns": [
             {
               "expression": "_parent_id",
@@ -34832,9 +35138,9 @@
         }
       },
       "foreignKeys": {
-        "cocon_sponsors_items_parent_id_fk": {
-          "name": "cocon_sponsors_items_parent_id_fk",
-          "tableFrom": "cocon_sponsors_items",
+        "cocon_fees_items_parent_id_fk": {
+          "name": "cocon_fees_items_parent_id_fk",
+          "tableFrom": "cocon_fees_items",
           "tableTo": "cocon",
           "columnsFrom": [
             "_parent_id"
@@ -34852,8 +35158,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.cocon_sponsors_items_locales": {
-      "name": "cocon_sponsors_items_locales",
+    "public.cocon_fees_items_locales": {
+      "name": "cocon_fees_items_locales",
       "schema": "",
       "columns": {
         "title": {
@@ -34889,8 +35195,8 @@
         }
       },
       "indexes": {
-        "cocon_sponsors_items_locales_locale_parent_id_unique": {
-          "name": "cocon_sponsors_items_locales_locale_parent_id_unique",
+        "cocon_fees_items_locales_locale_parent_id_unique": {
+          "name": "cocon_fees_items_locales_locale_parent_id_unique",
           "columns": [
             {
               "expression": "_locale",
@@ -34912,10 +35218,10 @@
         }
       },
       "foreignKeys": {
-        "cocon_sponsors_items_locales_parent_id_fk": {
-          "name": "cocon_sponsors_items_locales_parent_id_fk",
-          "tableFrom": "cocon_sponsors_items_locales",
-          "tableTo": "cocon_sponsors_items",
+        "cocon_fees_items_locales_parent_id_fk": {
+          "name": "cocon_fees_items_locales_parent_id_fk",
+          "tableFrom": "cocon_fees_items_locales",
+          "tableTo": "cocon_fees_items",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -35096,6 +35402,18 @@
           "primaryKey": false,
           "notNull": false
         },
+        "arrival_heading": {
+          "name": "arrival_heading",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "arrival_intro": {
+          "name": "arrival_intro",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
         "programme_heading": {
           "name": "programme_heading",
           "type": "varchar",
@@ -35144,14 +35462,14 @@
           "primaryKey": false,
           "notNull": false
         },
-        "sponsors_heading": {
-          "name": "sponsors_heading",
+        "fees_heading": {
+          "name": "fees_heading",
           "type": "varchar",
           "primaryKey": false,
           "notNull": false
         },
-        "sponsors_intro": {
-          "name": "sponsors_intro",
+        "fees_intro": {
+          "name": "fees_intro",
           "type": "varchar",
           "primaryKey": false,
           "notNull": false
@@ -35394,8 +35712,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public._cocon_v_version_programme_items": {
-      "name": "_cocon_v_version_programme_items",
+    "public._cocon_v_version_arrival_items": {
+      "name": "_cocon_v_version_arrival_items",
       "schema": "",
       "columns": {
         "_order": {
@@ -35424,8 +35742,8 @@
         }
       },
       "indexes": {
-        "_cocon_v_version_programme_items_order_idx": {
-          "name": "_cocon_v_version_programme_items_order_idx",
+        "_cocon_v_version_arrival_items_order_idx": {
+          "name": "_cocon_v_version_arrival_items_order_idx",
           "columns": [
             {
               "expression": "_order",
@@ -35439,8 +35757,8 @@
           "method": "btree",
           "with": {}
         },
-        "_cocon_v_version_programme_items_parent_id_idx": {
-          "name": "_cocon_v_version_programme_items_parent_id_idx",
+        "_cocon_v_version_arrival_items_parent_id_idx": {
+          "name": "_cocon_v_version_arrival_items_parent_id_idx",
           "columns": [
             {
               "expression": "_parent_id",
@@ -35456,9 +35774,9 @@
         }
       },
       "foreignKeys": {
-        "_cocon_v_version_programme_items_parent_id_fk": {
-          "name": "_cocon_v_version_programme_items_parent_id_fk",
-          "tableFrom": "_cocon_v_version_programme_items",
+        "_cocon_v_version_arrival_items_parent_id_fk": {
+          "name": "_cocon_v_version_arrival_items_parent_id_fk",
+          "tableFrom": "_cocon_v_version_arrival_items",
           "tableTo": "_cocon_v",
           "columnsFrom": [
             "_parent_id"
@@ -35476,8 +35794,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public._cocon_v_version_programme_items_locales": {
-      "name": "_cocon_v_version_programme_items_locales",
+    "public._cocon_v_version_arrival_items_locales": {
+      "name": "_cocon_v_version_arrival_items_locales",
       "schema": "",
       "columns": {
         "title": {
@@ -35513,8 +35831,8 @@
         }
       },
       "indexes": {
-        "_cocon_v_version_programme_items_locales_locale_parent_id_un": {
-          "name": "_cocon_v_version_programme_items_locales_locale_parent_id_un",
+        "_cocon_v_version_arrival_items_locales_locale_parent_id_uniq": {
+          "name": "_cocon_v_version_arrival_items_locales_locale_parent_id_uniq",
           "columns": [
             {
               "expression": "_locale",
@@ -35536,10 +35854,328 @@
         }
       },
       "foreignKeys": {
-        "_cocon_v_version_programme_items_locales_parent_id_fk": {
-          "name": "_cocon_v_version_programme_items_locales_parent_id_fk",
-          "tableFrom": "_cocon_v_version_programme_items_locales",
-          "tableTo": "_cocon_v_version_programme_items",
+        "_cocon_v_version_arrival_items_locales_parent_id_fk": {
+          "name": "_cocon_v_version_arrival_items_locales_parent_id_fk",
+          "tableFrom": "_cocon_v_version_arrival_items_locales",
+          "tableTo": "_cocon_v_version_arrival_items",
+          "columnsFrom": [
+            "_parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public._cocon_v_version_programme_days_slots": {
+      "name": "_cocon_v_version_programme_days_slots",
+      "schema": "",
+      "columns": {
+        "_order": {
+          "name": "_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "_parent_id": {
+          "name": "_parent_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "time": {
+          "name": "time",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "_uuid": {
+          "name": "_uuid",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "_cocon_v_version_programme_days_slots_order_idx": {
+          "name": "_cocon_v_version_programme_days_slots_order_idx",
+          "columns": [
+            {
+              "expression": "_order",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_cocon_v_version_programme_days_slots_parent_id_idx": {
+          "name": "_cocon_v_version_programme_days_slots_parent_id_idx",
+          "columns": [
+            {
+              "expression": "_parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "_cocon_v_version_programme_days_slots_parent_id_fk": {
+          "name": "_cocon_v_version_programme_days_slots_parent_id_fk",
+          "tableFrom": "_cocon_v_version_programme_days_slots",
+          "tableTo": "_cocon_v_version_programme_days",
+          "columnsFrom": [
+            "_parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public._cocon_v_version_programme_days_slots_locales": {
+      "name": "_cocon_v_version_programme_days_slots_locales",
+      "schema": "",
+      "columns": {
+        "title": {
+          "name": "title",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "_locale": {
+          "name": "_locale",
+          "type": "_locales",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "_parent_id": {
+          "name": "_parent_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "_cocon_v_version_programme_days_slots_locales_locale_parent_": {
+          "name": "_cocon_v_version_programme_days_slots_locales_locale_parent_",
+          "columns": [
+            {
+              "expression": "_locale",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "_parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "_cocon_v_version_programme_days_slots_locales_parent_id_fk": {
+          "name": "_cocon_v_version_programme_days_slots_locales_parent_id_fk",
+          "tableFrom": "_cocon_v_version_programme_days_slots_locales",
+          "tableTo": "_cocon_v_version_programme_days_slots",
+          "columnsFrom": [
+            "_parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public._cocon_v_version_programme_days": {
+      "name": "_cocon_v_version_programme_days",
+      "schema": "",
+      "columns": {
+        "_order": {
+          "name": "_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "_parent_id": {
+          "name": "_parent_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "_uuid": {
+          "name": "_uuid",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "_cocon_v_version_programme_days_order_idx": {
+          "name": "_cocon_v_version_programme_days_order_idx",
+          "columns": [
+            {
+              "expression": "_order",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_cocon_v_version_programme_days_parent_id_idx": {
+          "name": "_cocon_v_version_programme_days_parent_id_idx",
+          "columns": [
+            {
+              "expression": "_parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "_cocon_v_version_programme_days_parent_id_fk": {
+          "name": "_cocon_v_version_programme_days_parent_id_fk",
+          "tableFrom": "_cocon_v_version_programme_days",
+          "tableTo": "_cocon_v",
+          "columnsFrom": [
+            "_parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public._cocon_v_version_programme_days_locales": {
+      "name": "_cocon_v_version_programme_days_locales",
+      "schema": "",
+      "columns": {
+        "day": {
+          "name": "day",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "_locale": {
+          "name": "_locale",
+          "type": "_locales",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "_parent_id": {
+          "name": "_parent_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "_cocon_v_version_programme_days_locales_locale_parent_id_uni": {
+          "name": "_cocon_v_version_programme_days_locales_locale_parent_id_uni",
+          "columns": [
+            {
+              "expression": "_locale",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "_parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "_cocon_v_version_programme_days_locales_parent_id_fk": {
+          "name": "_cocon_v_version_programme_days_locales_parent_id_fk",
+          "tableFrom": "_cocon_v_version_programme_days_locales",
+          "tableTo": "_cocon_v_version_programme_days",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -36042,8 +36678,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public._cocon_v_version_sponsors_items": {
-      "name": "_cocon_v_version_sponsors_items",
+    "public._cocon_v_version_fees_items": {
+      "name": "_cocon_v_version_fees_items",
       "schema": "",
       "columns": {
         "_order": {
@@ -36072,8 +36708,8 @@
         }
       },
       "indexes": {
-        "_cocon_v_version_sponsors_items_order_idx": {
-          "name": "_cocon_v_version_sponsors_items_order_idx",
+        "_cocon_v_version_fees_items_order_idx": {
+          "name": "_cocon_v_version_fees_items_order_idx",
           "columns": [
             {
               "expression": "_order",
@@ -36087,8 +36723,8 @@
           "method": "btree",
           "with": {}
         },
-        "_cocon_v_version_sponsors_items_parent_id_idx": {
-          "name": "_cocon_v_version_sponsors_items_parent_id_idx",
+        "_cocon_v_version_fees_items_parent_id_idx": {
+          "name": "_cocon_v_version_fees_items_parent_id_idx",
           "columns": [
             {
               "expression": "_parent_id",
@@ -36104,9 +36740,9 @@
         }
       },
       "foreignKeys": {
-        "_cocon_v_version_sponsors_items_parent_id_fk": {
-          "name": "_cocon_v_version_sponsors_items_parent_id_fk",
-          "tableFrom": "_cocon_v_version_sponsors_items",
+        "_cocon_v_version_fees_items_parent_id_fk": {
+          "name": "_cocon_v_version_fees_items_parent_id_fk",
+          "tableFrom": "_cocon_v_version_fees_items",
           "tableTo": "_cocon_v",
           "columnsFrom": [
             "_parent_id"
@@ -36124,8 +36760,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public._cocon_v_version_sponsors_items_locales": {
-      "name": "_cocon_v_version_sponsors_items_locales",
+    "public._cocon_v_version_fees_items_locales": {
+      "name": "_cocon_v_version_fees_items_locales",
       "schema": "",
       "columns": {
         "title": {
@@ -36161,8 +36797,8 @@
         }
       },
       "indexes": {
-        "_cocon_v_version_sponsors_items_locales_locale_parent_id_uni": {
-          "name": "_cocon_v_version_sponsors_items_locales_locale_parent_id_uni",
+        "_cocon_v_version_fees_items_locales_locale_parent_id_unique": {
+          "name": "_cocon_v_version_fees_items_locales_locale_parent_id_unique",
           "columns": [
             {
               "expression": "_locale",
@@ -36184,10 +36820,10 @@
         }
       },
       "foreignKeys": {
-        "_cocon_v_version_sponsors_items_locales_parent_id_fk": {
-          "name": "_cocon_v_version_sponsors_items_locales_parent_id_fk",
-          "tableFrom": "_cocon_v_version_sponsors_items_locales",
-          "tableTo": "_cocon_v_version_sponsors_items",
+        "_cocon_v_version_fees_items_locales_parent_id_fk": {
+          "name": "_cocon_v_version_fees_items_locales_parent_id_fk",
+          "tableFrom": "_cocon_v_version_fees_items_locales",
+          "tableTo": "_cocon_v_version_fees_items",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -36497,6 +37133,18 @@
           "primaryKey": false,
           "notNull": false
         },
+        "version_arrival_heading": {
+          "name": "version_arrival_heading",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_arrival_intro": {
+          "name": "version_arrival_intro",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
         "version_programme_heading": {
           "name": "version_programme_heading",
           "type": "varchar",
@@ -36545,14 +37193,14 @@
           "primaryKey": false,
           "notNull": false
         },
-        "version_sponsors_heading": {
-          "name": "version_sponsors_heading",
+        "version_fees_heading": {
+          "name": "version_fees_heading",
           "type": "varchar",
           "primaryKey": false,
           "notNull": false
         },
-        "version_sponsors_intro": {
-          "name": "version_sponsors_intro",
+        "version_fees_intro": {
+          "name": "version_fees_intro",
           "type": "varchar",
           "primaryKey": false,
           "notNull": false
@@ -44531,6 +45179,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "eb85a383-159d-42db-a604-90b310f1442c",
+  "id": "bb7c8b2c-421c-4f11-a4db-c84c070d0a47",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

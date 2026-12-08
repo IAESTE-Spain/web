@@ -230,7 +230,7 @@ export interface ListSection {
   id: string;
   heading: string;
   intro?: string;
-  style: "cards" | "steps" | "timeline";
+  style: "cards" | "steps" | "timeline" | "bullets";
   items: ListItem[];
 }
 
@@ -243,7 +243,27 @@ export interface LogosSection {
   logos: Media[];
 }
 
-export type PageSection = TextSection | ListSection | LogosSection;
+export interface ScheduleSlot {
+  time: string;
+  title: string;
+}
+
+export interface ScheduleDay {
+  day: string;
+  slots: ScheduleSlot[];
+}
+
+/** Multi-day timetable rendered as columns per day (CoCon programme). */
+export interface ScheduleSection {
+  kind: "schedule";
+  id: string;
+  heading: string;
+  intro?: string;
+  days: ScheduleDay[];
+}
+
+export type PageSection =
+  TextSection | ListSection | LogosSection | ScheduleSection;
 
 /** Pages whose copy lives in a CMS global. */
 export type GlobalPageKey =
@@ -252,6 +272,7 @@ export type GlobalPageKey =
   | "companies"
   | "universities"
   | "get-involved"
+  | "cocon"
   | "contact"
   | "privacy";
 
@@ -290,6 +311,8 @@ export interface StaticPage {
   heroImage?: Media;
   cta?: CallToAction;
   secondaryCta?: CallToAction;
+  /** Optional notice shown above the sections (CoCon). */
+  notice?: string;
   sections: PageSection[];
   /** Figures for the page. */
   facts?: Fact[];

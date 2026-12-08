@@ -110,14 +110,15 @@ export const IMAGES = {
     },
   ),
   heroCoCon: {
-    filename: "cocon_france.JPG",
+    filename: "cocon_norway.jpg",
     alt: {
       es: "Participantes de IAESTE durante una edición de CoCon",
       en: "IAESTE participants during a CoCon edition",
       ca: "Participants d'IAESTE durant una edició de CoCon",
     },
-    width: 1600,
-    height: 1200,
+    width: 4387,
+    height: 3168,
+    focal: { x: 100, y: 78 },
   },
   heroUniversities: stock("stock-library-group.jpg", 2000, 1333, "Yan Krukau", {
     es: "Un grupo de estudiantes trabaja con un profesor en una biblioteca",

@@ -57,12 +57,6 @@ const SITE_LABEL: Record<Locale, string> = {
   ca: "IAESTE Espanya",
 };
 
-const COCON_DESCRIPTION: Record<Locale, string> = {
-  es: "Página en desarrollo para la próxima edición de CoCon, el encuentro de la comunidad de IAESTE España.",
-  en: "Page in development for the next CoCon edition, the IAESTE Spain community gathering.",
-  ca: "Pàgina en desenvolupament per a la pròxima edició de CoCon, la trobada de la comunitat d'IAESTE Espanya.",
-};
-
 /**
  * Descriptions for fixed pages whose content has no lead, so search results
  * and link previews never go without one. The page's SEO fields win.
@@ -88,6 +82,7 @@ const STATIC_KEYS: Partial<Record<AppPathname, StaticPageKey>> = {
   "/events": "events",
   "/committees": "committees",
   "/get-involved": "get-involved",
+  "/cocon": "cocon",
   "/contact": "contact",
   "/faq": "faq",
   "/privacy": "privacy",
@@ -142,18 +137,6 @@ export async function resolvePage(
       eyebrow: siteLabel,
       image: home.seo?.image ?? home.hero.image,
       updatedAt: home.updatedAt,
-    };
-  }
-
-  if (route === "/cocon") {
-    return {
-      ...base,
-      kind: "page",
-      alternates: everyLocale(route),
-      title: "CoCon",
-      description: COCON_DESCRIPTION[locale],
-      eyebrow: siteLabel,
-      updatedAt: "2026-11-21",
     };
   }
 

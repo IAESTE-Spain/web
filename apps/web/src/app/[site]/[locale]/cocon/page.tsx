@@ -3,33 +3,18 @@ import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
 import { Button } from "@iaeste/ui/components/button";
-import { Card, CardDescription, CardTitle } from "@iaeste/ui/components/card";
 
-import type { Media } from "@/lib/content";
+import type { PageSection } from "@/lib/content";
 import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
-import { SectionHeading } from "@/components/sections/section";
+import { PageSections } from "@/components/sections/page-sections";
+import { siteContent } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/seo/metadata";
+import styles from "./page.module.css";
 
 interface PageProps {
   params: Promise<{ locale: Locale }>;
 }
-
-const COCON_HERO_IMAGE: Media = {
-  url: "/images/cocon_france.JPG",
-  alt: "CoCon IAESTE",
-  width: 1600,
-  height: 1200,
-};
-
-const SECTIONS = [
-  "information",
-  "programme",
-  "workshops",
-  "team",
-  "policies",
-  "sponsors",
-] as const;
 
 export async function generateMetadata({
   params,
@@ -39,62 +24,60 @@ export async function generateMetadata({
 }
 
 /**
- * A deliberately provisional event page. Its sections mirror a CoCon
- * programme while the next Spanish edition's details are still unconfirmed.
+ * The CoCon event page. Layout and section order stay in code; copy and the
+ * banner photo come from the `cocon` global in the CMS.
  */
 export default async function CoConPage({ params }: PageProps) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "CoCon" });
+  const content = await siteContent();
+  const [t, page] = await Promise.all([
+    getTranslations({ locale, namespace: "CoCon" }),
+    content.getStaticPage("cocon", locale),
+  ]);
+  const sections = page.sections.filter(
+    (section): section is PageSection & { heading: string } =>
+      Boolean(section.heading),
+  );
 
   return (
     <>
       <PageHero
         before={
-          <p className="text-sky text-sm font-semibold">{t("eyebrow")}</p>
+          page.eyebrow ? (
+            <p className="text-sky text-sm font-semibold">{page.eyebrow}</p>
+          ) : undefined
         }
-        title={t("title")}
-        lead={t("lead")}
-        image={COCON_HERO_IMAGE}
+        title={page.title}
+        lead={page.lead}
+        image={page.heroImage}
       >
-        <nav aria-label={t("navLabel")}>
-          <ul className="flex flex-wrap gap-2">
-            {SECTIONS.map((section) => (
-              <li key={section}>
-                <Button asChild variant="outline" size="sm">
-                  <a href={`#${section}`}>{t(`${section}.title`)}</a>
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </PageHero>
-      <Container className="py-section flex flex-col gap-16 lg:gap-20">
-        <p className="text-lead text-ink-soft max-w-3xl">{t("notice")}</p>
-        {SECTIONS.map((section) => (
-          <section
-            key={section}
-            id={section}
-            aria-labelledby={`${section}-title`}
-          >
-            <SectionHeading
-              id={`${section}-title`}
-              title={t(`${section}.title`)}
-              lead={t(`${section}.lead`)}
-              size="sm"
-            />
-            <div className="mt-6 grid gap-4 md:grid-cols-3 lg:gap-6">
-              {(["first", "second", "third"] as const).map((item) => (
-                <Card key={item} as="article">
-                  <CardTitle>{t(`${section}.${item}.title`)}</CardTitle>
-                  <CardDescription className="mt-2">
-                    {t(`${section}.${item}.body`)}
-                  </CardDescription>
-                </Card>
+        {sections.length > 0 ? (
+          <nav aria-label={t("navLabel")}>
+            <ul className="flex flex-wrap gap-2">
+              {sections.map((section) => (
+                <li key={section.id}>
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="sm"
+                    className={styles.navLink}
+                  >
+                    <a href={`#${section.id}`}>{section.heading}</a>
+                  </Button>
+                </li>
               ))}
-            </div>
-          </section>
-        ))}
-      </Container>
+            </ul>
+          </nav>
+        ) : null}
+      </PageHero>
+      {page.notice ? (
+        <Container className="pt-section">
+          <p className="text-lead text-ink-soft max-w-3xl">{page.notice}</p>
+        </Container>
+      ) : null}
+      <div className={styles.sections}>
+        <PageSections sections={page.sections} />
+      </div>
     </>
   );
 }

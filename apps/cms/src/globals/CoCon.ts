@@ -8,15 +8,16 @@ export const CoCon = pageGlobal({
   slug: "cocon",
   label: "CoCon",
   description:
-    "Encuentro de la comunidad de IAESTE España: información general, programa, talleres, equipo, normas y patrocinadores.",
+    "Encuentro de la comunidad de IAESTE España: información general, programa, talleres, equipo, cuotas y normas.",
   tracked: [
     { path: "hero.heading", label: "título de la cabecera" },
     { path: "information.heading", label: "información general" },
+    { path: "arrival.heading", label: "llegada y transporte" },
     { path: "programme.heading", label: "programa" },
     { path: "workshops.heading", label: "talleres" },
     { path: "team.heading", label: "equipo CoCon" },
     { path: "policies.heading", label: "bienestar y normas" },
-    { path: "sponsors.heading", label: "patrocinadores y colaboradores" },
+    { path: "fees.heading", label: "cuotas" },
   ],
   tabs: [
     {
@@ -42,14 +43,69 @@ export const CoCon = pageGlobal({
           name: "information",
           label: "Información general",
           description:
-            "Fechas, sede, llegada, alojamiento y datos prácticos para preparar la asistencia.",
+            "Fechas, sede, alojamiento y datos prácticos para preparar la asistencia.",
+          fields: [cardsField()],
+        }),
+        sectionField({
+          name: "arrival",
+          label: "Llegada y transporte",
+          description:
+            "Puntos de encuentro, traslados y recomendaciones de viaje.",
           fields: [cardsField()],
         }),
         sectionField({
           name: "programme",
           label: "Programa",
-          description: "Resumen de las actividades antes, durante y después.",
-          fields: [cardsField()],
+          description: "Calendario por días y franjas horarias del encuentro.",
+          fields: [
+            {
+              name: "days",
+              type: "array",
+              label: "Días",
+              labels: { singular: "Día", plural: "Días" },
+              maxRows: 7,
+              admin: { initCollapsed: true },
+              fields: [
+                {
+                  name: "day",
+                  type: "text",
+                  label: "Día",
+                  localized: true,
+                  required: true,
+                },
+                {
+                  name: "slots",
+                  type: "array",
+                  label: "Franjas horarias",
+                  labels: { singular: "Franja", plural: "Franjas horarias" },
+                  maxRows: 12,
+                  admin: { initCollapsed: true },
+                  fields: [
+                    {
+                      type: "row",
+                      fields: [
+                        {
+                          name: "time",
+                          type: "text",
+                          label: "Horario",
+                          required: true,
+                          admin: { width: "35%", placeholder: "09:00 - 12:00" },
+                        },
+                        {
+                          name: "title",
+                          type: "textarea",
+                          label: "Actividad",
+                          localized: true,
+                          required: true,
+                          admin: { width: "65%" },
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
         }),
         sectionField({
           name: "workshops",
@@ -72,10 +128,12 @@ export const CoCon = pageGlobal({
           fields: [cardsField()],
         }),
         sectionField({
-          name: "sponsors",
-          label: "Patrocinadores y colaboradores",
-          description: "Entidades colaboradoras y opciones de patrocinio.",
-          fields: [cardsField()],
+          name: "fees",
+          label: "Cuotas",
+          description: "Cuotas de inscripción según el tipo de participante.",
+          fields: [
+            itemsField({ label: "Cuotas", singular: "Cuota", maxRows: 12 }),
+          ],
         }),
       ],
     },

@@ -1,89 +1,145 @@
 /**
- * Starting copy for the CoCon page in Spanish, English and Catalan.
- * Its banner photo lives in `images.ts` (`heroCoCon`) and `page-slots.ts`.
+ * Starting copy for the CoCon page in Spanish (`cocon-en.ts` and `cocon-ca.ts`
+ * hold the English and Catalan translations). Its banner photo lives in
+ * `images.ts` (`heroCoCon`) and `page-slots.ts`.
  */
+
+import { coconPoliciesEs } from "./cocon-policies";
 
 export const coconEs = {
   hero: {
-    eyebrow: "Página en desarrollo",
-    heading: "CoCon",
+    heading: "CoCon 2027",
     subheading:
       "El encuentro para compartir ideas, aprender y conectar con la comunidad de IAESTE.",
   },
-  notice:
-    "Esta es una maqueta de la próxima edición. La información final se publicará próximamente.",
   information: {
     heading: "Información general",
-    intro: "Todo lo necesario para preparar la asistencia.",
+    intro: "Fechas, alojamientos, espacios y actividades del encuentro.",
     items: [
-      { title: "Fecha y sede", description: "Valencia, 2027." },
       {
-        title: "Llegada y transporte",
+        title: "Fecha y sede",
         description:
-          "Aquí se publicarán los puntos de encuentro, traslados y recomendaciones de viaje.",
+          "Valencia, del 22 al 25 de abril de 2027 (22 llegada, 25 salida).",
       },
       {
-        title: "Alojamiento y comidas",
+        title: "Alojamientos",
         description:
-          "La información incluida en la cuota y las necesidades de alojamiento aparecerán aquí.",
+          "- Urban Youth Hostel ([Ver mapa](https://maps.app.goo.gl/zs6GQ59hefJrtnzT8)). Aeropuerto: metro L5. Universidad: metro L6 o bus 99.\n- Purple Nest ([Ver mapa](https://maps.app.goo.gl/HNyWhus8jDexJ5tY6)). Aeropuerto: metro L3 o L5. Universidad: bus 71.",
+      },
+      {
+        title: "Espacios",
+        description:
+          "- Talleres: Casa del Alumno, Universitat Politècnica de València ([Ver mapa](https://maps.app.goo.gl/a2aXYo71arVvTHSs7)). Los talleres empiezan a las 9:30 h.\n- Cenas: Falla Luis Lamarca Velázquez ([Ver mapa](https://maps.app.goo.gl/u4NMsifp6c5BSP8q8)).",
+      },
+      {
+        title: "Actividades pre y post CoCon",
+        description:
+          "- Tour pre-actividad: punto de encuentro en la parada de metro Colón ([Ver mapa](https://maps.app.goo.gl/oMZ5QGRmPBRfnKHP9)).\n- Tour post-actividad: Museo de las Ciencias Príncipe Felipe, Ciudad de las Artes y las Ciencias ([Ver mapa](https://maps.app.goo.gl/NNk8r6qp3TYeyawg9)).",
+      },
+    ],
+  },
+  arrival: {
+    heading: "Llegada y transporte",
+    intro: "Puntos de encuentro, traslados y recomendaciones de viaje.",
+    items: [
+      {
+        title: "Cómo llegar",
+        description:
+          "- Opción 1: volar a Valencia (VLC), el aeropuerto más cercano. Desde ahí, metro directo al alojamiento: L5 para Urban Youth Hostel o L3/L5 para Purple Nest (unos 25–35 min, 4,80 €).\n- Opción 2: volar a Madrid-Barajas (MAD) si buscas una combinación más barata de vuelo y tren o no tienes otra opción. Desde la T4 (autobús gratuito desde T1, T2 o T3), coge la línea C1 de Cercanías hasta Madrid-Chamartín (12 min) y allí el AVE hasta Valencia-Joaquín Sorolla (2 h, 30€). Puedes comprar los billetes de tren en [Renfe](https://www.renfe.com/es/es). Tiempo total estimado: 3–4 h desde el aterrizaje. Deja margen por posibles retrasos y compra los billetes con antelación.\n- Opción 3: volar a Alicante (ALC). Coge el autobús C6 hasta la estación de Alicante-Terminal y desde allí un tren de [Renfe](https://www.renfe.com/es/es) a Valencia Estació del Nord o Joaquín Sorolla. Duración estimada: 2 h 30 min – 3 h, 30€. Deja margen por posibles retrasos y compra los billetes con antelación.",
+      },
+      {
+        title: "Puntos de encuentro",
+        description:
+          "Jueves de 15:00 a 19:00: check-in en tu alojamiento y punto de encuentro en la parada de metro Colón para el tour preconferencia.",
+      },
+      {
+        title: "Transporte local",
+        description:
+          "Para ir a la UPV: metro L6 o bus 99 desde Urban Youth Hostel, y bus 71 desde Purple Nest.\n\nEl bono SUMA 10 cuesta 6,50 € (tarjeta incluida), permite 10 viajes en autobús, metro y tranvía por Valencia con transbordos incluidos, se compra en las máquinas de las estaciones de metro y sale mucho más barato que comprar billetes individuales (0,54 € por viaje frente a 1,50–2 €).",
       },
     ],
   },
   programme: {
     heading: "Programa",
-    intro: "Una vista previa de los momentos que formarán el encuentro.",
-    items: [
+    intro: "Ya te lo conoces si has venido otros años ;)",
+    days: [
       {
-        title: "Antes de CoCon",
-        description:
-          "Actividades de bienvenida y propuestas para quienes lleguen antes.",
+        day: "Jueves",
+        slots: [
+          { time: "15:00 - 19:00", title: "Check-in y tour preconferencia" },
+          { time: "19:00 - 21:00", title: "Tiempo libre" },
+          {
+            time: "21:00",
+            title: "Presentaciones de países y dinámicas para conocerse",
+          },
+        ],
       },
       {
-        title: "Durante el encuentro",
-        description:
-          "Sesiones, espacios de trabajo y momentos para conocer a participantes de toda la red.",
+        day: "Viernes",
+        slots: [
+          { time: "08:00 - 09:00", title: "Desayuno" },
+          { time: "09:00 - 09:30", title: "Traslado a la universidad" },
+          { time: "09:30 - 12:30", title: "Talleres" },
+          { time: "12:30 - 13:30", title: "Comida" },
+          { time: "13:30 - 14:00", title: "Foto grupal" },
+          { time: "14:00 - 17:00", title: "Talleres" },
+          { time: "17:00 - 19:30", title: "Tiempo libre" },
+          { time: "19:30", title: "Cena y noche nacional" },
+        ],
       },
       {
-        title: "Después de CoCon",
-        description:
-          "Información para cerrar el encuentro y aprovechar la estancia.",
+        day: "Sábado",
+        slots: [
+          { time: "08:00 - 09:00", title: "Desayuno" },
+          { time: "09:00 - 09:30", title: "Traslado a la universidad" },
+          { time: "09:30 - 12:30", title: "Talleres" },
+          { time: "12:30 - 14:00", title: "Comida" },
+          { time: "14:00 - 17:00", title: "Talleres" },
+          { time: "17:00 - 19:30", title: "Tiempo libre" },
+          { time: "19:30", title: "Cena y noche internacional" },
+        ],
+      },
+      {
+        day: "Domingo",
+        slots: [
+          { time: "08:00 - 09:30", title: "Desayuno" },
+          { time: "09:30 - 11:00", title: "Check-out" },
+          { time: "11:00 - 13:30", title: "Tour postconferencia" },
+        ],
       },
     ],
   },
   workshops: {
     heading: "Talleres",
-    intro: "Las sesiones prácticas se anunciarán con antelación.",
+    intro:
+      "Sesiones prácticas para aprender, compartir ideas y llevarte herramientas reales para tu comité.",
     items: [
       {
-        title: "Plan de talleres",
+        title: "Qué puedes esperar",
         description:
-          "El programa detallará los talleres disponibles y sus horarios.",
-      },
-      {
-        title: "Elección de sesión",
-        description:
-          "Las indicaciones para elegir o reservar talleres se añadirán cuando el programa esté cerrado.",
-      },
-      {
-        title: "Aprendizaje compartido",
-        description:
-          "Un espacio para intercambiar experiencias y herramientas entre comités.",
+          "Estamos preparando el programa definitivo, pero habrá espacio para temas como liderazgo, gestión de comités, el arte de delegar, estrategia de intercambio, mejora del jobraising o cómo dar el salto a workshop leader, entre muchos otros.",
       },
     ],
   },
   team: {
     heading: "Equipo CoCon",
-    intro:
-      "Las personas organizadoras y los canales de contacto aparecerán aquí.",
+    intro: "Las personas organizadoras y los canales de contacto.",
     items: [
-      { title: "Coordinación", description: "Pendiente de confirmar." },
       {
-        title: "Logística y programa",
-        description: "Pendiente de confirmar.",
+        title: "Antes y durante el evento",
+        description:
+          "- Coordinadora de Eventos de España y Valencia · Lucía Wenhua Torres (+34 635 95 28 10 · events.iaeste@gmail.com)\n- Presidente del LC de Valencia · Vicente Galdón (+34 601 21 83 81 · vtegaldongonzalez@gmail.com)\n- Tesorero del LC de Valencia · Ángel Moreno Arcas (+34 634 50 66 75 · iaestevalencia@gmail.com)\n- Representante de España en CoReMa · Alba Casorrán (+34 658 583 932 · albacasorran.iaeste@gmail.com)",
       },
+    ],
+  },
+  fees: {
+    heading: "Cuota",
+    intro: "Cuota de inscripción para participantes.",
+    items: [
       {
-        title: "Contacto",
-        description: "El correo de contacto se publicará con la convocatoria.",
+        title: "250 €",
+        description:
+          "Qué incluye la cuota (transporte adicional, seguro, visado o noches extra corren por tu cuenta):\n- 3 noches de alojamiento + 3 desayunos.\n- 3 comidas, cenas de jueves y viernes y comida de descansos.\n- Alquiler de los espacios.\n- Welcome pack.",
       },
     ],
   },
@@ -95,284 +151,19 @@ export const coconEs = {
       {
         title: "Persona de confianza",
         description:
-          "Se designará una persona de contacto confidencial para situaciones incómodas o inseguras.",
+          "- Laura Crespo Reche · Coordinadora de Marketing de España y Valencia\n  +34 644 81 77 13 · laura.crespo136@gmail.com\n\nLa persona de confianza es un punto de contacto para quien sienta que está o puede haber estado en una situación insegura, incómoda o no deseada, o para quien haya presenciado una situación así. Mantendrá la información confidencial y tomará las medidas oportunas, siempre con tu consentimiento. Puedes contactar por correo electrónico, llamada telefónica o mensaje de WhatsApp.",
       },
-      {
-        title: "Código de conducta",
-        description:
-          "Las normas de convivencia y participación se publicarán antes del evento.",
-      },
-      {
-        title: "Cancelación y responsabilidad",
-        description:
-          "Las condiciones aplicables se comunicarán junto con la inscripción.",
-      },
-    ],
-  },
-  sponsors: {
-    heading: "Patrocinadores y colaboradores",
-    intro: "Reconoceremos aquí a quienes hagan posible la próxima edición.",
-    items: [
-      { title: "Patrocinio", description: "Pendiente de confirmar." },
-      { title: "Colaboraciones", description: "Pendiente de confirmar." },
-      {
-        title: "Cómo colaborar",
-        description:
-          "Las opciones de colaboración se publicarán cuando estén definidas.",
-      },
+      ...coconPoliciesEs,
     ],
   },
   seo: {
     title: "CoCon",
     description:
-      "Página en desarrollo para la próxima edición de CoCon, el encuentro de la comunidad de IAESTE España.",
+      "Información general, programa, talleres, alojamiento y cuotas de la próxima edición de CoCon, el encuentro de la comunidad de IAESTE España.",
   },
 };
 
 export type CoConCopy = typeof coconEs;
 
-export const coconEn = {
-  hero: {
-    eyebrow: "Page in development",
-    heading: "CoCon",
-    subheading:
-      "The gathering to share ideas, learn and connect with the IAESTE community.",
-  },
-  notice:
-    "This is a mock-up for the next edition. The final information will be published soon.",
-  information: {
-    heading: "General information",
-    intro: "Everything needed to prepare for attending.",
-    items: [
-      { title: "Dates and venue", description: "Valencia, 2027." },
-      {
-        title: "Arrival and transport",
-        description:
-          "Meeting points, transfers and travel guidance will be published here.",
-      },
-      {
-        title: "Accommodation and meals",
-        description:
-          "What the fee includes and accommodation details will appear here.",
-      },
-    ],
-  },
-  programme: {
-    heading: "Programme",
-    intro: "A preview of the moments that will make up the gathering.",
-    items: [
-      {
-        title: "Before CoCon",
-        description: "Welcome activities and suggestions for early arrivals.",
-      },
-      {
-        title: "During the gathering",
-        description:
-          "Sessions, working spaces and time to meet participants from across the network.",
-      },
-      {
-        title: "After CoCon",
-        description:
-          "Information for wrapping up the gathering and making the most of the stay.",
-      },
-    ],
-  },
-  workshops: {
-    heading: "Workshops",
-    intro: "Practical sessions will be announced in advance.",
-    items: [
-      {
-        title: "Workshop plan",
-        description:
-          "The programme will list available workshops and their times.",
-      },
-      {
-        title: "Choosing a session",
-        description:
-          "Instructions for choosing or booking workshops will be added when the programme is final.",
-      },
-      {
-        title: "Shared learning",
-        description:
-          "A space to exchange experience and tools between committees.",
-      },
-    ],
-  },
-  team: {
-    heading: "CoCon team",
-    intro: "The organisers and contact channels will appear here.",
-    items: [
-      { title: "Coordination", description: "To be confirmed." },
-      {
-        title: "Logistics and programme",
-        description: "To be confirmed.",
-      },
-      {
-        title: "Contact",
-        description: "The contact email will be published with the call.",
-      },
-    ],
-  },
-  policies: {
-    heading: "Wellbeing and policies",
-    intro: "A safe, respectful and inclusive gathering for everyone.",
-    items: [
-      {
-        title: "Trust person",
-        description:
-          "A confidential contact person will be appointed for uncomfortable or unsafe situations.",
-      },
-      {
-        title: "Code of conduct",
-        description:
-          "Participation and coexistence rules will be published before the event.",
-      },
-      {
-        title: "Cancellation and liability",
-        description: "Applicable conditions will be shared with registration.",
-      },
-    ],
-  },
-  sponsors: {
-    heading: "Sponsors and partners",
-    intro:
-      "The people and organisations making the next edition possible will be recognised here.",
-    items: [
-      { title: "Sponsorship", description: "To be confirmed." },
-      { title: "Partners", description: "To be confirmed." },
-      {
-        title: "How to collaborate",
-        description: "Collaboration options will be published when defined.",
-      },
-    ],
-  },
-  seo: {
-    title: "CoCon",
-    description:
-      "Page in development for the next CoCon edition, the IAESTE Spain community gathering.",
-  },
-} satisfies CoConCopy;
-
-export const coconCa = {
-  hero: {
-    eyebrow: "Pàgina en desenvolupament",
-    heading: "CoCon",
-    subheading:
-      "La trobada per compartir idees, aprendre i connectar amb la comunitat d'IAESTE.",
-  },
-  notice:
-    "Aquesta és una maqueta de la pròxima edició. La informació final es publicarà pròximament.",
-  information: {
-    heading: "Informació general",
-    intro: "Tot el necessari per preparar l'assistència.",
-    items: [
-      { title: "Data i seu", description: "València, 2027." },
-      {
-        title: "Arribada i transport",
-        description:
-          "Aquí es publicaran els punts de trobada, trasllats i recomanacions de viatge.",
-      },
-      {
-        title: "Allotjament i àpats",
-        description:
-          "La informació inclosa en la quota i les necessitats d'allotjament apareixeran aquí.",
-      },
-    ],
-  },
-  programme: {
-    heading: "Programa",
-    intro: "Una vista prèvia dels moments que formaran la trobada.",
-    items: [
-      {
-        title: "Abans de CoCon",
-        description:
-          "Activitats de benvinguda i propostes per a qui arribi abans.",
-      },
-      {
-        title: "Durant la trobada",
-        description:
-          "Sessions, espais de treball i moments per conèixer participants de tota la xarxa.",
-      },
-      {
-        title: "Després de CoCon",
-        description: "Informació per tancar la trobada i aprofitar l'estada.",
-      },
-    ],
-  },
-  workshops: {
-    heading: "Tallers",
-    intro: "Les sessions pràctiques s'anunciaran amb antelació.",
-    items: [
-      {
-        title: "Pla de tallers",
-        description:
-          "El programa detallarà els tallers disponibles i els seus horaris.",
-      },
-      {
-        title: "Elecció de sessió",
-        description:
-          "Les indicacions per triar o reservar tallers s'afegiran quan el programa estigui tancat.",
-      },
-      {
-        title: "Aprenentatge compartit",
-        description:
-          "Un espai per intercanviar experiències i eines entre comitès.",
-      },
-    ],
-  },
-  team: {
-    heading: "Equip CoCon",
-    intro:
-      "Les persones organitzadores i els canals de contacte apareixeran aquí.",
-    items: [
-      { title: "Coordinació", description: "Pendent de confirmar." },
-      {
-        title: "Logística i programa",
-        description: "Pendent de confirmar.",
-      },
-      {
-        title: "Contacte",
-        description: "El correu de contacte es publicarà amb la convocatòria.",
-      },
-    ],
-  },
-  policies: {
-    heading: "Benestar i normes",
-    intro: "Una trobada segura, respectuosa i inclusiva per a tothom.",
-    items: [
-      {
-        title: "Persona de confiança",
-        description:
-          "Es designarà una persona de contacte confidencial per a situacions incòmodes o insegures.",
-      },
-      {
-        title: "Codi de conducta",
-        description:
-          "Les normes de convivència i participació es publicaran abans de l'esdeveniment.",
-      },
-      {
-        title: "Cancel·lació i responsabilitat",
-        description:
-          "Les condicions aplicables es comunicaran amb la inscripció.",
-      },
-    ],
-  },
-  sponsors: {
-    heading: "Patrocinadors i col·laboradors",
-    intro: "Hi reconeixerem qui faci possible la pròxima edició.",
-    items: [
-      { title: "Patrocini", description: "Pendent de confirmar." },
-      { title: "Col·laboracions", description: "Pendent de confirmar." },
-      {
-        title: "Com col·laborar",
-        description:
-          "Les opcions de col·laboració es publicaran quan estiguin definides.",
-      },
-    ],
-  },
-  seo: {
-    title: "CoCon",
-    description:
-      "Pàgina en desenvolupament per a la pròxima edició de CoCon, la trobada de la comunitat d'IAESTE Espanya.",
-  },
-} satisfies CoConCopy;
+export { coconEn } from "./cocon-en";
+export { coconCa } from "./cocon-ca";

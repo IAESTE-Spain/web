@@ -103,6 +103,7 @@ Vuelve al panel y pulsa **Publicar cambios**. La web cambia en unos segundos.
 | Empresas       | iaeste.es/es/empresas       |
 | Universidades  | iaeste.es/es/universidades  |
 | Participa      | iaeste.es/es/unete          |
+| CoCon          | iaeste.es/es/cocon          |
 | Contacto       | iaeste.es/es/contacto       |
 | Textos legales | iaeste.es/es/privacidad     |
 

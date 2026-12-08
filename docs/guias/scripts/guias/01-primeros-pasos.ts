@@ -5,6 +5,7 @@ import {
   barra,
   campo,
   captura,
+  capturaBarraLateral,
   CMS,
   ir,
   nuevaPagina,
@@ -47,13 +48,14 @@ export const primerosPasos: Guia = {
       "Páginas",
       "Comunicación",
     ];
-    await captura(page, id, "03-menu", {
-      marcas: grupos.map((g) =>
+    await capturaBarraLateral(
+      page,
+      id,
+      "03-menu",
+      grupos.map((g) =>
         page.locator(".nav-group__toggle").filter({ hasText: g }),
       ),
-      recorte: page.locator("aside.nav"),
-      margen: 0,
-    });
+    );
 
     await ir(page, "/admin/collections/posts");
     await page

@@ -182,6 +182,33 @@ export interface WireJoin extends WireGlobalBase {
   cta?: Maybe<WireCta>;
 }
 
+export type WireCardSection = WireSection & { items?: Maybe<WireItem[]> };
+
+export interface WireScheduleSlot {
+  time?: Maybe<string>;
+  title?: Maybe<string>;
+}
+
+export interface WireScheduleDay {
+  day?: Maybe<string>;
+  slots?: Maybe<WireScheduleSlot[]>;
+}
+
+export type WireScheduleSection = WireSection & {
+  days?: Maybe<WireScheduleDay[]>;
+};
+
+export interface WireCoCon extends WireGlobalBase {
+  notice?: Maybe<string>;
+  information?: Maybe<WireCardSection>;
+  arrival?: Maybe<WireCardSection>;
+  programme?: Maybe<WireScheduleSection>;
+  workshops?: Maybe<WireCardSection>;
+  team?: Maybe<WireCardSection>;
+  fees?: Maybe<WireCardSection>;
+  policies?: Maybe<WireCardSection>;
+}
+
 export interface WireContact extends WireGlobalBase {
   channels?: Maybe<
     {

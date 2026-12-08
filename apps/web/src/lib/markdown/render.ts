@@ -254,6 +254,18 @@ function sectionBody(section: PageSection, w: Writer): string {
         .join("\n");
     case "logos":
       return list(section.logos.map((logo) => logo.alt).filter(Boolean));
+    case "schedule":
+      return section.days
+        .map(
+          (day) =>
+            `### ${day.day}\n\n${list(
+              day.slots.map(
+                (slot) =>
+                  `**${slot.time}:** ${slot.title.replace(/\s*\n\s*/g, " ")}`,
+              ),
+            )}`,
+        )
+        .join("\n\n");
     default:
       return w.rich(section.body);
   }
@@ -287,7 +299,15 @@ async function staticBody(key: StaticPageKey, w: Writer): Promise<string[]> {
     collectionIndex(key, w),
     pageAppendix(key, w),
   ]);
-  return [index ?? "", ...sections, facts, appendix ?? "", cta, closing];
+  return [
+    index ?? "",
+    page.notice ?? "",
+    ...sections,
+    facts,
+    appendix ?? "",
+    cta,
+    closing,
+  ];
 }
 
 async function homeBody(w: Writer): Promise<string[]> {

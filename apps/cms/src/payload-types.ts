@@ -3455,7 +3455,7 @@ export interface Join {
   createdAt?: string | null;
 }
 /**
- * Encuentro de la comunidad de IAESTE España: información general, programa, talleres, equipo, normas y patrocinadores.
+ * Encuentro de la comunidad de IAESTE España: información general, programa, talleres, equipo, cuotas y normas.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "cocon".
@@ -3479,7 +3479,7 @@ export interface Cocon {
    */
   notice?: string | null;
   /**
-   * Fechas, sede, llegada, alojamiento y datos prácticos para preparar la asistencia.
+   * Fechas, sede, alojamiento y datos prácticos para preparar la asistencia.
    */
   information?: {
     heading?: string | null;
@@ -3493,15 +3493,35 @@ export interface Cocon {
       | null;
   };
   /**
-   * Resumen de las actividades antes, durante y después.
+   * Puntos de encuentro, traslados y recomendaciones de viaje.
    */
-  programme?: {
+  arrival?: {
     heading?: string | null;
     intro?: string | null;
     items?:
       | {
           title: string;
           description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Calendario por días y franjas horarias del encuentro.
+   */
+  programme?: {
+    heading?: string | null;
+    intro?: string | null;
+    days?:
+      | {
+          day: string;
+          slots?:
+            | {
+                time: string;
+                title: string;
+                id?: string | null;
+              }[]
+            | null;
           id?: string | null;
         }[]
       | null;
@@ -3549,9 +3569,9 @@ export interface Cocon {
       | null;
   };
   /**
-   * Entidades colaboradoras y opciones de patrocinio.
+   * Cuotas de inscripción según el tipo de participante.
    */
-  sponsors?: {
+  fees?: {
     heading?: string | null;
     intro?: string | null;
     items?:
@@ -4597,7 +4617,7 @@ export interface CoconSelect<T extends boolean = true> {
               id?: T;
             };
       };
-  programme?:
+  arrival?:
     | T
     | {
         heading?: T;
@@ -4607,6 +4627,25 @@ export interface CoconSelect<T extends boolean = true> {
           | {
               title?: T;
               description?: T;
+              id?: T;
+            };
+      };
+  programme?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        days?:
+          | T
+          | {
+              day?: T;
+              slots?:
+                | T
+                | {
+                    time?: T;
+                    title?: T;
+                    id?: T;
+                  };
               id?: T;
             };
       };
@@ -4649,7 +4688,7 @@ export interface CoconSelect<T extends boolean = true> {
               id?: T;
             };
       };
-  sponsors?:
+  fees?:
     | T
     | {
         heading?: T;
