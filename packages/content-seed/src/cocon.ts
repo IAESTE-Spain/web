@@ -139,7 +139,7 @@ export const coconEs = {
       {
         title: "250 €",
         description:
-          "Qué incluye la cuota (transporte adicional, seguro, visado o noches extra corren por tu cuenta):\n- 3 noches de alojamiento + 3 desayunos.\n- 3 comidas, cenas de jueves y viernes y comida de descansos.\n- Alquiler de los espacios.\n- Welcome pack.",
+          "Qué incluye la cuota (transporte adicional, seguro, visado o noches extra corren por tu cuenta):\n- 3 noches de alojamiento + 3 desayunos.\n- 3 comidas, cenas de jueves y viernes y comida de descansos.\n- Alquiler de los espacios.\n- Welcome pack.\n\n[Inscríbete en la CoCon](https://forms.gle/ds33rB5YNo2cU3tG8).",
       },
     ],
   },

@@ -133,7 +133,7 @@ export const coconEn = {
       {
         title: "250 €",
         description:
-          "What the fee includes (additional transportation, insurance, visa expenses or extra nights are not included):\n- 3 nights of accommodation + 3 breakfasts.\n- 3 lunches, Thursday and Friday dinners, and coffee-break snacks.\n- Venue rental.\n- Welcome pack.",
+          "What the fee includes (additional transportation, insurance, visa expenses or extra nights are not included):\n- 3 nights of accommodation + 3 breakfasts.\n- 3 lunches, Thursday and Friday dinners, and coffee-break snacks.\n- Venue rental.\n- Welcome pack.\n\n[Register for CoCon](https://forms.gle/ds33rB5YNo2cU3tG8).",
       },
     ],
   },

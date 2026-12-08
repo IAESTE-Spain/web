@@ -134,7 +134,7 @@ export const coconCa = {
       {
         title: "250 €",
         description:
-          "Què inclou la quota (transport addicional, assegurança, visat o nits extra van pel teu compte):\n- 3 nits d'allotjament + 3 esmorzars.\n- 3 dinars, sopars de dijous i divendres i menjar dels descansos.\n- Lloguer dels espais.\n- Welcome pack.",
+          "Què inclou la quota (transport addicional, assegurança, visat o nits extra van pel teu compte):\n- 3 nits d'allotjament + 3 esmorzars.\n- 3 dinars, sopars de dijous i divendres i menjar dels descansos.\n- Lloguer dels espais.\n- Welcome pack.\n\n[Inscriu-te a la CoCon](https://forms.gle/ds33rB5YNo2cU3tG8).",
       },
     ],
   },

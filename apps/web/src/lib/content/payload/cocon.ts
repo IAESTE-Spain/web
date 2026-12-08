@@ -8,8 +8,8 @@ const COCON_SECTIONS = [
   "programme",
   "workshops",
   "team",
-  "policies",
   "fees",
+  "policies",
 ] as const;
 
 function itemsOf(values: Maybe<WireItem[]>) {
