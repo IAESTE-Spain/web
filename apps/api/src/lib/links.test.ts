@@ -12,7 +12,7 @@ describe("links", () => {
   it("sends email links to the localised website page with the token", () => {
     assert.equal(
       confirmUrl(config, "es", "abc"),
-      "https://iaeste.example/es/confirmado?token=abc",
+      "https://iaeste.example/confirmado?token=abc",
     );
     assert.equal(
       confirmUrl(config, "ca", "abc"),

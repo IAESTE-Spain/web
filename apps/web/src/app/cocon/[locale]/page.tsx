@@ -12,6 +12,7 @@ import { Actions } from "@/components/sections/actions";
 import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { PageSections } from "@/components/sections/page-sections";
+import { markdownPath } from "@/lib/markdown/negotiate";
 import { hash, OG_IMAGE_SIZE, OG_LOCALE } from "@/lib/seo/metadata";
 import { SITE_NAME } from "@/lib/site";
 import { coconPage, coconSummary } from "../content";
@@ -41,7 +42,7 @@ export async function generateMetadata({
     alternates: {
       canonical: path,
       languages: { ...alternates, "x-default": alternates[defaultLocale] },
-      types: { "text/markdown": `${path}.md` },
+      types: { "text/markdown": markdownPath(path) },
     },
     openGraph: {
       type: "website",

@@ -83,8 +83,12 @@ export const pathnames = {
 export const routing = defineRouting({
   locales,
   defaultLocale,
-  // Every URL carries its locale (`/es/...`, `/en/...`); `/` negotiates.
-  localePrefix: "always",
+  // Spanish URLs have no prefix; `/en/...` and `/ca/...` carry theirs.
+  localePrefix: "as-needed",
+  // The URL alone decides the language: a Spanish link opens in Spanish in
+  // any browser, so there is no choice for a cookie to remember.
+  localeDetection: false,
+  localeCookie: false,
   pathnames,
 });
 

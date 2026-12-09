@@ -97,7 +97,7 @@ describe("previewPath", () => {
         slug: "ana",
         locale: "es",
       }),
-      "/es/experiencias/ana",
+      "/experiencias/ana",
     );
     assert.equal(
       previewPath({ ...base, global: "join", locale: "en" }),
@@ -105,11 +105,11 @@ describe("previewPath", () => {
     );
     assert.equal(
       previewPath({ ...base, collection: "posts", locale: "es" }),
-      "/es/blog",
+      "/blog",
     );
     assert.equal(
       previewPath({ ...base, collection: "posts", id: "12", locale: "es" }),
-      "/es/blog/12",
+      "/blog/12",
     );
     assert.equal(
       previewPath({

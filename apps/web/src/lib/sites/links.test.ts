@@ -41,7 +41,7 @@ describe("crossSiteUrl", () => {
     const url = crossSiteUrl(post, "/events/[slug]", "es", NATIONAL_SITE, [
       "lleida",
     ]);
-    assert.ok(url?.endsWith("/es/eventos/hola"));
+    assert.ok(url?.endsWith("/eventos/hola"));
     assert.match(url ?? "", /^https?:\/\/lleida\./);
   });
 });

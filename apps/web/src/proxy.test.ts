@@ -31,36 +31,65 @@ function rewriteOf(response: Response): URL | null {
 }
 
 describe("proxy on the national site", () => {
-  it("sends the root to the default locale on the same host", () => {
-    const response = proxy(request(national, "/"));
-    assert.equal(response.status, 307);
-    const location = new URL(response.headers.get("location") ?? "");
-    assert.equal(location.host, national.host);
-    assert.equal(location.pathname, "/es");
+  it("serves Spanish without a prefix, whatever the browser's language", () => {
+    for (const language of ["es", "en", "ca"]) {
+      const headers = {
+        "accept-language": language,
+        cookie: "NEXT_LOCALE=en",
+      };
+      const home = proxy(request(national, "/", headers));
+      assert.equal(rewriteOf(home)?.pathname, "/national/es");
+      assert.equal(home.headers.has("set-cookie"), false);
+      const page = proxy(request(national, "/estudiantes", headers));
+      assert.equal(rewriteOf(page)?.pathname, "/national/es/students");
+    }
+  });
+
+  it("redirects /es URLs to the same path without it", () => {
+    for (const [path, expected] of [
+      ["/es", "/"],
+      ["/es/comites?x=1", "/comites?x=1"],
+      ["/es/confirmado?token=abc", "/confirmado?token=abc"],
+      ["/es/experiencias/ana", "/experiencias/ana"],
+    ] as const) {
+      const response = proxy(request(national, path));
+      assert.equal(response.status, 307);
+      const location = new URL(response.headers.get("location") ?? "");
+      assert.equal(location.host, national.host);
+      assert.equal(location.pathname + location.search, expected);
+    }
+  });
+
+  it("serves in place the /es URLs a cached redirect may lead to", () => {
+    const response = proxy(request(national, "/es/estudiantes?x=1"));
+    const rewrite = rewriteOf(response);
+    assert.equal(response.headers.has("location"), false);
+    assert.equal(rewrite?.pathname, "/national/es/students");
+    assert.equal(rewrite.search, "?x=1");
   });
 
   it("renders translated paths under the national site and the internal route", () => {
-    const rewrite = rewriteOf(proxy(request(national, "/es/comites")));
+    const rewrite = rewriteOf(proxy(request(national, "/comites")));
     assert.equal(rewrite?.pathname, "/national/es/committees");
   });
 
   it("rewrites instead of continuing", () => {
-    const response = proxy(request(national, "/es/blog"));
+    const response = proxy(request(national, "/blog"));
     assert.equal(rewriteOf(response)?.pathname, "/national/es/blog");
     assert.equal(response.headers.has("x-middleware-next"), false);
   });
 
   it("varies on Accept", () => {
-    const response = proxy(request(national, "/es/blog"));
+    const response = proxy(request(national, "/blog"));
     assert.match(response.headers.get("vary") ?? "", /Accept/);
   });
 
   it("rewrites markdown requests to the markdown handler unchanged", () => {
-    const byExtension = proxy(request(national, "/es/foo.md"));
+    const byExtension = proxy(request(national, "/foo.md"));
     assert.equal(rewriteOf(byExtension)?.pathname, "/md/es/foo");
 
     const byAccept = proxy(
-      request(national, "/es/foo", { accept: "text/markdown" }),
+      request(national, "/foo", { accept: "text/markdown" }),
     );
     assert.equal(rewriteOf(byAccept)?.pathname, "/md/es/foo");
   });
@@ -68,12 +97,12 @@ describe("proxy on the national site", () => {
   it("stores utm parameters in a session cookie once cookies are accepted", () => {
     const accepted = `${CONSENT_COOKIE}=accepted`;
     const first = proxy(
-      request(national, "/es/blog?utm_source=insta", { cookie: accepted }),
+      request(national, "/blog?utm_source=insta", { cookie: accepted }),
     );
     assert.ok(first.cookies.get(UTM_COOKIE));
 
     const again = proxy(
-      request(national, "/es/blog?utm_source=tiktok", {
+      request(national, "/blog?utm_source=tiktok", {
         cookie: `${accepted}; ${UTM_COOKIE}=${first.cookies.get(UTM_COOKIE)?.value ?? ""}`,
       }),
     );
@@ -83,14 +112,14 @@ describe("proxy on the national site", () => {
   it("stores no utm cookie without consent", () => {
     for (const cookie of ["", `${CONSENT_COOKIE}=rejected`]) {
       const response = proxy(
-        request(national, "/es/blog?utm_source=insta", { cookie }),
+        request(national, "/blog?utm_source=insta", { cookie }),
       );
       assert.equal(response.cookies.get(UTM_COOKIE), undefined);
     }
   });
 
   it("only marks responses noindex when WEB_NOINDEX is set", () => {
-    const response = proxy(request(national, "/es/blog"));
+    const response = proxy(request(national, "/blog"));
     assert.equal(
       response.headers.get("x-robots-tag"),
       env.WEB_NOINDEX ? "noindex, nofollow" : null,
@@ -100,33 +129,33 @@ describe("proxy on the national site", () => {
 
 describe("proxy on a committee host", () => {
   it("sends national-only pages to the national origin", () => {
-    const response = proxy(request(committee, "/es/estudiantes?x=1"));
+    const response = proxy(request(committee, "/estudiantes?x=1"));
     assert.equal(response.status, 307);
     const location = new URL(response.headers.get("location") ?? "");
     assert.equal(location.host, national.host);
-    assert.equal(location.pathname + location.search, "/es/estudiantes?x=1");
+    assert.equal(location.pathname + location.search, "/estudiantes?x=1");
   });
 
   it("sends the markdown version of a national-only page there too", () => {
-    const response = proxy(request(committee, "/es/faq.md"));
+    const response = proxy(request(committee, "/faq.md"));
     assert.equal(response.status, 307);
     const location = new URL(response.headers.get("location") ?? "");
     assert.equal(location.host, national.host);
-    assert.equal(location.pathname, "/es/faq.md");
+    assert.equal(location.pathname, "/faq.md");
   });
 
   it("serves shared pages under the committee's own site", () => {
-    const rewrite = rewriteOf(proxy(request(committee, "/es/blog")));
+    const rewrite = rewriteOf(proxy(request(committee, "/blog")));
     assert.equal(rewrite?.pathname, "/lleida/es/blog");
   });
 
   it("passes a slug with malformed percent-encoding on to the page", () => {
-    const rewrite = rewriteOf(proxy(request(committee, "/es/blog/%E0")));
+    const rewrite = rewriteOf(proxy(request(committee, "/blog/%E0")));
     assert.equal(rewrite?.pathname, "/lleida/es/blog/%E0");
   });
 
   it("leaves markdown requests for unknown paths to the handler", () => {
-    const rewrite = rewriteOf(proxy(request(committee, "/es/foo.md")));
+    const rewrite = rewriteOf(proxy(request(committee, "/foo.md")));
     assert.equal(rewrite?.pathname, "/md/es/foo");
   });
 });
@@ -137,10 +166,14 @@ describe("proxy for CoCon", () => {
     assert.equal(page?.pathname, "/cocon/en");
     const markdown = rewriteOf(proxy(request(cocon, "/en.md")));
     assert.equal(markdown?.pathname, "/cocon/md/en");
+    const spanish = rewriteOf(proxy(request(cocon, "/")));
+    assert.equal(spanish?.pathname, "/cocon/es");
+    const spanishMarkdown = rewriteOf(proxy(request(cocon, "/index.md")));
+    assert.equal(spanishMarkdown?.pathname, "/cocon/md/es");
   });
 
   it("sends every other page of its host to the national origin", () => {
-    for (const path of ["/es/estudiantes?x=1", "/es/a/b", "/es/faq.md"]) {
+    for (const path of ["/estudiantes?x=1", "/es/a/b", "/faq.md"]) {
       const response = proxy(request(cocon, path));
       assert.equal(response.status, 307);
       const location = new URL(response.headers.get("location") ?? "");

@@ -174,7 +174,7 @@ describe("POST /v1/admin/broadcasts/:id/send", () => {
       "List-Unsubscribe=One-Click",
     );
     assert.ok(
-      ana.html.includes(`${WEB_URL}/es/baja?token=${"ana".padEnd(43, "x")}`),
+      ana.html.includes(`${WEB_URL}/baja?token=${"ana".padEnd(43, "x")}`),
     );
     assert.ok(
       byRecipient

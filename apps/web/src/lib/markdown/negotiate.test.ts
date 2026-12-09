@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { markdownRewrite, prefersMarkdown } from "./negotiate";
+import { markdownPath, markdownRewrite, prefersMarkdown } from "./negotiate";
 
 describe("prefersMarkdown", () => {
   it("is false without an Accept header", () => {
@@ -36,31 +36,34 @@ describe("prefersMarkdown", () => {
 });
 
 describe("markdownRewrite", () => {
-  it("rewrites .md URLs of localised pages", () => {
-    assert.equal(
-      markdownRewrite("/es/experiencias/ana.md", null),
-      "/md/es/experiencias/ana",
-    );
+  it("rewrites .md URLs of pages", () => {
+    for (const path of ["/experiencias/ana.md", "/es/experiencias/ana.md"]) {
+      assert.equal(markdownRewrite(path, null), "/md/es/experiencias/ana");
+    }
     assert.equal(markdownRewrite("/en.md", null), "/md/en");
+    assert.equal(markdownRewrite("/index.md", null), "/md/es");
     assert.equal(markdownRewrite("/es/index.md", null), "/md/es");
-  });
-
-  it("ignores .md URLs outside a locale", () => {
-    assert.equal(markdownRewrite("/README.md", null), null);
-    assert.equal(markdownRewrite("/fr/page.md", null), null);
   });
 
   it("rewrites pages requested with Accept: text/markdown", () => {
     assert.equal(
-      markdownRewrite("/es/estudiantes", "text/markdown"),
+      markdownRewrite("/estudiantes", "text/markdown"),
       "/md/es/estudiantes",
     );
+    assert.equal(markdownRewrite("/", "text/markdown"), "/md/es");
     assert.equal(markdownRewrite("/en/", "text/markdown"), "/md/en");
   });
 
-  it("leaves HTML requests and non-page paths alone", () => {
-    assert.equal(markdownRewrite("/es/estudiantes", "text/html"), null);
-    assert.equal(markdownRewrite("/", "text/markdown"), null);
-    assert.equal(markdownRewrite("/api/revalidate", "text/markdown"), null);
+  it("leaves HTML requests alone", () => {
+    assert.equal(markdownRewrite("/estudiantes", "text/html"), null);
+    assert.equal(markdownRewrite("/", "text/html"), null);
+  });
+});
+
+describe("markdownPath", () => {
+  it("names a URL that markdownRewrite reads back", () => {
+    assert.equal(markdownPath("/"), "/index.md");
+    assert.equal(markdownPath("/blog"), "/blog.md");
+    assert.equal(markdownRewrite(markdownPath("/"), null), "/md/es");
   });
 });

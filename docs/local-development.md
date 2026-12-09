@@ -26,7 +26,7 @@ The seed creates the administrator from `CMS_SEED_ADMIN_EMAIL`, a published page
 
 | URL                                    | What                                                          |
 | -------------------------------------- | ------------------------------------------------------------- |
-| http://site.localhost:3000/es          | The site (`WEB_PUBLIC_URL`). http://localhost:3000 works too. |
+| http://site.localhost:3000             | The site (`WEB_PUBLIC_URL`). http://localhost:3000 works too. |
 | http://localhost:3001/admin            | The CMS admin. Sign in with the seeded administrator.         |
 | http://localhost:3001/admin/leads      | Contactos: leads from the form, from the API.                 |
 | http://localhost:3001/admin/broadcasts | Envíos: compose, test and send emails to leads.               |
@@ -40,7 +40,7 @@ With `cms`, publishing in the admin calls the site's `/api/revalidate`. Unpublis
 
 ## Email
 
-With `RESEND_API_KEY` empty the API does not send anything: each email (the opt-in, the team notification, broadcasts and tests) is printed in the API's output, with its links. To follow the lead flow, submit the form on `/es/estudiantes`, copy the confirmation link from the API output, open it and press the button on the page. The unsubscribe link in every broadcast works the same way.
+With `RESEND_API_KEY` empty the API does not send anything: each email (the opt-in, the team notification, broadcasts and tests) is printed in the API's output, with its links. To follow the lead flow, submit the form on `/estudiantes`, copy the confirmation link from the API output, open it and press the button on the page. The unsubscribe link in every broadcast works the same way.
 
 The CMS has no passwords: people sign in with Google or with a link emailed to them from the login page. It also emails a person whose account an administrator creates, saying how to sign in. With `RESEND_API_KEY` empty its output shows only each email's recipient and subject, plus the sign-in link itself, so locally any account signs in by asking for a link and opening the one the CMS prints. «Entrar con Google» shows only with `CMS_GOOGLE_CLIENT_ID` and `CMS_GOOGLE_CLIENT_SECRET` set, from an OAuth client whose redirect URIs include `http://localhost:3001/api/users/google/callback`.
 

@@ -23,6 +23,7 @@ import { contentFor } from "@/lib/content";
 import { exchangeSteps } from "@/lib/home-steps";
 import { resolvePage } from "@/lib/pages";
 import { localizedPath, publicHref } from "@/lib/routes";
+import { markdownPath } from "./negotiate";
 import { richTextToMarkdown } from "./rich-text";
 import {
   factsMarkdown,
@@ -474,7 +475,7 @@ function documentMarkdown(
   const others = locales.flatMap((other) => {
     const path = page.alternates[other];
     return other !== w.locale && path
-      ? [`[${LABELS[other].language}](${w.absolute(`${path}.md`)})`]
+      ? [`[${LABELS[other].language}](${w.absolute(markdownPath(path))})`]
       : [];
   });
   if (others.length > 0) {

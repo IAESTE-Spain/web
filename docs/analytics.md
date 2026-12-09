@@ -66,7 +66,7 @@ Saved in the website, visible to every member of the `iaeste` team:
   - Newsletter: alta confirmada: `lead-sent` → `newsletter-confirmed`, within 7 days. It undercounts: when the email is opened in another browser or app, Umami sees a different visitor.
   - Buscador de comités: `finder-search` → `finder-select` → `email-click`, within 30 minutes.
   - Estudiantes → formulario and Empresas → email, one per language. A funnel step matches a single path, and each language has its own.
-- Segments: Web nacional and one per committee site (tag), Español, English and Català (path starts with `/es`, `/en`, `/ca`), Móvil.
+- Segments: Web nacional and one per committee site (tag), English and Català (path starts with `/en`, `/ca`), Español (path starts with neither), Móvil.
 - Cohorts (last 30 days): visitors who sent the form, used the finder, or confirmed the newsletter.
 - Board "IAESTE España: resumen": visits, goals, the form and finder funnels, hosts, events, pages, referrers, UTM sources and countries.
 
@@ -104,7 +104,6 @@ The site's own cookies, all listed in the privacy policy:
 | Cookie           | Set by                                                                                              | Lifetime        | Consent                                    |
 | ---------------- | --------------------------------------------------------------------------------------------------- | --------------- | ------------------------------------------ |
 | `iaeste_consent` | The cookie banner (`apps/web/src/components/layout/cookie-banner.tsx`)                              | 1 year          | Not needed: it only stores the answer      |
-| `NEXT_LOCALE`    | next-intl, when the visitor is on a language that differs from their browser's                      | Browser session | Not needed: a preference the visitor chose |
 | `iaeste_utm`     | The proxy, on a page with `utm_*` once consent exists; the banner, on the page where it is accepted | Browser session | Needed: set only after the visitor accepts |
 
 Rejecting the banner deletes `iaeste_utm`, and the footer's cookie settings link reopens the banner. Without that cookie, campaign tags still reach a lead through hidden fields filled from the address of the page the form is on.

@@ -117,7 +117,6 @@ export const legalEn = {
       ),
       ul([
         "iaeste_consent stores whether you accepted or rejected cookies, so we do not ask you again. It lasts a year. It is needed to remember your choice and does not require consent.",
-        "NEXT_LOCALE stores the language you choose when it differs from your browser's. It is deleted when you close the browser. It is a preference you choose and does not require consent.",
         "iaeste_utm stores the campaign tags (utm_source, utm_medium and utm_campaign) of the first page you visit, so we know which campaign your request came from if you send us the form. It is deleted when you close the browser. We only store it if you accept it.",
       ]),
       p(

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { matchPath } from "../routes";
-import { legacyRedirects } from "./legacy-redirects";
+import { legacyRedirects, servedWithPrefix } from "./legacy-redirects";
 
 describe("legacyRedirects", () => {
   const redirects = legacyRedirects();
@@ -18,7 +18,7 @@ describe("legacyRedirects", () => {
     for (const source of [
       "/index.html",
       "/en/index.html",
-      "/estudiantes",
+      "/sobre-iaeste",
       "/estudiantes/index.html",
       "/en/estudiantes",
       "/en/estudiantes/index.html",
@@ -33,6 +33,21 @@ describe("legacyRedirects", () => {
       assert.notEqual(source, destination);
     }
     assert.ok(!redirects.some((redirect) => redirect.source === "/en/faq"));
+  });
+
+  it("leaves current pages alone and serves their /es form in place", () => {
+    const sources = new Set(redirects.map((redirect) => redirect.source));
+    assert.deepEqual([...servedWithPrefix].sort(), [
+      "/es/contacto",
+      "/es/empresas",
+      "/es/estudiantes",
+      "/es/experiencias",
+      "/es/faq",
+      "/es/universidades",
+    ]);
+    for (const path of servedWithPrefix) {
+      assert.ok(!sources.has(path.slice("/es".length)), path);
+    }
   });
 
   it("uses 301", () => {

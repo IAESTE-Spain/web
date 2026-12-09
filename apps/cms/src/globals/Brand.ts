@@ -333,7 +333,7 @@ export const Brand: GlobalConfig = {
   admin: {
     group: "Marca",
     description:
-      "Los textos de la guía de marca de la web (iaeste.es/es/marca) y de sus herramientas.",
+      "Los textos de la guía de marca de la web (iaeste.es/marca) y de sus herramientas.",
     hidden: hiddenFromCommitteeEditors,
     ...globalPreview("brand"),
   },

@@ -5,7 +5,7 @@ import { publishedSiteForRequest } from "@/lib/sites/request";
 
 /**
  * Social card for a page: `/og/es/experiencias/ana` renders the card for
- * `/es/experiencias/ana`. Title, label and photo come from the page's content.
+ * `/experiencias/ana`. Title, label and photo come from the page's content.
  */
 export async function GET(
   request: Request,

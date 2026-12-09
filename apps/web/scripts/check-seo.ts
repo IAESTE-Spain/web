@@ -20,12 +20,15 @@
 import { defaultLocale, locales } from "@iaeste/validators/locale";
 
 import type { Head, SitemapEntry } from "./seo/parse";
+import { markdownPath } from "../src/lib/markdown/negotiate";
+import { matchPath } from "../src/lib/routes";
 import { legacyRedirects } from "../src/lib/seo/legacy-redirects";
 import { jsonLdTypes, validateJsonLd } from "../src/lib/seo/validate-json-ld";
 import {
   hreflangs,
   jpegSize,
   metaContent,
+  normalUrl,
   parseHtml,
   parseSitemap,
 } from "./seo/parse";
@@ -58,6 +61,11 @@ function warn(where: string, message: string) {
 function local(url: string): string {
   const parsed = new URL(url, base);
   return `${base}${parsed.pathname}${parsed.search}`;
+}
+
+/** The absolute URL of a page's markdown version. */
+function markdownUrl(url: string): string {
+  return new URL(markdownPath(new URL(url).pathname), url).href;
 }
 
 async function mapLimit<T, R>(
@@ -146,7 +154,7 @@ interface PageResult {
 function checkHead(url: string, head: Head): PageResult {
   const where = new URL(url).pathname;
   const result: PageResult = { url, head, jsonLd: [] };
-  const locale = where.split("/")[1];
+  const locale = matchPath(where)?.locale;
 
   if (head.lang !== locale)
     fail(where, `<html lang="${head.lang}">, expected ${locale}`);
@@ -168,14 +176,14 @@ function checkHead(url: string, head: Head): PageResult {
   const canonicals = head.links.filter((link) => link.rel === "canonical");
   if (canonicals.length !== 1)
     fail(where, `${canonicals.length} canonical links`);
-  else if (canonicals[0]?.href !== url) {
+  else if (normalUrl(canonicals[0]?.href ?? "") !== url) {
     fail(where, `canonical ${canonicals[0]?.href} is not the page URL`);
   }
 
   const markdown = head.links.find(
     (link) => link.rel === "alternate" && link.type === "text/markdown",
   );
-  if (markdown?.href !== `${url}.md`) {
+  if (markdown?.href !== markdownUrl(url)) {
     fail(where, `markdown alternate is ${markdown?.href ?? "missing"}`);
   }
 
@@ -197,7 +205,7 @@ function checkHead(url: string, head: Head): PageResult {
   for (const key of ["og:image:alt", "og:title", "og:description", "og:url"]) {
     if (!metaContent(head, key)) fail(where, `${key} is missing`);
   }
-  if (metaContent(head, "og:url") !== url)
+  if (normalUrl(metaContent(head, "og:url") ?? "") !== url)
     fail(where, "og:url is not the page URL");
   if (metaContent(head, "twitter:image") !== image) {
     fail(where, "twitter:image differs from og:image");
@@ -244,7 +252,7 @@ function checkReciprocity(pages: PageResult[]) {
     if (!page.head) continue;
     const where = new URL(page.url).pathname;
     const own = hreflangs(page.head);
-    const locale = where.split("/")[1] ?? "";
+    const locale = matchPath(where)?.locale ?? "";
     for (const [lang, href] of Object.entries(own)) {
       if (lang === "x-default") continue;
       const other = byUrl.get(href);
@@ -298,9 +306,10 @@ function checkMarkdownBody(where: string, response: Response, body: string) {
 
 async function checkMarkdown(url: string, llms: string) {
   const path = new URL(url).pathname;
-  const suffixed = await get(`${path}.md`);
+  const suffixedPath = markdownPath(path);
+  const suffixed = await get(suffixedPath);
   const suffixedBody = await suffixed.text();
-  checkMarkdownBody(`${path}.md`, suffixed, suffixedBody);
+  checkMarkdownBody(suffixedPath, suffixed, suffixedBody);
 
   const negotiated = await get(path, { headers: { Accept: "text/markdown" } });
   const negotiatedBody = await negotiated.text();
@@ -312,8 +321,8 @@ async function checkMarkdown(url: string, llms: string) {
   if (negotiatedBody !== suffixedBody) {
     fail(path, "Accept: text/markdown and .md return different documents");
   }
-  if (!llms.includes(`(${url}.md)`))
-    fail("/llms.txt", `does not list ${url}.md`);
+  if (!llms.includes(`(${markdownUrl(url)})`))
+    fail("/llms.txt", `does not list ${markdownUrl(url)}`);
 }
 
 async function checkLegacyRedirects() {

@@ -58,7 +58,7 @@ This feeds the `Committees` collection in the CMS (`apps/cms/src/collections/Com
 
 ### 8. Reviewed legal texts
 
-- [ ] A privacy policy and a legal notice, reviewed and approved by whoever handles legal matters for IAESTE Spain, ready to paste into the CMS's `Legal` global (`/es/privacidad` on the live site). The lead form links to the privacy policy, so this blocks turning lead capture on in production.
+- [ ] A privacy policy and a legal notice, reviewed and approved by whoever handles legal matters for IAESTE Spain, ready to paste into the CMS's `Legal` global (`/privacidad` on the live site). The lead form links to the privacy policy, so this blocks turning lead capture on in production.
 
 ### 9. The marketing people who need CMS accounts
 
@@ -112,9 +112,9 @@ Set on each Coolify resource, real values only. Never as Docker build args; see 
 
 - [ ] `GET https://api.iaeste.es/health` returns `ok`
 - [ ] `GET https://cms.iaeste.es/api/health` returns `ok`
-- [ ] `GET https://iaeste.es/es` loads
-- [ ] Submit the lead form end to end: fill it in, receive the opt-in email, click confirm, press the button on `/es/confirmado`, and see the lead move to `confirmed` in **Contactos**
-- [ ] Open the unsubscribe link in a broadcast sent to that lead, press the button on `/es/baja`, and confirm the lead moves to `unsubscribed`
+- [ ] `GET https://iaeste.es/` loads
+- [ ] Submit the lead form end to end: fill it in, receive the opt-in email, click confirm, press the button on `/confirmado`, and see the lead move to `confirmed` in **Contactos**
+- [ ] Open the unsubscribe link in a broadcast sent to that lead, press the button on `/baja`, and confirm the lead moves to `unsubscribed`
 - [ ] Log in to the CMS as an editor and as an administrator, and confirm each sees the right things (an editor can't delete a lead or manage users; an administrator can)
 - [ ] Open **Contactos** and **Envíos**, confirm both load and the CSV export downloads
 - [ ] Send yourself a test broadcast and confirm it arrives with the unsubscribe link intact
@@ -124,8 +124,8 @@ Set on each Coolify resource, real values only. Never as Docker build args; see 
 
 - [ ] `http://iaeste.es` redirects to `https://iaeste.es`
 - [ ] `https://www.iaeste.es` redirects to `https://iaeste.es`
-- [ ] `https://iaeste.es/` negotiates to `/es`, `/en` or `/ca` based on browser language, and `/es/...`, `/en/...` and `/ca/...` all load directly
-- [ ] Spot-check a few translated paths resolve correctly, e.g. `/es/estudiantes`, `/en/students` and `/ca/estudiants` all reach the same page
+- [ ] `https://iaeste.es/` opens in Spanish whatever the browser language, `/en/...` and `/ca/...` load directly, and `/es/...` redirects to the same path without `/es` (the paths in `servedWithPrefix`, `apps/web/src/lib/seo/legacy-redirects.ts`, load in place)
+- [ ] Spot-check a few translated paths resolve correctly, e.g. `/estudiantes`, `/en/students` and `/ca/estudiants` all reach the same page
 
 ### Social sharing checks
 

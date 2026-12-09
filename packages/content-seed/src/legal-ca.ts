@@ -117,7 +117,6 @@ export const legalCa = {
       ),
       ul([
         "iaeste_consent desa si has acceptat o rebutjat les galetes, per no tornar-te a preguntar. Dura un any. És necessària per recordar la teva decisió i no requereix consentiment.",
-        "NEXT_LOCALE desa l'idioma que tries quan no coincideix amb el del teu navegador. S'esborra quan tanques el navegador. És una preferència que tries tu i no requereix consentiment.",
         "iaeste_utm desa les etiquetes de campanya (utm_source, utm_medium i utm_campaign) de la primera pàgina que visites, per saber des de quina campanya va arribar la teva sol·licitud si ens envies el formulari. S'esborra quan tanques el navegador. Només la desem si l'acceptes.",
       ]),
       p(

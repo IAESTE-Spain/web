@@ -117,7 +117,6 @@ export const legalEs = {
       ),
       ul([
         "iaeste_consent guarda si has aceptado o rechazado las cookies, para no volver a preguntarte. Dura un año. Es necesaria para recordar tu decisión y no requiere consentimiento.",
-        "NEXT_LOCALE guarda el idioma que eliges cuando no coincide con el de tu navegador. Se borra al cerrar el navegador. Es una preferencia que eliges tú y no requiere consentimiento.",
         "iaeste_utm guarda las etiquetas de campaña (utm_source, utm_medium y utm_campaign) de la primera página que visitas, para saber desde qué campaña llegó tu solicitud si nos envías el formulario. Se borra al cerrar el navegador. Solo la guardamos si la aceptas.",
       ]),
       p(

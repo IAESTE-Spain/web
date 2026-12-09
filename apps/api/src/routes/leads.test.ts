@@ -309,7 +309,7 @@ describe("/v1/leads/confirm", () => {
 
     assert.equal(
       res.headers.get("location"),
-      `${WEB_URL}/es/confirmado?token=nope`,
+      `${WEB_URL}/confirmado?token=nope`,
     );
   });
 
@@ -411,6 +411,6 @@ describe("/v1/unsubscribe", () => {
     const get = await t.app.request("/v1/unsubscribe?token=nope");
 
     assert.equal(post.status, 404);
-    assert.equal(get.headers.get("location"), `${WEB_URL}/es/baja?token=nope`);
+    assert.equal(get.headers.get("location"), `${WEB_URL}/baja?token=nope`);
   });
 });

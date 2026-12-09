@@ -11,7 +11,7 @@ import { committeeEditorialAccess, editorialDefaults } from "./shared";
 
 /**
  * A committee's own pages besides home, about and join, at
- * `<committee slug>.iaeste.es/<locale>/<slug>`. Built from the same sections
+ * `<committee slug>.iaeste.es/<slug>`, with `/<locale>` first except in Spanish. Built from the same sections
  * as the committee site; the site lists them in its menu and footer.
  */
 export const CommitteePages: CollectionConfig = {
