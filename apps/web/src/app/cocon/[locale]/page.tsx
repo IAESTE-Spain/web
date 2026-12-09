@@ -13,7 +13,7 @@ import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { PageSections } from "@/components/sections/page-sections";
 import { markdownPath } from "@/lib/markdown/negotiate";
-import { hash, OG_IMAGE_SIZE, OG_LOCALE } from "@/lib/seo/metadata";
+import { OG_IMAGE_SIZE, OG_LOCALE, ogImageVersion } from "@/lib/seo/metadata";
 import { SITE_NAME } from "@/lib/site";
 import { coconPage, coconSummary } from "../content";
 import styles from "./page.module.css";
@@ -30,7 +30,7 @@ export async function generateMetadata({
     await coconSummary(locale);
   const path = alternates[locale];
   const card = {
-    url: `/cocon/og/${locale}.jpg?v=${hash([title, image?.url ?? "", updatedAt].join("|"))}`,
+    url: `/cocon/og/${locale}.jpg?v=${ogImageVersion(title, image?.url ?? "", updatedAt)}`,
     ...OG_IMAGE_SIZE,
     type: "image/jpeg",
     alt: title,
