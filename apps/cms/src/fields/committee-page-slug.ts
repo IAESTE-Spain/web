@@ -86,8 +86,8 @@ async function usedByAnotherPage(
 }
 
 /**
- * A committee page lives at `/<locale>/<slug>` on its committee's site, so
- * its slug cannot be one of the site's own paths. Nor can two pages of the
+ * A committee page lives at `/<slug>` in Spanish and `/<locale>/<slug>`
+ * otherwise on its committee's site, so its slug cannot be one of the site's own paths. Nor can two pages of the
  * same committee share a slug in any language: the site falls back to the
  * Spanish slug, so `/en/<slug>` could reach either page. Pages of different
  * committees can share one.

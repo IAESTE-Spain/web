@@ -3850,7 +3850,7 @@ export interface SiteSetting {
   createdAt?: string | null;
 }
 /**
- * Los textos de la guía de marca de la web (iaeste.es/es/marca) y de sus herramientas.
+ * Los textos de la guía de marca de la web (iaeste.es/marca) y de sus herramientas.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "brand".

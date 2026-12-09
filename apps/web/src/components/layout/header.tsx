@@ -76,7 +76,11 @@ export async function Header() {
     ? withCommitteePages(committeeNav.map(internal), committeeSite.menu)
     : [
         ...primaryNav.map(internal),
-        { key: "cocon", label: t("Nav.cocon"), url: coconUrl(`/${locale}`) },
+        {
+          key: "cocon",
+          label: t("Nav.cocon"),
+          url: coconUrl(localizedPath(locale, "/")),
+        },
       ];
   const more: MenuGroup = committee
     ? {

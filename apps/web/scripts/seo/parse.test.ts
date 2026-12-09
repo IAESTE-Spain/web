@@ -6,6 +6,7 @@ import {
   hreflangs,
   jpegSize,
   metaContent,
+  normalUrl,
   parseHtml,
   parseSitemap,
 } from "./parse";
@@ -30,6 +31,13 @@ describe("parseHtml", () => {
     assert.deepEqual(hreflangs(head), { en: "https://iaeste.test/en/blog" });
     assert.deepEqual(head.jsonLd, ['{"@type":"NGO"}']);
     assert.equal(head.h1Count, 1);
+  });
+});
+
+describe("normalUrl", () => {
+  it("spells a bare origin like the home page's URL", () => {
+    assert.equal(normalUrl("https://iaeste.test"), "https://iaeste.test/");
+    assert.equal(normalUrl("https://iaeste.test/en"), "https://iaeste.test/en");
   });
 });
 

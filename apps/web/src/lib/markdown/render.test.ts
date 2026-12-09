@@ -79,7 +79,7 @@ describe("richTextToMarkdown", () => {
 describe("renderMarkdown", () => {
   it("renders the home page with its title and facts", async () => {
     const home = await content.getHomePage("es");
-    const markdown = await renderPage("/es");
+    const markdown = await renderPage("/");
     assert.ok(markdown.startsWith(`# ${home.hero.title}\n`));
     const [fact] = home.facts;
     assert.ok(fact);
@@ -106,12 +106,12 @@ describe("renderMarkdown", () => {
   });
 
   it("links internal content routes to their localised public URL", async () => {
-    const markdown = await renderPage("/es/estudiantes");
-    assert.match(markdown, /\(https:\/\/iaeste\.test\/es\/estudiantes#info\)/);
+    const markdown = await renderPage("/estudiantes");
+    assert.match(markdown, /\(https:\/\/iaeste\.test\/estudiantes#info\)/);
   });
 
   it("returns null for content that does not exist", async () => {
-    assert.equal(await render("/es/blog/no-existe"), null);
+    assert.equal(await render("/blog/no-existe"), null);
   });
 
   it("renders a committee's page from its sections", async () => {
@@ -129,13 +129,13 @@ describe("renderMarkdown", () => {
     );
     assert.match(
       markdown,
-      /\[Español\]\(https:\/\/iaeste\.test\/es\/acoge-en-practicas\.md\)/,
+      /\[Español\]\(https:\/\/iaeste\.test\/acoge-en-practicas\.md\)/,
     );
     assert.equal(await renderMarkdown(match, absolute, NATIONAL_SITE), null);
   });
 
   it("renders a committee's about page in the order of its sections", async () => {
-    const match = matchPath("/es/sobre-nosotros");
+    const match = matchPath("/sobre-nosotros");
     assert.ok(match);
     const markdown = await renderMarkdown(match, absolute, "lleida");
     assert.ok(markdown);
@@ -173,7 +173,7 @@ describe("renderMarkdown", () => {
   it("lists every page in llms.txt", async () => {
     const llms = await renderLlmsTxt(absolute, NATIONAL_SITE);
     assert.ok(llms.startsWith("# IAESTE Spain\n"));
-    assert.ok(llms.includes("https://iaeste.test/es/estudiantes.md"));
+    assert.ok(llms.includes("https://iaeste.test/estudiantes.md"));
     assert.ok(llms.includes("https://iaeste.test/en/students.md"));
     // A committee post shown nationally is canonical on the committee's host.
     assert.ok(!llms.includes("lleida-acogio-la-asamblea-general"));
@@ -185,7 +185,7 @@ describe("renderMarkdown", () => {
     assert.ok(llms.startsWith("# IAESTE LC Lleida\n"));
     assert.ok(llms.includes(`${origin}/ca/acull-en-practiques.md`));
     assert.ok(
-      llms.includes(`${origin}/es/blog/lleida-acogio-la-asamblea-general.md`),
+      llms.includes(`${origin}/blog/lleida-acogio-la-asamblea-general.md`),
     );
     assert.doesNotMatch(llms, /\/es\/(estudiantes|faq)\.md/);
   });

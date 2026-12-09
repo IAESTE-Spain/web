@@ -5,7 +5,7 @@
 - a `<title>` (`<page> · IAESTE Spain`; the home page reads `IAESTE Spain · <headline>`), a meta description and a canonical URL;
 - `hreflang` links for `es`, `en`, `ca` and `x-default` (the Spanish page), matching the sitemap;
 - Open Graph and Twitter tags pointing at a social card from `/og/<page path>`: a 1200×630 JPEG, well under 300 KB;
-- a markdown version at `<page>.md`, also served for `Accept: text/markdown`, linked from the page with `<link rel="alternate" type="text/markdown">` and listed in `/llms.txt`;
+- a markdown version at `<page>.md` (`/index.md` for the Spanish home page), also served for `Accept: text/markdown`, linked from the page with `<link rel="alternate" type="text/markdown">` and listed in `/llms.txt`;
 - JSON-LD: `NGO` and `WebSite` on every page (the `WebSite` names the site's author as its `creator`, with the same `@id` as the Person on their own site), `Article` on posts and experiences, `Event` on events, `FAQPage` where questions are listed.
 
 These files are per host. A committee's site (`lleida.iaeste.es`) publishes the same set for its own pages, with the committee's name where the national site says IAESTE Spain and an `NGO` whose `parentOrganization` is IAESTE Spain. A host that names a committee without a published site gets a `robots.txt` that disallows everything, an empty sitemap and 404s from `/llms.txt`, `/md/...` and `/og/...`.
@@ -37,8 +37,8 @@ The JSON-LD rules live in `apps/web/src/lib/seo/validate-json-ld.ts`. Unit tests
 Run Lighthouse against the same production build, on mobile and desktop:
 
 ```sh
-pnpm dlx lighthouse http://localhost:3000/es/comites --chrome-flags="--headless=new" --only-categories=performance,accessibility,seo,best-practices
-pnpm dlx lighthouse http://localhost:3000/es/comites --preset=desktop --chrome-flags="--headless=new" --only-categories=performance,accessibility,seo,best-practices
+pnpm dlx lighthouse http://localhost:3000/comites --chrome-flags="--headless=new" --only-categories=performance,accessibility,seo,best-practices
+pnpm dlx lighthouse http://localhost:3000/comites --preset=desktop --chrome-flags="--headless=new" --only-categories=performance,accessibility,seo,best-practices
 ```
 
 The targets are 95 or more for SEO and accessibility and 90 or more for performance on the home page, a post, an experience, the committee finder and the students page. Mobile performance varies by a few points between runs and drops when the machine is busy, so repeat a low score before acting on it.

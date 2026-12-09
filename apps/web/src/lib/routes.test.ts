@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { locales } from "@iaeste/validators/locale";
 import { reservedPageSlugs } from "@iaeste/validators/routes";
 
 import { pathnames } from "@/i18n/routing";
@@ -11,15 +12,16 @@ import {
   routeOfPath,
   staticRoutes,
 } from "./routes";
+import { legacyPages } from "./seo/legacy-redirects";
 
 describe("localizedPath", () => {
   it("translates paths per locale", () => {
-    assert.equal(localizedPath("es", "/"), "/es");
-    assert.equal(localizedPath("es", "/experiences"), "/es/experiencias");
+    assert.equal(localizedPath("es", "/"), "/");
+    assert.equal(localizedPath("es", "/experiences"), "/experiencias");
     assert.equal(localizedPath("en", "/experiences"), "/en/experiences");
     assert.equal(
       localizedPath("es", "/events/[slug]", { slug: "feria" }),
-      "/es/eventos/feria",
+      "/eventos/feria",
     );
   });
 
@@ -49,11 +51,25 @@ describe("matchPath", () => {
     });
   });
 
+  it("reads Spanish paths with and without the prefix", () => {
+    for (const path of ["/estudiantes", "/es/estudiantes", "/estudiantes/"]) {
+      assert.equal(matchPath(path)?.route, "/students");
+      assert.equal(matchPath(path)?.locale, "es");
+    }
+    for (const path of ["/", "/es"]) {
+      assert.deepEqual(matchPath(path), {
+        locale: "es",
+        route: "/",
+        params: {},
+      });
+    }
+  });
+
   it("rejects paths in the wrong language or unknown", () => {
     assert.notEqual(matchPath("/en/experiencias")?.route, "/experiences");
     assert.equal(matchPath("/fr/experiences"), null);
-    assert.equal(matchPath("/es/no/existe"), null);
-    assert.equal(matchPath("/es/blog/%E0"), null);
+    assert.equal(matchPath("/no/existe"), null);
+    assert.equal(matchPath("/blog/%E0"), null);
   });
 
   it("reads one unknown segment as a committee page", () => {
@@ -66,6 +82,12 @@ describe("matchPath", () => {
 });
 
 describe("reservedPageSlugs", () => {
+  it("holds the locales and the old paths that redirect", () => {
+    for (const slug of [...locales, ...legacyPages.map(({ old }) => old)]) {
+      assert.ok(reservedPageSlugs.has(slug), `${slug} is not reserved`);
+    }
+  });
+
   it("holds the first segment of every route in every language", () => {
     const templates = Object.entries(pathnames).flatMap(([route, entry]) => [
       route,
@@ -81,7 +103,7 @@ describe("reservedPageSlugs", () => {
 
 describe("publicHref", () => {
   it("localises internal routes and keeps the hash", () => {
-    assert.equal(publicHref("es", "/students#info"), "/es/estudiantes#info");
+    assert.equal(publicHref("es", "/students#info"), "/estudiantes#info");
     assert.equal(publicHref("en", "/"), "/en");
   });
 
@@ -97,9 +119,11 @@ describe("publicHref", () => {
 
 describe("routeOfPath", () => {
   it("reads the route from a public path", () => {
-    assert.equal(routeOfPath("/es/comites"), "/committees");
+    assert.equal(routeOfPath("/comites"), "/committees");
     assert.equal(routeOfPath("/en/blog/hello"), "/blog/[slug]");
-    assert.equal(routeOfPath("/es"), "/");
+    assert.equal(routeOfPath("/es/comites"), "/committees");
+    assert.equal(routeOfPath("/"), "/");
+    assert.equal(routeOfPath("/en"), "/");
   });
 
   it("reads the route from a rendered path with the site segment", () => {
@@ -109,15 +133,14 @@ describe("routeOfPath", () => {
   });
 
   it("tells a committee page from a rendered internal route", () => {
-    assert.equal(routeOfPath("/es/acoge-en-practicas"), "/[slug]");
+    assert.equal(routeOfPath("/acoge-en-practicas"), "/[slug]");
     assert.equal(routeOfPath("/lleida/es/acoge-en-practicas"), "/[slug]");
     assert.equal(routeOfPath("/lleida/es/about"), "/about");
     assert.equal(routeOfPath("/lleida/es/get-involved"), "/get-involved");
   });
 
   it("returns null for unknown paths", () => {
-    assert.equal(routeOfPath("/es/no/existe"), null);
+    assert.equal(routeOfPath("/no/existe"), null);
     assert.equal(routeOfPath("/national/es/no/existe"), null);
-    assert.equal(routeOfPath("/"), null);
   });
 });

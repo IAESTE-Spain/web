@@ -87,6 +87,6 @@ COPY docker/healthcheck.mjs ./healthcheck.mjs
 EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-  CMD ["node", "/app/healthcheck.mjs", "http://127.0.0.1:3000/es"]
+  CMD ["node", "/app/healthcheck.mjs", "http://127.0.0.1:3000/"]
 
 CMD ["node", "apps/web/server.js"]

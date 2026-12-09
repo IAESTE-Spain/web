@@ -75,12 +75,17 @@ export function metaContent(head: Head, key: string): string | undefined {
     ?.content;
 }
 
+/** One spelling per URL: Next.js writes a home page as its bare origin. */
+export function normalUrl(url: string): string {
+  return URL.canParse(url) ? new URL(url).href : url;
+}
+
 /** `hreflang → href` from the `<link rel="alternate">` tags. */
 export function hreflangs(head: Head): Record<string, string> {
   const result: Record<string, string> = {};
   for (const link of head.links) {
     if (link.rel === "alternate" && link.hreflang && link.href) {
-      result[link.hreflang] = link.href;
+      result[link.hreflang] = normalUrl(link.href);
     }
   }
   return result;

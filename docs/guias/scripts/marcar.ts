@@ -395,7 +395,7 @@ export async function abrirVistaPrevia(page: Page): Promise<Page> {
 }
 
 /** A committee's site on the local web, e.g. `lleida.site.localhost:3340`. */
-export function webComite(slug: string, ruta = "/es"): string {
+export function webComite(slug: string, ruta = "/"): string {
   const url = new URL(WEB);
   url.hostname = `${slug}.${url.hostname}`;
   url.pathname = ruta;

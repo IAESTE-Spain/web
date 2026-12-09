@@ -1,9 +1,10 @@
 import { isLocale } from "@iaeste/validators/locale";
 
+import { localizedPath } from "@/lib/routes";
 import { renderCoconMarkdown } from "../../markdown";
 import { coconUrl } from "../../site";
 
-/** The page's markdown version, where the proxy rewrites `/es.md`. */
+/** The page's markdown version, where the proxy rewrites `/index.md`. */
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ locale: string }> },
@@ -17,7 +18,7 @@ export async function GET(
       Vary: "Accept",
       "Cache-Control":
         "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
-      Link: `<${coconUrl(`/${locale}`)}>; rel="canonical"`,
+      Link: `<${coconUrl(localizedPath(locale, "/"))}>; rel="canonical"`,
       "X-Robots-Tag": "noindex",
     },
   });

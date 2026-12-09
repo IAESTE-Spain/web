@@ -1,5 +1,8 @@
 "use client";
 
+// The plain link: the one from `@/i18n/navigation` writes `/es` in front of
+// Spanish URLs when it changes language.
+import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -8,7 +11,7 @@ import { buttonVariants } from "@iaeste/ui/components/button";
 import { cn } from "@iaeste/ui/lib/utils";
 import { locales } from "@iaeste/validators/locale";
 
-import { Link } from "@/i18n/navigation";
+import { getPathname } from "@/i18n/navigation";
 import { usePathname } from "@/i18n/pathname";
 
 const NAMES: Record<Locale, string> = {
@@ -47,10 +50,13 @@ export function LocaleSwitcher({
               <Link
                 // The pathname and params come from the current route, so
                 // they always match; next-intl cannot prove that statically.
-                href={
-                  { pathname, params } as Parameters<typeof Link>[0]["href"]
-                }
-                locale={locale}
+                href={getPathname({
+                  href: { pathname, params } as Parameters<
+                    typeof getPathname
+                  >[0]["href"],
+                  locale,
+                })}
+                prefetch={false}
                 hrefLang={locale}
                 lang={locale}
                 data-track="locale-switch"

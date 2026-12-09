@@ -8,32 +8,44 @@
 
 /** Old slug → new public path, per language. */
 export const legacyPages: { old: string; es: string; en: string }[] = [
-  { old: "sobre-iaeste", es: "/es/sobre-nosotros", en: "/en/about" },
-  { old: "mision-y-valores", es: "/es/sobre-nosotros", en: "/en/about" },
-  { old: "estudiantes", es: "/es/estudiantes", en: "/en/students" },
-  { old: "ventajas", es: "/es/estudiantes", en: "/en/students" },
-  { old: "experiencias", es: "/es/experiencias", en: "/en/experiences" },
-  { old: "empresas", es: "/es/empresas", en: "/en/companies" },
+  { old: "sobre-iaeste", es: "/sobre-nosotros", en: "/en/about" },
+  { old: "mision-y-valores", es: "/sobre-nosotros", en: "/en/about" },
+  { old: "estudiantes", es: "/estudiantes", en: "/en/students" },
+  { old: "ventajas", es: "/estudiantes", en: "/en/students" },
+  { old: "experiencias", es: "/experiencias", en: "/en/experiences" },
+  { old: "empresas", es: "/empresas", en: "/en/companies" },
   {
     old: "entidades-patrocinadoras",
-    es: "/es/empresas",
+    es: "/empresas",
     en: "/en/companies",
   },
-  { old: "universidades", es: "/es/universidades", en: "/en/universities" },
-  { old: "unete-a-iaeste", es: "/es/universidades", en: "/en/universities" },
+  { old: "universidades", es: "/universidades", en: "/en/universities" },
+  { old: "unete-a-iaeste", es: "/universidades", en: "/en/universities" },
   {
     old: "union-entre-universidades-y-extranjero",
-    es: "/es/universidades",
+    es: "/universidades",
     en: "/en/universities",
   },
-  { old: "contacto", es: "/es/contacto", en: "/en/contact" },
-  { old: "faq", es: "/es/faq", en: "/en/faq" },
+  { old: "contacto", es: "/contacto", en: "/en/contact" },
+  { old: "faq", es: "/faq", en: "/en/faq" },
   {
     old: "politica-de-proteccion-de-datos",
-    es: "/es/privacidad",
+    es: "/privacidad",
     en: "/en/privacy",
   },
 ];
+
+/**
+ * `/es` URLs to serve in place instead of redirecting to the same path
+ * without `/es`. Some browsers hold a cached permanent redirect from
+ * `/estudiantes` to `/es/estudiantes`, so redirecting back would loop.
+ * shortcut: keeps these pages reachable at two URLs, remove from mid 2027.
+ */
+export const servedWithPrefix: ReadonlySet<string> = new Set(
+  legacyPages
+    .filter((page) => page.es === `/${page.old}`)
+    .map((page) => `/es${page.es}`),
+);
 
 export interface LegacyRedirect {
   source: string;
@@ -44,11 +56,12 @@ export interface LegacyRedirect {
 /**
  * Each old page, bare and as `index.html`. Next removes a trailing slash
  * (`/estudiantes/`) with its own permanent redirect before these apply.
- * `/en/faq` is also a current URL, so only its `index.html` form redirects.
+ * An old path that is also a current URL, such as `/faq`, redirects only in
+ * its `index.html` form.
  */
 export function legacyRedirects(): LegacyRedirect[] {
   const redirects: LegacyRedirect[] = [
-    { source: "/index.html", destination: "/es", statusCode: 301 },
+    { source: "/index.html", destination: "/", statusCode: 301 },
     { source: "/en/index.html", destination: "/en", statusCode: 301 },
   ];
 

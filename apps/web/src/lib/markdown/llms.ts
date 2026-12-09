@@ -10,6 +10,7 @@ import type { Absolute } from "./render";
 import type { SiteEntry } from "@/lib/pages";
 import { contentFor } from "@/lib/content";
 import { siteEntries } from "@/lib/pages";
+import { markdownPath } from "./negotiate";
 
 const HEADINGS: Record<Locale, { pages: string; detail: string }> = {
   es: { pages: "Páginas en español", detail: "Artículos y experiencias" },
@@ -18,7 +19,7 @@ const HEADINGS: Record<Locale, { pages: string; detail: string }> = {
 };
 
 function line(page: SiteEntry, absolute: Absolute): string {
-  const link = `- [${page.title}](${absolute(`${page.path}.md`)})`;
+  const link = `- [${page.title}](${absolute(markdownPath(page.path))})`;
   return page.description ? `${link}: ${page.description}` : link;
 }
 
@@ -30,7 +31,7 @@ export async function renderLlmsTxt(
   const sections: string[] = [
     `# ${settings.name}`,
     settings.description ? `> ${settings.description}` : "",
-    "IAESTE Spain (IAESTE España) is the Spanish member of IAESTE, the International Association for the Exchange of Students for Technical Experience. The site is published in Spanish (`/es`), English (`/en`) and Catalan (`/ca`). Append `.md` to any page URL, or send `Accept: text/markdown`, to get its markdown version.",
+    "IAESTE Spain (IAESTE España) is the Spanish member of IAESTE, the International Association for the Exchange of Students for Technical Experience. The site is published in Spanish (no prefix), English (`/en`) and Catalan (`/ca`). Append `.md` to any page URL (`/index.md` for the Spanish home page), or send `Accept: text/markdown`, to get its markdown version.",
   ];
 
   for (const locale of locales) {

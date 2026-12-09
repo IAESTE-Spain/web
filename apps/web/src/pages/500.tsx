@@ -70,7 +70,7 @@ export default function ServerErrorPage() {
             El contenido no está disponible ahora mismo. Vuelve a intentarlo en
             unos minutos.
           </p>
-          <Link href="/es" style={link}>
+          <Link href="/" style={link}>
             Ir al inicio
           </Link>
         </section>

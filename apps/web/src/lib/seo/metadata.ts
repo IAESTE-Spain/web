@@ -7,7 +7,9 @@ import { defaultLocale, isLocale } from "@iaeste/validators/locale";
 import type { AppPathname } from "@/i18n/routing";
 import type { ResolvedPage } from "@/lib/pages";
 import type { RouteParams } from "@/lib/routes";
+import { markdownPath } from "@/lib/markdown/negotiate";
 import { resolvePage } from "@/lib/pages";
+import { prefixedPath } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/site";
 import { currentSiteKey } from "@/lib/sites/current";
 
@@ -46,12 +48,7 @@ export function ogImagePath(page: ResolvedPage): string {
     page.image?.url ?? "",
     page.updatedAt,
   );
-  return `/og${page.path}?v=${version}`;
-}
-
-/** Root-relative URL of a page's markdown version. */
-export function markdownPath(page: ResolvedPage): string {
-  return `${page.path}.md`;
+  return `/og${prefixedPath(page.path)}?v=${version}`;
 }
 
 /** Full metadata for a resolved page: canonical, hreflang, OG and Twitter. */
@@ -82,7 +79,7 @@ export function metadataFor(page: ResolvedPage): Metadata {
     alternates: {
       canonical,
       languages,
-      types: { "text/markdown": markdownPath(page) },
+      types: { "text/markdown": markdownPath(page.path) },
     },
     openGraph: {
       type: isArticle ? "article" : "website",

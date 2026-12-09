@@ -3,6 +3,7 @@ import { locales } from "@iaeste/validators/locale";
 import { NATIONAL_SITE } from "@iaeste/validators/site";
 
 import { contentFor } from "@/lib/content";
+import { localizedPath } from "@/lib/routes";
 
 /** The page's copy, from the `cocon` global in the CMS. */
 export function coconPage(locale: Locale) {
@@ -18,7 +19,7 @@ export async function coconSummary(locale: Locale) {
     image: seo?.image ?? heroImage,
     updatedAt,
     alternates: Object.fromEntries(
-      locales.map((other) => [other, `/${other}`]),
+      locales.map((other) => [other, localizedPath(other, "/")]),
     ) as Record<Locale, string>,
   };
 }

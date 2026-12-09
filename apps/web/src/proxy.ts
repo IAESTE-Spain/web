@@ -1,5 +1,4 @@
-import type { NextRequest } from "next/server";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 
 import type { SiteKey } from "@iaeste/validators/site";
@@ -11,7 +10,8 @@ import { routing } from "./i18n/routing";
 import { CONSENT_COOKIE } from "./lib/consent";
 import { serializeUtm, UTM_COOKIE, utmFromSearchParams } from "./lib/leads/utm";
 import { markdownRewrite } from "./lib/markdown/negotiate";
-import { matchPath } from "./lib/routes";
+import { matchPath, prefixedPath } from "./lib/routes";
+import { servedWithPrefix } from "./lib/seo/legacy-redirects";
 import { siteOrigin } from "./lib/site";
 import { siteFromHost } from "./lib/sites/host";
 import { isNationalOnly } from "./lib/sites/routes";
@@ -22,13 +22,14 @@ const handleI18nRouting = createMiddleware(routing);
  * 1. The host picks the site: the national one, or a local committee's on
  *    its subdomain. A committee host sends pages only the national site has
  *    to the national origin, and the CoCon host does so with all but its page.
- * 2. Markdown: `/es/foo.md`, or `/es/foo` requested with
+ * 2. Markdown: `/foo.md`, or `/foo` requested with
  *    `Accept: text/markdown`, is rewritten to the markdown route handler,
  *    which reads the host itself.
- * 3. Everything else goes through next-intl, which negotiates `/` and keeps
- *    the locale prefix. Its result is then rewritten under `/<site>`, the
- *    first segment of every page route, so each site is rendered and cached
- *    on its own.
+ * 3. Everything else goes through next-intl, which reads the locale from the
+ *    path (Spanish when there is none) and redirects `/es/foo` to `/foo`,
+ *    except the paths in `servedWithPrefix`. Its result is then rewritten
+ *    under `/<site>`, the first segment of every page route, so each site is
+ *    rendered and cached on its own.
  * 4. Once the visitor has accepted cookies, the first page of a session that
  *    carries `utm_*` parameters stores them in a session cookie, so a lead
  *    sent later credits the campaign that brought the visitor.
@@ -70,10 +71,13 @@ function route(request: NextRequest): NextResponse {
     return response;
   }
 
-  // A `.md` URL that is not a page: let it 404 rather than add a locale.
-  if (pathname.endsWith(".md")) return NextResponse.next();
-
-  const response = underSite(handleI18nRouting(request), request, site);
+  const page = servedWithPrefix.has(pathname)
+    ? new NextRequest(
+        new URL(`${pathname.slice("/es".length)}${search}`, request.url),
+        { headers: request.headers },
+      )
+    : request;
+  const response = underSite(handleI18nRouting(page), page, site);
   response.headers.append("Vary", "Accept");
 
   const accepted = request.cookies.get(CONSENT_COOKIE)?.value === "accepted";
@@ -107,7 +111,8 @@ function underSite(
   const target = new URL(
     response.headers.get("x-middleware-rewrite") ?? request.url,
   );
-  target.pathname = `/${site}${target.pathname}`;
+  // next-intl passes a path it cannot decode through without its locale.
+  target.pathname = `/${site}${prefixedPath(target.pathname)}`;
 
   const headers = new Headers(response.headers);
   headers.delete("x-middleware-next");

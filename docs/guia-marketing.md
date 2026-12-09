@@ -71,19 +71,19 @@ Todo el panel está en español, independientemente del idioma en el que escriba
 
 ## 4. Editar las páginas fijas
 
-Cada página fija de la web corresponde a un documento en **Páginas**. La tabla dice qué documento editar para cada página y en qué dirección se ve en la web (en español; las versiones inglesa y catalana usan `/en/` y `/ca/` en vez de `/es/`, con la ruta traducida).
+Cada página fija de la web corresponde a un documento en **Páginas**. La tabla dice qué documento editar para cada página y en qué dirección se ve en la web (en español; las versiones inglesa y catalana añaden `/en/` o `/ca/`, con la ruta traducida).
 
 | Documento en el panel | Página en la web                                                                     |
 | --------------------- | ------------------------------------------------------------------------------------ |
-| Inicio                | `iaeste.es/es`                                                                       |
-| Quiénes somos         | `iaeste.es/es/sobre-nosotros`                                                        |
-| Estudiantes           | `iaeste.es/es/estudiantes`                                                           |
-| Empresas              | `iaeste.es/es/empresas`                                                              |
-| Universidades         | `iaeste.es/es/universidades`                                                         |
-| Participa             | `iaeste.es/es/unete`                                                                 |
-| CoCon                 | `cocon.iaeste.es/es`                                                                 |
-| Contacto              | `iaeste.es/es/contacto`                                                              |
-| Textos legales        | `iaeste.es/es/privacidad` (política de privacidad y aviso legal, en la misma página) |
+| Inicio                | `iaeste.es`                                                                       |
+| Quiénes somos         | `iaeste.es/sobre-nosotros`                                                        |
+| Estudiantes           | `iaeste.es/estudiantes`                                                           |
+| Empresas              | `iaeste.es/empresas`                                                              |
+| Universidades         | `iaeste.es/universidades`                                                         |
+| Participa             | `iaeste.es/unete`                                                                 |
+| CoCon                 | `cocon.iaeste.es`                                                                 |
+| Contacto              | `iaeste.es/contacto`                                                              |
+| Textos legales        | `iaeste.es/privacidad` (política de privacidad y aviso legal, en la misma página) |
 | Ajustes del sitio     | No es una página; alimenta datos que aparecen en varias páginas (ver más abajo).     |
 
 Cada página fija está organizada en pestañas: una por sección de la página, en el mismo orden en que aparecen al desplazarte hacia abajo, más una pestaña final de **SEO** (ver la sección 12). Dentro de cada pestaña encontrarás bloques repetidos en varias páginas:
@@ -181,7 +181,7 @@ Para escribir o revisar una traducción: cambia el selector de idioma del panel 
 
 Para comprobar qué falta traducir sin tener que repasar todos los campos, mira el panel lateral **«Textos por idioma»** de cada documento: enumera, para cada idioma, qué campos importantes de esa página o entrada siguen vacíos.
 
-Para ver cómo queda una traducción en la web real, cambia `/es/` por `/en/` o `/ca/` en la dirección; la ruta también se traduce, por ejemplo `iaeste.es/en/students` o `iaeste.es/ca/estudiants` en vez de `iaeste.es/es/estudiantes`. También puedes usar el botón de vista previa (sección 8) y cambiar de idioma desde ahí. El selector de idioma de la cabecera de la web lleva a la misma página en el otro idioma.
+Para ver cómo queda una traducción en la web real, añade `/en/` o `/ca/` a la dirección, detrás de `iaeste.es`; la ruta también se traduce, por ejemplo `iaeste.es/en/students` o `iaeste.es/ca/estudiants` en vez de `iaeste.es/estudiantes`. También puedes usar el botón de vista previa (sección 8) y cambiar de idioma desde ahí. El selector de idioma de la cabecera de la web lleva a la misma página en el otro idioma.
 
 ## 8. Borradores, publicación programada, vista previa y papelera
 
@@ -291,7 +291,7 @@ Cada comité local puede tener su propia web, por ejemplo **lleida.iaeste.es**. 
 
 ## 15. Guía de marca
 
-La guía de marca (`iaeste.es/es/marca`) explica cómo se ve y cómo escribe la web, para que lo que se publica en ella y en redes encaje con el resto. Desde ella se llega a tres herramientas, las publicaciones para redes, el generador de logos (para comités, grupos de trabajo y proyectos) y los certificados, y a la página de logos. Está en el menú **Marca** y solo la ven los editores de la oficina nacional y los administradores.
+La guía de marca (`iaeste.es/marca`) explica cómo se ve y cómo escribe la web, para que lo que se publica en ella y en redes encaje con el resto. Desde ella se llega a tres herramientas, las publicaciones para redes, el generador de logos (para comités, grupos de trabajo y proyectos) y los certificados, y a la página de logos. Está en el menú **Marca** y solo la ven los editores de la oficina nacional y los administradores.
 
 **Guía de marca** guarda todos los textos, ordenados en pestañas como la página: portada, logo, color y letra, componentes, tono y web, fotos y redes, y la cabecera de cada herramienta. Tiene borrador, vista previa y versiones, como las páginas fijas. Lo que no se cambia aquí son los valores de los colores, los ejemplos en vivo de los componentes y los logos, que están en el código. En **Colores** y **Componentes** se elige de una lista qué color o qué ejemplo acompaña a cada texto.
 

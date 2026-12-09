@@ -19,6 +19,6 @@ export function coconRedirect(
 ): URL | null {
   if (site !== COCON_SITE) return null;
   const home = pathname.slice(1).replace(/\.md$/, "");
-  if (home === "" || isLocale(home)) return null;
+  if (home === "" || home === "index" || isLocale(home)) return null;
   return new URL(`${pathname}${search}`, siteOrigin());
 }

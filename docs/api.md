@@ -46,8 +46,8 @@ The links in emails open these pages with a `token` query parameter: the opt-in 
 
 | Page         | `es`             | `en`               | `ca`            | `result` values                            |
 | ------------ | ---------------- | ------------------ | --------------- | ------------------------------------------ |
-| Confirmation | `/es/confirmado` | `/en/confirmed`    | `/ca/confirmat` | `confirmed`, `expired`, `invalid`, `error` |
-| Unsubscribe  | `/es/baja`       | `/en/unsubscribed` | `/ca/baixa`     | `unsubscribed`, `invalid`, `error`         |
+| Confirmation | `/confirmado`    | `/en/confirmed`    | `/ca/confirmat` | `confirmed`, `expired`, `invalid`, `error` |
+| Unsubscribe  | `/baja`          | `/en/unsubscribed` | `/ca/baixa`     | `unsubscribed`, `invalid`, `error`         |
 
 `error` means the site could not reach the API. Opt-in links expire after 7 days. An expired link means filling in the form again.
 

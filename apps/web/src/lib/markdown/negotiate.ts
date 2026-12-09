@@ -3,10 +3,10 @@
  * imports so `proxy.ts` and the tests share it.
  *
  * A page is served as markdown when its URL ends in `.md`
- * (`/es/experiencias/ana.md`, `/es.md` for the home page) or when the request
+ * (`/experiencias/ana.md`, `/index.md` for the home page) or when the request
  * prefers `text/markdown` over `text/html` in its `Accept` header.
  */
-import { locales } from "@iaeste/validators/locale";
+import { prefixedPath } from "@/lib/routes";
 
 /** Where the markdown route handler lives. */
 export const MARKDOWN_ROUTE_PREFIX = "/md";
@@ -46,15 +46,15 @@ export function prefersMarkdown(accept: string | null | undefined): boolean {
   return markdown.q >= quality(ranges, "text/html");
 }
 
-function isLocalizedPath(pathname: string): boolean {
-  return locales.some(
-    (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),
-  );
+/** A page's markdown URL: `/blog` → `/blog.md`, `/` → `/index.md`. */
+export function markdownPath(path: string): string {
+  return path === "/" ? "/index.md" : `${path}.md`;
 }
 
 /**
  * The path to rewrite to, or null to serve the page as usual. The result is
- * `MARKDOWN_ROUTE_PREFIX` plus the page's public path.
+ * `MARKDOWN_ROUTE_PREFIX` plus the page's path with its locale. Takes any path
+ * the proxy handles; the route handler answers 404 for one that is no page.
  */
 export function markdownRewrite(
   pathname: string,
@@ -62,11 +62,9 @@ export function markdownRewrite(
 ): string | null {
   if (pathname.endsWith(".md")) {
     const page = pathname.slice(0, -".md".length).replace(/\/index$/, "");
-    return isLocalizedPath(page) ? `${MARKDOWN_ROUTE_PREFIX}${page}` : null;
+    return `${MARKDOWN_ROUTE_PREFIX}${prefixedPath(page)}`;
   }
-  const page = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-  if (isLocalizedPath(page) && prefersMarkdown(accept)) {
-    return `${MARKDOWN_ROUTE_PREFIX}${page}`;
-  }
-  return null;
+  return prefersMarkdown(accept)
+    ? `${MARKDOWN_ROUTE_PREFIX}${prefixedPath(pathname)}`
+    : null;
 }

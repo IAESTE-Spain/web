@@ -5,7 +5,7 @@ import { webOrMailUrl } from "./validators";
 
 /**
  * Pages of the public site that a button can point to. The site maps each
- * key to its localised URL (`students` is `/es/estudiantes` and
+ * key to its localised URL (`students` is `/estudiantes` and
  * `/en/students`), so editors never type internal paths.
  */
 export const internalPages = [

@@ -7,7 +7,7 @@ reverse proxy that terminates TLS with Let's Encrypt certificates.
 
 | Image                  | Dockerfile          | Port | Health path   | Host           |
 | ----------------------- | -------------------- | ---- | ------------- | -------------- |
-| `ghcr.io/jtayped/iaeste-spain-web` | `apps/web/Dockerfile` | 3000 | `/es`         | `iaeste.es`, `www.` |
+| `ghcr.io/jtayped/iaeste-spain-web` | `apps/web/Dockerfile` | 3000 | `/`         | `iaeste.es`, `www.` |
 | `ghcr.io/jtayped/iaeste-spain-cms` | `apps/cms/Dockerfile` | 3001 | `/api/health` | `cms.iaeste.es` |
 | `ghcr.io/jtayped/iaeste-spain-api` | `apps/api/Dockerfile` | 3002 | `/health`     | `api.iaeste.es` |
 
@@ -293,7 +293,7 @@ Add these repository variables:
 | `CMS_PUBLIC_URL` | public CMS origin, e.g. `https://cms.iaeste.es` |
 | `COOLIFY_API_HEALTH_URL` | public API health URL, e.g. `https://api.iaeste.es/health` |
 | `COOLIFY_CMS_HEALTH_URL` | public CMS health URL, e.g. `https://cms.iaeste.es/api/health` |
-| `COOLIFY_WEB_HEALTH_URL` | public web health URL, e.g. `https://iaeste.es/es` |
+| `COOLIFY_WEB_HEALTH_URL` | public web health URL, e.g. `https://iaeste.es/` |
 
 `GITHUB_TOKEN` handles the GHCR login. If GHCR keeps the packages private,
 add a registry credential with `read:packages` to the Coolify server.
@@ -311,7 +311,7 @@ Configure:
 
 | Resource | Image | Port | Health path |
 | --- | --- | --- | --- |
-| web | `ghcr.io/jtayped/iaeste-spain-web:main` | 3000 | `/es` |
+| web | `ghcr.io/jtayped/iaeste-spain-web:main` | 3000 | `/` |
 | cms | `ghcr.io/jtayped/iaeste-spain-cms:main` | 3001 | `/api/health` |
 | api | `ghcr.io/jtayped/iaeste-spain-api:main` | 3002 | `/health` |
 
@@ -433,7 +433,7 @@ docker run --rm -d --name iaeste-web --network host \
   -e CMS_PREVIEW_SECRET=dev-preview-secret-change-me-0000000000 \
   -e API_INTERNAL_URL=http://localhost:3002 \
   iaeste-spain-web
-curl -fsS http://localhost:3000/es
+curl -fsS http://localhost:3000/
 ```
 
 The CMS log should print the applied migration(s) — or `No migrations to

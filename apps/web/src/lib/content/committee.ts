@@ -90,7 +90,7 @@ export interface CommitteePageLink {
 export type CommitteePageSummary = CommitteePageLink &
   Pick<BaseDocument, "id" | "slugs" | "updatedAt">;
 
-/** A committee's own page, at `/<locale>/<slug>` on its site. */
+/** A committee's own page, at `/<slug>` or `/<locale>/<slug>` on its site. */
 export interface CommitteePage
   extends BaseDocument, CommitteeSitePage, CommitteePageLink {}
 
