@@ -254,6 +254,14 @@ function sectionBody(section: PageSection, w: Writer): string {
         .join("\n");
     case "logos":
       return list(section.logos.map((logo) => logo.alt).filter(Boolean));
+    case "people":
+      return list(
+        section.people.map((person) =>
+          [`**${person.name}**`, person.role, person.phone, person.email]
+            .filter(Boolean)
+            .join(" · "),
+        ),
+      );
     case "schedule":
       return section.days
         .map(

@@ -3568,10 +3568,16 @@ export interface Cocon {
   team?: {
     heading?: string | null;
     intro?: string | null;
-    items?:
+    members?:
       | {
-          title: string;
-          description?: string | null;
+          name: string;
+          role: string;
+          phone?: string | null;
+          email?: string | null;
+          /**
+           * En vertical. Sin foto, la web muestra las iniciales.
+           */
+          photo?: (number | null) | Media;
           id?: string | null;
         }[]
       | null;
@@ -4697,11 +4703,14 @@ export interface CoconSelect<T extends boolean = true> {
     | {
         heading?: T;
         intro?: T;
-        items?:
+        members?:
           | T
           | {
-              title?: T;
-              description?: T;
+              name?: T;
+              role?: T;
+              phone?: T;
+              email?: T;
+              photo?: T;
               id?: T;
             };
       };

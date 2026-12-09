@@ -5,6 +5,7 @@
  */
 
 import { coconPoliciesEs } from "./cocon-policies";
+import { coconMembers } from "./cocon-team";
 
 export const coconEs = {
   hero: {
@@ -84,10 +85,16 @@ export const coconEs = {
         slots: [
           { time: "08:00 - 09:00", title: "Desayuno" },
           { time: "09:00 - 09:30", title: "Traslado a la universidad" },
-          { time: "09:30 - 12:30", title: "Talleres" },
+          {
+            time: "09:30 - 12:30",
+            title: "Talleres\n(descripción próximamente)",
+          },
           { time: "12:30 - 13:30", title: "Comida" },
           { time: "13:30 - 14:00", title: "Foto grupal" },
-          { time: "14:00 - 17:00", title: "Talleres" },
+          {
+            time: "14:00 - 17:00",
+            title: "Talleres\n(descripción próximamente)",
+          },
           { time: "17:00 - 19:30", title: "Tiempo libre" },
           { time: "19:30", title: "Cena y noche nacional" },
         ],
@@ -97,9 +104,15 @@ export const coconEs = {
         slots: [
           { time: "08:00 - 09:00", title: "Desayuno" },
           { time: "09:00 - 09:30", title: "Traslado a la universidad" },
-          { time: "09:30 - 12:30", title: "Talleres" },
+          {
+            time: "09:30 - 12:30",
+            title: "Talleres\n(descripción próximamente)",
+          },
           { time: "12:30 - 14:00", title: "Comida" },
-          { time: "14:00 - 17:00", title: "Talleres" },
+          {
+            time: "14:00 - 17:00",
+            title: "Talleres\n(descripción próximamente)",
+          },
           { time: "17:00 - 19:30", title: "Tiempo libre" },
           { time: "19:30", title: "Cena y noche internacional" },
         ],
@@ -140,13 +153,7 @@ export const coconEs = {
   team: {
     heading: "Equipo CoCon",
     intro: "Las personas organizadoras y los canales de contacto.",
-    items: [
-      {
-        title: "Antes y durante el evento",
-        description:
-          "- Coordinadora de Eventos de España y Valencia · Lucía Wenhua Torres (+34 635 95 28 10 · events.iaeste@gmail.com)\n- Presidente del LC de Valencia · Vicente Galdón (+34 601 21 83 81 · vtegaldongonzalez@gmail.com)\n- Tesorero del LC de Valencia · Ángel Moreno Arcas (+34 634 50 66 75 · iaestevalencia@gmail.com)\n- Representante de España en CoReMa · Alba Casorrán (+34 658 583 932 · albacasorran.iaeste@gmail.com)\n- Coordinadora de Eventos de Connect Region y Vicecoordinadora Regional · Vaëa Tesan (+33 6 62 80 26 49 · iaestecore@gmail.com)",
-      },
-    ],
+    members: coconMembers("es"),
   },
   policies: {
     heading: "Bienestar y normas",

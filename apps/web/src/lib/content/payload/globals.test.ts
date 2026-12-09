@@ -223,6 +223,35 @@ describe("mapStaticPage", () => {
     );
   });
 
+  it("lists CoCon's organisers with whatever details they have", () => {
+    const page = mapStaticPage(
+      "cocon",
+      {
+        hero: { heading: "CoCon" },
+        team: {
+          heading: "Equipo",
+          members: [
+            { name: "Ana", role: "Eventos", email: "ana@iaeste.es" },
+            { name: "Luis", phone: "600 00 00 00", photo: 7 },
+            { role: "Sin nombre" },
+          ],
+        },
+      },
+      es,
+    );
+    assert.deepEqual(page.sections, [
+      {
+        kind: "people",
+        id: "team",
+        heading: "Equipo",
+        people: [
+          { name: "Ana", role: "Eventos", email: "ana@iaeste.es" },
+          { name: "Luis", phone: "600 00 00 00" },
+        ],
+      },
+    ]);
+  });
+
   it("keeps complete contact channels only", () => {
     const page = mapStaticPage(
       "contact",

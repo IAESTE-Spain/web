@@ -118,7 +118,60 @@ export const CoCon = pageGlobal({
           name: "team",
           label: "Equipo CoCon",
           description: "Personas organizadoras y canales de contacto.",
-          fields: [cardsField()],
+          fields: [
+            {
+              name: "members",
+              type: "array",
+              label: "Personas",
+              labels: { singular: "Persona", plural: "Personas" },
+              maxRows: 12,
+              admin: { initCollapsed: true },
+              fields: [
+                {
+                  type: "row",
+                  fields: [
+                    {
+                      name: "name",
+                      type: "text",
+                      label: "Nombre",
+                      required: true,
+                      admin: { width: "50%" },
+                    },
+                    {
+                      name: "role",
+                      type: "text",
+                      label: "Cargo",
+                      localized: true,
+                      required: true,
+                      admin: { width: "50%" },
+                    },
+                    {
+                      name: "phone",
+                      type: "text",
+                      label: "Teléfono",
+                      admin: { width: "50%" },
+                    },
+                    {
+                      name: "email",
+                      type: "email",
+                      label: "Correo",
+                      admin: { width: "50%" },
+                    },
+                  ],
+                },
+                {
+                  name: "photo",
+                  type: "upload",
+                  relationTo: "media",
+                  label: "Foto",
+                  admin: {
+                    description:
+                      "En vertical. Sin foto, la web muestra las iniciales.",
+                  },
+                },
+              ],
+            },
+          ],
         }),
         sectionField({
           name: "policies",

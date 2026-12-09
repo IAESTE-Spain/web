@@ -198,13 +198,25 @@ export type WireScheduleSection = WireSection & {
   days?: Maybe<WireScheduleDay[]>;
 };
 
+export interface WirePerson {
+  name?: Maybe<string>;
+  role?: Maybe<string>;
+  phone?: Maybe<string>;
+  email?: Maybe<string>;
+  photo?: Maybe<Relation<WireMedia>>;
+}
+
+export type WirePeopleSection = WireSection & {
+  members?: Maybe<WirePerson[]>;
+};
+
 export interface WireCoCon extends WireGlobalBase {
   notice?: Maybe<string>;
   information?: Maybe<WireCardSection>;
   arrival?: Maybe<WireCardSection>;
   programme?: Maybe<WireScheduleSection>;
   workshops?: Maybe<WireCardSection>;
-  team?: Maybe<WireCardSection>;
+  team?: Maybe<WirePeopleSection>;
   fees?: Maybe<WireCardSection>;
   policies?: Maybe<WireCardSection>;
 }

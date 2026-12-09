@@ -1,5 +1,6 @@
 import type { CoConCopy } from "./cocon";
 import { coconPoliciesEn } from "./cocon-policies";
+import { coconMembers } from "./cocon-team";
 
 export const coconEn = {
   hero: {
@@ -78,10 +79,16 @@ export const coconEn = {
         slots: [
           { time: "08:00 - 09:00", title: "Breakfast" },
           { time: "09:00 - 09:30", title: "Transfer to university" },
-          { time: "09:30 - 12:30", title: "Workshops" },
+          {
+            time: "09:30 - 12:30",
+            title: "Workshops\n(description coming soon)",
+          },
           { time: "12:30 - 13:30", title: "Lunch" },
           { time: "13:30 - 14:00", title: "Group photo" },
-          { time: "14:00 - 17:00", title: "Workshops" },
+          {
+            time: "14:00 - 17:00",
+            title: "Workshops\n(description coming soon)",
+          },
           { time: "17:00 - 19:30", title: "Free time" },
           { time: "19:30", title: "Dinner & National Evening" },
         ],
@@ -91,9 +98,15 @@ export const coconEn = {
         slots: [
           { time: "08:00 - 09:00", title: "Breakfast" },
           { time: "09:00 - 09:30", title: "Transfer to university" },
-          { time: "09:30 - 12:30", title: "Workshops" },
+          {
+            time: "09:30 - 12:30",
+            title: "Workshops\n(description coming soon)",
+          },
           { time: "12:30 - 14:00", title: "Lunch" },
-          { time: "14:00 - 17:00", title: "Workshops" },
+          {
+            time: "14:00 - 17:00",
+            title: "Workshops\n(description coming soon)",
+          },
           { time: "17:00 - 19:30", title: "Free time" },
           { time: "19:30", title: "Dinner & International Evening" },
         ],
@@ -134,13 +147,7 @@ export const coconEn = {
   team: {
     heading: "CoCon team",
     intro: "The organisers and contact channels.",
-    items: [
-      {
-        title: "Before & during the event",
-        description:
-          "- Events Coordinator of Spain and Valencia · Lucía Wenhua Torres (+34 635 95 28 10 · events.iaeste@gmail.com)\n- President of LC Valencia · Vicente Galdón (+34 601 21 83 81 · vtegaldongonzalez@gmail.com)\n- Treasurer of LC Valencia · Ángel Moreno Arcas (+34 634 50 66 75 · iaestevalencia@gmail.com)\n- Spanish Representative in CoReMa · Alba Casorrán (+34 658 583 932 · albacasorran.iaeste@gmail.com)\n- Connect Region Event Coordinator and Regional Vice-Coordinator · Vaëa Tesan (+33 6 62 80 26 49 · iaestecore@gmail.com)",
-      },
-    ],
+    members: coconMembers("en"),
   },
   policies: {
     heading: "Wellbeing and policies",

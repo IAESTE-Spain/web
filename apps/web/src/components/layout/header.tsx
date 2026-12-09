@@ -13,7 +13,6 @@ import { absoluteUrl } from "@/lib/site";
 import { currentSiteKey } from "@/lib/sites/current";
 import { resolveSite } from "@/lib/sites/registry";
 import { Container } from "../sections/container";
-import { HeaderHomeLink } from "./header-home-link";
 import { HeaderMark } from "./header-mark";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileNav } from "./mobile-nav";
@@ -99,7 +98,8 @@ export async function Header() {
   return (
     <header className="site-header on-night sticky top-0 z-40 -mb-(--header-height) h-(--header-height) text-white">
       <Container className="flex h-full items-center justify-between gap-4">
-        <HeaderHomeLink
+        <Link
+          href="/"
           aria-label={
             committee
               ? t("Layout.siteHomeLabel", { name: committee.name })
@@ -108,7 +108,7 @@ export async function Header() {
           className="shrink-0 rounded-sm"
         >
           <HeaderMark {...mark} />
-        </HeaderHomeLink>
+        </Link>
 
         <nav aria-label={t("Layout.mainNav")} className="hidden xl:block">
           <ul

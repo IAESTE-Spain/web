@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import type { PageCopy } from "@iaeste/content-seed/committee-copy";
@@ -11,6 +11,7 @@ import { committeeSites } from "@iaeste/content-seed/committee-sites";
 import { committees } from "@iaeste/content-seed/committees";
 import { experiences } from "@iaeste/content-seed/experiences";
 import { faqs } from "@iaeste/content-seed/faq";
+import { IMAGES } from "@iaeste/content-seed/images";
 import { internStories } from "@iaeste/content-seed/intern-stories";
 import { pagesCa } from "@iaeste/content-seed/pages-ca";
 import { pagesEn } from "@iaeste/content-seed/pages-en";
@@ -68,6 +69,15 @@ describe("page seed data", () => {
           slug,
         );
       }
+    }
+  });
+
+  it("names every image exactly as its file, letter case included", () => {
+    const files = readdirSync(
+      new URL("../../../web/public/images/", import.meta.url),
+    );
+    for (const { filename } of Object.values(IMAGES)) {
+      assert.ok(files.includes(filename), filename);
     }
   });
 

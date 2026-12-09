@@ -106,8 +106,6 @@ export function ListBody({
 }: {
   section: Pick<ListSection, "style" | "items"> & { id?: string };
 }) {
-  if (section.id === "team") return <CoconTeamBody section={section} />;
-
   if (section.style === "steps") {
     return (
       <ol className="flex flex-col gap-7">
@@ -250,27 +248,6 @@ export function ScheduleBody({ days }: { days: ScheduleDay[] }) {
   if (days.length === 0) return null;
   const grid = buildScheduleGrid(days);
 
-  const workshopNote = (title: string) => {
-    if (/^talleres$/i.test(title.trim())) return "(descripción próximamente)";
-    if (/^workshops$/i.test(title.trim())) return "(description coming soon)";
-    if (/^tallers$/i.test(title.trim())) return "(descripció pròximament)";
-    return null;
-  };
-
-  const slotTitle = (title: string) => {
-    const note = workshopNote(title);
-    return (
-      <>
-        <span>{title}</span>
-        {note ? (
-          <span className="text-sky mt-1 block text-[0.65rem] font-normal italic">
-            {note}
-          </span>
-        ) : null}
-      </>
-    );
-  };
-
   return (
     <>
       {grid ? (
@@ -315,7 +292,7 @@ export function ScheduleBody({ days }: { days: ScheduleDay[] }) {
                   {cell.slot.time}
                 </p>
                 <p className="text-ink-soft mt-1 text-xs leading-snug whitespace-pre-line">
-                  {slotTitle(cell.slot.title)}
+                  {cell.slot.title}
                 </p>
               </div>
             ) : (
@@ -356,7 +333,7 @@ export function ScheduleBody({ days }: { days: ScheduleDay[] }) {
                     {slot.time}
                   </p>
                   <p className="text-ink-soft mt-1 text-xs leading-snug whitespace-pre-line">
-                    {slotTitle(slot.title)}
+                    {slot.title}
                   </p>
                 </li>
               ))}
@@ -374,6 +351,8 @@ function SectionBody({ section }: { section: PageSection }) {
       return <ListBody section={section} />;
     case "logos":
       return <LogosBody logos={section.logos} />;
+    case "people":
+      return <CoconTeamBody people={section.people} />;
     case "schedule":
       return <ScheduleBody days={section.days} />;
     default:

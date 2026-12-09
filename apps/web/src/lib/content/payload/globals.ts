@@ -388,7 +388,7 @@ export function mapStaticPage(
     case "get-involved":
       return mapJoin(wire, ctx);
     case "cocon":
-      return mapCoCon(basePage("cocon", wire, ctx), wire);
+      return mapCoCon(basePage("cocon", wire, ctx), wire, ctx);
     case "contact":
       return mapContact(wire, ctx);
     case "privacy":

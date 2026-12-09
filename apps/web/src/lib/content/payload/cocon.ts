@@ -1,5 +1,13 @@
-import type { PageSection, ScheduleDay, StaticPage } from "../types";
-import type { Maybe, WireCoCon, WireItem, WireScheduleSection } from "./wire";
+import type { PageSection, Person, ScheduleDay, StaticPage } from "../types";
+import type { MapContext } from "./shared";
+import type {
+  Maybe,
+  WireCoCon,
+  WireItem,
+  WirePeopleSection,
+  WireScheduleSection,
+} from "./wire";
+import { mapMedia } from "./media";
 import { compact, mapIntro, str } from "./shared";
 
 const COCON_SECTIONS = [
@@ -48,12 +56,48 @@ function mapSchedule(
   ];
 }
 
-export function mapCoCon(base: StaticPage, wire: WireCoCon): StaticPage {
+function mapPeople(
+  id: string,
+  section: Maybe<WirePeopleSection>,
+  ctx: MapContext,
+): PageSection[] {
+  const intro = mapIntro(section);
+  const people: Person[] = (section?.members ?? []).flatMap((member) => {
+    const name = str(member.name);
+    if (!name) return [];
+    return [
+      compact({
+        name,
+        role: str(member.role),
+        phone: str(member.phone),
+        email: str(member.email),
+        photo: mapMedia(member.photo, ctx.mediaOrigin),
+      }),
+    ];
+  });
+  if (!intro || people.length === 0) return [];
+  return [
+    compact({
+      kind: "people" as const,
+      id,
+      heading: intro.title,
+      intro: intro.lead,
+      people,
+    }),
+  ];
+}
+
+export function mapCoCon(
+  base: StaticPage,
+  wire: WireCoCon,
+  ctx: MapContext,
+): StaticPage {
   return compact({
     ...base,
     notice: str(wire.notice),
     sections: COCON_SECTIONS.flatMap((id) => {
       if (id === "programme") return mapSchedule(id, wire.programme);
+      if (id === "team") return mapPeople(id, wire.team, ctx);
       const intro = mapIntro(wire[id]);
       const items = itemsOf(wire[id]?.items);
       if (!intro || items.length === 0) return [];

@@ -27,6 +27,19 @@ permission. Photos re-encoded without EXIF data; logos resized to at most
 | `lleida-logo-on-light.png`         | `brand/wordmark-horizontal-navy.png`           |
 | `lleida-icon.png`                  | `brand/icon-navy.png`, the square mark         |
 
+## CoCon
+
+Provided by the CoCon 2027 organising team. Photos resized (2400px wide for
+the hero, 1200px for portraits), re-encoded as JPEG and stripped of EXIF data.
+
+| File                            | Use                           |
+| ------------------------------- | ----------------------------- |
+| `cocon-france.jpg`              | CoCon page hero               |
+| `cocon-lucia-wenhua-torres.jpg` | Organiser portrait            |
+| `cocon-alba-casorran.jpg`       | Organiser portrait            |
+| `cocon-vaea-tesan.jpg`          | Organiser portrait            |
+| `Logo Cocon27.png`              | Header logo on the CoCon page |
+
 ## Stock photographs
 
 The `stock-*.jpg` files come from Pexels and are used under the Pexels licence

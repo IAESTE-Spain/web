@@ -262,8 +262,25 @@ export interface ScheduleSection {
   days: ScheduleDay[];
 }
 
+export interface Person {
+  name: string;
+  role?: string;
+  phone?: string;
+  email?: string;
+  photo?: Media;
+}
+
+/** People and how to reach them (CoCon's organisers). */
+export interface PeopleSection {
+  kind: "people";
+  id: string;
+  heading: string;
+  intro?: string;
+  people: Person[];
+}
+
 export type PageSection =
-  TextSection | ListSection | LogosSection | ScheduleSection;
+  TextSection | ListSection | LogosSection | ScheduleSection | PeopleSection;
 
 /** Pages whose copy lives in a CMS global. */
 export type GlobalPageKey =

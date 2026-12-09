@@ -16,6 +16,7 @@ import * as migration_20261022_002027_brand_covers from './20261022_002027_brand
 import * as migration_20261022_210801_agent_api_keys from './20261022_210801_agent_api_keys';
 import * as migration_20261207_171748_cocon from './20261207_171748_cocon';
 import * as migration_20261209_154816_cocon_hero_cta from './20261209_154816_cocon_hero_cta';
+import * as migration_20261209_173549_cocon_team_members from './20261209_173549_cocon_team_members';
 
 export const migrations = [
   {
@@ -106,6 +107,11 @@ export const migrations = [
   {
     up: migration_20261209_154816_cocon_hero_cta.up,
     down: migration_20261209_154816_cocon_hero_cta.down,
-    name: '20261209_154816_cocon_hero_cta'
+    name: '20261209_154816_cocon_hero_cta',
+  },
+  {
+    up: migration_20261209_173549_cocon_team_members.up,
+    down: migration_20261209_173549_cocon_team_members.down,
+    name: '20261209_173549_cocon_team_members'
   },
 ];

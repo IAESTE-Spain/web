@@ -1,4 +1,5 @@
 import type { ImageKey } from "./images";
+import { coconOrganisers } from "./cocon-team";
 
 /**
  * The national pages' slots that are the same in every language: the
@@ -20,7 +21,14 @@ export function pageSlots<T>(image: (key: ImageKey) => T) {
     about: { ...hero("heroAbout"), whoWeAre: { image: image("section") } },
     students: hero("heroStudents"),
     join: hero("heroJoin"),
-    cocon: hero("heroCoCon"),
+    cocon: {
+      ...hero("heroCoCon"),
+      team: {
+        members: coconOrganisers.map(({ photo }) =>
+          photo ? { photo: image(photo) } : {},
+        ),
+      },
+    },
     companies: hero("heroCompanies"),
     universities: hero("heroUniversities"),
     contact: {

@@ -1,5 +1,6 @@
 import type { CoConCopy } from "./cocon";
 import { coconPoliciesCa } from "./cocon-policies";
+import { coconMembers } from "./cocon-team";
 
 export const coconCa = {
   hero: {
@@ -79,10 +80,10 @@ export const coconCa = {
         slots: [
           { time: "08:00 - 09:00", title: "Esmorzar" },
           { time: "09:00 - 09:30", title: "Trasllat a la universitat" },
-          { time: "09:30 - 12:30", title: "Tallers" },
+          { time: "09:30 - 12:30", title: "Tallers\n(descripció pròximament)" },
           { time: "12:30 - 13:30", title: "Dinar" },
           { time: "13:30 - 14:00", title: "Foto de grup" },
-          { time: "14:00 - 17:00", title: "Tallers" },
+          { time: "14:00 - 17:00", title: "Tallers\n(descripció pròximament)" },
           { time: "17:00 - 19:30", title: "Temps lliure" },
           { time: "19:30", title: "Sopar i nit nacional" },
         ],
@@ -92,9 +93,9 @@ export const coconCa = {
         slots: [
           { time: "08:00 - 09:00", title: "Esmorzar" },
           { time: "09:00 - 09:30", title: "Trasllat a la universitat" },
-          { time: "09:30 - 12:30", title: "Tallers" },
+          { time: "09:30 - 12:30", title: "Tallers\n(descripció pròximament)" },
           { time: "12:30 - 14:00", title: "Dinar" },
-          { time: "14:00 - 17:00", title: "Tallers" },
+          { time: "14:00 - 17:00", title: "Tallers\n(descripció pròximament)" },
           { time: "17:00 - 19:30", title: "Temps lliure" },
           { time: "19:30", title: "Sopar i nit internacional" },
         ],
@@ -135,13 +136,7 @@ export const coconCa = {
   team: {
     heading: "Equip CoCon",
     intro: "Les persones organitzadores i els canals de contacte.",
-    items: [
-      {
-        title: "Abans i durant l'esdeveniment",
-        description:
-          "- Coordinadora d'Esdeveniments d'Espanya i València · Lucía Wenhua Torres (+34 635 95 28 10 · events.iaeste@gmail.com)\n- President del LC de València · Vicente Galdón (+34 601 21 83 81 · vtegaldongonzalez@gmail.com)\n- Tresorer del LC de València · Ángel Moreno Arcas (+34 634 50 66 75 · iaestevalencia@gmail.com)\n- Representant espanyola a CoReMa · Alba Casorrán (+34 658 583 932 · albacasorran.iaeste@gmail.com)\n- Coordinadora d'Esdeveniments de Connect Region i Vicecoordinadora Regional · Vaëa Tesan (+33 6 62 80 26 49 · iaestecore@gmail.com)",
-      },
-    ],
+    members: coconMembers("ca"),
   },
   policies: {
     heading: "Benestar i normes",

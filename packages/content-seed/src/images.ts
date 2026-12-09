@@ -110,15 +110,33 @@ export const IMAGES = {
     },
   ),
   heroCoCon: {
-    filename: "cocon_france.jpg",
+    filename: "cocon-france.jpg",
     alt: {
       es: "Participantes de IAESTE durante una edición de CoCon",
       en: "IAESTE participants during a CoCon edition",
       ca: "Participants d'IAESTE durant una edició de CoCon",
     },
-    width: 4387,
-    height: 3168,
+    width: 2400,
+    height: 1600,
     focal: { x: 100, y: 78 },
+  },
+  coconLucia: {
+    filename: "cocon-lucia-wenhua-torres.jpg",
+    alt: "Lucía Wenhua Torres",
+    width: 1200,
+    height: 1600,
+  },
+  coconAlba: {
+    filename: "cocon-alba-casorran.jpg",
+    alt: "Alba Casorrán",
+    width: 1200,
+    height: 1634,
+  },
+  coconVaea: {
+    filename: "cocon-vaea-tesan.jpg",
+    alt: "Vaëa Tesan",
+    width: 1200,
+    height: 1682,
   },
   heroUniversities: stock("stock-library-group.jpg", 2000, 1333, "Yan Krukau", {
     es: "Un grupo de estudiantes trabaja con un profesor en una biblioteca",
