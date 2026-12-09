@@ -19,8 +19,13 @@ export const OG_LOCALE: Record<Locale, string> = {
   ca: "ca_ES",
 };
 
-/** A short, stable hash so a changed page gets a new image URL. */
-export function hash(input: string): string {
+/**
+ * Raise when the card's design changes: cards are cached as immutable, so
+ * only a new URL makes browsers and social networks fetch the new one.
+ */
+const OG_CARD_REVISION = "2";
+
+function hash(input: string): string {
   let value = 5381;
   for (let index = 0; index < input.length; index++) {
     value = (value * 33) ^ input.charCodeAt(index);
@@ -28,10 +33,18 @@ export function hash(input: string): string {
   return (value >>> 0).toString(36);
 }
 
+/** A short, stable version for a card's URL, new when its content changes. */
+export function ogImageVersion(...content: string[]): string {
+  return hash([OG_CARD_REVISION, ...content].join("|"));
+}
+
 /** Root-relative URL of a page's Open Graph image. */
 export function ogImagePath(page: ResolvedPage): string {
-  const version = hash(
-    [page.title, page.eyebrow, page.image?.url ?? "", page.updatedAt].join("|"),
+  const version = ogImageVersion(
+    page.title,
+    page.eyebrow,
+    page.image?.url ?? "",
+    page.updatedAt,
   );
   return `/og${page.path}?v=${version}`;
 }
