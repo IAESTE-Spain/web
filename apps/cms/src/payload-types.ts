@@ -116,6 +116,7 @@ export interface Config {
     companies: Company;
     universities: University;
     join: Join;
+    cocon: Cocon;
     contact: Contact;
     legal: Legal;
     'site-settings': SiteSetting;
@@ -128,6 +129,7 @@ export interface Config {
     companies: CompaniesSelect<false> | CompaniesSelect<true>;
     universities: UniversitiesSelect<false> | UniversitiesSelect<true>;
     join: JoinSelect<false> | JoinSelect<true>;
+    cocon: CoconSelect<false> | CoconSelect<true>;
     contact: ContactSelect<false> | ContactSelect<true>;
     legal: LegalSelect<false> | LegalSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
@@ -943,6 +945,7 @@ export interface CommitteeSite {
               | 'companies'
               | 'universities'
               | 'join'
+              | 'cocon'
               | 'contact'
               | 'experiences'
               | 'posts'
@@ -1115,6 +1118,7 @@ export interface CommitteePage {
             | 'companies'
             | 'universities'
             | 'join'
+            | 'cocon'
             | 'contact'
             | 'experiences'
             | 'posts'
@@ -1307,6 +1311,7 @@ export interface CtaBandSection {
           | 'companies'
           | 'universities'
           | 'join'
+          | 'cocon'
           | 'contact'
           | 'experiences'
           | 'posts'
@@ -1375,6 +1380,7 @@ export interface ImageTextSection {
           | 'companies'
           | 'universities'
           | 'join'
+          | 'cocon'
           | 'contact'
           | 'experiences'
           | 'posts'
@@ -2528,6 +2534,7 @@ export interface Home {
             | 'companies'
             | 'universities'
             | 'join'
+            | 'cocon'
             | 'contact'
             | 'experiences'
             | 'posts'
@@ -2550,6 +2557,7 @@ export interface Home {
             | 'companies'
             | 'universities'
             | 'join'
+            | 'cocon'
             | 'contact'
             | 'experiences'
             | 'posts'
@@ -2646,6 +2654,7 @@ export interface Home {
             | 'companies'
             | 'universities'
             | 'join'
+            | 'cocon'
             | 'contact'
             | 'experiences'
             | 'posts'
@@ -2817,6 +2826,7 @@ export interface Student {
             | 'companies'
             | 'universities'
             | 'join'
+            | 'cocon'
             | 'contact'
             | 'experiences'
             | 'posts'
@@ -2839,6 +2849,7 @@ export interface Student {
             | 'companies'
             | 'universities'
             | 'join'
+            | 'cocon'
             | 'contact'
             | 'experiences'
             | 'posts'
@@ -2922,6 +2933,7 @@ export interface Student {
             | 'companies'
             | 'universities'
             | 'join'
+            | 'cocon'
             | 'contact'
             | 'experiences'
             | 'posts'
@@ -2986,6 +2998,7 @@ export interface Company {
             | 'companies'
             | 'universities'
             | 'join'
+            | 'cocon'
             | 'contact'
             | 'experiences'
             | 'posts'
@@ -3008,6 +3021,7 @@ export interface Company {
             | 'companies'
             | 'universities'
             | 'join'
+            | 'cocon'
             | 'contact'
             | 'experiences'
             | 'posts'
@@ -3102,6 +3116,7 @@ export interface Company {
             | 'companies'
             | 'universities'
             | 'join'
+            | 'cocon'
             | 'contact'
             | 'experiences'
             | 'posts'
@@ -3166,6 +3181,7 @@ export interface University {
             | 'companies'
             | 'universities'
             | 'join'
+            | 'cocon'
             | 'contact'
             | 'experiences'
             | 'posts'
@@ -3188,6 +3204,7 @@ export interface University {
             | 'companies'
             | 'universities'
             | 'join'
+            | 'cocon'
             | 'contact'
             | 'experiences'
             | 'posts'
@@ -3271,6 +3288,7 @@ export interface University {
             | 'companies'
             | 'universities'
             | 'join'
+            | 'cocon'
             | 'contact'
             | 'experiences'
             | 'posts'
@@ -3335,6 +3353,7 @@ export interface Join {
             | 'companies'
             | 'universities'
             | 'join'
+            | 'cocon'
             | 'contact'
             | 'experiences'
             | 'posts'
@@ -3357,6 +3376,7 @@ export interface Join {
             | 'companies'
             | 'universities'
             | 'join'
+            | 'cocon'
             | 'contact'
             | 'experiences'
             | 'posts'
@@ -3418,6 +3438,7 @@ export interface Join {
             | 'companies'
             | 'universities'
             | 'join'
+            | 'cocon'
             | 'contact'
             | 'experiences'
             | 'posts'
@@ -3430,6 +3451,196 @@ export interface Join {
       url?: string | null;
     };
     image?: (number | null) | Media;
+  };
+  /**
+   * Opcional. Cómo aparece esta página en Google y al compartirla. Si lo dejas vacío se usan el título, el resumen y la imagen de la página.
+   */
+  seo?: {
+    /**
+     * Hasta 60 caracteres se muestran completos.
+     */
+    title?: string | null;
+    /**
+     * Entre 120 y 160 caracteres es lo ideal.
+     */
+    description?: string | null;
+    /**
+     * Sustituye la imagen generada automáticamente al compartir en WhatsApp, LinkedIn, etc.
+     */
+    image?: (number | null) | Media;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Encuentro de la comunidad de IAESTE España: información general, programa, talleres, equipo, cuotas y normas.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cocon".
+ */
+export interface Cocon {
+  id: number;
+  hero: {
+    /**
+     * Texto corto sobre el título. Opcional.
+     */
+    eyebrow?: string | null;
+    heading: string;
+    subheading?: string | null;
+    /**
+     * Foto real del grupo o de prácticas, en horizontal y de al menos 2000 px de ancho.
+     */
+    image?: (number | null) | Media;
+    primaryCta?: {
+      label?: string | null;
+      type?: ('internal' | 'external') | null;
+      page?:
+        | (
+            | 'home'
+            | 'about'
+            | 'students'
+            | 'companies'
+            | 'universities'
+            | 'join'
+            | 'cocon'
+            | 'contact'
+            | 'experiences'
+            | 'posts'
+            | 'events'
+            | 'committees'
+            | 'faq'
+            | 'interest-form'
+          )
+        | null;
+      url?: string | null;
+    };
+  };
+  /**
+   * Aviso opcional sobre el estado de la edición. Se muestra sobre las secciones.
+   */
+  notice?: string | null;
+  /**
+   * Fechas, sede, alojamiento y datos prácticos para preparar la asistencia.
+   */
+  information?: {
+    heading?: string | null;
+    intro?: string | null;
+    items?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Puntos de encuentro, traslados y recomendaciones de viaje.
+   */
+  arrival?: {
+    heading?: string | null;
+    intro?: string | null;
+    items?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Calendario por días y franjas horarias del encuentro.
+   */
+  programme?: {
+    heading?: string | null;
+    intro?: string | null;
+    days?:
+      | {
+          day: string;
+          slots?:
+            | {
+                time: string;
+                title: string;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Sesiones prácticas, elección de talleres y aprendizaje.
+   */
+  workshops?: {
+    heading?: string | null;
+    intro?: string | null;
+    items?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Personas organizadoras y canales de contacto.
+   */
+  team?: {
+    heading?: string | null;
+    intro?: string | null;
+    members?:
+      | {
+          name: string;
+          role: string;
+          phone?: string | null;
+          email?: string | null;
+          /**
+           * En vertical. Sin foto, la web muestra las iniciales.
+           */
+          photo?: (number | null) | Media;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Persona de confianza, código de conducta y condiciones.
+   */
+  policies: {
+    heading?: string | null;
+    intro?: string | null;
+    /**
+     * Tarjeta con foto que sale antes de las demás de esta sección.
+     */
+    contact: {
+      title?: string | null;
+      description?: string | null;
+      name: string;
+      role: string;
+      phone?: string | null;
+      email?: string | null;
+      photo?: (number | null) | Media;
+    };
+    items?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Cuotas de inscripción según el tipo de participante.
+   */
+  fees?: {
+    heading?: string | null;
+    intro?: string | null;
+    items?:
+      | {
+          title: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
   };
   /**
    * Opcional. Cómo aparece esta página en Google y al compartirla. Si lo dejas vacío se usan el título, el resumen y la imagen de la página.
@@ -4426,6 +4637,151 @@ export interface JoinSelect<T extends boolean = true> {
               url?: T;
             };
         image?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cocon_select".
+ */
+export interface CoconSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        subheading?: T;
+        image?: T;
+        primaryCta?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              page?: T;
+              url?: T;
+            };
+      };
+  notice?: T;
+  information?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  arrival?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  programme?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        days?:
+          | T
+          | {
+              day?: T;
+              slots?:
+                | T
+                | {
+                    time?: T;
+                    title?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+      };
+  workshops?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  team?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        members?:
+          | T
+          | {
+              name?: T;
+              role?: T;
+              phone?: T;
+              email?: T;
+              photo?: T;
+              id?: T;
+            };
+      };
+  policies?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        contact?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              name?: T;
+              role?: T;
+              phone?: T;
+              email?: T;
+              photo?: T;
+            };
+        items?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  fees?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
       };
   seo?:
     | T

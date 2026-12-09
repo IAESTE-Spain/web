@@ -56,6 +56,7 @@ export type PageKey =
   | "companies"
   | "universities"
   | "join"
+  | "cocon"
   | "contact"
   | "experiences"
   | "posts"
@@ -180,6 +181,47 @@ export interface WireJoin extends WireGlobalBase {
   startCommittee?: Maybe<WireSection & { steps?: Maybe<WireItem[]> }>;
   network?: Maybe<WireSection>;
   cta?: Maybe<WireCta>;
+}
+
+export type WireCardSection = WireSection & { items?: Maybe<WireItem[]> };
+
+export interface WireScheduleSlot {
+  time?: Maybe<string>;
+  title?: Maybe<string>;
+}
+
+export interface WireScheduleDay {
+  day?: Maybe<string>;
+  slots?: Maybe<WireScheduleSlot[]>;
+}
+
+export type WireScheduleSection = WireSection & {
+  days?: Maybe<WireScheduleDay[]>;
+};
+
+export interface WirePerson {
+  name?: Maybe<string>;
+  role?: Maybe<string>;
+  phone?: Maybe<string>;
+  email?: Maybe<string>;
+  photo?: Maybe<Relation<WireMedia>>;
+}
+
+export type WireContactCard = WirePerson & WireItem;
+
+export type WirePeopleSection = WireSection & {
+  members?: Maybe<WirePerson[]>;
+};
+
+export interface WireCoCon extends WireGlobalBase {
+  notice?: Maybe<string>;
+  information?: Maybe<WireCardSection>;
+  arrival?: Maybe<WireCardSection>;
+  programme?: Maybe<WireScheduleSection>;
+  workshops?: Maybe<WireCardSection>;
+  team?: Maybe<WirePeopleSection>;
+  fees?: Maybe<WireCardSection>;
+  policies?: Maybe<WireCardSection & { contact?: Maybe<WireContactCard> }>;
 }
 
 export interface WireContact extends WireGlobalBase {

@@ -14,6 +14,12 @@ import * as migration_20261020_225240_cookie_banner from './20261020_225240_cook
 import * as migration_20261021_231853_brand_typeface from './20261021_231853_brand_typeface';
 import * as migration_20261022_002027_brand_covers from './20261022_002027_brand_covers';
 import * as migration_20261022_210801_agent_api_keys from './20261022_210801_agent_api_keys';
+import * as migration_20261207_171748_cocon from './20261207_171748_cocon';
+import * as migration_20261209_154816_cocon_hero_cta from './20261209_154816_cocon_hero_cta';
+import * as migration_20261209_173549_cocon_team_members from './20261209_173549_cocon_team_members';
+import * as migration_20261209_185729_cocon_link from './20261209_185729_cocon_link';
+import * as migration_20261209_193645_cocon_trust_contact from './20261209_193645_cocon_trust_contact';
+import * as migration_20261209_195352_cocon_trust_card from './20261209_195352_cocon_trust_card';
 
 export const migrations = [
   {
@@ -94,6 +100,36 @@ export const migrations = [
   {
     up: migration_20261022_210801_agent_api_keys.up,
     down: migration_20261022_210801_agent_api_keys.down,
-    name: '20261022_210801_agent_api_keys'
+    name: '20261022_210801_agent_api_keys',
+  },
+  {
+    up: migration_20261207_171748_cocon.up,
+    down: migration_20261207_171748_cocon.down,
+    name: '20261207_171748_cocon',
+  },
+  {
+    up: migration_20261209_154816_cocon_hero_cta.up,
+    down: migration_20261209_154816_cocon_hero_cta.down,
+    name: '20261209_154816_cocon_hero_cta',
+  },
+  {
+    up: migration_20261209_173549_cocon_team_members.up,
+    down: migration_20261209_173549_cocon_team_members.down,
+    name: '20261209_173549_cocon_team_members',
+  },
+  {
+    up: migration_20261209_185729_cocon_link.up,
+    down: migration_20261209_185729_cocon_link.down,
+    name: '20261209_185729_cocon_link',
+  },
+  {
+    up: migration_20261209_193645_cocon_trust_contact.up,
+    down: migration_20261209_193645_cocon_trust_contact.down,
+    name: '20261209_193645_cocon_trust_contact',
+  },
+  {
+    up: migration_20261209_195352_cocon_trust_card.up,
+    down: migration_20261209_195352_cocon_trust_card.down,
+    name: '20261209_195352_cocon_trust_card'
   },
 ];

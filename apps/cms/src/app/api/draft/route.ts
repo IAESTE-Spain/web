@@ -28,6 +28,7 @@ const globals = new Set<string>([
   "companies",
   "universities",
   "join",
+  "cocon",
   "contact",
   "legal",
   "brand",

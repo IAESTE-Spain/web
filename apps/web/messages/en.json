@@ -26,6 +26,7 @@
     "experiences": "Experiences",
     "committees": "Committees",
     "getInvolved": "Get involved",
+    "cocon": "CoCon",
     "about": "About us",
     "blog": "Blog",
     "events": "Events",
@@ -33,6 +34,9 @@
     "contact": "Contact",
     "privacy": "Privacy",
     "brand": "Brand"
+  },
+  "CoCon": {
+    "navLabel": "CoCon sections"
   },
   "Footer": {
     "tagline": "Paid technical internships abroad, run by student volunteers at universities across Spain.",

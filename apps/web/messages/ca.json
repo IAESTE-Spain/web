@@ -26,6 +26,7 @@
     "experiences": "Experiències",
     "committees": "Comitès",
     "getInvolved": "Uneix-t'hi",
+    "cocon": "CoCon",
     "about": "Qui som",
     "blog": "Blog",
     "events": "Esdeveniments",
@@ -33,6 +34,9 @@
     "contact": "Contacte",
     "privacy": "Privadesa",
     "brand": "Marca"
+  },
+  "CoCon": {
+    "navLabel": "Seccions de CoCon"
   },
   "Footer": {
     "tagline": "Pràctiques tècniques remunerades a l'estranger, gestionades per estudiants voluntaris a universitats d'arreu d'Espanya.",

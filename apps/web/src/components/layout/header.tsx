@@ -12,8 +12,8 @@ import { localizedPath } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/site";
 import { currentSiteKey } from "@/lib/sites/current";
 import { resolveSite } from "@/lib/sites/registry";
-import { SiteMark } from "../brand/logo";
 import { Container } from "../sections/container";
+import { HeaderMark } from "./header-mark";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileNav } from "./mobile-nav";
 import {
@@ -107,7 +107,7 @@ export async function Header() {
           }
           className="shrink-0 rounded-sm"
         >
-          <SiteMark {...mark} />
+          <HeaderMark {...mark} />
         </Link>
 
         <nav aria-label={t("Layout.mainNav")} className="hidden xl:block">

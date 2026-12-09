@@ -15,6 +15,7 @@ export const internalPages = [
   { label: "Empresas", value: "companies" },
   { label: "Universidades", value: "universities" },
   { label: "Participa", value: "join" },
+  { label: "CoCon", value: "cocon" },
   { label: "Contacto", value: "contact" },
   { label: "Experiencias", value: "experiences" },
   { label: "Blog", value: "posts" },

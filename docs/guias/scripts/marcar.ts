@@ -303,6 +303,32 @@ export async function borrarSiExiste(
     throw new Error(`No se pudo limpiar ${coleccion}: ${estado}`);
 }
 
+/** Crops the open side menu at its full height, even when taller than the screen. */
+export async function capturaBarraLateral(
+  page: Page,
+  guia: string,
+  nombre: string,
+  marcas: Locator[],
+): Promise<void> {
+  const nav = page.locator("aside.nav");
+  const alto = await nav.evaluate((el) => {
+    const interior = el.querySelector<HTMLElement>(".nav__scroll") ?? el;
+    return interior.scrollHeight + 32;
+  });
+  if (alto > VIEWPORT.height) {
+    await page.setViewportSize({ width: VIEWPORT.width, height: alto });
+  }
+  try {
+    await captura(page, guia, nombre, {
+      marcas,
+      recorte: nav,
+      margen: 0,
+    });
+  } finally {
+    if (alto > VIEWPORT.height) await page.setViewportSize(VIEWPORT);
+  }
+}
+
 /** First step of most guides: the side menu, cropped, with one entry marked. */
 export async function capturaMenu(
   page: Page,
@@ -311,11 +337,7 @@ export async function capturaMenu(
 ): Promise<void> {
   await ir(page, "/admin");
   await abrirMenu(page);
-  await captura(page, guia, "01-menu", {
-    marcas: [menu(page, entrada)],
-    recorte: page.locator("aside.nav"),
-    margen: 0,
-  });
+  await capturaBarraLateral(page, guia, "01-menu", [menu(page, entrada)]);
 }
 
 /** The «Publicar cambios» bar at the top of a document with drafts. */

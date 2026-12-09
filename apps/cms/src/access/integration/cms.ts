@@ -32,7 +32,7 @@ export class TestCms {
   async start(databaseUrl: string): Promise<void> {
     this.#mediaDir = await mkdtemp(path.join(os.tmpdir(), "iaeste-cms-"));
     // Imported here so a skipped run never builds the configuration.
-    const { createConfig } = await import("../../payload.config");
+    const { createConfig } = await import("../../config");
     const config = await createConfig({
       databaseUrl,
       mediaDir: this.#mediaDir,

@@ -82,6 +82,7 @@ const STATIC_KEYS: Partial<Record<AppPathname, StaticPageKey>> = {
   "/events": "events",
   "/committees": "committees",
   "/get-involved": "get-involved",
+  "/cocon": "cocon",
   "/contact": "contact",
   "/faq": "faq",
   "/privacy": "privacy",

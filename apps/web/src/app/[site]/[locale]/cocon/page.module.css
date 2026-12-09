@@ -1,0 +1,30 @@
+/*
+ * The red list bullets and the yellow dots in the hero's navigation are
+ * accents for the CoCon event, on this page only. They are not part of the
+ * site's design: bullets on every other page stay blue, so don't reuse these
+ * colours elsewhere or add them to the theme.
+ */
+.sections {
+  --list-bullet-color: #cc2333;
+}
+
+/* A small event accent, scoped to the navigation in CoCon's hero. */
+.navLink[data-slot="button"] {
+  --cocon-accent: #f7dc3c;
+
+  border-color: color-mix(in srgb, var(--cocon-accent) 50%, transparent);
+  background-color: color-mix(in srgb, var(--cocon-accent) 6%, transparent);
+}
+
+.navLink::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background-color: var(--cocon-accent);
+}
+
+.navLink[data-slot="button"]:hover {
+  border-color: var(--cocon-accent);
+  background-color: color-mix(in srgb, var(--cocon-accent) 12%, transparent);
+}

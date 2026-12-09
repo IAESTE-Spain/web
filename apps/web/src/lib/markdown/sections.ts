@@ -17,6 +17,15 @@ import es from "../../../messages/es.json";
 
 const MESSAGES = { es, en, ca };
 
+/** A list item with a title, its text's own bullets and paragraphs nested under it. */
+export function titledItem(title: string, text = "", marker = "- "): string {
+  const separator = text.startsWith("- ") ? "\n" : " ";
+  return `${marker}${title}${text ? separator + text : ""}`.replace(
+    /\n(?=.)/g,
+    `\n${" ".repeat(marker.length)}`,
+  );
+}
+
 export const list = (items: string[]) =>
   items.map((item) => `- ${item}`).join("\n");
 
@@ -120,11 +129,9 @@ async function sectionMarkdown(
       return block(
         section.heading ? `## ${section.heading}` : "",
         section.intro,
-        list(
-          section.items.map((item) =>
-            [`**${item.title}.**`, item.description].filter(Boolean).join(" "),
-          ),
-        ),
+        section.items
+          .map((item) => titledItem(`**${item.title}.**`, item.description))
+          .join("\n"),
       );
     case "imageText":
       return block(

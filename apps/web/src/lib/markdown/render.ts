@@ -8,8 +8,10 @@ import { locales } from "@iaeste/validators/locale";
 
 import type { AppPathname } from "@/i18n/routing";
 import type {
+  ContactCard,
   ContentSource,
   PageSection,
+  Person,
   RichText,
   StaticPageKey,
 } from "@/lib/content";
@@ -26,6 +28,7 @@ import {
   linkMarkdown,
   list,
   sectionsMarkdown,
+  titledItem,
 } from "./sections";
 
 /** The day of an instant in Spain as YYYY-MM-DD, the way Swedish writes dates. */
@@ -237,23 +240,52 @@ async function pageAppendix(
   return null;
 }
 
+function personLine(person: Person): string {
+  return [`**${person.name}**`, person.role, person.phone, person.email]
+    .filter(Boolean)
+    .join(" · ");
+}
+
+/** A contact's details, then their text, as the first item of their section. */
+function contactItem(contact: ContactCard): string {
+  const details = personLine(contact);
+  const text = [contact.title ? details : "", contact.description]
+    .filter(Boolean)
+    .join("\n\n");
+  return titledItem(contact.title ? `**${contact.title}.**` : details, text);
+}
+
 function sectionBody(section: PageSection, w: Writer): string {
   switch (section.kind) {
     case "list":
-      return section.items
-        .map((item, index) => {
+      return [
+        ...(section.contact ? [contactItem(section.contact)] : []),
+        ...section.items.map((item, index) => {
           const lead =
             section.style === "timeline" && item.label
               ? `**${item.label}:** ${item.title}.`
               : `**${item.title}.**`;
-          const text = [lead, item.description].filter(Boolean).join(" ");
-          return section.style === "steps"
-            ? `${String(index + 1)}. ${text}`
-            : `- ${text}`;
-        })
-        .join("\n");
+          const marker =
+            section.style === "steps" ? `${String(index + 1)}. ` : "- ";
+          return titledItem(lead, item.description, marker);
+        }),
+      ].join("\n");
     case "logos":
       return list(section.logos.map((logo) => logo.alt).filter(Boolean));
+    case "people":
+      return list(section.people.map(personLine));
+    case "schedule":
+      return section.days
+        .map(
+          (day) =>
+            `### ${day.day}\n\n${list(
+              day.slots.map(
+                (slot) =>
+                  `**${slot.time}:** ${slot.title.replace(/\s*\n\s*/g, " ")}`,
+              ),
+            )}`,
+        )
+        .join("\n\n");
     default:
       return w.rich(section.body);
   }
@@ -287,7 +319,15 @@ async function staticBody(key: StaticPageKey, w: Writer): Promise<string[]> {
     collectionIndex(key, w),
     pageAppendix(key, w),
   ]);
-  return [index ?? "", ...sections, facts, appendix ?? "", cta, closing];
+  return [
+    index ?? "",
+    page.notice ?? "",
+    ...sections,
+    facts,
+    appendix ?? "",
+    cta,
+    closing,
+  ];
 }
 
 async function homeBody(w: Writer): Promise<string[]> {
