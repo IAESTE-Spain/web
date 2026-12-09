@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
 import { isLocale } from "@iaeste/validators/locale";
+import { COCON_SITE } from "@iaeste/validators/site";
 
 import { SectionList } from "@/components/committee/sections";
 import { FactList } from "@/components/content/fact-list";
@@ -16,6 +17,8 @@ import { NextEvent } from "@/components/home/next-event";
 import { CtaBand } from "@/components/sections/cta-band";
 import { siteContent } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/seo/metadata";
+import { currentSiteKey } from "@/lib/sites/current";
+import CoConPage from "./cocon/page";
 
 interface HomeProps {
   params: Promise<{ locale: Locale }>;
@@ -32,13 +35,18 @@ export async function generateMetadata({
  * The order tells the story a first-time visitor needs: the offer and its
  * proof, how the exchange works, which way in is theirs, the network that
  * makes it real, people who did it, and the ask. A committee's home has the
- * same hero, then the sections the committee picked.
+ * same hero, then the sections the committee picked, and CoCon's is the
+ * event page.
  */
 export default async function HomePage({ params }: HomeProps) {
   const content = await siteContent();
   const { locale } = await params;
   // `/favicon.ico` and other root files that do not exist land here.
   if (!isLocale(locale)) notFound();
+
+  if ((await currentSiteKey()) === COCON_SITE) {
+    return <CoConPage params={params} />;
+  }
 
   const committeeSite = await content.getCommitteeSite(locale);
   if (committeeSite) {

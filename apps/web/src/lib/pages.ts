@@ -7,7 +7,11 @@
 import type { Locale } from "@iaeste/validators/locale";
 import type { SiteKey } from "@iaeste/validators/site";
 import { locales } from "@iaeste/validators/locale";
-import { isCommitteeSite } from "@iaeste/validators/site";
+import {
+  COCON_SITE,
+  isCommitteeSite,
+  NATIONAL_SITE,
+} from "@iaeste/validators/site";
 
 import type { AppPathname } from "@/i18n/routing";
 import type {
@@ -38,6 +42,8 @@ export interface ResolvedPage {
    * published (`homeSiteOf`).
    */
   home: SiteKey;
+  /** The page's path on its home site, when it is not `path`. */
+  homePath?: string;
   /** Public path in this locale, e.g. `/es/experiencias/ana`. */
   path: string;
   /** Public path per locale, only for locales where the page exists. */
@@ -110,6 +116,22 @@ export async function resolvePage(
   match: RouteMatch,
   site: SiteKey,
 ): Promise<ResolvedPage | null> {
+  if (site === COCON_SITE && match.route === "/") {
+    const page = await resolvePage(
+      { ...match, route: "/cocon" },
+      NATIONAL_SITE,
+    );
+    return (
+      page && {
+        ...page,
+        site,
+        path: localizedPath(match.locale, "/"),
+        homePath: page.path,
+        alternates: everyLocale("/"),
+      }
+    );
+  }
+
   const content = contentFor(site);
   const { locale, route, params } = match;
   const [committeeSite, liveSites] = await Promise.all([
@@ -258,7 +280,8 @@ type ListedDocument = Pick<
 
 /**
  * The pages a site serves itself in one locale: its fixed pages (a committee
- * site has no national-only ones) and the documents whose home it is.
+ * site has no national-only ones, the CoCon site has only its home) and the
+ * documents whose home it is.
  * Documents come straight from the collection lists, so the cost does not
  * grow with the number of documents.
  */
@@ -266,6 +289,11 @@ export async function siteEntries(
   site: SiteKey,
   locale: Locale,
 ): Promise<SiteEntry[]> {
+  if (site === COCON_SITE) {
+    const page = await resolvePage({ locale, route: "/", params: {} }, site);
+    return page ? [page] : [];
+  }
+
   const content = contentFor(site);
   const committee = isCommitteeSite(site);
   const [fixed, experiences, posts, events, pages, liveSites] =

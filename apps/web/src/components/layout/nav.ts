@@ -106,7 +106,7 @@ export const navLinkClass = [
 /**
  * A link in the header or the menu, with its label already translated: a
  * page of the current site, one of its committee's own pages (by slug), or
- * an absolute URL on another site.
+ * a URL: another site's, or a section of the current page (`#programme`).
  */
 export type MenuLink =
   | { key: string; label: string; route: StaticPathname }
@@ -146,8 +146,8 @@ export interface MenuGroup {
   links: MenuLink[];
 }
 
-/** The header's main action, on the current site. */
+/** The header's main action: an internal route (`/students#info`) or a URL. */
 export interface MenuAction {
   label: string;
-  href: { pathname: StaticPathname; hash?: string };
+  href: string;
 }

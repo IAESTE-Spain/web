@@ -21,7 +21,7 @@ import { localizedPath } from "@/lib/routes";
 import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo/json-ld";
 import { absoluteUrl, SITE_NAME, siteOrigin } from "@/lib/site";
 import { SITE_AUTHOR } from "@/lib/site-author";
-import { resolveSite } from "@/lib/sites/registry";
+import { nationalSite, resolveSite } from "@/lib/sites/registry";
 
 import "../../globals.css";
 
@@ -86,6 +86,9 @@ export default async function LocaleLayout({
   const site = await resolveSite(siteKey);
   if (!site) redirect(absoluteUrl(localizedPath(locale, "/committees")));
 
+  // The national office runs CoCon, so it is the organisation behind its site.
+  const publisher = site.kind === "cocon" ? nationalSite : site;
+
   const [t, settings, draft] = await Promise.all([
     getTranslations({ locale, namespace: "Layout" }),
     loadSiteSettings(siteKey, locale),
@@ -118,7 +121,10 @@ export default async function LocaleLayout({
           <SmoothScroll />
         </NextIntlClientProvider>
         <JsonLd
-          data={[organizationJsonLd(settings, site), websiteJsonLd(site)]}
+          data={[
+            organizationJsonLd(settings, publisher),
+            websiteJsonLd(publisher),
+          ]}
         />
         {env.UMAMI_URL && env.UMAMI_WEBSITE_ID && !draft.isEnabled ? (
           <Analytics

@@ -12,6 +12,7 @@ import { localizedPath } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/site";
 import { currentSiteKey } from "@/lib/sites/current";
 import { resolveSite } from "@/lib/sites/registry";
+import { SmartLink } from "../content/smart-link";
 import { Container } from "../sections/container";
 import { HeaderMark } from "./header-mark";
 import { LocaleSwitcher } from "./locale-switcher";
@@ -44,7 +45,8 @@ function signatureName(name: string): string {
  * On a committee's site it carries the committee's logo, or its name under
  * the IAESTE wordmark, links to the committee's pages, the ones it picked
  * for its menu included, and leads back to the national site, in the bar
- * and in the menu.
+ * and in the menu. CoCon's site does the same with its logo, the sections of
+ * its page and its registration link.
  */
 export async function Header() {
   const [t, requested, site] = await Promise.all([
@@ -57,6 +59,22 @@ export async function Header() {
   const committeeSite = committee
     ? await contentFor(committee.key).getCommitteeSite(locale)
     : null;
+
+  // The header still renders without the page, whose own error explains why.
+  const onCocon = site?.kind === "cocon";
+  const cocon = onCocon
+    ? await contentFor(site.key)
+        .getStaticPage("cocon", locale)
+        .catch((error: unknown) => {
+          console.error("CoCon page unavailable", error);
+          return null;
+        })
+    : null;
+  const coconSections = (cocon?.sections ?? []).flatMap(
+    ({ id, heading }): MenuLink[] =>
+      heading ? [{ key: id, label: heading, url: `#${id}` }] : [],
+  );
+  const local = committee !== null || onCocon;
 
   const internal = (item: NavItem): MenuLink => ({
     key: item.key,
@@ -72,8 +90,10 @@ export async function Header() {
   const nationalHome = absoluteUrl(localizedPath(locale, "/"));
   const primary = committeeSite
     ? withCommitteePages(committeeNav.map(internal), committeeSite.menu)
-    : primaryNav.map(internal);
-  const more: MenuGroup = committee
+    : onCocon
+      ? coconSections
+      : primaryNav.map(internal);
+  const more: MenuGroup = local
     ? {
         title: t("Layout.nationalSite"),
         href: nationalHome,
@@ -81,11 +101,10 @@ export async function Header() {
       }
     : { title: t("Layout.moreLinks"), links: secondaryNav.map(internal) };
   const cta: MenuAction = committee
-    ? {
-        label: t("Layout.committeeCta"),
-        href: { pathname: "/get-involved", hash: "info" },
-      }
-    : { label: t("Layout.headerCta"), href: { pathname: "/students" } };
+    ? { label: t("Layout.committeeCta"), href: "/get-involved#info" }
+    : onCocon
+      ? (cocon?.cta ?? { label: t("Layout.nationalSite"), href: nationalHome })
+      : { label: t("Layout.headerCta"), href: "/students" };
   const country = committee
     ? signatureName(committee.name)
     : t("Layout.country");
@@ -93,6 +112,7 @@ export async function Header() {
     country,
     logo: committeeSite?.committee.logo?.onDark,
     name: committee?.name ?? t("Layout.homeLabel"),
+    cocon: onCocon,
   };
 
   return (
@@ -101,8 +121,10 @@ export async function Header() {
         <Link
           href="/"
           aria-label={
-            committee
-              ? t("Layout.siteHomeLabel", { name: committee.name })
+            local
+              ? t("Layout.siteHomeLabel", {
+                  name: committee?.name ?? t("Nav.cocon"),
+                })
               : t("Layout.homeLabel")
           }
           className="shrink-0 rounded-sm"
@@ -118,6 +140,7 @@ export async function Header() {
             )}
           >
             {primary.map((item) =>
+              // CoCon's sections do not fit; its hero lists them instead.
               "url" in item ? null : (
                 <li key={item.key}>
                   <NavLink link={item} />
@@ -126,8 +149,12 @@ export async function Header() {
             )}
             {/* The bar has no room for both a committee's own pages and the
                 national site, which the menu and the footer also link. */}
-            {committee && !committeeSite?.menu.length ? (
-              <li className="ml-2 border-l border-white/20 pl-2">
+            {local && !committeeSite?.menu.length ? (
+              <li
+                className={
+                  committee ? "ml-2 border-l border-white/20 pl-2" : undefined
+                }
+              >
                 <a
                   href={nationalHome}
                   className={cn(
@@ -146,13 +173,13 @@ export async function Header() {
         <div className="flex items-center gap-1.5 sm:gap-2">
           <LocaleSwitcher className="hidden xl:flex" />
           <Button asChild size="sm">
-            <Link
+            <SmartLink
               href={cta.href}
               data-track="cta-click"
               data-track-place="header"
             >
               {cta.label}
-            </Link>
+            </SmartLink>
           </Button>
           <MobileNav mark={mark} primary={primary} more={more} cta={cta} />
         </div>

@@ -55,16 +55,21 @@ export function metadataFor(page: ResolvedPage): Metadata {
     alt: page.title,
   };
   const isArticle = page.kind === "post" || page.kind === "experience";
-  // A document listed on a site that is not its home points search engines
-  // at its home; the page itself redirects there.
+  // A page whose home is another site points search engines there. Listed
+  // documents also redirect to it; the CoCon site's page does not.
   const canonical =
-    page.home === page.site ? page.path : absoluteUrl(page.path, page.home);
+    page.home === page.site
+      ? page.path
+      : absoluteUrl(page.homePath ?? page.path, page.home);
 
   return {
-    title:
-      page.kind === "home"
-        ? { absolute: `${page.siteName} · ${page.title}` }
-        : page.title,
+    // Absolute because the layout's template skips the page next to it, `/`.
+    title: {
+      absolute:
+        page.kind === "home"
+          ? `${page.siteName} · ${page.title}`
+          : `${page.title} · ${page.siteName}`,
+    },
     description: page.description,
     alternates: {
       canonical,

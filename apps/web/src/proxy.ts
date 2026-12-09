@@ -4,13 +4,13 @@ import createMiddleware from "next-intl/middleware";
 
 import type { SiteKey } from "@iaeste/validators/site";
 import { env } from "@iaeste/env/web";
-import { isCommitteeSite } from "@iaeste/validators/site";
+import { COCON_SITE, isCommitteeSite } from "@iaeste/validators/site";
 
 import { routing } from "./i18n/routing";
 import { CONSENT_COOKIE } from "./lib/consent";
 import { serializeUtm, UTM_COOKIE, utmFromSearchParams } from "./lib/leads/utm";
 import { markdownRewrite } from "./lib/markdown/negotiate";
-import { matchPath } from "./lib/routes";
+import { localizedPath, matchPath } from "./lib/routes";
 import { siteOrigin } from "./lib/site";
 import { siteFromHost } from "./lib/sites/host";
 import { isNationalOnly } from "./lib/sites/routes";
@@ -20,7 +20,8 @@ const handleI18nRouting = createMiddleware(routing);
 /**
  * 1. The host picks the site: the national one, or a local committee's on
  *    its subdomain. A committee host sends pages only the national site has
- *    to the national origin.
+ *    to the national origin, and the CoCon host, which has a single page,
+ *    sends every other one there.
  * 2. Markdown: `/es/foo.md`, or `/es/foo` requested with
  *    `Accept: text/markdown`, is rewritten to the markdown route handler,
  *    which reads the host itself.
@@ -50,6 +51,23 @@ function route(request: NextRequest): NextResponse {
   if (isCommitteeSite(site)) {
     const match = matchPath(pathname.replace(/\.md$/, ""));
     if (match && isNationalOnly(match.route)) {
+      return NextResponse.redirect(
+        new URL(`${pathname}${search}`, siteOrigin()),
+      );
+    }
+  }
+
+  if (site === COCON_SITE) {
+    const match = matchPath(pathname.replace(/\.md$/, ""));
+    if (match?.route === "/cocon") {
+      return NextResponse.redirect(
+        new URL(
+          `${localizedPath(match.locale, "/")}${search}`,
+          siteOrigin(site),
+        ),
+      );
+    }
+    if (match && match.route !== "/") {
       return NextResponse.redirect(
         new URL(`${pathname}${search}`, siteOrigin()),
       );
