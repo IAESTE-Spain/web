@@ -15,6 +15,7 @@ export const PAGE_ROUTES: Record<string, `${StaticPathname}${string}`> = {
   companies: "/companies",
   universities: "/universities",
   join: "/get-involved",
+  cocon: "/cocon",
   contact: "/contact",
   experiences: "/experiences",
   posts: "/blog",

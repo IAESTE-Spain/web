@@ -152,6 +152,15 @@ describe("renderMarkdown", () => {
     assert.match(markdown, /- \[Alumni UdL\]\(https:\/\/alumni\.udl\.cat\/\)/);
   });
 
+  it("nests a card's own bullets and paragraphs under its title", async () => {
+    const markdown = await renderPage("/es/cocon");
+    assert.match(
+      markdown,
+      /^- \*\*Alojamientos\.\*\*\n {2}- Urban Youth Hostel .*\n {2}- Purple Nest /m,
+    );
+    assert.match(markdown, /^- \*\*Transporte local\.\*\* .*\n\n {2}El bono/m);
+  });
+
   it("lists every page in llms.txt", async () => {
     const llms = await renderLlmsTxt(absolute, NATIONAL_SITE);
     assert.ok(llms.startsWith("# IAESTE Spain\n"));

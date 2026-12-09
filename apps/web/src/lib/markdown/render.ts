@@ -26,6 +26,7 @@ import {
   linkMarkdown,
   list,
   sectionsMarkdown,
+  titledItem,
 } from "./sections";
 
 /** The day of an instant in Spain as YYYY-MM-DD, the way Swedish writes dates. */
@@ -246,10 +247,9 @@ function sectionBody(section: PageSection, w: Writer): string {
             section.style === "timeline" && item.label
               ? `**${item.label}:** ${item.title}.`
               : `**${item.title}.**`;
-          const text = [lead, item.description].filter(Boolean).join(" ");
-          return section.style === "steps"
-            ? `${String(index + 1)}. ${text}`
-            : `- ${text}`;
+          const marker =
+            section.style === "steps" ? `${String(index + 1)}. ` : "- ";
+          return titledItem(lead, item.description, marker);
         })
         .join("\n");
     case "logos":

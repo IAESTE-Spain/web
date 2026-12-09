@@ -56,6 +56,7 @@ export type PageKey =
   | "companies"
   | "universities"
   | "join"
+  | "cocon"
   | "contact"
   | "experiences"
   | "posts"
