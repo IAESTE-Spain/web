@@ -1,3 +1,9 @@
+/*
+ * The red list bullets and the yellow dots in the hero's navigation are
+ * accents for the CoCon event, on this page only. They are not part of the
+ * site's design: bullets on every other page stay blue, so don't reuse these
+ * colours elsewhere or add them to the theme.
+ */
 .sections {
   --list-bullet-color: #cc2333;
 }
