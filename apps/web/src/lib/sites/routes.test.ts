@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { pathnames } from "@/i18n/routing";
-import { isNationalOnly, routeAvailability } from "./routes";
+import { routeAvailability } from "./routes";
 
 describe("route availability", () => {
   it("lists every route in the routing table", () => {
@@ -14,7 +14,9 @@ describe("route availability", () => {
 
   it("gives committee sites exactly the home, about, experiences, blog, events, get-involved and own pages", () => {
     const shared = Object.keys(routeAvailability)
-      .filter((route) => !isNationalOnly(route as keyof typeof pathnames))
+      .filter(
+        (route) => routeAvailability[route as keyof typeof pathnames] === "all",
+      )
       .sort();
     assert.deepEqual(
       shared,

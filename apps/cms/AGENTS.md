@@ -197,7 +197,7 @@ The «Vista previa» button and the live preview panel open a signed link on the
 ```
 
 - Exactly one of `collection` or `global`. `id` and `slug` are for collections; `slug` can be missing on an untitled draft. A `committee-sites` link has no `slug` and previews that committee's home page.
-- The host is the committee's own (`http://lleida.site.localhost:3000` for `WEB_PUBLIC_URL=http://site.localhost:3000`) when the document's `committee` has a committee site whose last saved version has `enabled`, published or not, because Draft Mode cookies belong to one host. Otherwise it is `WEB_PUBLIC_URL`. Globals always use `WEB_PUBLIC_URL`. The site has to accept the link and serve the preview on a committee host even before that site is published.
+- The host is the committee's own (`http://lleida.site.localhost:3000` for `WEB_PUBLIC_URL=http://site.localhost:3000`) when the document's `committee` has a committee site whose last saved version has `enabled`, published or not, because Draft Mode cookies belong to one host. Otherwise it is `WEB_PUBLIC_URL`. The `cocon` global uses the CoCon host (`http://cocon.site.localhost:3000`), and every other global `WEB_PUBLIC_URL`. The site has to accept the link and serve the preview on a committee host even before that site is published.
 - `exp` is Unix time in seconds; links are valid for one to two hours.
 - `sig` is the hex HMAC-SHA256, keyed with `CMS_PREVIEW_SECRET`, of `collection`, `global`, `id`, `slug`, `locale`, `exp` joined by `\n`, absent values as empty strings.
 

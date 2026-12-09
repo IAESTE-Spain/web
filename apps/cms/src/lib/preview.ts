@@ -3,7 +3,11 @@ import type { CollectionConfig, GlobalConfig, PayloadRequest } from "payload";
 import { env } from "@iaeste/env/cms";
 
 import type { CommitteeSiteState } from "./preview-origin";
-import { committeeIdOf, previewOrigin } from "./preview-origin";
+import {
+  committeeIdOf,
+  globalPreviewOrigin,
+  previewOrigin,
+} from "./preview-origin";
 import { createPreviewSearchParams } from "./preview-token";
 
 type Locale = string | { code: string } | undefined;
@@ -77,7 +81,7 @@ export async function collectionPreviewUrl(
 
 export function globalPreviewUrl(global: string, locale: Locale): string {
   return previewUrl(
-    env.WEB_PUBLIC_URL,
+    globalPreviewOrigin(global, env.WEB_PUBLIC_URL),
     createPreviewSearchParams(env.CMS_PREVIEW_SECRET, {
       global,
       locale: localeCode(locale),

@@ -23,7 +23,7 @@ export interface CommitteeSite {
   logo?: CommitteeLogo;
 }
 
-/** The CoCon event's site: the national site's CoCon page on its own host. */
+/** The CoCon event's site, a single page. */
 export interface CoconSite {
   kind: "cocon";
   key: typeof COCON_SITE;

@@ -3,8 +3,9 @@ import type { AppPathname } from "@/i18n/routing";
 /**
  * Which pages a committee site has. "national" pages exist only on the
  * national site: a committee host redirects them there, and committee
- * navigation links to them on the national origin. Every route has to be
- * listed, so a new page cannot ship without deciding.
+ * navigation links to them on the national origin. "cocon" is the CoCon
+ * site's home: every host redirects it there. Every route has to be listed,
+ * so a new page cannot ship without deciding.
  */
 export const routeAvailability = {
   "/": "all",
@@ -20,7 +21,7 @@ export const routeAvailability = {
   "/events/[slug]": "all",
   "/committees": "national",
   "/get-involved": "all",
-  "/cocon": "national",
+  "/cocon": "cocon",
   "/contact": "national",
   "/faq": "national",
   "/privacy": "national",
@@ -33,7 +34,7 @@ export const routeAvailability = {
   "/brand/certificate": "national",
   "/brand/covers": "national",
   "/[slug]": "all",
-} as const satisfies Record<AppPathname, "all" | "national">;
+} as const satisfies Record<AppPathname, "all" | "national" | "cocon">;
 
 export function isNationalOnly(route: AppPathname): boolean {
   return routeAvailability[route] === "national";

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { ArrowRightIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
@@ -12,26 +11,13 @@ import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { PageSections } from "@/components/sections/page-sections";
 import { siteContent } from "@/lib/content";
-import { generatePageMetadata } from "@/lib/seo/metadata";
-import styles from "./page.module.css";
-
-interface PageProps {
-  params: Promise<{ locale: Locale }>;
-}
-
-export async function generateMetadata({
-  params,
-}: PageProps): Promise<Metadata> {
-  const { locale } = await params;
-  return generatePageMetadata(locale, "/cocon");
-}
+import styles from "./cocon-page.module.css";
 
 /**
  * The CoCon event page. Layout and section order stay in code; copy and the
  * banner photo come from the `cocon` global in the CMS.
  */
-export default async function CoConPage({ params }: PageProps) {
-  const { locale } = await params;
+export async function CoConPage({ locale }: { locale: Locale }) {
   const content = await siteContent();
   const [t, page] = await Promise.all([
     getTranslations({ locale, namespace: "CoCon" }),

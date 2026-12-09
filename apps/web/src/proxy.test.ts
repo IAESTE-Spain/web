@@ -143,12 +143,19 @@ describe("proxy on the CoCon host", () => {
     );
   });
 
-  it("sends the national address of the page to its home", () => {
-    const response = proxy(request(cocon, "/en/cocon?x=1"));
-    assert.equal(response.status, 307);
-    const location = new URL(response.headers.get("location") ?? "");
-    assert.equal(location.host, cocon.host);
-    assert.equal(location.pathname + location.search, "/en?x=1");
+  it("gets the page's address on every host", () => {
+    for (const origin of [national, committee, cocon]) {
+      for (const [path, target] of [
+        ["/en/cocon?x=1", "/en?x=1"],
+        ["/ca/cocon.md", "/ca.md"],
+      ] as const) {
+        const response = proxy(request(origin, path));
+        assert.equal(response.status, 307);
+        const location = new URL(response.headers.get("location") ?? "");
+        assert.equal(location.host, cocon.host);
+        assert.equal(location.pathname + location.search, target);
+      }
+    }
   });
 
   it("sends every other page to the national origin", () => {
@@ -159,12 +166,5 @@ describe("proxy on the CoCon host", () => {
       assert.equal(location.host, national.host);
       assert.equal(location.pathname + location.search, path);
     }
-  });
-});
-
-describe("the CoCon page of the national site", () => {
-  it("stays on the national site", () => {
-    const rewrite = rewriteOf(proxy(request(national, "/es/cocon")));
-    assert.equal(rewrite?.pathname, "/national/es/cocon");
   });
 });

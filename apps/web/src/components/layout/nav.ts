@@ -8,7 +8,6 @@ type NavKey =
   | "experiences"
   | "committees"
   | "getInvolved"
-  | "cocon"
   | "about"
   | "blog"
   | "events"
@@ -30,7 +29,6 @@ export const primaryNav: NavItem[] = [
   { key: "experiences", href: "/experiences" },
   { key: "committees", href: "/committees" },
   { key: "getInvolved", href: "/get-involved" },
-  { key: "cocon", href: "/cocon" },
 ];
 
 /** Everything else, listed small under the main destinations in the menu. */

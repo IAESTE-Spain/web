@@ -81,7 +81,7 @@ Cada página fija de la web corresponde a un documento en **Páginas**. La tabla
 | Empresas              | `iaeste.es/es/empresas`                                                              |
 | Universidades         | `iaeste.es/es/universidades`                                                         |
 | Participa             | `iaeste.es/es/unete`                                                                 |
-| CoCon                 | `iaeste.es/es/cocon`                                                                 |
+| CoCon                 | `cocon.iaeste.es/es`                                                                 |
 | Contacto              | `iaeste.es/es/contacto`                                                              |
 | Textos legales        | `iaeste.es/es/privacidad` (política de privacidad y aviso legal, en la misma página) |
 | Ajustes del sitio     | No es una página; alimenta datos que aparecen en varias páginas (ver más abajo).     |

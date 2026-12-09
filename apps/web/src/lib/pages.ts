@@ -42,8 +42,6 @@ export interface ResolvedPage {
    * published (`homeSiteOf`).
    */
   home: SiteKey;
-  /** The page's path on its home site, when it is not `path`. */
-  homePath?: string;
   /** Public path in this locale, e.g. `/es/experiencias/ana`. */
   path: string;
   /** Public path per locale, only for locales where the page exists. */
@@ -125,8 +123,8 @@ export async function resolvePage(
       page && {
         ...page,
         site,
+        home: site,
         path: localizedPath(match.locale, "/"),
-        homePath: page.path,
         alternates: everyLocale("/"),
       }
     );
@@ -289,18 +287,17 @@ export async function siteEntries(
   site: SiteKey,
   locale: Locale,
 ): Promise<SiteEntry[]> {
-  if (site === COCON_SITE) {
-    const page = await resolvePage({ locale, route: "/", params: {} }, site);
-    return page ? [page] : [];
-  }
-
   const content = contentFor(site);
   const committee = isCommitteeSite(site);
   const [fixed, experiences, posts, events, pages, liveSites] =
     await Promise.all([
       Promise.all(
         staticRoutes
-          .filter((route) => !committee || !isNationalOnly(route))
+          .filter((route) => {
+            if (route === "/cocon") return false;
+            if (site === COCON_SITE) return route === "/";
+            return !committee || !isNationalOnly(route);
+          })
           .map((route) => resolvePage({ locale, route, params: {} }, site)),
       ),
       content.listExperiences(locale),

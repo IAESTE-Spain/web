@@ -6,6 +6,7 @@ import type { Locale } from "@iaeste/validators/locale";
 import { isLocale } from "@iaeste/validators/locale";
 import { COCON_SITE } from "@iaeste/validators/site";
 
+import { CoConPage } from "@/components/cocon/cocon-page";
 import { SectionList } from "@/components/committee/sections";
 import { FactList } from "@/components/content/fact-list";
 import { Audiences } from "@/components/home/audiences";
@@ -18,7 +19,6 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { siteContent } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/seo/metadata";
 import { currentSiteKey } from "@/lib/sites/current";
-import CoConPage from "./cocon/page";
 
 interface HomeProps {
   params: Promise<{ locale: Locale }>;
@@ -45,7 +45,7 @@ export default async function HomePage({ params }: HomeProps) {
   if (!isLocale(locale)) notFound();
 
   if ((await currentSiteKey()) === COCON_SITE) {
-    return <CoConPage params={params} />;
+    return <CoConPage locale={locale} />;
   }
 
   const committeeSite = await content.getCommitteeSite(locale);

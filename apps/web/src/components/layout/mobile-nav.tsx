@@ -15,13 +15,11 @@ import {
 } from "@iaeste/ui/components/sheet";
 import { cn } from "@iaeste/ui/lib/utils";
 
-import type { HeaderMark } from "./header-mark";
 import type { MenuAction, MenuGroup, MenuLink } from "./nav";
 import { Link } from "@/i18n/navigation";
 import { track } from "@/lib/analytics";
-import { SiteMark } from "../brand/logo";
 import { SmartLink } from "../content/smart-link";
-import { CoconMark } from "./header-mark";
+import { HeaderMark } from "./header-mark";
 import { LocaleSwitcher } from "./locale-switcher";
 import { siteHref, useIsCurrent } from "./nav-link";
 
@@ -106,7 +104,7 @@ export function MobileNav({
         className="px-gutter gap-0 overflow-y-auto pb-[max(1.5rem,env(safe-area-inset-bottom))]"
       >
         <div className="flex h-(--header-height) shrink-0 items-center">
-          {mark.cocon ? <CoconMark /> : <SiteMark {...mark} />}
+          <HeaderMark {...mark} />
         </div>
         <SheetTitle className="sr-only">{t("Layout.menu")}</SheetTitle>
         <SheetDescription className="sr-only">

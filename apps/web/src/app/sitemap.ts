@@ -35,8 +35,7 @@ function toEntry(
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await renderAtRequestTime();
   const site = await publishedSiteForHeaders();
-  // The CoCon site repeats a page the national sitemap already lists.
-  if (!site || site.kind === "cocon") return [];
+  if (!site) return [];
   const pages = await Promise.all(
     locales.map((locale) => siteEntries(site.key, locale)),
   );

@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Button } from "@iaeste/ui/components/button";
 import { cn } from "@iaeste/ui/lib/utils";
 import { defaultLocale, isLocale } from "@iaeste/validators/locale";
+import { COCON_SITE } from "@iaeste/validators/site";
 
 import type { MenuAction, MenuGroup, MenuLink, NavItem } from "./nav";
 import { Link } from "@/i18n/navigation";
@@ -92,7 +93,14 @@ export async function Header() {
     ? withCommitteePages(committeeNav.map(internal), committeeSite.menu)
     : onCocon
       ? coconSections
-      : primaryNav.map(internal);
+      : [
+          ...primaryNav.map(internal),
+          {
+            key: "cocon",
+            label: t("Nav.cocon"),
+            url: absoluteUrl(localizedPath(locale, "/"), COCON_SITE),
+          },
+        ];
   const more: MenuGroup = local
     ? {
         title: t("Layout.nationalSite"),
@@ -139,14 +147,24 @@ export async function Header() {
               committeeSite?.menu.length ? "gap-0" : "gap-1",
             )}
           >
-            {primary.map((item) =>
-              // CoCon's sections do not fit; its hero lists them instead.
-              "url" in item ? null : (
-                <li key={item.key}>
+            {/* CoCon's sections do not fit; its hero lists them instead. */}
+            {(onCocon ? [] : primary).map((item) => (
+              <li key={item.key}>
+                {"url" in item ? (
+                  <a
+                    href={item.url}
+                    className={cn(
+                      navLinkClass,
+                      "text-white/80 hover:text-white",
+                    )}
+                  >
+                    {item.label}
+                  </a>
+                ) : (
                   <NavLink link={item} />
-                </li>
-              ),
-            )}
+                )}
+              </li>
+            ))}
             {/* The bar has no room for both a committee's own pages and the
                 national site, which the menu and the footer also link. */}
             {local && !committeeSite?.menu.length ? (

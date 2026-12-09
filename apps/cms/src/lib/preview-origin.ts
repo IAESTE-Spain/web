@@ -1,4 +1,4 @@
-import { NATIONAL_SITE, siteOrigin } from "@iaeste/validators/site";
+import { COCON_SITE, NATIONAL_SITE, siteOrigin } from "@iaeste/validators/site";
 
 /**
  * Which host a preview link opens on. Draft Mode is a cookie, and cookies
@@ -37,4 +37,15 @@ export function previewOrigin(
   nationalOrigin: string,
 ): string {
   return siteOrigin(site?.enabled ? site.slug : NATIONAL_SITE, nationalOrigin);
+}
+
+/** CoCon's own origin for its page, the national origin for other globals. */
+export function globalPreviewOrigin(
+  global: string,
+  nationalOrigin: string,
+): string {
+  return siteOrigin(
+    global === "cocon" ? COCON_SITE : NATIONAL_SITE,
+    nationalOrigin,
+  );
 }
