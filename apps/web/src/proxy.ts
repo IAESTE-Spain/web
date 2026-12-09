@@ -21,7 +21,7 @@ const handleI18nRouting = createMiddleware(routing);
 /**
  * 1. The host picks the site: the national one, or a local committee's on
  *    its subdomain. A committee host sends pages only the national site has
- *    to the national origin, and `coconRedirect` keeps CoCon on its own host.
+ *    to the national origin, and the CoCon host does so with all but its page.
  * 2. Markdown: `/es/foo.md`, or `/es/foo` requested with
  *    `Accept: text/markdown`, is rewritten to the markdown route handler,
  *    which reads the host itself.

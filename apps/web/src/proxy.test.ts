@@ -139,21 +139,6 @@ describe("proxy for CoCon", () => {
     assert.equal(markdown?.pathname, "/cocon/md/en");
   });
 
-  it("gets /cocon from every other host", () => {
-    for (const origin of [national, committee]) {
-      for (const [path, target] of [
-        ["/en/cocon?x=1", "/en?x=1"],
-        ["/ca/cocon.md", "/ca.md"],
-      ] as const) {
-        const response = proxy(request(origin, path));
-        assert.equal(response.status, 307);
-        const location = new URL(response.headers.get("location") ?? "");
-        assert.equal(location.host, cocon.host);
-        assert.equal(location.pathname + location.search, target);
-      }
-    }
-  });
-
   it("sends every other page of its host to the national origin", () => {
     for (const path of ["/es/estudiantes?x=1", "/es/a/b", "/es/faq.md"]) {
       const response = proxy(request(cocon, path));

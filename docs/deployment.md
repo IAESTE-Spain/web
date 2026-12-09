@@ -370,9 +370,8 @@ until the site is back on.
 The same web resource serves the CoCon page on `cocon.iaeste.es`, with its
 own header. It needs steps 3 and 4 above with `cocon` as the slug, and
 nothing in the CMS: the page is the «CoCon» document. The national menu
-links to this host and `iaeste.es/es/cocon` redirects to it, so its A record
-has to exist whenever the national site is up. Every other page on the host
-redirects to the national site. No committee can use the identifier `cocon`.
+links to this host, so its A record has to exist whenever the national site
+is up. Every other page on the host redirects to the national site. No committee can use the identifier `cocon`.
 
 ## Rollback
 
