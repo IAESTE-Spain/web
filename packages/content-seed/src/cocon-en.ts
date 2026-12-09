@@ -152,11 +152,17 @@ export const coconEn = {
   policies: {
     heading: "Wellbeing and policies",
     intro: "A safe, respectful and inclusive gathering for everyone.",
+    contact: {
+      name: "Laura Crespo Reche",
+      role: "Marketing Coordinator of Spain and Valencia",
+      phone: "+34 644 81 77 13",
+      email: "laura.crespo136@gmail.com",
+    },
     items: [
       {
         title: "Trust person",
         description:
-          "- Laura Crespo Reche · Marketing Coordinator of Spain and Valencia\n  +34 644 81 77 13 · laura.crespo136@gmail.com\n\nThe Trust Person is a point of contact for anyone who feels they may be, or may have been, in an unsafe, uncomfortable or unwanted situation, or who has witnessed someone else in one. They keep your information confidential and take appropriate action, always with your consent. You can get in touch by email, phone call or WhatsApp message.",
+          "The Trust Person is a point of contact for anyone who feels they may be, or may have been, in an unsafe, uncomfortable or unwanted situation, or who has witnessed someone else in one. They keep your information confidential and take appropriate action, always with your consent. You can get in touch by email, phone call or WhatsApp message.",
       },
       ...coconPoliciesEn,
     ],

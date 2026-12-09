@@ -126,6 +126,24 @@ export const IMAGES = {
     width: 1200,
     height: 1600,
   },
+  coconAngel: {
+    filename: "angel.jpeg",
+    alt: "Ángel Moreno Arcas",
+    width: 3840,
+    height: 5120,
+  },
+  coconVicente: {
+    filename: "vicente2.jpeg",
+    alt: "Vicente Galdón",
+    width: 3840,
+    height: 5120,
+  },
+  coconLaura: {
+    filename: "laura.jpeg",
+    alt: "Laura Crespo Reche",
+    width: 3840,
+    height: 5120,
+  },
   coconAlba: {
     filename: "cocon-alba-casorran.jpg",
     alt: "Alba Casorrán",

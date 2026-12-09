@@ -31,6 +31,7 @@ export const coconOrganisers: CoConOrganiser[] = [
     },
     phone: "+34 601 21 83 81",
     email: "vtegaldongonzalez@gmail.com",
+    photo: "coconVicente",
   },
   {
     name: "Ángel Moreno Arcas",
@@ -41,6 +42,7 @@ export const coconOrganisers: CoConOrganiser[] = [
     },
     phone: "+34 634 50 66 75",
     email: "iaestevalencia@gmail.com",
+    photo: "coconAngel",
   },
   {
     name: "Alba Casorrán",

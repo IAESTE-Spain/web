@@ -104,7 +104,7 @@ function CardDescriptionText({ text }: { text: string }) {
 export function ListBody({
   section,
 }: {
-  section: Pick<ListSection, "style" | "items"> & { id?: string };
+  section: Pick<ListSection, "style" | "items" | "contact"> & { id?: string };
 }) {
   if (section.style === "steps") {
     return (
@@ -180,28 +180,55 @@ export function ListBody({
   }
 
   return (
-    <ul
-      className={cn(
-        "grid gap-x-8 gap-y-8",
-        section.items.length > 1 && "sm:grid-cols-2",
-      )}
-    >
-      {section.items.map((item, index) => (
+    <>
+      <ul
+        className={cn(
+          "grid gap-x-8 gap-y-8",
+          section.items.length > 1 && "sm:grid-cols-2",
+        )}
+      >
+        {section.items.map((item, index) => (
         <li
           key={item.title}
           className={cn(
             "border-blue border-t-2 pt-4",
             section.id === "arrival" && index === 0 && "sm:col-span-2",
-            section.id === "policies" && index >= 2 && "sm:col-span-2",
+            section.id === "policies" && "sm:col-span-2",
           )}
         >
           <h3 className="text-ink text-lg font-bold">{item.title}</h3>
-          {item.description ? (
+          {section.contact && index === 0 ? (
+            <div className="mt-4 grid items-start gap-8 sm:grid-cols-2">
+              <div>
+                {section.contact.photo ? (
+                  <Photo
+                    image={section.contact.photo}
+                    sizes="(min-width: 640px) 40vw, 90vw"
+                    className="aspect-[4/5] max-w-sm overflow-hidden rounded-lg"
+                  />
+                ) : null}
+              </div>
+              <div>
+                <h4 className="text-ink text-lg font-bold">
+                  {section.contact.name}
+                  {section.contact.role ? ` · ${section.contact.role}` : ""}
+                </h4>
+                <div className="text-ink-soft mt-2 mb-4 space-y-1">
+                  {section.contact.email ? <p>{section.contact.email}</p> : null}
+                  {section.contact.phone ? <p>{section.contact.phone}</p> : null}
+                </div>
+                {item.description ? (
+                  <CardDescriptionText text={item.description} />
+                ) : null}
+              </div>
+            </div>
+          ) : item.description ? (
             <CardDescriptionText text={item.description} />
           ) : null}
         </li>
-      ))}
-    </ul>
+        ))}
+      </ul>
+    </>
   );
 }
 

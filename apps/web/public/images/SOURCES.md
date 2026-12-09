@@ -36,6 +36,9 @@ the hero, 1200px for portraits), re-encoded as JPEG and stripped of EXIF data.
 | ------------------------------- | ----------------------------- |
 | `cocon-france.jpg`              | CoCon page hero               |
 | `cocon-lucia-wenhua-torres.jpg` | Organiser portrait            |
+| `angel.jpeg`                    | Organiser portrait            |
+| `vicente2.jpeg`                | Organiser portrait            |
+| `laura.jpeg`                   | Wellbeing contact portrait    |
 | `cocon-alba-casorran.jpg`       | Organiser portrait            |
 | `cocon-vaea-tesan.jpg`          | Organiser portrait            |
 | `Logo Cocon27.png`              | Header logo on the CoCon page |

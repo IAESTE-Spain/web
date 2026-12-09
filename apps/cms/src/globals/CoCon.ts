@@ -178,7 +178,21 @@ export const CoCon = pageGlobal({
           label: "Bienestar y normas",
           description:
             "Persona de confianza, código de conducta y condiciones.",
-          fields: [cardsField()],
+          fields: [
+            {
+              name: "contact",
+              type: "group",
+              label: "Persona de confianza",
+              fields: [
+                { name: "name", type: "text", label: "Nombre", required: true },
+                { name: "role", type: "text", label: "Cargo", localized: true, required: true },
+                { name: "phone", type: "text", label: "Teléfono" },
+                { name: "email", type: "email", label: "Correo" },
+                { name: "photo", type: "upload", relationTo: "media", label: "Foto" },
+              ],
+            },
+            cardsField(),
+          ],
         }),
         sectionField({
           name: "fees",

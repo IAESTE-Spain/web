@@ -18,6 +18,7 @@ import * as migration_20261207_171748_cocon from './20261207_171748_cocon';
 import * as migration_20261209_154816_cocon_hero_cta from './20261209_154816_cocon_hero_cta';
 import * as migration_20261209_173549_cocon_team_members from './20261209_173549_cocon_team_members';
 import * as migration_20261209_185729_cocon_link from './20261209_185729_cocon_link';
+import * as migration_20261209_193645_cocon_trust_contact from './20261209_193645_cocon_trust_contact';
 
 export const migrations = [
   {
@@ -118,6 +119,11 @@ export const migrations = [
   {
     up: migration_20261209_185729_cocon_link.up,
     down: migration_20261209_185729_cocon_link.down,
-    name: '20261209_185729_cocon_link'
+    name: '20261209_185729_cocon_link',
+  },
+  {
+    up: migration_20261209_193645_cocon_trust_contact.up,
+    down: migration_20261209_193645_cocon_trust_contact.down,
+    name: '20261209_193645_cocon_trust_contact'
   },
 ];

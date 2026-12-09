@@ -109,6 +109,19 @@ export function mapCoCon(
           intro: intro.lead,
           style: "cards" as const,
           items,
+          contact:
+            id === "policies" && wire.policies?.contact?.name
+              ? compact({
+                  name: str(wire.policies.contact.name) ?? "",
+                  role: str(wire.policies.contact.role),
+                  phone: str(wire.policies.contact.phone),
+                  email: str(wire.policies.contact.email),
+                  photo: mapMedia(
+                    wire.policies.contact.photo,
+                    ctx.mediaOrigin,
+                  ),
+                })
+              : undefined,
         }),
       ];
     }),

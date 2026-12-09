@@ -141,11 +141,17 @@ export const coconCa = {
   policies: {
     heading: "Benestar i normes",
     intro: "Una trobada segura, respectuosa i inclusiva per a tothom.",
+    contact: {
+      name: "Laura Crespo Reche",
+      role: "Coordinadora de Màrqueting d'Espanya i València",
+      phone: "+34 644 81 77 13",
+      email: "laura.crespo136@gmail.com",
+    },
     items: [
       {
         title: "Persona de confiança",
         description:
-          "- Laura Crespo Reche · Coordinadora de Màrqueting d'Espanya i València\n  +34 644 81 77 13 · laura.crespo136@gmail.com\n\nLa persona de confiança és un punt de contacte per a qui senti que es troba o pot haver-se trobat en una situació insegura, incòmoda o no desitjada, o per a qui n'hagi presenciat una. Mantindrà la informació confidencial i prendrà les mesures adequades, sempre amb el teu consentiment. Pots contactar-hi per correu electrònic, trucada telefònica o missatge de WhatsApp.",
+          "La persona de confiança és un punt de contacte per a qui senti que es troba o pot haver-se trobat en una situació insegura, incòmoda o no desitjada, o per a qui n'hagi presenciat una. Mantindrà la informació confidencial i prendrà les mesures adequades, sempre amb el teu consentiment. Pots contactar-hi per correu electrònic, trucada telefònica o missatge de WhatsApp.",
       },
       ...coconPoliciesCa,
     ],

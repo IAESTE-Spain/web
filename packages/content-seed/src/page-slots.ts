@@ -28,6 +28,7 @@ export function pageSlots<T>(image: (key: ImageKey) => T) {
           photo ? { photo: image(photo) } : {},
         ),
       },
+      policies: { contact: { photo: image("coconLaura") } },
     },
     companies: hero("heroCompanies"),
     universities: hero("heroUniversities"),

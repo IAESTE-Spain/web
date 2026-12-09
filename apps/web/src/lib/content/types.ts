@@ -232,6 +232,7 @@ export interface ListSection {
   intro?: string;
   style: "cards" | "steps" | "timeline" | "bullets";
   items: ListItem[];
+  contact?: Person;
 }
 
 /** Logos of partner organisations. */

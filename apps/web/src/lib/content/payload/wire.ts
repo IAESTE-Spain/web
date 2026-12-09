@@ -207,6 +207,8 @@ export interface WirePerson {
   photo?: Maybe<Relation<WireMedia>>;
 }
 
+export type WireContactPerson = WirePerson;
+
 export type WirePeopleSection = WireSection & {
   members?: Maybe<WirePerson[]>;
 };
@@ -219,7 +221,7 @@ export interface WireCoCon extends WireGlobalBase {
   workshops?: Maybe<WireCardSection>;
   team?: Maybe<WirePeopleSection>;
   fees?: Maybe<WireCardSection>;
-  policies?: Maybe<WireCardSection>;
+  policies?: Maybe<WireCardSection & { contact?: Maybe<WireContactPerson> }>;
 }
 
 export interface WireContact extends WireGlobalBase {

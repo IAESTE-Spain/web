@@ -13,12 +13,12 @@ export function HeaderMark(props: ComponentProps<typeof SiteMark>) {
   if (pathname !== "/cocon" || props.logo) return <SiteMark {...props} />;
 
   return (
-    <span className="relative block h-10 w-[8.125rem] sm:w-[9.125rem]">
+    <span className="block w-[8.125rem] sm:w-[9.125rem] xl:w-52 2xl:w-[17.5rem]">
       <Image
         src={coconLogo}
         alt="IAESTE Connect Conference 2027 · València, Spain"
         priority
-        className="absolute top-1/2 left-0 h-auto w-full max-w-none -translate-y-1/2 object-contain object-left xl:w-52 2xl:w-[17.5rem]"
+        className="h-auto w-full object-contain object-left"
       />
     </span>
   );
