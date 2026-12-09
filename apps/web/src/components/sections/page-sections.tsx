@@ -1,15 +1,21 @@
 import Image from "next/image";
+import { ArrowRightIcon } from "lucide-react";
 
+import { Button } from "@iaeste/ui/components/button";
 import { cn } from "@iaeste/ui/lib/utils";
 
 import type {
+  CallToAction,
   LinkedLogo,
   ListSection,
   PageSection,
   ScheduleDay,
 } from "@/lib/content";
 import { RichText } from "../content/rich-text";
+import { SmartLink } from "../content/smart-link";
 import { Photo } from "../media/photo";
+import { Actions } from "./actions";
+import { CoconTeamBody } from "./cocon-team";
 import { Container } from "./container";
 import { buildScheduleGrid } from "./schedule-grid";
 import { SectionHeading } from "./section";
@@ -100,6 +106,8 @@ export function ListBody({
 }: {
   section: Pick<ListSection, "style" | "items"> & { id?: string };
 }) {
+  if (section.id === "team") return <CoconTeamBody section={section} />;
+
   if (section.style === "steps") {
     return (
       <ol className="flex flex-col gap-7">
@@ -389,7 +397,13 @@ function SectionBody({ section }: { section: PageSection }) {
  * while its content reads on the right. A section without a heading (a legal
  * text) reads as one column.
  */
-export function PageSections({ sections }: { sections: PageSection[] }) {
+export function PageSections({
+  sections,
+  programmeCta,
+}: {
+  sections: PageSection[];
+  programmeCta?: CallToAction;
+}) {
   if (sections.length === 0) return null;
   return (
     <Container className="py-section">
@@ -408,7 +422,22 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
                 lead={section.intro}
                 size="sm"
                 className="md:sticky md:top-[calc(var(--header-height)+2rem)] md:max-w-md md:self-start"
-              />
+              >
+                {section.id === "programme" && programmeCta ? (
+                  <Actions>
+                    <Button asChild size="lg">
+                      <SmartLink
+                        href={programmeCta.href}
+                        data-track="cta-click"
+                        data-track-place="cocon-programme"
+                      >
+                        {programmeCta.label}
+                        <ArrowRightIcon />
+                      </SmartLink>
+                    </Button>
+                  </Actions>
+                ) : null}
+              </SectionHeading>
               <div className="flex flex-col gap-8">
                 <SectionBody section={section} />
               </div>

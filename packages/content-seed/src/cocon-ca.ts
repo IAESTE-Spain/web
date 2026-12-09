@@ -6,6 +6,11 @@ export const coconCa = {
     heading: "CoCon 2027",
     subheading:
       "La trobada per compartir idees, aprendre i connectar amb la comunitat d'IAESTE.",
+    primaryCta: {
+      label: "Inscriu-t'hi aquí",
+      type: "external" as const,
+      url: "https://forms.gle/ds33rB5YNo2cU3tG8",
+    },
   },
   information: {
     heading: "Informació general",
@@ -116,17 +121,6 @@ export const coconCa = {
       },
     ],
   },
-  team: {
-    heading: "Equip CoCon",
-    intro: "Les persones organitzadores i els canals de contacte.",
-    items: [
-      {
-        title: "Abans i durant l'esdeveniment",
-        description:
-          "- Coordinadora d'Esdeveniments d'Espanya i València · Lucía Wenhua Torres (+34 635 95 28 10 · events.iaeste@gmail.com)\n- President del LC de València · Vicente Galdón (+34 601 21 83 81 · vtegaldongonzalez@gmail.com)\n- Tresorer del LC de València · Ángel Moreno Arcas (+34 634 50 66 75 · iaestevalencia@gmail.com)\n- Representant espanyola a CoReMa · Alba Casorrán (+34 658 583 932 · albacasorran.iaeste@gmail.com)",
-      },
-    ],
-  },
   fees: {
     heading: "Quota",
     intro: "Quota d'inscripció per a participants.",
@@ -135,6 +129,17 @@ export const coconCa = {
         title: "250 €",
         description:
           "Què inclou la quota (transport addicional, assegurança, visat o nits extra van pel teu compte):\n- 3 nits d'allotjament + 3 esmorzars.\n- 3 dinars, sopars de dijous i divendres i menjar dels descansos.\n- Lloguer dels espais.\n- Welcome pack.\n\n[Inscriu-te a la CoCon](https://forms.gle/ds33rB5YNo2cU3tG8).",
+      },
+    ],
+  },
+  team: {
+    heading: "Equip CoCon",
+    intro: "Les persones organitzadores i els canals de contacte.",
+    items: [
+      {
+        title: "Abans i durant l'esdeveniment",
+        description:
+          "- Coordinadora d'Esdeveniments d'Espanya i València · Lucía Wenhua Torres (+34 635 95 28 10 · events.iaeste@gmail.com)\n- President del LC de València · Vicente Galdón (+34 601 21 83 81 · vtegaldongonzalez@gmail.com)\n- Tresorer del LC de València · Ángel Moreno Arcas (+34 634 50 66 75 · iaestevalencia@gmail.com)\n- Representant espanyola a CoReMa · Alba Casorrán (+34 658 583 932 · albacasorran.iaeste@gmail.com)\n- Coordinadora d'Esdeveniments de Connect Region i Vicecoordinadora Regional · Vaëa Tesan (+33 6 62 80 26 49 · iaestecore@gmail.com)",
       },
     ],
   },

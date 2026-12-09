@@ -7,8 +7,8 @@ const COCON_SECTIONS = [
   "arrival",
   "programme",
   "workshops",
-  "team",
   "fees",
+  "team",
   "policies",
 ] as const;
 

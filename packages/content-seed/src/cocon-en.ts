@@ -6,6 +6,11 @@ export const coconEn = {
     heading: "CoCon 2027",
     subheading:
       "The gathering to share ideas, learn and connect with the IAESTE community.",
+    primaryCta: {
+      label: "Register here",
+      type: "external" as const,
+      url: "https://forms.gle/ds33rB5YNo2cU3tG8",
+    },
   },
   information: {
     heading: "General information",
@@ -115,17 +120,6 @@ export const coconEn = {
       },
     ],
   },
-  team: {
-    heading: "CoCon team",
-    intro: "The organisers and contact channels.",
-    items: [
-      {
-        title: "Before & during the event",
-        description:
-          "- Events Coordinator of Spain and Valencia · Lucía Wenhua Torres (+34 635 95 28 10 · events.iaeste@gmail.com)\n- President of LC Valencia · Vicente Galdón (+34 601 21 83 81 · vtegaldongonzalez@gmail.com)\n- Treasurer of LC Valencia · Ángel Moreno Arcas (+34 634 50 66 75 · iaestevalencia@gmail.com)\n- Spanish Representative in CoReMa · Alba Casorrán (+34 658 583 932 · albacasorran.iaeste@gmail.com)",
-      },
-    ],
-  },
   fees: {
     heading: "Fee",
     intro: "Registration fee for participants.",
@@ -134,6 +128,17 @@ export const coconEn = {
         title: "250 €",
         description:
           "What the fee includes (additional transportation, insurance, visa expenses or extra nights are not included):\n- 3 nights of accommodation + 3 breakfasts.\n- 3 lunches, Thursday and Friday dinners, and coffee-break snacks.\n- Venue rental.\n- Welcome pack.\n\n[Register for CoCon](https://forms.gle/ds33rB5YNo2cU3tG8).",
+      },
+    ],
+  },
+  team: {
+    heading: "CoCon team",
+    intro: "The organisers and contact channels.",
+    items: [
+      {
+        title: "Before & during the event",
+        description:
+          "- Events Coordinator of Spain and Valencia · Lucía Wenhua Torres (+34 635 95 28 10 · events.iaeste@gmail.com)\n- President of LC Valencia · Vicente Galdón (+34 601 21 83 81 · vtegaldongonzalez@gmail.com)\n- Treasurer of LC Valencia · Ángel Moreno Arcas (+34 634 50 66 75 · iaestevalencia@gmail.com)\n- Spanish Representative in CoReMa · Alba Casorrán (+34 658 583 932 · albacasorran.iaeste@gmail.com)\n- Connect Region Event Coordinator and Regional Vice-Coordinator · Vaëa Tesan (+33 6 62 80 26 49 · iaestecore@gmail.com)",
       },
     ],
   },

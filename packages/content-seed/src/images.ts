@@ -110,7 +110,7 @@ export const IMAGES = {
     },
   ),
   heroCoCon: {
-    filename: "cocon_norway.jpg",
+    filename: "cocon_france.jpg",
     alt: {
       es: "Participantes de IAESTE durante una edición de CoCon",
       en: "IAESTE participants during a CoCon edition",

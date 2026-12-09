@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { ArrowRightIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
 import { Button } from "@iaeste/ui/components/button";
 
 import type { PageSection } from "@/lib/content";
+import { SmartLink } from "@/components/content/smart-link";
+import { Actions } from "@/components/sections/actions";
 import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { PageSections } from "@/components/sections/page-sections";
@@ -51,23 +54,41 @@ export default async function CoConPage({ params }: PageProps) {
         lead={page.lead}
         image={page.heroImage}
       >
-        {sections.length > 0 ? (
-          <nav aria-label={t("navLabel")}>
-            <ul className="flex flex-wrap gap-2">
-              {sections.map((section) => (
-                <li key={section.id}>
-                  <Button
-                    asChild
-                    variant="outline"
-                    size="sm"
-                    className={styles.navLink}
+        {page.cta || sections.length > 0 ? (
+          <div className="flex flex-col gap-5">
+            {sections.length > 0 ? (
+              <nav aria-label={t("navLabel")}>
+                <ul className="flex flex-wrap gap-2">
+                  {sections.map((section) => (
+                    <li key={section.id}>
+                      <Button
+                        asChild
+                        variant="outline"
+                        size="sm"
+                        className={styles.navLink}
+                      >
+                        <a href={`#${section.id}`}>{section.heading}</a>
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ) : null}
+            {page.cta ? (
+              <Actions>
+                <Button asChild size="lg">
+                  <SmartLink
+                    href={page.cta.href}
+                    data-track="cta-click"
+                    data-track-place="cocon-hero"
                   >
-                    <a href={`#${section.id}`}>{section.heading}</a>
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          </nav>
+                    {page.cta.label}
+                    <ArrowRightIcon />
+                  </SmartLink>
+                </Button>
+              </Actions>
+            ) : null}
+          </div>
         ) : null}
       </PageHero>
       {page.notice ? (
@@ -76,7 +97,14 @@ export default async function CoConPage({ params }: PageProps) {
         </Container>
       ) : null}
       <div className={styles.sections}>
-        <PageSections sections={page.sections} />
+        <PageSections
+          sections={page.sections}
+          programmeCta={
+            page.cta
+              ? { href: page.cta.href, label: t("programmeCta") }
+              : undefined
+          }
+        />
       </div>
     </>
   );

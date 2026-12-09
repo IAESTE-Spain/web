@@ -3473,6 +3473,28 @@ export interface Cocon {
      * Foto real del grupo o de prácticas, en horizontal y de al menos 2000 px de ancho.
      */
     image?: (number | null) | Media;
+    primaryCta?: {
+      label?: string | null;
+      type?: ('internal' | 'external') | null;
+      page?:
+        | (
+            | 'home'
+            | 'about'
+            | 'students'
+            | 'companies'
+            | 'universities'
+            | 'join'
+            | 'contact'
+            | 'experiences'
+            | 'posts'
+            | 'events'
+            | 'committees'
+            | 'faq'
+            | 'interest-form'
+          )
+        | null;
+      url?: string | null;
+    };
   };
   /**
    * Aviso opcional sobre el estado de la edición. Se muestra sobre las secciones.
@@ -4602,6 +4624,14 @@ export interface CoconSelect<T extends boolean = true> {
         heading?: T;
         subheading?: T;
         image?: T;
+        primaryCta?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              page?: T;
+              url?: T;
+            };
       };
   notice?: T;
   information?:

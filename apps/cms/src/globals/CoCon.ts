@@ -23,7 +23,7 @@ export const CoCon = pageGlobal({
     {
       label: "Cabecera",
       fields: [
-        heroField({ primaryCta: false }),
+        heroField({ primaryCta: true }),
         {
           name: "notice",
           type: "textarea",

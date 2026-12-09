@@ -36,7 +36,8 @@
     "brand": "Marca"
   },
   "CoCon": {
-    "navLabel": "Secciones de CoCon"
+    "navLabel": "Secciones de CoCon",
+    "programmeCta": "Quiero información"
   },
   "Footer": {
     "tagline": "Prácticas técnicas remuneradas en el extranjero, gestionadas por estudiantes voluntarios en universidades de toda España.",
