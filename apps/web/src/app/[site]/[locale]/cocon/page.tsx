@@ -101,7 +101,7 @@ export default async function CoConPage({ params }: PageProps) {
           sections={page.sections}
           programmeCta={
             page.cta
-              ? { href: page.cta.href, label: t("programmeCta") }
+              ? { href: page.cta.href, label: page.cta.label }
               : undefined
           }
         />
