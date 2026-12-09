@@ -18,11 +18,21 @@ export interface OgCardProps {
   host: string;
 }
 
+const TEXT_WIDTH = 720;
+
+/**
+ * Navy over the left of the photo, dark enough up to the text's right edge
+ * (792px, 66%) for the text to read on a white photo, then clearing.
+ */
+const SCRIM =
+  "linear-gradient(90deg, rgba(0,24,42,0.94) 0%, rgba(0,24,42,0.86) 40%, rgba(0,24,42,0.64) 66%, rgba(0,24,42,0.1) 100%)";
+
 function titleSize(title: string): number {
   if (title.length <= 28) return 88;
   if (title.length <= 48) return 76;
   if (title.length <= 72) return 64;
-  return 54;
+  if (title.length <= 96) return 54;
+  return 46;
 }
 
 export function OgCard({ title, eyebrow, emblem, photo, host }: OgCardProps) {
@@ -54,22 +64,28 @@ export function OgCard({ title, eyebrow, emblem, photo, host }: OgCardProps) {
           height={630}
           style={{
             position: "absolute",
-            inset: 0,
+            top: 0,
+            left: 0,
             width: 1200,
             height: 630,
             objectFit: "cover",
           }}
         />
       ) : null}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          display: "flex",
-          backgroundImage:
-            "linear-gradient(180deg, rgba(0,24,42,0.35) 0%, rgba(0,24,42,0.55) 45%, rgba(0,24,42,0.94) 100%)",
-        }}
-      />
+      {photo ? (
+        <div
+          style={{
+            position: "absolute",
+            // Satori gives a box positioned with `inset` no size.
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            display: "flex",
+            backgroundImage: SCRIM,
+          }}
+        />
+      ) : null}
       <div
         style={{
           position: "absolute",
@@ -123,7 +139,7 @@ export function OgCard({ title, eyebrow, emblem, photo, host }: OgCardProps) {
               fontSize: titleSize(title),
               lineHeight: 1.02,
               letterSpacing: -1,
-              maxWidth: 1000,
+              maxWidth: TEXT_WIDTH,
             }}
           >
             {title}
