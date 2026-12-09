@@ -15,7 +15,7 @@ import { RichText } from "../content/rich-text";
 import { SmartLink } from "../content/smart-link";
 import { Photo } from "../media/photo";
 import { Actions } from "./actions";
-import { CoconTeamBody } from "./cocon-team";
+import { CoconContact, CoconTeamBody } from "./cocon-team";
 import { Container } from "./container";
 import { buildScheduleGrid } from "./schedule-grid";
 import { SectionHeading } from "./section";
@@ -180,14 +180,20 @@ export function ListBody({
   }
 
   return (
-    <>
-      <ul
-        className={cn(
-          "grid gap-x-8 gap-y-8",
-          section.items.length > 1 && "sm:grid-cols-2",
-        )}
-      >
-        {section.items.map((item, index) => (
+    <ul
+      className={cn(
+        "grid gap-x-8 gap-y-8",
+        section.items.length > 1 && "sm:grid-cols-2",
+      )}
+    >
+      {section.contact ? (
+        <CoconContact contact={section.contact}>
+          {section.contact.description ? (
+            <CardDescriptionText text={section.contact.description} />
+          ) : null}
+        </CoconContact>
+      ) : null}
+      {section.items.map((item, index) => (
         <li
           key={item.title}
           className={cn(
@@ -197,38 +203,12 @@ export function ListBody({
           )}
         >
           <h3 className="text-ink text-lg font-bold">{item.title}</h3>
-          {section.contact && index === 0 ? (
-            <div className="mt-4 grid items-start gap-8 sm:grid-cols-2">
-              <div>
-                {section.contact.photo ? (
-                  <Photo
-                    image={section.contact.photo}
-                    sizes="(min-width: 640px) 40vw, 90vw"
-                    className="aspect-[4/5] max-w-sm overflow-hidden rounded-lg"
-                  />
-                ) : null}
-              </div>
-              <div>
-                <h4 className="text-ink text-lg font-bold">
-                  {section.contact.name}
-                  {section.contact.role ? ` · ${section.contact.role}` : ""}
-                </h4>
-                <div className="text-ink-soft mt-2 mb-4 space-y-1">
-                  {section.contact.email ? <p>{section.contact.email}</p> : null}
-                  {section.contact.phone ? <p>{section.contact.phone}</p> : null}
-                </div>
-                {item.description ? (
-                  <CardDescriptionText text={item.description} />
-                ) : null}
-              </div>
-            </div>
-          ) : item.description ? (
+          {item.description ? (
             <CardDescriptionText text={item.description} />
           ) : null}
         </li>
-        ))}
-      </ul>
-    </>
+      ))}
+    </ul>
   );
 }
 

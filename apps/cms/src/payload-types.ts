@@ -3605,9 +3605,21 @@ export interface Cocon {
   /**
    * Persona de confianza, código de conducta y condiciones.
    */
-  policies?: {
+  policies: {
     heading?: string | null;
     intro?: string | null;
+    /**
+     * Tarjeta con foto que sale antes de las demás de esta sección.
+     */
+    contact: {
+      title?: string | null;
+      description?: string | null;
+      name: string;
+      role: string;
+      phone?: string | null;
+      email?: string | null;
+      photo?: (number | null) | Media;
+    };
     items?:
       | {
           title: string;
@@ -4739,6 +4751,17 @@ export interface CoconSelect<T extends boolean = true> {
     | {
         heading?: T;
         intro?: T;
+        contact?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              name?: T;
+              role?: T;
+              phone?: T;
+              email?: T;
+              photo?: T;
+            };
         items?:
           | T
           | {

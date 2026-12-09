@@ -232,7 +232,8 @@ export interface ListSection {
   intro?: string;
   style: "cards" | "steps" | "timeline" | "bullets";
   items: ListItem[];
-  contact?: Person;
+  /** Shown above the items (CoCon's trust person). */
+  contact?: ContactCard;
 }
 
 /** Logos of partner organisations. */
@@ -269,6 +270,11 @@ export interface Person {
   phone?: string;
   email?: string;
   photo?: Media;
+}
+
+export interface ContactCard extends Person {
+  title?: string;
+  description?: string;
 }
 
 /** People and how to reach them (CoCon's organisers). */

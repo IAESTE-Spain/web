@@ -161,6 +161,14 @@ describe("renderMarkdown", () => {
     assert.match(markdown, /^- \*\*Transporte local\.\*\* .*\n\n {2}El bono/m);
   });
 
+  it("gives CoCon's trust person with their contact details", async () => {
+    const markdown = await renderPage("/es/cocon");
+    assert.match(
+      markdown,
+      /^- \*\*Persona de confianza\.\*\* \*\*.+\*\* · .+ · \+34 .+ · .+@.+\n\n {2}La persona de confianza/m,
+    );
+  });
+
   it("lists every page in llms.txt", async () => {
     const llms = await renderLlmsTxt(absolute, NATIONAL_SITE);
     assert.ok(llms.startsWith("# IAESTE Spain\n"));

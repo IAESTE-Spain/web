@@ -1,4 +1,8 @@
-import type { Person } from "@/lib/content";
+import type { ReactNode } from "react";
+
+import { cn } from "@iaeste/ui/lib/utils";
+
+import type { ContactCard, Person } from "@/lib/content";
 import { Photo } from "../media/photo";
 
 function initials(name: string) {
@@ -41,5 +45,48 @@ export function CoconTeamBody({ people }: { people: Person[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** The trust person's card: photo on one side, contact details and text on the other. */
+export function CoconContact({
+  contact,
+  children,
+}: {
+  contact: ContactCard;
+  children: ReactNode;
+}) {
+  const name = contact.role
+    ? `${contact.name} · ${contact.role}`
+    : contact.name;
+
+  return (
+    <li className="border-blue border-t-2 pt-4 sm:col-span-2">
+      {contact.title ? (
+        <h3 className="text-ink text-lg font-bold">{contact.title}</h3>
+      ) : null}
+      <div
+        className={cn(
+          "mt-4 grid items-start gap-8",
+          contact.photo && "sm:grid-cols-2",
+        )}
+      >
+        {contact.photo ? (
+          <Photo
+            image={contact.photo}
+            sizes="(min-width: 640px) 40vw, 90vw"
+            className="aspect-[4/5] max-w-sm rounded-lg"
+          />
+        ) : null}
+        <div>
+          <p className="text-ink text-lg font-bold">{name}</p>
+          <div className="text-ink-soft mt-2 mb-4 space-y-1">
+            {contact.email ? <p>{contact.email}</p> : null}
+            {contact.phone ? <p>{contact.phone}</p> : null}
+          </div>
+          {children}
+        </div>
+      </div>
+    </li>
   );
 }

@@ -1,10 +1,18 @@
-import type { PageSection, Person, ScheduleDay, StaticPage } from "../types";
+import type {
+  ContactCard,
+  PageSection,
+  Person,
+  ScheduleDay,
+  StaticPage,
+} from "../types";
 import type { MapContext } from "./shared";
 import type {
   Maybe,
   WireCoCon,
+  WireContactCard,
   WireItem,
   WirePeopleSection,
+  WirePerson,
   WireScheduleSection,
 } from "./wire";
 import { mapMedia } from "./media";
@@ -56,6 +64,31 @@ function mapSchedule(
   ];
 }
 
+function mapPerson(wire: WirePerson, ctx: MapContext): Person | undefined {
+  const name = str(wire.name);
+  if (!name) return undefined;
+  return compact({
+    name,
+    role: str(wire.role),
+    phone: str(wire.phone),
+    email: str(wire.email),
+    photo: mapMedia(wire.photo, ctx.mediaOrigin),
+  });
+}
+
+function mapContactCard(
+  wire: Maybe<WireContactCard>,
+  ctx: MapContext,
+): ContactCard | undefined {
+  const person = wire ? mapPerson(wire, ctx) : undefined;
+  if (!person) return undefined;
+  return compact({
+    ...person,
+    title: str(wire?.title),
+    description: str(wire?.description),
+  });
+}
+
 function mapPeople(
   id: string,
   section: Maybe<WirePeopleSection>,
@@ -63,17 +96,8 @@ function mapPeople(
 ): PageSection[] {
   const intro = mapIntro(section);
   const people: Person[] = (section?.members ?? []).flatMap((member) => {
-    const name = str(member.name);
-    if (!name) return [];
-    return [
-      compact({
-        name,
-        role: str(member.role),
-        phone: str(member.phone),
-        email: str(member.email),
-        photo: mapMedia(member.photo, ctx.mediaOrigin),
-      }),
-    ];
+    const person = mapPerson(member, ctx);
+    return person ? [person] : [];
   });
   if (!intro || people.length === 0) return [];
   return [
@@ -100,7 +124,11 @@ export function mapCoCon(
       if (id === "team") return mapPeople(id, wire.team, ctx);
       const intro = mapIntro(wire[id]);
       const items = itemsOf(wire[id]?.items);
-      if (!intro || items.length === 0) return [];
+      const contact =
+        id === "policies"
+          ? mapContactCard(wire.policies?.contact, ctx)
+          : undefined;
+      if (!intro || (items.length === 0 && !contact)) return [];
       return [
         compact({
           kind: "list" as const,
@@ -109,19 +137,7 @@ export function mapCoCon(
           intro: intro.lead,
           style: "cards" as const,
           items,
-          contact:
-            id === "policies" && wire.policies?.contact?.name
-              ? compact({
-                  name: str(wire.policies.contact.name) ?? "",
-                  role: str(wire.policies.contact.role),
-                  phone: str(wire.policies.contact.phone),
-                  email: str(wire.policies.contact.email),
-                  photo: mapMedia(
-                    wire.policies.contact.photo,
-                    ctx.mediaOrigin,
-                  ),
-                })
-              : undefined,
+          contact,
         }),
       ];
     }),

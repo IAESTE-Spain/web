@@ -183,12 +183,39 @@ export const CoCon = pageGlobal({
               name: "contact",
               type: "group",
               label: "Persona de confianza",
+              admin: {
+                description:
+                  "Tarjeta con foto que sale antes de las demás de esta sección.",
+              },
               fields: [
+                {
+                  name: "title",
+                  type: "text",
+                  label: "Título",
+                  localized: true,
+                },
+                {
+                  name: "description",
+                  type: "textarea",
+                  label: "Descripción",
+                  localized: true,
+                },
                 { name: "name", type: "text", label: "Nombre", required: true },
-                { name: "role", type: "text", label: "Cargo", localized: true, required: true },
+                {
+                  name: "role",
+                  type: "text",
+                  label: "Cargo",
+                  localized: true,
+                  required: true,
+                },
                 { name: "phone", type: "text", label: "Teléfono" },
                 { name: "email", type: "email", label: "Correo" },
-                { name: "photo", type: "upload", relationTo: "media", label: "Foto" },
+                {
+                  name: "photo",
+                  type: "upload",
+                  relationTo: "media",
+                  label: "Foto",
+                },
               ],
             },
             cardsField(),

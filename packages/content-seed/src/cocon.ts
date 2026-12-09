@@ -160,19 +160,15 @@ export const coconEs = {
     intro:
       "Un encuentro seguro, respetuoso e inclusivo para todas las personas.",
     contact: {
+      title: "Persona de confianza",
+      description:
+        "La persona de confianza es un punto de contacto para quien sienta que está o puede haber estado en una situación insegura, incómoda o no deseada, o para quien haya presenciado una situación así. Mantendrá la información confidencial y tomará las medidas oportunas, siempre con tu consentimiento. Puedes contactar por correo electrónico, llamada telefónica o mensaje de WhatsApp.",
       name: "Laura Crespo Reche",
       role: "Coordinadora de Marketing de España y Valencia",
       phone: "+34 644 81 77 13",
       email: "laura.crespo136@gmail.com",
     },
-    items: [
-      {
-        title: "Persona de confianza",
-        description:
-          "La persona de confianza es un punto de contacto para quien sienta que está o puede haber estado en una situación insegura, incómoda o no deseada, o para quien haya presenciado una situación así. Mantendrá la información confidencial y tomará las medidas oportunas, siempre con tu consentimiento. Puedes contactar por correo electrónico, llamada telefónica o mensaje de WhatsApp.",
-      },
-      ...coconPoliciesEs,
-    ],
+    items: coconPoliciesEs,
   },
   seo: {
     title: "CoCon",

@@ -30,15 +30,15 @@ permission. Photos re-encoded without EXIF data; logos resized to at most
 ## CoCon
 
 Provided by the CoCon 2027 organising team. Photos resized (2400px wide for
-the hero, 1200px for portraits), re-encoded as JPEG and stripped of EXIF data.
+the hero, up to 1200px for portraits), re-encoded as JPEG and stripped of EXIF data.
 
 | File                            | Use                           |
 | ------------------------------- | ----------------------------- |
 | `cocon-france.jpg`              | CoCon page hero               |
 | `cocon-lucia-wenhua-torres.jpg` | Organiser portrait            |
-| `angel.jpeg`                    | Organiser portrait            |
-| `vicente2.jpeg`                | Organiser portrait            |
-| `laura.jpeg`                   | Wellbeing contact portrait    |
+| `cocon-angel-moreno-arcas.jpg`  | Organiser portrait            |
+| `cocon-vicente-galdon.jpg`      | Organiser portrait            |
+| `cocon-laura-crespo-reche.jpg`  | Wellbeing contact portrait    |
 | `cocon-alba-casorran.jpg`       | Organiser portrait            |
 | `cocon-vaea-tesan.jpg`          | Organiser portrait            |
 | `Logo Cocon27.png`              | Header logo on the CoCon page |

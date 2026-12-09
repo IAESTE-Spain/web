@@ -253,6 +253,39 @@ describe("mapStaticPage", () => {
     ]);
   });
 
+  it("keeps CoCon's trust person apart from the policy cards", () => {
+    const policies = (contact: object) =>
+      mapStaticPage(
+        "cocon",
+        {
+          hero: { heading: "CoCon" },
+          policies: {
+            heading: "Normas",
+            contact,
+            items: [{ title: "Cancelación" }],
+          },
+        },
+        es,
+      ).sections;
+    const section = {
+      kind: "list",
+      id: "policies",
+      heading: "Normas",
+      style: "cards",
+      items: [{ title: "Cancelación" }],
+    };
+    assert.deepEqual(
+      policies({ title: "Persona de confianza", name: "Ana", phone: "600" }),
+      [
+        {
+          ...section,
+          contact: { name: "Ana", phone: "600", title: "Persona de confianza" },
+        },
+      ],
+    );
+    assert.deepEqual(policies({ title: "Persona de confianza" }), [section]);
+  });
+
   it("keeps complete contact channels only", () => {
     const page = mapStaticPage(
       "contact",
