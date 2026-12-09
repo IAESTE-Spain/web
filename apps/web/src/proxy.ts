@@ -4,13 +4,14 @@ import createMiddleware from "next-intl/middleware";
 
 import type { SiteKey } from "@iaeste/validators/site";
 import { env } from "@iaeste/env/web";
-import { COCON_SITE, isCommitteeSite } from "@iaeste/validators/site";
+import { isCommitteeSite } from "@iaeste/validators/site";
 
+import { COCON_SITE, coconRedirect } from "./app/cocon/site";
 import { routing } from "./i18n/routing";
 import { CONSENT_COOKIE } from "./lib/consent";
 import { serializeUtm, UTM_COOKIE, utmFromSearchParams } from "./lib/leads/utm";
 import { markdownRewrite } from "./lib/markdown/negotiate";
-import { localizedPath, matchPath } from "./lib/routes";
+import { matchPath } from "./lib/routes";
 import { siteOrigin } from "./lib/site";
 import { siteFromHost } from "./lib/sites/host";
 import { isNationalOnly } from "./lib/sites/routes";
@@ -20,8 +21,7 @@ const handleI18nRouting = createMiddleware(routing);
 /**
  * 1. The host picks the site: the national one, or a local committee's on
  *    its subdomain. A committee host sends pages only the national site has
- *    to the national origin, and the CoCon host, which has a single page,
- *    sends every other one there. `/es/cocon` on any host leads to CoCon's.
+ *    to the national origin, and `coconRedirect` keeps CoCon on its own host.
  * 2. Markdown: `/es/foo.md`, or `/es/foo` requested with
  *    `Accept: text/markdown`, is rewritten to the markdown route handler,
  *    which reads the host itself.
@@ -48,27 +48,23 @@ function route(request: NextRequest): NextResponse {
   const { pathname, search } = request.nextUrl;
   const site = siteFromHost(request.headers.get("host"));
 
-  const extension = pathname.endsWith(".md") ? ".md" : "";
-  const match = matchPath(pathname.replace(/\.md$/, ""));
-  if (match?.route === "/cocon") {
-    const home = localizedPath(match.locale, "/");
-    return NextResponse.redirect(
-      new URL(`${home}${extension}${search}`, siteOrigin(COCON_SITE)),
-    );
+  if (isCommitteeSite(site)) {
+    const match = matchPath(pathname.replace(/\.md$/, ""));
+    if (match && isNationalOnly(match.route)) {
+      return NextResponse.redirect(
+        new URL(`${pathname}${search}`, siteOrigin()),
+      );
+    }
   }
-  if (
-    match &&
-    ((isCommitteeSite(site) && isNationalOnly(match.route)) ||
-      (site === COCON_SITE && match.route !== "/"))
-  ) {
-    return NextResponse.redirect(new URL(`${pathname}${search}`, siteOrigin()));
-  }
+
+  const moved = coconRedirect(site, request.nextUrl);
+  if (moved) return NextResponse.redirect(moved);
 
   const target = markdownRewrite(pathname, request.headers.get("accept"));
 
   if (target) {
     const url = request.nextUrl.clone();
-    url.pathname = target;
+    url.pathname = site === COCON_SITE ? `/cocon${target}` : target;
     const response = NextResponse.rewrite(url);
     response.headers.set("Vary", "Accept");
     return response;

@@ -1,13 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import {
-  COCON_SITE,
-  isCommitteeSite,
-  NATIONAL_SITE,
-  siteKeyFromHost,
-  siteOrigin,
-} from "./site";
+import { NATIONAL_SITE, siteKeyFromHost, siteOrigin } from "./site";
 
 const national = "https://iaeste.es";
 
@@ -51,15 +45,6 @@ describe("siteKeyFromHost", () => {
       siteKeyFromHost("lleida.iaeste.es", "https://www.iaeste.es"),
       "lleida",
     );
-  });
-});
-
-describe("the CoCon site", () => {
-  it("lives on its own subdomain and is not a committee", () => {
-    assert.equal(siteKeyFromHost("cocon.iaeste.es", national), COCON_SITE);
-    assert.equal(siteOrigin(COCON_SITE, national), "https://cocon.iaeste.es");
-    assert.equal(isCommitteeSite(COCON_SITE), false);
-    assert.equal(isCommitteeSite("lleida"), true);
   });
 });
 

@@ -131,20 +131,16 @@ describe("proxy on a committee host", () => {
   });
 });
 
-describe("proxy on the CoCon host", () => {
-  it("serves its home under its own site, markdown included", () => {
-    assert.equal(
-      rewriteOf(proxy(request(cocon, "/en")))?.pathname,
-      "/cocon/en",
-    );
-    assert.equal(
-      rewriteOf(proxy(request(cocon, "/en.md")))?.pathname,
-      "/md/en",
-    );
+describe("proxy for CoCon", () => {
+  it("serves its home from its own folder, markdown included", () => {
+    const page = rewriteOf(proxy(request(cocon, "/en")));
+    assert.equal(page?.pathname, "/cocon/en");
+    const markdown = rewriteOf(proxy(request(cocon, "/en.md")));
+    assert.equal(markdown?.pathname, "/cocon/md/en");
   });
 
-  it("gets the page's address on every host", () => {
-    for (const origin of [national, committee, cocon]) {
+  it("gets /cocon from every other host", () => {
+    for (const origin of [national, committee]) {
       for (const [path, target] of [
         ["/en/cocon?x=1", "/en?x=1"],
         ["/ca/cocon.md", "/ca.md"],
@@ -158,8 +154,8 @@ describe("proxy on the CoCon host", () => {
     }
   });
 
-  it("sends every other page to the national origin", () => {
-    for (const path of ["/es/estudiantes?x=1", "/es/blog", "/es/faq.md"]) {
+  it("sends every other page of its host to the national origin", () => {
+    for (const path of ["/es/estudiantes?x=1", "/es/a/b", "/es/faq.md"]) {
       const response = proxy(request(cocon, path));
       assert.equal(response.status, 307);
       const location = new URL(response.headers.get("location") ?? "");

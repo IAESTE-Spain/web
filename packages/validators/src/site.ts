@@ -3,18 +3,14 @@ import { isLocale } from "./locale";
 /**
  * Which site a request is for. The national site lives on the root host
  * (`iaeste.es`, also `www.`); each local committee with a site of its own
- * lives on a subdomain named after its committee slug (`lleida.iaeste.es`),
- * and the CoCon event on `cocon.iaeste.es`.
+ * lives on a subdomain named after its committee slug (`lleida.iaeste.es`).
  * Pure and free of dependencies: the web proxy, its route handlers and the
  * CMS preview links share it.
  */
 
 export const NATIONAL_SITE = "national";
 
-/** The CoCon event's one-page site; also its subdomain. */
-export const COCON_SITE = "cocon";
-
-/** `national`, `cocon` or a committee slug. */
+/** `national`, or a committee slug. */
 export type SiteKey = string;
 
 const COMMITTEE_LABEL = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
@@ -29,9 +25,9 @@ function rootHost(nationalOrigin: string): string {
   return new URL(nationalOrigin).hostname.toLowerCase().replace(/^www\./, "");
 }
 
-/** Whether a site key names a local committee's site. */
+/** Whether a site key names a committee site rather than the national one. */
 export function isCommitteeSite(site: SiteKey): boolean {
-  return site !== NATIONAL_SITE && site !== COCON_SITE;
+  return site !== NATIONAL_SITE;
 }
 
 /**
@@ -60,11 +56,11 @@ export function siteKeyFromHost(
 /**
  * The origin a site is served from, without a trailing slash:
  * `https://iaeste.es` for the national site, `https://lleida.iaeste.es` for
- * a committee or the event. Scheme and port follow the national origin.
+ * a committee. Scheme and port follow the national origin.
  */
 export function siteOrigin(site: SiteKey, nationalOrigin: string): string {
   const url = new URL(nationalOrigin);
-  if (site !== NATIONAL_SITE)
+  if (isCommitteeSite(site))
     url.hostname = `${site}.${rootHost(nationalOrigin)}`;
   return url.origin;
 }

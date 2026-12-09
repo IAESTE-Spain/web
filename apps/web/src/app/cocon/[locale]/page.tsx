@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import { ArrowRightIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
 import { Button } from "@iaeste/ui/components/button";
+import { defaultLocale, locales } from "@iaeste/validators/locale";
 
 import type { PageSection } from "@/lib/content";
 import { SmartLink } from "@/components/content/smart-link";
@@ -10,18 +12,68 @@ import { Actions } from "@/components/sections/actions";
 import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { PageSections } from "@/components/sections/page-sections";
-import { siteContent } from "@/lib/content";
-import styles from "./cocon-page.module.css";
+import { hash, OG_IMAGE_SIZE, OG_LOCALE } from "@/lib/seo/metadata";
+import { SITE_NAME } from "@/lib/site";
+import { coconPage, coconSummary } from "../content";
+import styles from "./page.module.css";
+
+interface PageProps {
+  params: Promise<{ locale: Locale }>;
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const { title, description, image, updatedAt, alternates } =
+    await coconSummary(locale);
+  const path = alternates[locale];
+  const card = {
+    url: `/cocon/og/${locale}.jpg?v=${hash([title, image?.url ?? "", updatedAt].join("|"))}`,
+    ...OG_IMAGE_SIZE,
+    type: "image/jpeg",
+    alt: title,
+  };
+
+  return {
+    title: `${title} · ${SITE_NAME}`,
+    description,
+    alternates: {
+      canonical: path,
+      languages: { ...alternates, "x-default": alternates[defaultLocale] },
+      types: { "text/markdown": `${path}.md` },
+    },
+    openGraph: {
+      type: "website",
+      url: path,
+      siteName: SITE_NAME,
+      locale: OG_LOCALE[locale],
+      alternateLocale: locales
+        .filter((other) => other !== locale)
+        .map((other) => OG_LOCALE[other]),
+      title,
+      description,
+      images: [card],
+    },
+    twitter: {
+      card: "summary_large_image",
+      site: "@iaeste_spain",
+      title,
+      description,
+      images: [card],
+    },
+  };
+}
 
 /**
  * The CoCon event page. Layout and section order stay in code; copy and the
  * banner photo come from the `cocon` global in the CMS.
  */
-export async function CoConPage({ locale }: { locale: Locale }) {
-  const content = await siteContent();
+export default async function CoConPage({ params }: PageProps) {
+  const { locale } = await params;
   const [t, page] = await Promise.all([
     getTranslations({ locale, namespace: "CoCon" }),
-    content.getStaticPage("cocon", locale),
+    coconPage(locale),
   ]);
   const sections = page.sections.filter(
     (section): section is PageSection & { heading: string } =>

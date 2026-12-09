@@ -73,6 +73,19 @@ const nextConfig: NextConfig = {
     remotePatterns: media.patterns,
     dangerouslyAllowLocalIP: media.local,
   },
+  // The CoCon site's own robots file; every other file is the same on any host.
+  rewrites: () =>
+    Promise.resolve({
+      beforeFiles: [
+        {
+          source: "/robots.txt",
+          has: [{ type: "host", value: "cocon\\..+" }],
+          destination: "/cocon/robots.txt",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    }),
   redirects: () => Promise.resolve(legacyRedirects()),
 };
 

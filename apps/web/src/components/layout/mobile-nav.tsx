@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentProps } from "react";
+import type { ReactNode } from "react";
 import { useState } from "react";
 import { ArrowRightIcon, ArrowUpRightIcon, MenuIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -19,7 +19,6 @@ import type { MenuAction, MenuGroup, MenuLink } from "./nav";
 import { Link } from "@/i18n/navigation";
 import { track } from "@/lib/analytics";
 import { SmartLink } from "../content/smart-link";
-import { HeaderMark } from "./header-mark";
 import { LocaleSwitcher } from "./locale-switcher";
 import { siteHref, useIsCurrent } from "./nav-link";
 
@@ -67,7 +66,7 @@ export function MobileNav({
   cta,
 }: {
   /** The site's mark, as in the header. */
-  mark: ComponentProps<typeof HeaderMark>;
+  mark: ReactNode;
   primary: MenuLink[];
   more: MenuGroup;
   cta: MenuAction;
@@ -104,7 +103,7 @@ export function MobileNav({
         className="px-gutter gap-0 overflow-y-auto pb-[max(1.5rem,env(safe-area-inset-bottom))]"
       >
         <div className="flex h-(--header-height) shrink-0 items-center">
-          <HeaderMark {...mark} />
+          {mark}
         </div>
         <SheetTitle className="sr-only">{t("Layout.menu")}</SheetTitle>
         <SheetDescription className="sr-only">

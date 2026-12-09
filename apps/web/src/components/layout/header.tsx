@@ -4,18 +4,18 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Button } from "@iaeste/ui/components/button";
 import { cn } from "@iaeste/ui/lib/utils";
 import { defaultLocale, isLocale } from "@iaeste/validators/locale";
-import { COCON_SITE } from "@iaeste/validators/site";
 
 import type { MenuAction, MenuGroup, MenuLink, NavItem } from "./nav";
+import { coconUrl } from "@/app/cocon/site";
 import { Link } from "@/i18n/navigation";
 import { contentFor } from "@/lib/content";
 import { localizedPath } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/site";
 import { currentSiteKey } from "@/lib/sites/current";
 import { resolveSite } from "@/lib/sites/registry";
+import { SiteMark } from "../brand/logo";
 import { SmartLink } from "../content/smart-link";
 import { Container } from "../sections/container";
-import { HeaderMark } from "./header-mark";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileNav } from "./mobile-nav";
 import {
@@ -46,8 +46,7 @@ function signatureName(name: string): string {
  * On a committee's site it carries the committee's logo, or its name under
  * the IAESTE wordmark, links to the committee's pages, the ones it picked
  * for its menu included, and leads back to the national site, in the bar
- * and in the menu. CoCon's site does the same with its logo, the sections of
- * its page and its registration link.
+ * and in the menu.
  */
 export async function Header() {
   const [t, requested, site] = await Promise.all([
@@ -60,22 +59,6 @@ export async function Header() {
   const committeeSite = committee
     ? await contentFor(committee.key).getCommitteeSite(locale)
     : null;
-
-  // The header still renders without the page, whose own error explains why.
-  const onCocon = site?.kind === "cocon";
-  const cocon = onCocon
-    ? await contentFor(site.key)
-        .getStaticPage("cocon", locale)
-        .catch((error: unknown) => {
-          console.error("CoCon page unavailable", error);
-          return null;
-        })
-    : null;
-  const coconSections = (cocon?.sections ?? []).flatMap(
-    ({ id, heading }): MenuLink[] =>
-      heading ? [{ key: id, label: heading, url: `#${id}` }] : [],
-  );
-  const local = committee !== null || onCocon;
 
   const internal = (item: NavItem): MenuLink => ({
     key: item.key,
@@ -91,17 +74,11 @@ export async function Header() {
   const nationalHome = absoluteUrl(localizedPath(locale, "/"));
   const primary = committeeSite
     ? withCommitteePages(committeeNav.map(internal), committeeSite.menu)
-    : onCocon
-      ? coconSections
-      : [
-          ...primaryNav.map(internal),
-          {
-            key: "cocon",
-            label: t("Nav.cocon"),
-            url: absoluteUrl(localizedPath(locale, "/"), COCON_SITE),
-          },
-        ];
-  const more: MenuGroup = local
+    : [
+        ...primaryNav.map(internal),
+        { key: "cocon", label: t("Nav.cocon"), url: coconUrl(`/${locale}`) },
+      ];
+  const more: MenuGroup = committee
     ? {
         title: t("Layout.nationalSite"),
         href: nationalHome,
@@ -109,19 +86,21 @@ export async function Header() {
       }
     : { title: t("Layout.moreLinks"), links: secondaryNav.map(internal) };
   const cta: MenuAction = committee
-    ? { label: t("Layout.committeeCta"), href: "/get-involved#info" }
-    : onCocon
-      ? (cocon?.cta ?? { label: t("Layout.nationalSite"), href: nationalHome })
-      : { label: t("Layout.headerCta"), href: "/students" };
+    ? {
+        label: t("Layout.committeeCta"),
+        href: "/get-involved#info",
+      }
+    : { label: t("Layout.headerCta"), href: "/students" };
   const country = committee
     ? signatureName(committee.name)
     : t("Layout.country");
-  const mark = {
-    country,
-    logo: committeeSite?.committee.logo?.onDark,
-    name: committee?.name ?? t("Layout.homeLabel"),
-    cocon: onCocon,
-  };
+  const mark = (
+    <SiteMark
+      country={country}
+      logo={committeeSite?.committee.logo?.onDark}
+      name={committee?.name ?? t("Layout.homeLabel")}
+    />
+  );
 
   return (
     <header className="site-header on-night sticky top-0 z-40 -mb-(--header-height) h-(--header-height) text-white">
@@ -129,15 +108,13 @@ export async function Header() {
         <Link
           href="/"
           aria-label={
-            local
-              ? t("Layout.siteHomeLabel", {
-                  name: committee?.name ?? t("Nav.cocon"),
-                })
+            committee
+              ? t("Layout.siteHomeLabel", { name: committee.name })
               : t("Layout.homeLabel")
           }
           className="shrink-0 rounded-sm"
         >
-          <HeaderMark {...mark} />
+          {mark}
         </Link>
 
         <nav aria-label={t("Layout.mainNav")} className="hidden xl:block">
@@ -147,8 +124,7 @@ export async function Header() {
               committeeSite?.menu.length ? "gap-0" : "gap-1",
             )}
           >
-            {/* CoCon's sections do not fit; its hero lists them instead. */}
-            {(onCocon ? [] : primary).map((item) => (
+            {primary.map((item) => (
               <li key={item.key}>
                 {"url" in item ? (
                   <a
@@ -167,12 +143,8 @@ export async function Header() {
             ))}
             {/* The bar has no room for both a committee's own pages and the
                 national site, which the menu and the footer also link. */}
-            {local && !committeeSite?.menu.length ? (
-              <li
-                className={
-                  committee ? "ml-2 border-l border-white/20 pl-2" : undefined
-                }
-              >
+            {committee && !committeeSite?.menu.length ? (
+              <li className="ml-2 border-l border-white/20 pl-2">
                 <a
                   href={nationalHome}
                   className={cn(

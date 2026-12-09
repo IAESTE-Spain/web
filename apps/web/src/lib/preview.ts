@@ -69,7 +69,7 @@ const GLOBAL_ROUTES: Record<string, AppPathname> = {
   companies: "/companies",
   universities: "/universities",
   join: "/get-involved",
-  // On the CoCon site's host, where the CMS sends the link.
+  // On the CoCon host, where the CMS sends the link.
   cocon: "/",
   contact: "/contact",
   legal: "/privacy",

@@ -2,15 +2,12 @@ import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
 import { Button } from "@iaeste/ui/components/button";
-import { COCON_SITE } from "@iaeste/validators/site";
 
+import { Link } from "@/i18n/navigation";
 import { contentFor, loadSiteSettings } from "@/lib/content";
-import { localizedPath } from "@/lib/routes";
-import { absoluteUrl } from "@/lib/site";
 import { currentSiteKey } from "@/lib/sites/current";
 import { Lockup } from "../brand/logo";
 import { SOCIAL_NETWORKS, SocialIcon } from "../brand/social-icon";
-import { SmartLink } from "../content/smart-link";
 import { Container } from "../sections/container";
 import { CommitteeFooter } from "./committee-footer";
 import { CookieSettingsButton } from "./cookie-banner";
@@ -77,17 +74,12 @@ export async function Footer({ locale }: { locale: Locale }) {
               <ul className="mt-3 space-y-0.5">
                 {group.items.map((item) => (
                   <li key={item.key}>
-                    <SmartLink
-                      // The CoCon site has none of these pages.
-                      href={
-                        site === COCON_SITE
-                          ? absoluteUrl(localizedPath(locale, item.href))
-                          : item.href
-                      }
+                    <Link
+                      href={item.href}
                       className="inline-block py-1 text-white/80 transition-colors hover:text-white"
                     >
                       {t(`Nav.${item.key}`)}
-                    </SmartLink>
+                    </Link>
                   </li>
                 ))}
               </ul>

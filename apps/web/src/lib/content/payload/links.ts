@@ -1,6 +1,7 @@
 import type { CallToAction } from "../types";
 import type { Maybe, WireLink } from "./wire";
 import type { StaticPathname } from "@/i18n/routing";
+import { coconUrl } from "@/app/cocon/site";
 import { str } from "./text";
 
 /**
@@ -15,7 +16,6 @@ export const PAGE_ROUTES: Record<string, `${StaticPathname}${string}`> = {
   companies: "/companies",
   universities: "/universities",
   join: "/get-involved",
-  cocon: "/cocon",
   contact: "/contact",
   experiences: "/experiences",
   posts: "/blog",
@@ -30,6 +30,7 @@ export const PAGE_ROUTES: Record<string, `${StaticPathname}${string}`> = {
 export function linkHref(link: Maybe<WireLink>): string | undefined {
   if (!link) return undefined;
   if (link.type === "external") return str(link.url);
+  if (link.page === "cocon") return coconUrl();
   return link.page ? PAGE_ROUTES[link.page] : undefined;
 }
 

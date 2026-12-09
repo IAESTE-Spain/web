@@ -40,8 +40,6 @@ export const pathnames = {
   },
   "/committees": { es: "/comites", en: "/committees", ca: "/comites" },
   "/get-involved": { es: "/unete", en: "/get-involved", ca: "/uneix-te" },
-  // The CoCon site's home, for links to it: the proxy redirects there.
-  "/cocon": "/cocon",
   "/contact": { es: "/contacto", en: "/contact", ca: "/contacte" },
   "/faq": "/faq",
   "/privacy": { es: "/privacidad", en: "/privacy", ca: "/privacitat" },

@@ -7,11 +7,7 @@
 import type { Locale } from "@iaeste/validators/locale";
 import type { SiteKey } from "@iaeste/validators/site";
 import { locales } from "@iaeste/validators/locale";
-import {
-  COCON_SITE,
-  isCommitteeSite,
-  NATIONAL_SITE,
-} from "@iaeste/validators/site";
+import { isCommitteeSite } from "@iaeste/validators/site";
 
 import type { AppPathname } from "@/i18n/routing";
 import type {
@@ -86,7 +82,6 @@ const STATIC_KEYS: Partial<Record<AppPathname, StaticPageKey>> = {
   "/events": "events",
   "/committees": "committees",
   "/get-involved": "get-involved",
-  "/cocon": "cocon",
   "/contact": "contact",
   "/faq": "faq",
   "/privacy": "privacy",
@@ -114,22 +109,6 @@ export async function resolvePage(
   match: RouteMatch,
   site: SiteKey,
 ): Promise<ResolvedPage | null> {
-  if (site === COCON_SITE && match.route === "/") {
-    const page = await resolvePage(
-      { ...match, route: "/cocon" },
-      NATIONAL_SITE,
-    );
-    return (
-      page && {
-        ...page,
-        site,
-        home: site,
-        path: localizedPath(match.locale, "/"),
-        alternates: everyLocale("/"),
-      }
-    );
-  }
-
   const content = contentFor(site);
   const { locale, route, params } = match;
   const [committeeSite, liveSites] = await Promise.all([
@@ -278,8 +257,7 @@ type ListedDocument = Pick<
 
 /**
  * The pages a site serves itself in one locale: its fixed pages (a committee
- * site has no national-only ones, the CoCon site has only its home) and the
- * documents whose home it is.
+ * site has no national-only ones) and the documents whose home it is.
  * Documents come straight from the collection lists, so the cost does not
  * grow with the number of documents.
  */
@@ -293,11 +271,7 @@ export async function siteEntries(
     await Promise.all([
       Promise.all(
         staticRoutes
-          .filter((route) => {
-            if (route === "/cocon") return false;
-            if (site === COCON_SITE) return route === "/";
-            return !committee || !isNationalOnly(route);
-          })
+          .filter((route) => !committee || !isNationalOnly(route))
           .map((route) => resolvePage({ locale, route, params: {} }, site)),
       ),
       content.listExperiences(locale),

@@ -1,4 +1,5 @@
 import type { SiteKey } from "@iaeste/validators/site";
+import { NATIONAL_SITE } from "@iaeste/validators/site";
 
 /**
  * The site of the page being rendered, from the `[site]` segment the proxy
@@ -11,5 +12,6 @@ import type { SiteKey } from "@iaeste/validators/site";
  */
 export async function currentSiteKey(): Promise<SiteKey> {
   const { site } = await import("next/root-params");
-  return site();
+  // CoCon's pages have no `[site]` segment; their content is national.
+  return (await site()) ?? NATIONAL_SITE;
 }

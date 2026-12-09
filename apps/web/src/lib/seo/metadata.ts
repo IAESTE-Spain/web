@@ -13,14 +13,14 @@ import { currentSiteKey } from "@/lib/sites/current";
 
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 
-const OG_LOCALE: Record<Locale, string> = {
+export const OG_LOCALE: Record<Locale, string> = {
   es: "es_ES",
   en: "en_GB",
   ca: "ca_ES",
 };
 
 /** A short, stable hash so a changed page gets a new image URL. */
-function hash(input: string): string {
+export function hash(input: string): string {
   let value = 5381;
   for (let index = 0; index < input.length; index++) {
     value = (value * 33) ^ input.charCodeAt(index);
@@ -61,13 +61,10 @@ export function metadataFor(page: ResolvedPage): Metadata {
     page.home === page.site ? page.path : absoluteUrl(page.path, page.home);
 
   return {
-    // Absolute because the layout's template skips the page next to it, `/`.
-    title: {
-      absolute:
-        page.kind === "home"
-          ? `${page.siteName} · ${page.title}`
-          : `${page.title} · ${page.siteName}`,
-    },
+    title:
+      page.kind === "home"
+        ? { absolute: `${page.siteName} · ${page.title}` }
+        : page.title,
     description: page.description,
     alternates: {
       canonical,

@@ -1,10 +1,6 @@
 import type { SiteKey } from "@iaeste/validators/site";
 import { defaultLocale } from "@iaeste/validators/locale";
-import {
-  COCON_SITE,
-  isCommitteeSite,
-  NATIONAL_SITE,
-} from "@iaeste/validators/site";
+import { isCommitteeSite, NATIONAL_SITE } from "@iaeste/validators/site";
 
 import type { CommitteeLogo } from "@/lib/content";
 import { contentFor } from "@/lib/content";
@@ -23,13 +19,7 @@ export interface CommitteeSite {
   logo?: CommitteeLogo;
 }
 
-/** The CoCon event's site, a single page. */
-export interface CoconSite {
-  kind: "cocon";
-  key: typeof COCON_SITE;
-}
-
-export type Site = NationalSite | CommitteeSite | CoconSite;
+export type Site = NationalSite | CommitteeSite;
 
 export const nationalSite: NationalSite = {
   kind: "national",
@@ -42,7 +32,6 @@ export const nationalSite: NationalSite = {
  * published it, or while its draft is being previewed.
  */
 export async function resolveSite(key: SiteKey): Promise<Site | null> {
-  if (key === COCON_SITE) return { kind: "cocon", key: COCON_SITE };
   if (!isCommitteeSite(key)) return nationalSite;
   const site = await contentFor(key).getCommitteeSite(defaultLocale);
   if (!site) return null;
