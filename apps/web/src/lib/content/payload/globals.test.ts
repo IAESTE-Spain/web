@@ -19,7 +19,10 @@ const paragraph = (text: string) => ({
 describe("links", () => {
   it("maps CMS page keys to the site's routes", () => {
     assert.equal(linkHref({ type: "internal", page: "join" }), "/get-involved");
-    assert.equal(linkHref({ type: "internal", page: "cocon" }), "/cocon");
+    assert.equal(
+      linkHref({ type: "internal", page: "cocon" }),
+      "https://cocon.iaeste.test/",
+    );
     assert.equal(linkHref({ type: "internal", page: "posts" }), "/blog");
     assert.equal(linkHref({ type: "internal", page: "legal" }), "/privacy");
     assert.equal(

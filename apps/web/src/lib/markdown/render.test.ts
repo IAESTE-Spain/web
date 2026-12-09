@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 
 import { NATIONAL_SITE } from "@iaeste/validators/site";
 
+import { renderCoconMarkdown } from "@/app/cocon/markdown";
 import { contentFor } from "@/lib/content";
 import { localizedPath, matchPath } from "@/lib/routes";
 import { renderLlmsTxt } from "./llms";
@@ -153,7 +154,7 @@ describe("renderMarkdown", () => {
   });
 
   it("nests a card's own bullets and paragraphs under its title", async () => {
-    const markdown = await renderPage("/es/cocon");
+    const markdown = await renderCoconMarkdown("es");
     assert.match(
       markdown,
       /^- \*\*Alojamientos\.\*\*\n {2}- Urban Youth Hostel .*\n {2}- Purple Nest /m,
@@ -162,7 +163,7 @@ describe("renderMarkdown", () => {
   });
 
   it("gives CoCon's trust person with their contact details", async () => {
-    const markdown = await renderPage("/es/cocon");
+    const markdown = await renderCoconMarkdown("es");
     assert.match(
       markdown,
       /^- \*\*Persona de confianza\.\*\* \*\*.+\*\* · .+ · \+34 .+ · .+@.+\n\n {2}La persona de confianza/m,

@@ -6,6 +6,7 @@ import type { SiteKey } from "@iaeste/validators/site";
 import { env } from "@iaeste/env/web";
 import { isCommitteeSite } from "@iaeste/validators/site";
 
+import { COCON_SITE, coconRedirect } from "./app/cocon/site";
 import { routing } from "./i18n/routing";
 import { CONSENT_COOKIE } from "./lib/consent";
 import { serializeUtm, UTM_COOKIE, utmFromSearchParams } from "./lib/leads/utm";
@@ -20,7 +21,7 @@ const handleI18nRouting = createMiddleware(routing);
 /**
  * 1. The host picks the site: the national one, or a local committee's on
  *    its subdomain. A committee host sends pages only the national site has
- *    to the national origin.
+ *    to the national origin, and the CoCon host does so with all but its page.
  * 2. Markdown: `/es/foo.md`, or `/es/foo` requested with
  *    `Accept: text/markdown`, is rewritten to the markdown route handler,
  *    which reads the host itself.
@@ -56,11 +57,14 @@ function route(request: NextRequest): NextResponse {
     }
   }
 
+  const moved = coconRedirect(site, request.nextUrl);
+  if (moved) return NextResponse.redirect(moved);
+
   const target = markdownRewrite(pathname, request.headers.get("accept"));
 
   if (target) {
     const url = request.nextUrl.clone();
-    url.pathname = target;
+    url.pathname = site === COCON_SITE ? `/cocon${target}` : target;
     const response = NextResponse.rewrite(url);
     response.headers.set("Vary", "Accept");
     return response;

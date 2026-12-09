@@ -6,14 +6,16 @@ import { cn } from "@iaeste/ui/lib/utils";
 import { defaultLocale, isLocale } from "@iaeste/validators/locale";
 
 import type { MenuAction, MenuGroup, MenuLink, NavItem } from "./nav";
+import { coconUrl } from "@/app/cocon/site";
 import { Link } from "@/i18n/navigation";
 import { contentFor } from "@/lib/content";
 import { localizedPath } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/site";
 import { currentSiteKey } from "@/lib/sites/current";
 import { resolveSite } from "@/lib/sites/registry";
+import { SiteMark } from "../brand/logo";
+import { SmartLink } from "../content/smart-link";
 import { Container } from "../sections/container";
-import { HeaderMark } from "./header-mark";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileNav } from "./mobile-nav";
 import {
@@ -72,7 +74,10 @@ export async function Header() {
   const nationalHome = absoluteUrl(localizedPath(locale, "/"));
   const primary = committeeSite
     ? withCommitteePages(committeeNav.map(internal), committeeSite.menu)
-    : primaryNav.map(internal);
+    : [
+        ...primaryNav.map(internal),
+        { key: "cocon", label: t("Nav.cocon"), url: coconUrl(`/${locale}`) },
+      ];
   const more: MenuGroup = committee
     ? {
         title: t("Layout.nationalSite"),
@@ -83,17 +88,19 @@ export async function Header() {
   const cta: MenuAction = committee
     ? {
         label: t("Layout.committeeCta"),
-        href: { pathname: "/get-involved", hash: "info" },
+        href: "/get-involved#info",
       }
-    : { label: t("Layout.headerCta"), href: { pathname: "/students" } };
+    : { label: t("Layout.headerCta"), href: "/students" };
   const country = committee
     ? signatureName(committee.name)
     : t("Layout.country");
-  const mark = {
-    country,
-    logo: committeeSite?.committee.logo?.onDark,
-    name: committee?.name ?? t("Layout.homeLabel"),
-  };
+  const mark = (
+    <SiteMark
+      country={country}
+      logo={committeeSite?.committee.logo?.onDark}
+      name={committee?.name ?? t("Layout.homeLabel")}
+    />
+  );
 
   return (
     <header className="site-header on-night sticky top-0 z-40 -mb-(--header-height) h-(--header-height) text-white">
@@ -107,7 +114,7 @@ export async function Header() {
           }
           className="shrink-0 rounded-sm"
         >
-          <HeaderMark {...mark} />
+          {mark}
         </Link>
 
         <nav aria-label={t("Layout.mainNav")} className="hidden xl:block">
@@ -117,13 +124,23 @@ export async function Header() {
               committeeSite?.menu.length ? "gap-0" : "gap-1",
             )}
           >
-            {primary.map((item) =>
-              "url" in item ? null : (
-                <li key={item.key}>
+            {primary.map((item) => (
+              <li key={item.key}>
+                {"url" in item ? (
+                  <a
+                    href={item.url}
+                    className={cn(
+                      navLinkClass,
+                      "text-white/80 hover:text-white",
+                    )}
+                  >
+                    {item.label}
+                  </a>
+                ) : (
                   <NavLink link={item} />
-                </li>
-              ),
-            )}
+                )}
+              </li>
+            ))}
             {/* The bar has no room for both a committee's own pages and the
                 national site, which the menu and the footer also link. */}
             {committee && !committeeSite?.menu.length ? (
@@ -146,13 +163,13 @@ export async function Header() {
         <div className="flex items-center gap-1.5 sm:gap-2">
           <LocaleSwitcher className="hidden xl:flex" />
           <Button asChild size="sm">
-            <Link
+            <SmartLink
               href={cta.href}
               data-track="cta-click"
               data-track-place="header"
             >
               {cta.label}
-            </Link>
+            </SmartLink>
           </Button>
           <MobileNav mark={mark} primary={primary} more={more} cta={cta} />
         </div>

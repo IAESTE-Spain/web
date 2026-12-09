@@ -5,6 +5,7 @@
 import type { Locale } from "@iaeste/validators/locale";
 import type { SiteKey } from "@iaeste/validators/site";
 import { locales } from "@iaeste/validators/locale";
+import { NATIONAL_SITE } from "@iaeste/validators/site";
 
 import type { AppPathname } from "@/i18n/routing";
 import type {
@@ -447,16 +448,33 @@ export async function renderMarkdown(
   if (!page) return null;
 
   const w = writer(match.locale, absolute, contentFor(site));
-  const parts = [
-    `# ${page.title}`,
-    page.description,
-    ...(await bodyFor(page, w)),
-  ];
+  return documentMarkdown(page, await bodyFor(page, w), w);
+}
+
+/** The markdown document for a fixed page that has no route of its own. */
+export async function renderStaticPage(
+  key: StaticPageKey,
+  page: DocumentHead,
+  locale: Locale,
+  absolute: Absolute,
+): Promise<string> {
+  const w = writer(locale, absolute, contentFor(NATIONAL_SITE));
+  return documentMarkdown(page, await staticBody(key, w), w);
+}
+
+type DocumentHead = Pick<ResolvedPage, "title" | "description" | "alternates">;
+
+function documentMarkdown(
+  page: DocumentHead,
+  body: string[],
+  w: Writer,
+): string {
+  const parts = [`# ${page.title}`, page.description, ...body];
 
   const others = locales.flatMap((other) => {
     const path = page.alternates[other];
-    return other !== match.locale && path
-      ? [`[${LABELS[other].language}](${absolute(`${path}.md`)})`]
+    return other !== w.locale && path
+      ? [`[${LABELS[other].language}](${w.absolute(`${path}.md`)})`]
       : [];
   });
   if (others.length > 0) {

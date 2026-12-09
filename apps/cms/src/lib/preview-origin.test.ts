@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { committeeIdOf, previewOrigin } from "./preview-origin";
+import {
+  committeeIdOf,
+  globalPreviewOrigin,
+  previewOrigin,
+} from "./preview-origin";
 
 describe("preview origin", () => {
   it("opens on the committee's host while its site is switched on", () => {
@@ -26,6 +30,17 @@ describe("preview origin", () => {
     assert.equal(
       previewOrigin(null, "http://site.localhost:3000"),
       "http://site.localhost:3000",
+    );
+  });
+
+  it("opens CoCon on its own host and other pages on the national one", () => {
+    assert.equal(
+      globalPreviewOrigin("cocon", "https://iaeste.es"),
+      "https://cocon.iaeste.es",
+    );
+    assert.equal(
+      globalPreviewOrigin("home", "https://iaeste.es"),
+      "https://iaeste.es",
     );
   });
 

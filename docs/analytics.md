@@ -78,7 +78,7 @@ Some reports are worked out when they are opened, with no saved setup:
 - Attribution: pick model first-click or last-click, type event, step `lead-sent`.
 - Breakdown: for example hostname × event, or tag × path.
 
-When a new committee site goes live, add a segment for it under Segments: filter tag equals the committee key.
+When a new committee site goes live, add a segment for it under Segments: filter tag equals the committee key. The CoCon site reports under the tag `cocon`.
 
 ## Excluding your own visits
 

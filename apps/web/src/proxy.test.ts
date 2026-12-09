@@ -11,6 +11,8 @@ import proxy from "./proxy";
 const national = new URL(env.WEB_PUBLIC_URL);
 const committee = new URL(env.WEB_PUBLIC_URL);
 committee.hostname = `lleida.${national.hostname}`;
+const cocon = new URL(env.WEB_PUBLIC_URL);
+cocon.hostname = `cocon.${national.hostname}`;
 
 function request(
   origin: URL,
@@ -126,5 +128,24 @@ describe("proxy on a committee host", () => {
   it("leaves markdown requests for unknown paths to the handler", () => {
     const rewrite = rewriteOf(proxy(request(committee, "/es/foo.md")));
     assert.equal(rewrite?.pathname, "/md/es/foo");
+  });
+});
+
+describe("proxy for CoCon", () => {
+  it("serves its home from its own folder, markdown included", () => {
+    const page = rewriteOf(proxy(request(cocon, "/en")));
+    assert.equal(page?.pathname, "/cocon/en");
+    const markdown = rewriteOf(proxy(request(cocon, "/en.md")));
+    assert.equal(markdown?.pathname, "/cocon/md/en");
+  });
+
+  it("sends every other page of its host to the national origin", () => {
+    for (const path of ["/es/estudiantes?x=1", "/es/a/b", "/es/faq.md"]) {
+      const response = proxy(request(cocon, path));
+      assert.equal(response.status, 307);
+      const location = new URL(response.headers.get("location") ?? "");
+      assert.equal(location.host, national.host);
+      assert.equal(location.pathname + location.search, path);
+    }
   });
 });

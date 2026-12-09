@@ -38,3 +38,14 @@ export function previewOrigin(
 ): string {
   return siteOrigin(site?.enabled ? site.slug : NATIONAL_SITE, nationalOrigin);
 }
+
+/** CoCon's own origin for its page, the national origin for other globals. */
+export function globalPreviewOrigin(
+  global: string,
+  nationalOrigin: string,
+): string {
+  return siteOrigin(
+    global === "cocon" ? global : NATIONAL_SITE,
+    nationalOrigin,
+  );
+}

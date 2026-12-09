@@ -40,7 +40,6 @@ export const pathnames = {
   },
   "/committees": { es: "/comites", en: "/committees", ca: "/comites" },
   "/get-involved": { es: "/unete", en: "/get-involved", ca: "/uneix-te" },
-  "/cocon": "/cocon",
   "/contact": { es: "/contacto", en: "/contact", ca: "/contacte" },
   "/faq": "/faq",
   "/privacy": { es: "/privacidad", en: "/privacy", ca: "/privacitat" },
