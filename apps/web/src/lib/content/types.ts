@@ -234,6 +234,62 @@ export interface ListSection {
   items: ListItem[];
   /** Shown above the items (CoCon's trust person). */
   contact?: ContactCard;
+  /** Shown above the items (CoCon's hostels and venues). */
+  places?: Place[];
+  /** Shown above the items (CoCon's airports). */
+  journeys?: Journey[];
+  /** Shown above the items (CoCon's fee). */
+  fee?: Fee;
+  /** CoCon's workshop sessions, which have a page of their own. */
+  sessions?: WorkshopSession[];
+}
+
+/** A slot in the programme and the workshops that run in it, side by side. */
+export interface WorkshopSession {
+  label: string;
+  time?: string;
+  workshops: Workshop[];
+}
+
+export interface Workshop {
+  title: string;
+  /** Its page's path segment; a workshop with a slug and a description has a page. */
+  slug?: string;
+  leaders?: string;
+  level?: "basic" | "advanced";
+  description?: string;
+  /** The poster also posted on Instagram, 4:5. */
+  image?: Media;
+}
+
+/** How to reach the event from one airport. */
+export interface Journey {
+  /** The airport's code, e.g. VLC. */
+  code: string;
+  name: string;
+  /** When to choose this airport. */
+  note?: string;
+  duration?: string;
+  price?: string;
+  /** In order; each may hold markdown links. */
+  steps: string[];
+}
+
+/** A fee and what it does and does not cover. */
+export interface Fee {
+  amount: string;
+  included: string[];
+  excluded: string[];
+}
+
+/** A place on the map, and the public transport lines that reach it. */
+export interface Place {
+  name: string;
+  kind: "stay" | "workshops" | "dinners" | "tour";
+  detail?: string;
+  mapUrl?: string;
+  /** Where each line goes from here, e.g. to: "Airport", lines: "Metro L5". */
+  routes: { to: string; lines: string }[];
 }
 
 /** Logos of partner organisations. */
@@ -337,6 +393,8 @@ export interface StaticPage {
   secondaryCta?: CallToAction;
   /** Optional notice shown above the sections (CoCon). */
   notice?: string;
+  /** When and where, shown under the title (CoCon). */
+  dateline?: string;
   sections: PageSection[];
   /** Figures for the page. */
   facts?: Fact[];

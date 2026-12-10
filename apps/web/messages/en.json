@@ -36,7 +36,37 @@
     "brand": "Brand"
   },
   "CoCon": {
-    "navLabel": "CoCon sections"
+    "navLabel": "CoCon sections",
+    "seeWorkshops": "See the workshops",
+    "workshops": {
+      "announced": "The workshops for this session will be announced soon.",
+      "photoSoon": "Photo coming soon",
+      "basic": "Basic",
+      "advanced": "Advanced",
+      "level": "Level",
+      "session": "Session",
+      "all": "All workshops"
+    },
+    "trust": {
+      "call": "Call",
+      "whatsapp": "WhatsApp",
+      "email": "Email"
+    },
+    "places": {
+      "stay": "Accommodation",
+      "workshops": "Workshops",
+      "dinners": "Dinners",
+      "tour": "Tours",
+      "map": "Map"
+    },
+    "journeys": {
+      "duration": "Time",
+      "price": "Price"
+    },
+    "fee": {
+      "included": "Included",
+      "excluded": "Not included"
+    }
   },
   "Footer": {
     "tagline": "Paid technical internships abroad, run by student volunteers at universities across Spain.",

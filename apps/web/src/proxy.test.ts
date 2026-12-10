@@ -6,6 +6,7 @@ import { env } from "@iaeste/env/web";
 
 import { CONSENT_COOKIE } from "./lib/consent";
 import { UTM_COOKIE } from "./lib/leads/utm";
+import { prefixedPath } from "./lib/routes";
 import proxy from "./proxy";
 
 const national = new URL(env.WEB_PUBLIC_URL);
@@ -172,8 +173,27 @@ describe("proxy for CoCon", () => {
     assert.equal(spanishMarkdown?.pathname, "/cocon/md/es");
   });
 
+  it("serves its pages under any language's segment, and each workshop's", () => {
+    for (const path of [
+      "/talleres",
+      "/en/talleres",
+      "/ca/benestar",
+      "/en/workshops/art-of-delegation",
+    ]) {
+      const page = rewriteOf(proxy(request(cocon, path)));
+      assert.equal(page?.pathname, `/cocon${prefixedPath(path)}`);
+    }
+  });
+
   it("sends every other page of its host to the national origin", () => {
-    for (const path of ["/estudiantes?x=1", "/es/a/b", "/faq.md"]) {
+    for (const path of [
+      "/estudiantes?x=1",
+      "/es/a/b",
+      "/faq.md",
+      "/talleres.md",
+      "/en/wellbeing/x",
+      "/talleres/a/b",
+    ]) {
       const response = proxy(request(cocon, path));
       assert.equal(response.status, 307);
       const location = new URL(response.headers.get("location") ?? "");

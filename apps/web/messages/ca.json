@@ -36,7 +36,37 @@
     "brand": "Marca"
   },
   "CoCon": {
-    "navLabel": "Seccions de CoCon"
+    "navLabel": "Seccions de CoCon",
+    "seeWorkshops": "Veure els tallers",
+    "workshops": {
+      "announced": "Els tallers d'aquesta franja s'anunciaran aviat.",
+      "photoSoon": "Foto aviat",
+      "basic": "Bàsic",
+      "advanced": "Avançat",
+      "level": "Nivell",
+      "session": "Franja",
+      "all": "Tots els tallers"
+    },
+    "trust": {
+      "call": "Trucar",
+      "whatsapp": "WhatsApp",
+      "email": "Correu"
+    },
+    "places": {
+      "stay": "Allotjament",
+      "workshops": "Tallers",
+      "dinners": "Sopars",
+      "tour": "Tours",
+      "map": "Mapa"
+    },
+    "journeys": {
+      "duration": "Temps",
+      "price": "Preu"
+    },
+    "fee": {
+      "included": "Inclou",
+      "excluded": "No inclou"
+    }
   },
   "Footer": {
     "tagline": "Pràctiques tècniques remunerades a l'estranger, gestionades per estudiants voluntaris a universitats d'arreu d'Espanya.",

@@ -9,10 +9,8 @@ import { NATIONAL_SITE } from "@iaeste/validators/site";
 
 import type { AppPathname } from "@/i18n/routing";
 import type {
-  ContactCard,
   ContentSource,
   PageSection,
-  Person,
   RichText,
   StaticPageKey,
 } from "@/lib/content";
@@ -23,6 +21,15 @@ import { contentFor } from "@/lib/content";
 import { exchangeSteps } from "@/lib/home-steps";
 import { resolvePage } from "@/lib/pages";
 import { localizedPath, publicHref } from "@/lib/routes";
+import {
+  contactItem,
+  feeItem,
+  journeyItem,
+  personLine,
+  placeItem,
+  sessionItems,
+} from "./cocon-items";
+import { LABELS } from "./labels";
 import { markdownPath } from "./negotiate";
 import { richTextToMarkdown } from "./rich-text";
 import {
@@ -36,66 +43,6 @@ import {
 /** The day of an instant in Spain as YYYY-MM-DD, the way Swedish writes dates. */
 const day = (iso: string) =>
   new Date(iso).toLocaleDateString("sv-SE", { timeZone });
-
-const LABELS = {
-  es: {
-    language: "Español",
-    date: "Fecha",
-    place: "Lugar",
-    register: "Inscripción",
-    whoFor: "Para quién",
-    universities: "Universidades",
-    website: "Web",
-    email: "Correo",
-    address: "Dirección",
-    follow: "Redes sociales",
-    otherLanguages: "Otros idiomas",
-    faqCategories: {
-      students: "Estudiantes",
-      companies: "Empresas",
-      universities: "Universidades",
-      general: "General",
-    },
-  },
-  en: {
-    language: "English",
-    date: "Date",
-    place: "Place",
-    register: "Registration",
-    whoFor: "Who it is for",
-    universities: "Universities",
-    website: "Website",
-    email: "Email",
-    address: "Address",
-    follow: "Social media",
-    otherLanguages: "Other languages",
-    faqCategories: {
-      students: "Students",
-      companies: "Companies",
-      universities: "Universities",
-      general: "General",
-    },
-  },
-  ca: {
-    language: "Català",
-    date: "Data",
-    place: "Lloc",
-    register: "Inscripció",
-    whoFor: "Per a qui",
-    universities: "Universitats",
-    website: "Web",
-    email: "Correu",
-    address: "Adreça",
-    follow: "Xarxes socials",
-    otherLanguages: "Altres idiomes",
-    faqCategories: {
-      students: "Estudiants",
-      companies: "Empreses",
-      universities: "Universitats",
-      general: "General",
-    },
-  },
-} as const;
 
 /** Turns a root-relative path into an absolute URL. */
 export type Absolute = (path: string) => string;
@@ -242,26 +189,15 @@ async function pageAppendix(
   return null;
 }
 
-function personLine(person: Person): string {
-  return [`**${person.name}**`, person.role, person.phone, person.email]
-    .filter(Boolean)
-    .join(" · ");
-}
-
-/** A contact's details, then their text, as the first item of their section. */
-function contactItem(contact: ContactCard): string {
-  const details = personLine(contact);
-  const text = [contact.title ? details : "", contact.description]
-    .filter(Boolean)
-    .join("\n\n");
-  return titledItem(contact.title ? `**${contact.title}.**` : details, text);
-}
-
 function sectionBody(section: PageSection, w: Writer): string {
   switch (section.kind) {
     case "list":
       return [
         ...(section.contact ? [contactItem(section.contact)] : []),
+        ...(section.places ?? []).map(placeItem),
+        ...(section.journeys ?? []).map((journey) => journeyItem(journey, w.t)),
+        ...(section.fee ? [feeItem(section.fee, w.t)] : []),
+        ...sessionItems(section.sessions ?? []),
         ...section.items.map((item, index) => {
           const lead =
             section.style === "timeline" && item.label

@@ -3521,11 +3521,34 @@ export interface Cocon {
    */
   notice?: string | null;
   /**
+   * Se muestra bajo el título, en grande. Por ejemplo: 22–25 de abril de 2027 · València.
+   */
+  dateline?: string | null;
+  /**
    * Fechas, sede, alojamiento y datos prácticos para preparar la asistencia.
    */
   information?: {
     heading?: string | null;
     intro?: string | null;
+    /**
+     * Alojamientos, sedes y puntos de encuentro. La web los agrupa por tipo, con su enlace al mapa y cómo llegar.
+     */
+    places?:
+      | {
+          name: string;
+          kind: 'stay' | 'workshops' | 'dinners' | 'tour';
+          detail?: string | null;
+          mapUrl?: string | null;
+          routes?:
+            | {
+                to: string;
+                lines: string;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
     items?:
       | {
           title: string;
@@ -3535,11 +3558,28 @@ export interface Cocon {
       | null;
   };
   /**
-   * Puntos de encuentro, traslados y recomendaciones de viaje.
+   * Cómo llegar desde cada aeropuerto y moverse por la ciudad.
    */
   arrival?: {
     heading?: string | null;
     intro?: string | null;
+    /**
+     * Un aeropuerto por fila, con el tiempo, el precio y los pasos hasta València.
+     */
+    journeys?:
+      | {
+          code: string;
+          name: string;
+          note?: string | null;
+          duration?: string | null;
+          price?: string | null;
+          /**
+           * Un paso por línea. Los enlaces se escriben así: [Renfe](https://www.renfe.com).
+           */
+          steps?: string | null;
+          id?: string | null;
+        }[]
+      | null;
     items?:
       | {
           title: string;
@@ -3574,6 +3614,36 @@ export interface Cocon {
   workshops?: {
     heading?: string | null;
     intro?: string | null;
+    /**
+     * Una fila por franja del programa. La página de talleres muestra cada franja con sus talleres en paralelo.
+     */
+    sessions?:
+      | {
+          label: string;
+          time?: string | null;
+          /**
+           * Sin talleres, la franja dice que se anunciarán pronto. Sin imagen, el taller muestra un hueco para la foto.
+           */
+          workshops?:
+            | {
+                title: string;
+                level?: ('basic' | 'advanced') | null;
+                leaders?: string | null;
+                /**
+                 * El taller tiene página propia cuando tiene dirección y descripción. Debe ser distinta en cada taller.
+                 */
+                slug?: string | null;
+                /**
+                 * La misma imagen que en Instagram, en vertical (4:5). Escribe su texto en el texto alternativo de la imagen.
+                 */
+                image?: (number | null) | Media;
+                description?: string | null;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
     items?:
       | {
           title: string;
@@ -3634,6 +3704,15 @@ export interface Cocon {
   fees?: {
     heading?: string | null;
     intro?: string | null;
+    amount?: string | null;
+    /**
+     * Una cosa por línea.
+     */
+    included?: string | null;
+    /**
+     * Una cosa por línea.
+     */
+    excluded?: string | null;
     items?:
       | {
           title: string;
@@ -4672,11 +4751,28 @@ export interface CoconSelect<T extends boolean = true> {
             };
       };
   notice?: T;
+  dateline?: T;
   information?:
     | T
     | {
         heading?: T;
         intro?: T;
+        places?:
+          | T
+          | {
+              name?: T;
+              kind?: T;
+              detail?: T;
+              mapUrl?: T;
+              routes?:
+                | T
+                | {
+                    to?: T;
+                    lines?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
         items?:
           | T
           | {
@@ -4690,6 +4786,17 @@ export interface CoconSelect<T extends boolean = true> {
     | {
         heading?: T;
         intro?: T;
+        journeys?:
+          | T
+          | {
+              code?: T;
+              name?: T;
+              note?: T;
+              duration?: T;
+              price?: T;
+              steps?: T;
+              id?: T;
+            };
         items?:
           | T
           | {
@@ -4722,6 +4829,24 @@ export interface CoconSelect<T extends boolean = true> {
     | {
         heading?: T;
         intro?: T;
+        sessions?:
+          | T
+          | {
+              label?: T;
+              time?: T;
+              workshops?:
+                | T
+                | {
+                    title?: T;
+                    level?: T;
+                    leaders?: T;
+                    slug?: T;
+                    image?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
         items?:
           | T
           | {
@@ -4775,6 +4900,9 @@ export interface CoconSelect<T extends boolean = true> {
     | {
         heading?: T;
         intro?: T;
+        amount?: T;
+        included?: T;
+        excluded?: T;
         items?:
           | T
           | {

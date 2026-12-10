@@ -13,6 +13,7 @@ import { NightBand } from "./night-band";
  */
 export function PageHero({
   title,
+  subtitle,
   lead,
   image,
   children,
@@ -20,6 +21,8 @@ export function PageHero({
   size = "default",
 }: {
   title: string;
+  /** A line set with the title, such as an event's date and place. */
+  subtitle?: ReactNode;
   lead?: string;
   image?: Media;
   /** Actions or meta under the lead. */
@@ -50,6 +53,14 @@ export function PageHero({
         >
           {title}
         </h1>
+        {subtitle ? (
+          <p
+            className="rise type-display text-display-xs lg:text-display-sm mt-3 text-white lg:mt-4"
+            style={{ "--rise-index": 1 } as React.CSSProperties}
+          >
+            {subtitle}
+          </p>
+        ) : null}
         {lead ? (
           <p
             className="rise text-lead mt-5 max-w-2xl font-light text-white/90 before:mb-5 before:block before:h-px before:w-16 before:bg-white/70 lg:mt-6 lg:before:mb-6"

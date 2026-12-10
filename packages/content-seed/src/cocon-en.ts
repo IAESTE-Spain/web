@@ -13,49 +13,92 @@ export const coconEn = {
       url: "https://forms.gle/ds33rB5YNo2cU3tG8",
     },
   },
+  dateline: "22–25 April 2027 · València",
   information: {
-    heading: "General information",
-    intro: "Dates, accommodation, venues and activities for the gathering.",
-    items: [
+    heading: "Where everything is",
+    intro: "Where you'll sleep, learn, eat and meet for the tours.",
+    places: [
       {
-        title: "Dates and venue",
-        description: "Valencia, 22–25 April 2027 (22 arrival, 25 departure).",
+        name: "Urban Youth Hostel",
+        kind: "stay",
+        mapUrl: "https://maps.app.goo.gl/zs6GQ59hefJrtnzT8",
+        routes: [
+          { to: "Airport", lines: "Metro L5" },
+          { to: "University", lines: "Metro L6 · Bus 99" },
+        ],
       },
       {
-        title: "Accommodation",
-        description:
-          "- Urban Youth Hostel ([View map](https://maps.app.goo.gl/zs6GQ59hefJrtnzT8)). Airport: metro L5. University: metro L6 or bus 99.\n- Purple Nest ([View map](https://maps.app.goo.gl/HNyWhus8jDexJ5tY6)). Airport: metro L3 or L5. University: bus 71.",
+        name: "Purple Nest",
+        kind: "stay",
+        mapUrl: "https://maps.app.goo.gl/HNyWhus8jDexJ5tY6",
+        routes: [
+          { to: "Airport", lines: "Metro L3 · L5" },
+          { to: "University", lines: "Bus 71" },
+        ],
       },
       {
-        title: "Venues",
-        description:
-          "- Workshops: Casa del Alumno, Universitat Politècnica de València ([View map](https://maps.app.goo.gl/a2aXYo71arVvTHSs7)). Workshops start at 9:30.\n- Dinners: Falla Luis Lamarca Velázquez ([View map](https://maps.app.goo.gl/u4NMsifp6c5BSP8q8)).",
+        name: "Casa del Alumno, Universitat Politècnica de València",
+        kind: "workshops",
+        detail: "Workshops start at 9:30.",
+        mapUrl: "https://maps.app.goo.gl/a2aXYo71arVvTHSs7",
       },
       {
-        title: "Pre & post activities",
-        description:
-          "- Pre-activity tour: meeting point at Colón metro stop ([View map](https://maps.app.goo.gl/oMZ5QGRmPBRfnKHP9)).\n- Post-activity tour: Príncipe Felipe Science Museum, City of Arts and Sciences ([View map](https://maps.app.goo.gl/NNk8r6qp3TYeyawg9)).",
+        name: "Falla Luis Lamarca Velázquez",
+        kind: "dinners",
+        detail: "Thursday and Friday dinners.",
+        mapUrl: "https://maps.app.goo.gl/u4NMsifp6c5BSP8q8",
+      },
+      {
+        name: "Colón metro stop",
+        kind: "tour",
+        detail: "Meeting point for the pre-conference tour on Thursday.",
+        mapUrl: "https://maps.app.goo.gl/oMZ5QGRmPBRfnKHP9",
+      },
+      {
+        name: "Príncipe Felipe Science Museum",
+        kind: "tour",
+        detail:
+          "Post-conference tour at the City of Arts and Sciences on Sunday.",
+        mapUrl: "https://maps.app.goo.gl/NNk8r6qp3TYeyawg9",
       },
     ],
   },
   arrival: {
     heading: "Arrival and transport",
-    intro: "Meeting points, transfers and travel recommendations.",
+    intro: "How to get to València and around the city.",
+    journeys: [
+      {
+        code: "VLC",
+        name: "Valencia airport",
+        note: "The nearest airport.",
+        duration: "25–35 min",
+        price: "€4.80",
+        steps:
+          "Metro straight to your accommodation: L5 for Urban Youth Hostel, L3 or L5 for Purple Nest.",
+      },
+      {
+        code: "MAD",
+        name: "Madrid-Barajas",
+        note: "If you are looking for a cheaper flight and train combination or have no other option.",
+        duration: "3–4 h",
+        price: "€30",
+        steps:
+          "From T4 (free shuttle bus from T1, T2 or T3), take Cercanías line C1 to Madrid-Chamartín (12 min).\nThen the AVE high-speed train to Valencia-Joaquín Sorolla (2 h). Buy tickets in advance on [Renfe](https://www.renfe.com/es/en) and allow time for delays.",
+      },
+      {
+        code: "ALC",
+        name: "Alicante",
+        duration: "2 h 30 min – 3 h",
+        price: "€30",
+        steps:
+          "Take the C6 bus to Alicante-Terminal station.\nFrom there, a [Renfe](https://www.renfe.com/es/en) train to Valencia Estació del Nord or Joaquín Sorolla. Buy tickets in advance and allow time for delays.",
+      },
+    ],
     items: [
-      {
-        title: "Getting to Valencia",
-        description:
-          "- Option 1: fly into Valencia (VLC), the nearest airport. From there, take the metro straight to your accommodation: L5 for Urban Youth Hostel or L3/L5 for Purple Nest (25–35 min, €4.80).\n- Option 2: fly into Madrid-Barajas (MAD) if you are looking for a cheaper flight and train combination or have no other option. From T4 (free shuttle bus from T1, T2 or T3), take Cercanías line C1 to Madrid-Chamartín (12 min) and then the AVE high-speed train to Valencia-Joaquín Sorolla (2 h, €30). You can buy train tickets on [Renfe](https://www.renfe.com/es/en). Estimated total time: 3–4 h from landing. Allow time for possible delays and buy tickets in advance.\n- Option 3: fly into Alicante (ALC). Take the C6 bus to Alicante-Terminal train station and from there a [Renfe](https://www.renfe.com/es/en) train to Valencia Estació del Nord or Joaquín Sorolla. Estimated time: 2 h 30 min – 3 h, €30. Allow time for possible delays and buy tickets in advance.",
-      },
-      {
-        title: "Meeting points",
-        description:
-          "Thursday 15:00–19:00: check-in at your hostel and meeting point at Colón metro stop for the pre-conference tour.",
-      },
       {
         title: "Local transport",
         description:
-          "To reach UPV: metro L6 or bus 99 from Urban Youth Hostel, and bus 71 from Purple Nest.\n\nThe SUMA 10 pass costs €6.50 (card included) and covers 10 journeys by bus, metro and tram around Valencia, including transfers. You can buy it from the ticket machines at metro stations, and it is much cheaper than buying single tickets (€0.54 per journey compared with €1.50–2).",
+          "SUMA 10 pass: 10 journeys by metro, bus and tram for €6.50, transfers and card included. Buy it from the metro ticket machines; a single ticket costs €1.50–2.",
       },
     ],
   },
@@ -125,6 +168,12 @@ export const coconEn = {
     heading: "Workshops",
     intro:
       "Hands-on sessions to learn, share ideas and take practical tools back to your committee.",
+    sessions: [
+      { label: "Friday morning", time: "09:30–12:30", workshops: [] },
+      { label: "Friday afternoon", time: "14:00–17:00", workshops: [] },
+      { label: "Saturday morning", time: "09:30–12:30", workshops: [] },
+      { label: "Saturday afternoon", time: "14:00–17:00", workshops: [] },
+    ],
     items: [
       {
         title: "What to expect",
@@ -136,13 +185,10 @@ export const coconEn = {
   fees: {
     heading: "Fee",
     intro: "Registration fee for participants.",
-    items: [
-      {
-        title: "250 €",
-        description:
-          "What the fee includes (additional transportation, insurance, visa expenses or extra nights are not included):\n- 3 nights of accommodation + 3 breakfasts.\n- 3 lunches, Thursday and Friday dinners, and coffee-break snacks.\n- Venue rental.\n- Welcome pack.\n\n[Register for CoCon](https://forms.gle/ds33rB5YNo2cU3tG8).",
-      },
-    ],
+    amount: "250 €",
+    included:
+      "3 nights of accommodation and 3 breakfasts\n3 lunches, Thursday and Friday dinners, and coffee-break snacks\nVenue rental\nWelcome pack",
+    excluded: "Additional transport\nInsurance\nVisa expenses\nExtra nights",
   },
   team: {
     heading: "CoCon team",

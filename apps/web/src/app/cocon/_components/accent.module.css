@@ -1,0 +1,13 @@
+/*
+ * The red list bullets and group headings are a CoCon accent, on its pages
+ * only. Bullets on every other page stay blue, so don't reuse this colour
+ * elsewhere or add it to the theme.
+ */
+.accent {
+  --list-bullet-color: #cc2333;
+}
+
+/* Text cards take the hairline of the directories above them. */
+.accent [data-slot="list-card"] {
+  border-top: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+}

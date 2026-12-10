@@ -36,7 +36,37 @@
     "brand": "Marca"
   },
   "CoCon": {
-    "navLabel": "Secciones de CoCon"
+    "navLabel": "Secciones de CoCon",
+    "seeWorkshops": "Ver los talleres",
+    "workshops": {
+      "announced": "Los talleres de esta franja se anunciarán pronto.",
+      "photoSoon": "Foto próximamente",
+      "basic": "Básico",
+      "advanced": "Avanzado",
+      "level": "Nivel",
+      "session": "Franja",
+      "all": "Todos los talleres"
+    },
+    "trust": {
+      "call": "Llamar",
+      "whatsapp": "WhatsApp",
+      "email": "Correo"
+    },
+    "places": {
+      "stay": "Alojamiento",
+      "workshops": "Talleres",
+      "dinners": "Cenas",
+      "tour": "Tours",
+      "map": "Mapa"
+    },
+    "journeys": {
+      "duration": "Tiempo",
+      "price": "Precio"
+    },
+    "fee": {
+      "included": "Incluye",
+      "excluded": "No incluye"
+    }
   },
   "Footer": {
     "tagline": "Prácticas técnicas remuneradas en el extranjero, gestionadas por estudiantes voluntarios en universidades de toda España.",

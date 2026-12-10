@@ -14,6 +14,7 @@ import { Link } from "@/i18n/navigation";
 import { localizedPath } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/site";
 import { coconPage } from "../content";
+import { coconSectionLinks } from "../pages";
 import { CoconMark } from "./mark";
 
 /**
@@ -70,9 +71,7 @@ export async function CoconHeader({ locale }: { locale: Locale }) {
           </Button>
           <MobileNav
             mark={<CoconMark />}
-            primary={(page?.sections ?? []).flatMap(({ id, heading }) =>
-              heading ? [{ key: id, label: heading, url: `#${id}` }] : [],
-            )}
+            primary={coconSectionLinks(locale, page?.sections ?? [])}
             more={{
               title: nationalSite,
               href: nationalHome,

@@ -1,9 +1,13 @@
 import type {
   ContactCard,
+  Fee,
+  Journey,
   PageSection,
   Person,
+  Place,
   ScheduleDay,
   StaticPage,
+  WorkshopSession,
 } from "../types";
 import type { MapContext } from "./shared";
 import type {
@@ -11,9 +15,12 @@ import type {
   WireCoCon,
   WireContactCard,
   WireItem,
+  WireJourney,
   WirePeopleSection,
   WirePerson,
+  WirePlace,
   WireScheduleSection,
+  WireSession,
 } from "./wire";
 import { mapMedia } from "./media";
 import { compact, mapIntro, str } from "./shared";
@@ -35,6 +42,93 @@ function itemsOf(values: Maybe<WireItem[]>) {
     const description = str(item.description);
     return [description ? { title, description } : { title }];
   });
+}
+
+const PLACE_KINDS = ["stay", "workshops", "dinners", "tour"] as const;
+
+function placesOf(values: Maybe<WirePlace[]>): Place[] {
+  return (values ?? []).flatMap((wire) => {
+    const name = str(wire.name);
+    const kind = PLACE_KINDS.find((value) => value === wire.kind);
+    if (!name || !kind) return [];
+    const routes = (wire.routes ?? []).flatMap((route) => {
+      const to = str(route.to);
+      const lines = str(route.lines);
+      return to && lines ? [{ to, lines }] : [];
+    });
+    return [
+      compact({
+        name,
+        kind,
+        detail: str(wire.detail),
+        mapUrl: str(wire.mapUrl),
+        routes,
+      }),
+    ];
+  });
+}
+
+/** A textarea's lines, trimmed, without the blank ones. */
+function linesOf(value: Maybe<string>): string[] {
+  return (value ?? "")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
+function journeysOf(values: Maybe<WireJourney[]>): Journey[] {
+  return (values ?? []).flatMap((wire) => {
+    const code = str(wire.code);
+    const name = str(wire.name);
+    if (!code || !name) return [];
+    return [
+      compact({
+        code,
+        name,
+        note: str(wire.note),
+        duration: str(wire.duration),
+        price: str(wire.price),
+        steps: linesOf(wire.steps),
+      }),
+    ];
+  });
+}
+
+const LEVELS = ["basic", "advanced"] as const;
+
+function sessionsOf(
+  values: Maybe<WireSession[]>,
+  ctx: MapContext,
+): WorkshopSession[] {
+  return (values ?? []).flatMap((wire) => {
+    const label = str(wire.label);
+    if (!label) return [];
+    const workshops = (wire.workshops ?? []).flatMap((workshop) => {
+      const title = str(workshop.title);
+      if (!title) return [];
+      return [
+        compact({
+          title,
+          slug: str(workshop.slug),
+          leaders: str(workshop.leaders),
+          level: LEVELS.find((level) => level === workshop.level),
+          description: str(workshop.description),
+          image: mapMedia(workshop.image, ctx.mediaOrigin),
+        }),
+      ];
+    });
+    return [compact({ label, time: str(wire.time), workshops })];
+  });
+}
+
+function feeOf(wire: WireCoCon["fees"]): Fee | undefined {
+  const amount = str(wire?.amount);
+  if (!amount) return undefined;
+  return {
+    amount,
+    included: linesOf(wire?.included),
+    excluded: linesOf(wire?.excluded),
+  };
 }
 
 function mapSchedule(
@@ -119,6 +213,7 @@ export function mapCoCon(
   return compact({
     ...base,
     notice: str(wire.notice),
+    dateline: str(wire.dateline),
     sections: COCON_SECTIONS.flatMap((id) => {
       if (id === "programme") return mapSchedule(id, wire.programme);
       if (id === "team") return mapPeople(id, wire.team, ctx);
@@ -128,7 +223,21 @@ export function mapCoCon(
         id === "policies"
           ? mapContactCard(wire.policies?.contact, ctx)
           : undefined;
-      if (!intro || (items.length === 0 && !contact)) return [];
+      const places =
+        id === "information" ? placesOf(wire.information?.places) : [];
+      const journeys =
+        id === "arrival" ? journeysOf(wire.arrival?.journeys) : [];
+      const fee = id === "fees" ? feeOf(wire.fees) : undefined;
+      const sessions =
+        id === "workshops" ? sessionsOf(wire.workshops?.sessions, ctx) : [];
+      const empty =
+        items.length === 0 &&
+        !contact &&
+        !fee &&
+        places.length === 0 &&
+        journeys.length === 0 &&
+        sessions.length === 0;
+      if (!intro || empty) return [];
       return [
         compact({
           kind: "list" as const,
@@ -138,6 +247,10 @@ export function mapCoCon(
           style: "cards" as const,
           items,
           contact,
+          places: places.length > 0 ? places : undefined,
+          journeys: journeys.length > 0 ? journeys : undefined,
+          fee,
+          sessions: sessions.length > 0 ? sessions : undefined,
         }),
       ];
     }),

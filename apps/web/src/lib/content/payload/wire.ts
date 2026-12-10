@@ -185,6 +185,38 @@ export interface WireJoin extends WireGlobalBase {
 
 export type WireCardSection = WireSection & { items?: Maybe<WireItem[]> };
 
+export interface WireSession {
+  label?: Maybe<string>;
+  time?: Maybe<string>;
+  workshops?: Maybe<
+    {
+      title?: Maybe<string>;
+      slug?: Maybe<string>;
+      leaders?: Maybe<string>;
+      level?: Maybe<string>;
+      description?: Maybe<string>;
+      image?: Maybe<Relation<WireMedia>>;
+    }[]
+  >;
+}
+
+export interface WireJourney {
+  code?: Maybe<string>;
+  name?: Maybe<string>;
+  note?: Maybe<string>;
+  duration?: Maybe<string>;
+  price?: Maybe<string>;
+  steps?: Maybe<string>;
+}
+
+export interface WirePlace {
+  name?: Maybe<string>;
+  kind?: Maybe<string>;
+  detail?: Maybe<string>;
+  mapUrl?: Maybe<string>;
+  routes?: Maybe<{ to?: Maybe<string>; lines?: Maybe<string> }[]>;
+}
+
 export interface WireScheduleSlot {
   time?: Maybe<string>;
   title?: Maybe<string>;
@@ -215,12 +247,19 @@ export type WirePeopleSection = WireSection & {
 
 export interface WireCoCon extends WireGlobalBase {
   notice?: Maybe<string>;
-  information?: Maybe<WireCardSection>;
-  arrival?: Maybe<WireCardSection>;
+  dateline?: Maybe<string>;
+  information?: Maybe<WireCardSection & { places?: Maybe<WirePlace[]> }>;
+  arrival?: Maybe<WireCardSection & { journeys?: Maybe<WireJourney[]> }>;
   programme?: Maybe<WireScheduleSection>;
-  workshops?: Maybe<WireCardSection>;
+  workshops?: Maybe<WireCardSection & { sessions?: Maybe<WireSession[]> }>;
   team?: Maybe<WirePeopleSection>;
-  fees?: Maybe<WireCardSection>;
+  fees?: Maybe<
+    WireCardSection & {
+      amount?: Maybe<string>;
+      included?: Maybe<string>;
+      excluded?: Maybe<string>;
+    }
+  >;
   policies?: Maybe<WireCardSection & { contact?: Maybe<WireContactCard> }>;
 }
 
