@@ -29,34 +29,40 @@ export function TrustPerson({
     <section
       aria-labelledby="trust-person"
       className={cn(
-        "on-night bg-night flex flex-col gap-5 rounded-lg p-6 text-white lg:p-8",
+        "on-night bg-night grid gap-x-4 gap-y-5 rounded-lg p-6 text-white lg:p-8",
+        contact.photo && "grid-cols-[6rem_minmax(0,1fr)] sm:grid-cols-1",
         className,
       )}
     >
+      {/* On phones the title heads the card and the photo sits beside the name, as on the team cards; from sm the photo leads. */}
+      <div className="col-span-full flex items-center gap-2">
+        <Heading id="trust-person" className="type-display text-display-xs">
+          {contact.title ?? contact.name}
+        </Heading>
+        {contact.description ? (
+          <TrustPersonInfo label={t("about")}>
+            <Paragraphs text={contact.description} />
+          </TrustPersonInfo>
+        ) : null}
+      </div>
       {contact.photo ? (
         <Photo
           image={contact.photo}
-          sizes="(min-width: 768px) 30vw, 90vw"
-          className="aspect-[4/5] max-w-56 rounded-md"
+          sizes="(min-width: 768px) 30vw, (min-width: 640px) 14rem, 6rem"
+          className="aspect-[4/5] w-full max-w-56 rounded-md sm:order-first"
         />
       ) : null}
-      <div>
-        <div className="flex items-center gap-2">
-          <Heading id="trust-person" className="type-display text-display-xs">
-            {contact.title ?? contact.name}
-          </Heading>
-          {contact.description ? (
-            <TrustPersonInfo label={t("about")}>
-              <Paragraphs text={contact.description} />
-            </TrustPersonInfo>
+      {contact.title || contact.role ? (
+        <div className={contact.photo ? "self-center sm:-mt-3" : "-mt-3"}>
+          {contact.title ? (
+            <p className="text-lg font-semibold">{contact.name}</p>
+          ) : null}
+          {contact.role ? (
+            <p className="text-white/75">{contact.role}</p>
           ) : null}
         </div>
-        {contact.title ? (
-          <p className="mt-2 text-lg font-semibold">{contact.name}</p>
-        ) : null}
-        {contact.role ? <p className="text-white/75">{contact.role}</p> : null}
-      </div>
-      <div className="flex flex-wrap gap-2">
+      ) : null}
+      <div className="col-span-full flex flex-wrap gap-2">
         {phone ? (
           <>
             <Button asChild size="sm" variant="outline">
