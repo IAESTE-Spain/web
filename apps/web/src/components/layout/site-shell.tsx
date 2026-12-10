@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { draftMode } from "next/headers";
 import { NextIntlClientProvider } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
 import { env } from "@iaeste/env/web";
@@ -37,10 +37,13 @@ export async function SiteShell({
   footer: ReactNode;
   children: ReactNode;
 }) {
-  const [t, draft] = await Promise.all([
+  const [t, draft, allMessages] = await Promise.all([
     getTranslations({ locale, namespace: "Layout" }),
     draftMode(),
+    getMessages({ locale }),
   ]);
+  // The CoCon game fetches its own copy when it opens.
+  const { CoConPaella: _, ...messages } = allMessages;
 
   // `data-scroll-behavior` tells the router to skip the smooth scroll when it
   // scrolls a new page to the top, so pages open at their hero, not mid-way.
@@ -53,7 +56,7 @@ export async function SiteShell({
         >
           {t("skipToContent")}
         </a>
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>
           {header}
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
             {children}

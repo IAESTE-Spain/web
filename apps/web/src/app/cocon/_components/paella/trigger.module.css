@@ -1,0 +1,60 @@
+/* The size of the "·" it stands in for, with a tap area around it. */
+.trigger {
+  position: relative;
+  display: inline-block;
+  width: 0.24em;
+  height: 0.24em;
+  border-radius: 50%;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.trigger::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 1.75rem;
+  height: 1.75rem;
+  transform: translate(-50%, -50%);
+}
+
+.pan {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: rotate(-60deg);
+}
+
+.floor {
+  fill-opacity: 1;
+}
+
+.handles {
+  opacity: 0;
+}
+
+.trigger:is(:hover, :focus-visible) .pan {
+  transform: scale(2.6) rotate(0deg);
+}
+
+.trigger:is(:hover, :focus-visible) .floor {
+  fill-opacity: 0.3;
+}
+
+.trigger:is(:hover, :focus-visible) .handles {
+  opacity: 1;
+}
+
+.floor,
+.handles {
+  transition:
+    fill-opacity 200ms linear,
+    opacity 200ms linear;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pan {
+    transition: transform 500ms var(--ease-out-expo);
+  }
+}

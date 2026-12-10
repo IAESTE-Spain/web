@@ -9,6 +9,7 @@ import { Container } from "@/components/sections/container";
 import { PageSections } from "@/components/sections/page-sections";
 import styles from "../_components/accent.module.css";
 import { CoconHero } from "../_components/hero";
+import { Dateline } from "../_components/paella/dateline";
 import { RegisterButton } from "../_components/register-button";
 import { coconPage } from "../content";
 import { coconMetadata } from "../metadata";
@@ -51,7 +52,11 @@ export default async function CoConPage({ params }: PageProps) {
           ) : undefined
         }
         title={page.title}
-        dateline={page.dateline}
+        dateline={
+          page.dateline ? (
+            <Dateline text={page.dateline} locale={locale} />
+          ) : undefined
+        }
         lead={page.lead}
         image={page.heroImage}
       >

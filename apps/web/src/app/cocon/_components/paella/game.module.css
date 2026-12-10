@@ -1,0 +1,478 @@
+/*
+ * The game has its own stylesheet so it loads with the game: a Tailwind
+ * class used only here would ship in the CSS of every page.
+ */
+.dialog {
+  --cocon-navy: #19415a;
+  --cocon-sky: #27a9e1;
+  --cocon-red: #cc2333;
+  --cocon-yellow: #f7dc3c;
+
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--cocon-navy);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.dialog::backdrop {
+  background: oklch(0.2 0.05 238 / 0.8);
+}
+
+.game {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(16rem, 1fr);
+  height: 100%;
+}
+
+/* The pan, with the iaia under it. */
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0.875rem var(--spacing-gutter) 1rem;
+  border-top: 0.375rem solid;
+  border-image: linear-gradient(
+      90deg,
+      var(--cocon-sky) 0 33.33%,
+      var(--cocon-yellow) 33.33% 66.67%,
+      var(--cocon-red) 66.67% 100%
+    )
+    1;
+  background: var(--cocon-navy);
+  color: #fff;
+}
+
+.title {
+  width: fit-content;
+  margin-right: 3rem;
+  outline-offset: 4px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+/* Focus is moved here on open, for screen readers; it is not a control. */
+.title:focus {
+  outline: none;
+}
+
+.pan {
+  display: block;
+  width: 100%;
+  height: clamp(8rem, 25dvh, 14rem);
+  margin-block: 0.25rem 0.5rem;
+}
+
+.burnt {
+  filter: brightness(0.3) saturate(0.4);
+}
+
+.speech {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 5rem;
+}
+
+.iaia {
+  width: 100%;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 0.375rem;
+}
+
+.dots span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1.5px solid var(--cocon-yellow);
+  border-radius: 50%;
+  transition: background-color 250ms linear;
+}
+
+.dots span[data-on] {
+  background: var(--cocon-yellow);
+}
+
+.remark {
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.875rem;
+  background: #fff;
+  color: var(--ink);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.line {
+  font-weight: 500;
+}
+
+.stage[data-angry] .remark {
+  background: var(--cocon-red);
+  color: #fff;
+}
+
+.verdict {
+  margin-bottom: 0.25rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.meaning {
+  margin-bottom: 0.5rem;
+}
+
+/* What the player does: fill the pan, then watch the heat. */
+.side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--paper);
+}
+
+.pantry {
+  flex: 1;
+  min-height: 0;
+  padding: 1rem var(--spacing-gutter);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: oklch(0.2 0.05 238 / 0.25) transparent;
+}
+
+.heading {
+  color: var(--cocon-navy);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.hint {
+  margin-top: 0.25rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  text-wrap: balance;
+}
+
+.ingredients {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin: 0.75rem -0.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ingredient {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.625rem 0.25rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  line-height: 1.15;
+  text-align: center;
+  transition: background-color 200ms var(--ease-out-quart);
+}
+
+.ingredient svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  overflow: visible;
+}
+
+.ingredient:hover {
+  background: color-mix(in oklab, var(--cocon-sky) 14%, transparent);
+}
+
+.ingredient[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--cocon-sky) 24%, #fff);
+  box-shadow: inset 0 0 0 2px var(--cocon-navy);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.875rem var(--spacing-gutter)
+    max(0.875rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+
+.actions > * {
+  flex: 1 1 auto;
+}
+
+.heat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem var(--spacing-gutter);
+}
+
+.cells {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 0.1875rem;
+  height: 4rem;
+  margin-top: 0.875rem;
+}
+
+.cells span {
+  border-radius: 0.25rem;
+  opacity: 0.28;
+  transition: opacity 250ms linear;
+}
+
+.cells span[data-lit] {
+  opacity: 1;
+}
+
+.cells span[data-now] {
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.cells span[data-zone="soup"] {
+  background: var(--cocon-sky);
+}
+
+.cells span[data-zone="socarrat"] {
+  background: radial-gradient(
+      circle,
+      var(--cocon-navy) 0.125rem,
+      transparent 0.1875rem
+    )
+    0 0 / 0.625rem 0.625rem var(--cocon-yellow);
+}
+
+.cells span[data-zone="charcoal"] {
+  background: repeating-linear-gradient(
+    45deg,
+    #2b2422 0 0.25rem,
+    #5a4c46 0.25rem 0.5rem
+  );
+}
+
+.zones {
+  display: flex;
+  gap: 0.1875rem;
+  margin-top: 0.625rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+.zones span {
+  flex: var(--cells) 1 0;
+  min-width: max-content;
+}
+
+.zones span[data-now] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.close {
+  position: absolute;
+  top: 0.75rem;
+  right: calc(var(--spacing-gutter) - 0.625rem);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: rgb(255 255 255 / 0.15);
+}
+
+.close:focus-visible {
+  outline-color: var(--cocon-yellow);
+}
+
+.close svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Once the pantry is gone, the pan and the verdict take its room. */
+.game:not([data-phase="pantry"]) {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.game:not([data-phase="pantry"]) .stage {
+  min-height: 0;
+  justify-content: space-between;
+  overflow-y: auto;
+}
+
+.game:not([data-phase="pantry"]) .pan {
+  flex: 1;
+  height: auto;
+  min-height: 8rem;
+}
+
+@media (min-width: 48rem), (min-width: 36rem) and (max-height: 32rem) {
+  .dialog {
+    width: min(60rem, 100vw - 3rem);
+    height: min(40rem, 100dvh - 3rem);
+    margin: auto;
+    overflow: hidden;
+    border-radius: 1rem;
+  }
+
+  .game,
+  .game:not([data-phase="pantry"]) {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .stage {
+    min-height: 0;
+    justify-content: space-between;
+    padding: 1.5rem 2rem 2rem;
+    overflow-y: auto;
+    border-image: none;
+    border-top: 0;
+  }
+
+  .stage::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 0.375rem;
+    background: linear-gradient(
+      90deg,
+      var(--cocon-sky) 0 33.33%,
+      var(--cocon-yellow) 33.33% 66.67%,
+      var(--cocon-red) 66.67% 100%
+    );
+  }
+
+  .pan {
+    flex: 1;
+    height: auto;
+    min-height: 8rem;
+    max-height: 22rem;
+  }
+
+  .speech {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    min-height: 7rem;
+  }
+
+  .pantry,
+  .heat {
+    padding: 1.5rem 2rem;
+  }
+
+  .actions {
+    padding: 1rem 2rem 1.25rem;
+  }
+
+  .close {
+    top: 0.75rem;
+    right: 0.75rem;
+    color: var(--ink);
+  }
+
+  .close:hover {
+    background: rgb(0 0 0 / 0.07);
+  }
+
+  .close:focus-visible {
+    outline-color: var(--blue);
+  }
+}
+
+.line {
+  animation: appear 250ms linear;
+}
+
+.flames {
+  animation: flicker 700ms ease-in-out infinite alternate;
+}
+
+.piece {
+  animation: appear 250ms linear;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes flicker {
+  from {
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .piece {
+    animation: drop 350ms var(--ease-out-expo);
+  }
+
+  .flames {
+    animation-name: flare;
+  }
+
+  .stage[data-angry] .iaia {
+    animation: shake 400ms ease-in-out;
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+@keyframes flare {
+  from {
+    opacity: 0.8;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: rotate(-9deg);
+  }
+
+  40%,
+  80% {
+    transform: rotate(9deg);
+  }
+}
