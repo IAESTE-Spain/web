@@ -10,6 +10,7 @@ import { PageSections } from "@/components/sections/page-sections";
 import styles from "../_components/accent.module.css";
 import { CoconHero } from "../_components/hero";
 import { Dateline } from "../_components/paella/dateline";
+import { CoconPolicies } from "../_components/policies";
 import { RegisterButton } from "../_components/register-button";
 import { coconPage } from "../content";
 import { coconMetadata } from "../metadata";
@@ -29,7 +30,8 @@ export async function generateMetadata({
 /**
  * The CoCon event page. Layout and section order stay in code; copy and the
  * banner photo come from the `cocon` global in the CMS. The policies have a
- * page of their own, and so do the workshops' sessions.
+ * page of their own, and so do the workshops' sessions; the home shows the
+ * trust person and links to the policies.
  */
 export default async function CoConPage({ params }: PageProps) {
   const { locale } = await params;
@@ -38,6 +40,7 @@ export default async function CoConPage({ params }: PageProps) {
     coconPage(locale),
   ]);
   const links = coconSectionLinks(locale, page.sections);
+  const policies = page.sections.find(({ id }) => id === "policies");
   const register = page.cta ? (
     <RegisterButton cta={page.cta} place="programme" />
   ) : null;
@@ -106,7 +109,14 @@ export default async function CoConPage({ params }: PageProps) {
               </Button>
             ),
           }}
-        />
+        >
+          {policies?.kind === "list" ? (
+            <CoconPolicies
+              section={policies}
+              href={coconPath(locale, "wellbeing")}
+            />
+          ) : null}
+        </PageSections>
       </div>
     </>
   );

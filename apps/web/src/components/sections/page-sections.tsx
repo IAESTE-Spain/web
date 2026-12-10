@@ -365,45 +365,78 @@ function SectionBody({ section }: { section: PageSection }) {
 }
 
 /**
+ * One section of a fixed page: the heading, its lead and whatever goes under
+ * them hold the left column, and the content reads on the right.
+ */
+export function SectionRow({
+  id,
+  heading,
+  intro,
+  aside,
+  children,
+}: {
+  id: string;
+  heading: string;
+  intro?: string;
+  /** Under the heading and its lead: buttons, or a short text and buttons. */
+  aside?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`section-${id}`}
+      className="grid scroll-mt-[var(--header-height)] gap-6 py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 md:py-16"
+    >
+      <SectionHeading
+        id={`section-${id}`}
+        title={heading}
+        lead={intro}
+        size="sm"
+        className="md:sticky md:top-[calc(var(--header-height)+2rem)] md:max-w-md md:self-start"
+      >
+        {aside}
+      </SectionHeading>
+      <div className="flex flex-col gap-8">{children}</div>
+    </section>
+  );
+}
+
+/**
  * The body of a fixed page: each section's heading holds the left column
  * while its content reads on the right. A section without a heading (a legal
- * text) reads as one column.
+ * text) reads as one column. Rows a page builds itself go after the sections.
  */
 export function PageSections({
   sections,
   actions,
+  children,
 }: {
   sections: PageSection[];
   /** Buttons or links under a section's heading, by section id. */
   actions?: Partial<Record<string, ReactNode>>;
+  /** More rows, usually `SectionRow`s, after the sections. */
+  children?: ReactNode;
 }) {
-  if (sections.length === 0) return null;
+  if (sections.length === 0 && !children) return null;
   return (
     <Container className="py-section">
       <div className="divide-ink/12 border-ink/12 divide-y border-y">
         {sections.map((section) =>
           section.heading ? (
-            <section
+            <SectionRow
               key={section.id}
               id={section.id}
-              aria-labelledby={`section-${section.id}`}
-              className="grid scroll-mt-[var(--header-height)] gap-6 py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 md:py-16"
-            >
-              <SectionHeading
-                id={`section-${section.id}`}
-                title={section.heading}
-                lead={section.intro}
-                size="sm"
-                className="md:sticky md:top-[calc(var(--header-height)+2rem)] md:max-w-md md:self-start"
-              >
-                {actions?.[section.id] ? (
+              heading={section.heading}
+              intro={section.intro}
+              aside={
+                actions?.[section.id] ? (
                   <Actions>{actions[section.id]}</Actions>
-                ) : null}
-              </SectionHeading>
-              <div className="flex flex-col gap-8">
-                <SectionBody section={section} />
-              </div>
-            </section>
+                ) : undefined
+              }
+            >
+              <SectionBody section={section} />
+            </SectionRow>
           ) : (
             <div
               key={section.id}
@@ -413,6 +446,7 @@ export function PageSections({
             </div>
           ),
         )}
+        {children}
       </div>
     </Container>
   );

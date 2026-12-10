@@ -201,7 +201,7 @@ export const coconEn = {
     contact: {
       title: "Trust person",
       description:
-        "The Trust Person is a point of contact for anyone who feels they may be, or may have been, in an unsafe, uncomfortable or unwanted situation, or who has witnessed someone else in one. They keep your information confidential and take appropriate action, always with your consent. You can get in touch by email, phone call or WhatsApp message.",
+        "The trust person is there for you if you experience or witness something unsafe, uncomfortable or unwanted. Everything you share stays confidential, and nothing happens without your consent.",
       name: "Laura Crespo Reche",
       role: "Marketing Coordinator of Spain and Valencia",
       phone: "+34 644 81 77 13",

@@ -38,6 +38,7 @@
   "CoCon": {
     "navLabel": "Seccions de CoCon",
     "seeWorkshops": "Veure els tallers",
+    "seePolicies": "Llegir totes les normes",
     "workshops": {
       "announced": "Els tallers d'aquesta franja s'anunciaran aviat.",
       "photoSoon": "Foto aviat",
@@ -48,6 +49,7 @@
       "all": "Tots els tallers"
     },
     "trust": {
+      "about": "Què fa la persona de confiança",
       "call": "Trucar",
       "whatsapp": "WhatsApp",
       "email": "Correu"

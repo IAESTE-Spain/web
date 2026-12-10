@@ -38,6 +38,7 @@
   "CoCon": {
     "navLabel": "CoCon sections",
     "seeWorkshops": "See the workshops",
+    "seePolicies": "Read all the policies",
     "workshops": {
       "announced": "The workshops for this session will be announced soon.",
       "photoSoon": "Photo coming soon",
@@ -48,6 +49,7 @@
       "all": "All workshops"
     },
     "trust": {
+      "about": "What the trust person does",
       "call": "Call",
       "whatsapp": "WhatsApp",
       "email": "Email"
