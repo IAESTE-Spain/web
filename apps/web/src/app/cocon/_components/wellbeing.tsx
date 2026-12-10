@@ -1,18 +1,10 @@
-import {
-  ChevronDownIcon,
-  MailIcon,
-  MessageCircleIcon,
-  PhoneIcon,
-} from "lucide-react";
-import { useTranslations } from "next-intl";
+import { ChevronDownIcon } from "lucide-react";
 
-import { Button } from "@iaeste/ui/components/button";
-
-import type { ContactCard, ListSection, Media } from "@/lib/content";
-import { Photo } from "@/components/media/photo";
+import type { ListSection, Media } from "@/lib/content";
 import { Container } from "@/components/sections/container";
 import { CoconHero } from "./hero";
 import { Paragraphs } from "./paragraphs";
+import { TrustPerson } from "./trust-person";
 
 /**
  * The wellbeing page: the trust person first, with every way to reach them,
@@ -34,7 +26,12 @@ export function CoconWellbeing({
         size="compact"
       />
       <Container className="py-section grid items-start gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
-        {section.contact ? <TrustPerson contact={section.contact} /> : null}
+        {section.contact ? (
+          <TrustPerson
+            contact={section.contact}
+            className="md:sticky md:top-[calc(var(--header-height)+2rem)]"
+          />
+        ) : null}
         <ul className="divide-ink/12 border-ink/12 divide-y border-y md:col-start-2">
           {section.items.map((item) => (
             <li key={item.title}>
@@ -60,71 +57,5 @@ export function CoconWellbeing({
         </ul>
       </Container>
     </>
-  );
-}
-
-function TrustPerson({ contact }: { contact: ContactCard }) {
-  const t = useTranslations("CoCon.trust");
-  const phone = contact.phone?.replace(/[^\d+]/g, "");
-
-  return (
-    <section
-      aria-labelledby="trust-person"
-      className="on-night bg-night flex flex-col gap-5 rounded-lg p-6 text-white md:sticky md:top-[calc(var(--header-height)+2rem)] lg:p-8"
-    >
-      {contact.photo ? (
-        <Photo
-          image={contact.photo}
-          sizes="(min-width: 768px) 30vw, 90vw"
-          className="aspect-[4/5] max-w-56 rounded-md"
-        />
-      ) : null}
-      <div>
-        <h2 id="trust-person" className="type-display text-display-xs">
-          {contact.title ?? contact.name}
-        </h2>
-        {contact.title ? (
-          <p className="mt-2 text-lg font-semibold">{contact.name}</p>
-        ) : null}
-        {contact.role ? <p className="text-white/75">{contact.role}</p> : null}
-      </div>
-      {contact.description ? (
-        <div className="flex flex-col gap-3">
-          <Paragraphs text={contact.description} className="text-white/85" />
-        </div>
-      ) : null}
-      <div className="flex flex-wrap gap-2">
-        {phone ? (
-          <>
-            <Button asChild size="sm" variant="outline">
-              <a href={`tel:${phone}`}>
-                <PhoneIcon aria-hidden />
-                {t("call")}
-                <span className="sr-only">: {contact.phone}</span>
-              </a>
-            </Button>
-            <Button asChild size="sm" variant="outline">
-              <a
-                href={`https://wa.me/${phone.replace("+", "")}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MessageCircleIcon aria-hidden />
-                {t("whatsapp")}
-              </a>
-            </Button>
-          </>
-        ) : null}
-        {contact.email ? (
-          <Button asChild size="sm" variant="outline">
-            <a href={`mailto:${contact.email}`}>
-              <MailIcon aria-hidden />
-              {t("email")}
-              <span className="sr-only">: {contact.email}</span>
-            </a>
-          </Button>
-        ) : null}
-      </div>
-    </section>
   );
 }

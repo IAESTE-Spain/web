@@ -38,6 +38,7 @@
   "CoCon": {
     "navLabel": "Secciones de CoCon",
     "seeWorkshops": "Ver los talleres",
+    "seePolicies": "Leer todas las normas",
     "workshops": {
       "announced": "Los talleres de esta franja se anunciarán pronto.",
       "photoSoon": "Foto próximamente",
@@ -48,6 +49,7 @@
       "all": "Todos los talleres"
     },
     "trust": {
+      "about": "Qué hace la persona de confianza",
       "call": "Llamar",
       "whatsapp": "WhatsApp",
       "email": "Correo"
