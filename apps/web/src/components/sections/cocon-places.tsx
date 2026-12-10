@@ -40,18 +40,16 @@ export function CoconPlaces({ places }: { places: Place[] }) {
               .map((place) => (
                 <li
                   key={place.name}
-                  className="grid gap-x-6 gap-y-1.5 py-4 sm:grid-cols-[minmax(0,1fr)_auto]"
+                  className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-1.5 py-4"
                 >
                   <h4 className="text-ink text-lg leading-snug font-bold">
                     {place.name}
                   </h4>
                   {place.detail ? (
-                    <p className="text-ink-soft sm:col-start-1">
-                      {place.detail}
-                    </p>
+                    <p className="text-ink-soft col-start-1">{place.detail}</p>
                   ) : null}
                   {place.routes.length > 0 ? (
-                    <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-0.5 sm:col-start-1">
+                    <dl className="col-start-1 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-0.5">
                       {place.routes.map((route) => (
                         <div key={route.to} className="contents">
                           <dt className="text-ink-soft">{route.to}</dt>
@@ -67,7 +65,7 @@ export function CoconPlaces({ places }: { places: Place[] }) {
                       href={place.mapUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-blue-strong hover:text-navy inline-flex items-center gap-1 justify-self-start font-medium underline underline-offset-4 sm:col-start-2 sm:row-start-1 sm:justify-self-end"
+                      className="text-blue-strong hover:text-navy col-start-2 row-start-1 inline-flex items-center gap-1 justify-self-end font-medium underline underline-offset-4"
                     >
                       {t("map")}
                       <span className="sr-only">: {place.name}</span>

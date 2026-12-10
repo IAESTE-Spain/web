@@ -51,7 +51,8 @@ export function SectionHeading({
   title: string;
   lead?: string;
   eyebrow?: string;
-  size?: "md" | "sm";
+  /** `split` is for a heading beside its content: full size on phones, smaller while the column beside the content is narrow. */
+  size?: "md" | "sm" | "split";
   as?: "h1" | "h2" | "h3" | "h4";
   className?: string;
   /** Actions or meta under the lead. */
@@ -68,9 +69,11 @@ export function SectionHeading({
         id={id}
         className={cn(
           "type-display text-navy on-night:text-white",
-          size === "md"
-            ? "text-display-sm lg:text-display-md"
-            : "text-display-xs lg:text-display-sm",
+          {
+            md: "text-display-sm lg:text-display-md",
+            sm: "text-display-xs lg:text-display-sm",
+            split: "text-display-sm md:text-display-xs lg:text-display-sm",
+          }[size],
         )}
       >
         {title}

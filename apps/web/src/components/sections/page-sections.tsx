@@ -306,19 +306,20 @@ export function ScheduleBody({ days }: { days: ScheduleDay[] }) {
             key={day.day}
             className="border-navy/25 flex flex-col border-r border-b"
           >
-            <h3 className="bg-navy px-2.5 py-2 text-center text-sm font-bold text-white">
+            <h3 className="bg-navy px-4 py-2 text-sm font-bold text-white sm:px-2.5 sm:text-center">
               {day.day}
             </h3>
+            {/* On phones a day reads as a timetable, the time beside what happens. */}
             <ol className="divide-navy/25 flex flex-1 flex-col divide-y">
               {day.slots.map((slot, index) => (
                 <li
                   key={`${slot.time}-${String(index)}`}
-                  className="flex flex-col items-center justify-center px-2.5 py-3 text-center last:flex-1"
+                  className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3 px-4 py-3 text-sm sm:flex sm:flex-col sm:items-center sm:justify-center sm:px-2.5 sm:text-center sm:text-xs sm:last:flex-1"
                 >
-                  <p className="text-ink text-xs font-semibold tabular-nums">
+                  <p className="text-ink font-semibold tabular-nums">
                     {slot.time}
                   </p>
-                  <p className="text-ink-soft mt-1 text-xs leading-snug whitespace-pre-line">
+                  <p className="text-ink-soft leading-snug whitespace-pre-line sm:mt-1">
                     {slot.title}
                   </p>
                 </li>
@@ -366,7 +367,9 @@ function SectionBody({ section }: { section: PageSection }) {
 
 /**
  * One section of a fixed page: the heading, its lead and whatever goes under
- * them hold the left column, and the content reads on the right.
+ * them hold the left column, and the content reads on the right. On phones
+ * it is one column and the aside comes after the content, so a button follows
+ * what it acts on.
  */
 export function SectionRow({
   id,
@@ -386,17 +389,17 @@ export function SectionRow({
     <section
       id={id}
       aria-labelledby={`section-${id}`}
-      className="grid scroll-mt-[var(--header-height)] gap-6 py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 md:py-16"
+      className="grid scroll-mt-[var(--header-height)] gap-8 py-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 md:py-16"
     >
-      <SectionHeading
-        id={`section-${id}`}
-        title={heading}
-        lead={intro}
-        size="sm"
-        className="md:sticky md:top-[calc(var(--header-height)+2rem)] md:max-w-md md:self-start"
-      >
-        {aside}
-      </SectionHeading>
+      <div className="contents md:sticky md:top-[calc(var(--header-height)+2rem)] md:block md:max-w-md md:self-start">
+        <SectionHeading
+          id={`section-${id}`}
+          title={heading}
+          lead={intro}
+          size="split"
+        />
+        {aside ? <div className="order-last md:mt-7">{aside}</div> : null}
+      </div>
       <div className="flex flex-col gap-8">{children}</div>
     </section>
   );
@@ -420,8 +423,8 @@ export function PageSections({
 }) {
   if (sections.length === 0 && !children) return null;
   return (
-    <Container className="py-section">
-      <div className="divide-ink/12 border-ink/12 divide-y border-y">
+    <Container className="pb-section md:pt-section pt-4">
+      <div className="divide-ink/12 border-ink/12 divide-y border-b md:border-y">
         {sections.map((section) =>
           section.heading ? (
             <SectionRow
