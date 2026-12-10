@@ -72,6 +72,10 @@ catalog:
   radix-ui: 1.6.7
   lucide-react: 1.47.0
 
+  # 3D
+  three: 0.187.0
+  "@types/three": 0.187.0
+
   # Tooling
   typescript: 5.9.3
   "@types/node": 22.20.4

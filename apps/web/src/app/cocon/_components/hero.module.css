@@ -4,9 +4,43 @@
  * them to the theme.
  */
 .hero {
+  position: relative;
   /* The hero's wash is IAESTE blue everywhere else; here it is CoCon navy. */
   --blue-deep: #19415a;
   --blue-secondary: #19415a;
+}
+
+/*
+ * The badge draws over the whole hero, under the sticky site header (z-index
+ * 40), without taking the pointer. Only its grab area does: the hero's height
+ * from just right of the text column (the page column's left edge plus the
+ * lead's 42rem and a 2rem gap) to the right edge.
+ */
+.badge {
+  display: none;
+}
+
+@media (width >= 64rem) {
+  .badge {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .badgeHit {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: calc(
+      max(0px, (100% - var(--container-page)) / 2) + var(--spacing-gutter) +
+        44rem
+    );
+    pointer-events: auto;
+  }
 }
 
 .dateline {
