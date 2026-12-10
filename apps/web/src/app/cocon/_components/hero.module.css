@@ -1,0 +1,25 @@
+/*
+ * CoCon 2027's own colours (from its graphic chart), on its pages only. They
+ * are not part of the site's design, so don't reuse them elsewhere or add
+ * them to the theme.
+ */
+.hero {
+  /* The hero's wash is IAESTE blue everywhere else; here it is CoCon navy. */
+  --blue-deep: #19415a;
+  --blue-secondary: #19415a;
+}
+
+.dateline {
+  color: #f7dc3c;
+}
+
+/* The logo variations' colours, as a band under the navy hero. */
+.palette {
+  height: 0.375rem;
+  background: linear-gradient(
+    90deg,
+    #27a9e1 0 33.33%,
+    #f7dc3c 33.33% 66.67%,
+    #cc2333 66.67% 100%
+  );
+}

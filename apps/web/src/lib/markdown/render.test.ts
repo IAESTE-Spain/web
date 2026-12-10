@@ -9,6 +9,7 @@ import { localizedPath, matchPath } from "@/lib/routes";
 import { renderLlmsTxt } from "./llms";
 import { renderMarkdown } from "./render";
 import { richTextToMarkdown } from "./rich-text";
+import { titledItem } from "./sections";
 
 const content = contentFor(NATIONAL_SITE);
 const absolute = (path: string) => `https://iaeste.test${path}`;
@@ -155,11 +156,31 @@ describe("renderMarkdown", () => {
 
   it("nests a card's own bullets and paragraphs under its title", async () => {
     const markdown = await renderCoconMarkdown("es");
+    assert.equal(
+      titledItem("**Alojamientos.**", "- Urban Youth Hostel\n- Purple Nest"),
+      "- **Alojamientos.**\n  - Urban Youth Hostel\n  - Purple Nest",
+    );
+    assert.equal(
+      titledItem("**Transporte.**", "Metro.\n\nBono."),
+      "- **Transporte.** Metro.\n\n  Bono.",
+    );
+    assert.match(markdown, /^- \*\*Transporte local\.\*\* Bono SUMA 10/m);
+  });
+
+  it("links each CoCon place's name to its map, then how to get there", async () => {
+    const markdown = await renderCoconMarkdown("es");
     assert.match(
       markdown,
-      /^- \*\*Alojamientos\.\*\*\n {2}- Urban Youth Hostel .*\n {2}- Purple Nest /m,
+      /^- \[\*\*Purple Nest\*\*\]\(https:\/\/maps\.app\.goo\.gl\/\w+\)\. Aeropuerto: Metro L3 · L5\. Universidad: Bus 71\.$/m,
     );
-    assert.match(markdown, /^- \*\*Transporte local\.\*\* .*\n\n {2}El bono/m);
+  });
+
+  it("numbers each CoCon airport's steps under it", async () => {
+    const markdown = await renderCoconMarkdown("es");
+    assert.match(
+      markdown,
+      /^- \*\*MAD, Madrid-Barajas\.\*\* .* Tiempo: 3–4 h\. Precio: 30 €\.\n\n {2}1\. Desde la T4 .*\n {2}2\. Allí, el AVE/m,
+    );
   });
 
   it("gives CoCon's trust person with their contact details", async () => {

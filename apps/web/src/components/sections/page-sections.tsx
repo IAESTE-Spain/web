@@ -1,63 +1,36 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
-import { ArrowRightIcon } from "lucide-react";
 
-import { Button } from "@iaeste/ui/components/button";
 import { cn } from "@iaeste/ui/lib/utils";
 
 import type {
-  CallToAction,
   LinkedLogo,
   ListSection,
   PageSection,
   ScheduleDay,
 } from "@/lib/content";
+import { inlineWithLinks } from "../content/inline-links";
 import { RichText } from "../content/rich-text";
-import { SmartLink } from "../content/smart-link";
 import { Photo } from "../media/photo";
 import { Actions } from "./actions";
+import { CoconSectionParts } from "./cocon-parts";
 import { CoconContact, CoconTeamBody } from "./cocon-team";
 import { Container } from "./container";
 import { buildScheduleGrid } from "./schedule-grid";
 import { SectionHeading } from "./section";
+import { inlineWithTransit } from "./transit-text";
 
-const LINK_RE = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g;
-
-function inlineWithLinks(text: string) {
-  const parts: (string | { label: string; href: string })[] = [];
-  let last = 0;
-  for (const match of text.matchAll(LINK_RE)) {
-    const index = match.index;
-    if (index > last) parts.push(text.slice(last, index));
-    if (match[1] && match[2]) {
-      parts.push({ label: match[1], href: match[2] });
-    }
-    last = index + match[0].length;
-  }
-  if (last < text.length) parts.push(text.slice(last));
-  return parts.map((part, i) =>
-    typeof part === "string" ? (
-      part
-    ) : (
-      <a
-        key={i}
-        href={part.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-blue-strong hover:text-navy font-medium underline underline-offset-2"
-      >
-        {part.label}
-      </a>
-    ),
-  );
-}
-
-function CardDescriptionText({ text }: { text: string }) {
+function CardDescriptionText({
+  text,
+  inline = inlineWithLinks,
+}: {
+  text: string;
+  inline?: (text: string) => ReactNode;
+}) {
   const lines = text.split("\n");
   if (!lines.some((line) => line.startsWith("- "))) {
     return (
-      <p className="text-ink-soft mt-2 whitespace-pre-line">
-        {inlineWithLinks(text)}
-      </p>
+      <p className="text-ink-soft mt-2 whitespace-pre-line">{inline(text)}</p>
     );
   }
   const blocks: { kind: "paragraph" | "list"; lines: string[] }[] = [];
@@ -79,7 +52,7 @@ function CardDescriptionText({ text }: { text: string }) {
       {blocks.map((block, index) =>
         block.kind === "paragraph" ? (
           <p key={index} className="text-ink-soft">
-            {inlineWithLinks(block.lines.join("\n"))}
+            {inline(block.lines.join("\n"))}
           </p>
         ) : (
           <ul key={index} className="flex flex-col gap-2.5">
@@ -90,7 +63,7 @@ function CardDescriptionText({ text }: { text: string }) {
                   className="size-2.5 shrink-0 -translate-y-0.5 rounded-full bg-[var(--list-bullet-color,var(--blue-strong))]"
                 />
                 <span className="text-ink-soft whitespace-pre-line">
-                  {inlineWithLinks(bullet)}
+                  {inline(bullet)}
                 </span>
               </li>
             ))}
@@ -104,7 +77,9 @@ function CardDescriptionText({ text }: { text: string }) {
 export function ListBody({
   section,
 }: {
-  section: Pick<ListSection, "style" | "items" | "contact"> & { id?: string };
+  section: Pick<ListSection, "style" | "items" | "contact" | "journeys"> & {
+    id?: string;
+  };
 }) {
   if (section.style === "steps") {
     return (
@@ -193,18 +168,22 @@ export function ListBody({
           ) : null}
         </CoconContact>
       ) : null}
-      {section.items.map((item, index) => (
+      {section.items.map((item) => (
         <li
           key={item.title}
+          data-slot="list-card"
           className={cn(
             "border-blue border-t-2 pt-4",
-            section.id === "arrival" && index === 0 && "sm:col-span-2",
             section.id === "policies" && "sm:col-span-2",
           )}
         >
           <h3 className="text-ink text-lg font-bold">{item.title}</h3>
           {item.description ? (
-            <CardDescriptionText text={item.description} />
+            <CardDescriptionText
+              text={item.description}
+              // The cards beside CoCon's journeys are about getting around, so their line codes show as icons.
+              inline={section.journeys ? inlineWithTransit : undefined}
+            />
           ) : null}
         </li>
       ))}
@@ -355,7 +334,14 @@ export function ScheduleBody({ days }: { days: ScheduleDay[] }) {
 function SectionBody({ section }: { section: PageSection }) {
   switch (section.kind) {
     case "list":
-      return <ListBody section={section} />;
+      return (
+        <>
+          <CoconSectionParts section={section} />
+          {section.items.length > 0 || section.contact ? (
+            <ListBody section={section} />
+          ) : null}
+        </>
+      );
     case "logos":
       return <LogosBody logos={section.logos} />;
     case "people":
@@ -385,10 +371,11 @@ function SectionBody({ section }: { section: PageSection }) {
  */
 export function PageSections({
   sections,
-  programmeCta,
+  actions,
 }: {
   sections: PageSection[];
-  programmeCta?: CallToAction;
+  /** Buttons or links under a section's heading, by section id. */
+  actions?: Partial<Record<string, ReactNode>>;
 }) {
   if (sections.length === 0) return null;
   return (
@@ -409,19 +396,8 @@ export function PageSections({
                 size="sm"
                 className="md:sticky md:top-[calc(var(--header-height)+2rem)] md:max-w-md md:self-start"
               >
-                {section.id === "programme" && programmeCta ? (
-                  <Actions>
-                    <Button asChild size="lg">
-                      <SmartLink
-                        href={programmeCta.href}
-                        data-track="cta-click"
-                        data-track-place="cocon-programme"
-                      >
-                        {programmeCta.label}
-                        <ArrowRightIcon />
-                      </SmartLink>
-                    </Button>
-                  </Actions>
+                {actions?.[section.id] ? (
+                  <Actions>{actions[section.id]}</Actions>
                 ) : null}
               </SectionHeading>
               <div className="flex flex-col gap-8">

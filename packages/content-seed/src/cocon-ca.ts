@@ -13,50 +13,92 @@ export const coconCa = {
       url: "https://forms.gle/ds33rB5YNo2cU3tG8",
     },
   },
+  dateline: "22–25 d'abril de 2027 · València",
   information: {
-    heading: "Informació general",
-    intro: "Dates, allotjaments, espais i activitats de la trobada.",
-    items: [
+    heading: "On és tot",
+    intro: "On dormiràs, faràs els tallers, soparàs i quedaràs per als tours.",
+    places: [
       {
-        title: "Data i seu",
-        description:
-          "València, del 22 al 25 d'abril de 2027 (22 arribada, 25 sortida).",
+        name: "Urban Youth Hostel",
+        kind: "stay",
+        mapUrl: "https://maps.app.goo.gl/zs6GQ59hefJrtnzT8",
+        routes: [
+          { to: "Aeroport", lines: "Metro L5" },
+          { to: "Universitat", lines: "Metro L6 · Bus 99" },
+        ],
       },
       {
-        title: "Allotjaments",
-        description:
-          "- Urban Youth Hostel ([Veure mapa](https://maps.app.goo.gl/zs6GQ59hefJrtnzT8)). Aeroport: metro L5. Universitat: metro L6 o bus 99.\n- Purple Nest ([Veure mapa](https://maps.app.goo.gl/HNyWhus8jDexJ5tY6)). Aeroport: metro L3 o L5. Universitat: bus 71.",
+        name: "Purple Nest",
+        kind: "stay",
+        mapUrl: "https://maps.app.goo.gl/HNyWhus8jDexJ5tY6",
+        routes: [
+          { to: "Aeroport", lines: "Metro L3 · L5" },
+          { to: "Universitat", lines: "Bus 71" },
+        ],
       },
       {
-        title: "Espais",
-        description:
-          "- Tallers: Casa de l'Alumne, Universitat Politècnica de València ([Veure mapa](https://maps.app.goo.gl/a2aXYo71arVvTHSs7)). Els tallers comencen a les 9:30 h.\n- Sopars: Falla Luis Lamarca Velázquez ([Veure mapa](https://maps.app.goo.gl/u4NMsifp6c5BSP8q8)).",
+        name: "Casa de l'Alumne, Universitat Politècnica de València",
+        kind: "workshops",
+        detail: "Els tallers comencen a les 9:30 h.",
+        mapUrl: "https://maps.app.goo.gl/a2aXYo71arVvTHSs7",
       },
       {
-        title: "Activitats pre i post CoCon",
-        description:
-          "- Tour pre-activitat: punt de trobada a la parada de metro Colón ([Veure mapa](https://maps.app.goo.gl/oMZ5QGRmPBRfnKHP9)).\n- Tour post-activitat: Museu de les Ciències Príncipe Felipe, Ciutat de les Arts i les Ciències ([Veure mapa](https://maps.app.goo.gl/NNk8r6qp3TYeyawg9)).",
+        name: "Falla Luis Lamarca Velázquez",
+        kind: "dinners",
+        detail: "Els sopars de dijous i divendres.",
+        mapUrl: "https://maps.app.goo.gl/u4NMsifp6c5BSP8q8",
+      },
+      {
+        name: "Parada de metro Colón",
+        kind: "tour",
+        detail: "Punt de trobada del tour preconferència, el dijous.",
+        mapUrl: "https://maps.app.goo.gl/oMZ5QGRmPBRfnKHP9",
+      },
+      {
+        name: "Museu de les Ciències Príncep Felip",
+        kind: "tour",
+        detail:
+          "Tour postconferència a la Ciutat de les Arts i les Ciències, el diumenge.",
+        mapUrl: "https://maps.app.goo.gl/NNk8r6qp3TYeyawg9",
       },
     ],
   },
   arrival: {
     heading: "Arribada i transport",
-    intro: "Punts de trobada, trasllats i recomanacions de viatge.",
+    intro: "Com arribar a València i moure-te per la ciutat.",
+    journeys: [
+      {
+        code: "VLC",
+        name: "Aeroport de València",
+        note: "L'aeroport més proper.",
+        duration: "25–35 min",
+        price: "4,80 €",
+        steps:
+          "Metro directe a l'allotjament: L5 per a Urban Youth Hostel, L3 o L5 per a Purple Nest.",
+      },
+      {
+        code: "MAD",
+        name: "Madrid-Barajas",
+        note: "Si busques una combinació més econòmica de vol i tren o no tens cap altra opció.",
+        duration: "3–4 h",
+        price: "30 €",
+        steps:
+          "Des de la T4 (autobús gratuït des de T1, T2 o T3), agafa la línia C1 de Rodalies (Cercanías) fins a Madrid-Chamartín (12 min).\nAllà, l'AVE fins a València-Joaquín Sorolla (2 h). Compra els bitllets amb antelació a [Renfe](https://www.renfe.com/es/ca) i deixa marge per possibles retards.",
+      },
+      {
+        code: "ALC",
+        name: "Alacant",
+        duration: "2 h 30 min – 3 h",
+        price: "30 €",
+        steps:
+          "Agafa l'autobús C6 fins a l'estació d'Alacant-Terminal.\nDes d'allà, un tren de [Renfe](https://www.renfe.com/es/ca) a València Estació del Nord o Joaquín Sorolla. Compra els bitllets amb antelació i deixa marge per possibles retards.",
+      },
+    ],
     items: [
-      {
-        title: "Com arribar-hi",
-        description:
-          "- Opció 1: volar a València (VLC), l'aeroport més proper. Des d'allà, metro directe a l'allotjament: L5 per a Urban Youth Hostel o L3/L5 per a Purple Nest (uns 25–35 min, 4,80 €).\n- Opció 2: volar a Madrid-Barajas (MAD) si busques una combinació més econòmica de vol i tren o no tens cap altra opció. Des de la T4 (autobús gratuït des de T1, T2 o T3), agafa la línia C1 de Rodalies (Cercanías) fins a Madrid-Chamartín (12 min) i allà l'AVE fins a València-Joaquín Sorolla (2 h, 30 €). Pots comprar els bitllets de tren a [Renfe](https://www.renfe.com/es/ca). Temps total estimat: 3–4 h des de l'aterratge. Deixa marge per possibles retards i compra els bitllets amb antelació.\n- Opció 3: volar a Alacant (ALC). Agafa l'autobús C6 fins a l'estació d'Alacant-Terminal i des d'allà un tren de [Renfe](https://www.renfe.com/es/ca) a València Estació del Nord o Joaquín Sorolla. Durada estimada: 2 h 30 min – 3 h, 30 €. Deixa marge per possibles retards i compra els bitllets amb antelació.",
-      },
-      {
-        title: "Punts de trobada",
-        description:
-          "Dijous de 15:00 a 19:00: check-in al teu allotjament i punt de trobada a la parada de metro Colón per al tour preconferència.",
-      },
       {
         title: "Transport local",
         description:
-          "Per anar a la UPV: metro L6 o bus 99 des d'Urban Youth Hostel, i bus 71 des de Purple Nest.\n\nL'abonament SUMA 10 costa 6,50 € (targeta inclosa), permet fer 10 viatges en autobús, metro i tramvia per València amb transbordaments inclosos, es compra a les màquines de les estacions de metro i surt molt més barat que comprar bitllets individuals (0,54 € per viatge enfront d'1,50–2 €).",
+          "Abonament SUMA 10: 10 viatges en metro, autobús i tramvia per 6,50 €, amb transbordaments i targeta inclosos. Es compra a les màquines del metro; un bitllet solt costa 1,50–2 €.",
       },
     ],
   },
@@ -114,6 +156,12 @@ export const coconCa = {
     heading: "Tallers",
     intro:
       "Sessions pràctiques per aprendre, compartir idees i emportar-te eines reals per al teu comitè.",
+    sessions: [
+      { label: "Divendres al matí", time: "09:30–12:30", workshops: [] },
+      { label: "Divendres a la tarda", time: "14:00–17:00", workshops: [] },
+      { label: "Dissabte al matí", time: "09:30–12:30", workshops: [] },
+      { label: "Dissabte a la tarda", time: "14:00–17:00", workshops: [] },
+    ],
     items: [
       {
         title: "Què hi pots esperar",
@@ -125,13 +173,10 @@ export const coconCa = {
   fees: {
     heading: "Quota",
     intro: "Quota d'inscripció per a participants.",
-    items: [
-      {
-        title: "250 €",
-        description:
-          "Què inclou la quota (transport addicional, assegurança, visat o nits extra van pel teu compte):\n- 3 nits d'allotjament + 3 esmorzars.\n- 3 dinars, sopars de dijous i divendres i menjar dels descansos.\n- Lloguer dels espais.\n- Welcome pack.\n\n[Inscriu-te a la CoCon](https://forms.gle/ds33rB5YNo2cU3tG8).",
-      },
-    ],
+    amount: "250 €",
+    included:
+      "3 nits d'allotjament i 3 esmorzars\n3 dinars, sopars de dijous i divendres i menjar dels descansos\nLloguer dels espais\nWelcome pack",
+    excluded: "Transport addicional\nAssegurança\nVisat\nNits extra",
   },
   team: {
     heading: "Equip CoCon",

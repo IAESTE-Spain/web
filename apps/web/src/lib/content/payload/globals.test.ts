@@ -227,68 +227,6 @@ describe("mapStaticPage", () => {
     );
   });
 
-  it("lists CoCon's organisers with whatever details they have", () => {
-    const page = mapStaticPage(
-      "cocon",
-      {
-        hero: { heading: "CoCon" },
-        team: {
-          heading: "Equipo",
-          members: [
-            { name: "Ana", role: "Eventos", email: "ana@iaeste.es" },
-            { name: "Luis", phone: "600 00 00 00", photo: 7 },
-            { role: "Sin nombre" },
-          ],
-        },
-      },
-      es,
-    );
-    assert.deepEqual(page.sections, [
-      {
-        kind: "people",
-        id: "team",
-        heading: "Equipo",
-        people: [
-          { name: "Ana", role: "Eventos", email: "ana@iaeste.es" },
-          { name: "Luis", phone: "600 00 00 00" },
-        ],
-      },
-    ]);
-  });
-
-  it("keeps CoCon's trust person apart from the policy cards", () => {
-    const policies = (contact: object) =>
-      mapStaticPage(
-        "cocon",
-        {
-          hero: { heading: "CoCon" },
-          policies: {
-            heading: "Normas",
-            contact,
-            items: [{ title: "Cancelación" }],
-          },
-        },
-        es,
-      ).sections;
-    const section = {
-      kind: "list",
-      id: "policies",
-      heading: "Normas",
-      style: "cards",
-      items: [{ title: "Cancelación" }],
-    };
-    assert.deepEqual(
-      policies({ title: "Persona de confianza", name: "Ana", phone: "600" }),
-      [
-        {
-          ...section,
-          contact: { name: "Ana", phone: "600", title: "Persona de confianza" },
-        },
-      ],
-    );
-    assert.deepEqual(policies({ title: "Persona de confianza" }), [section]);
-  });
-
   it("keeps complete contact channels only", () => {
     const page = mapStaticPage(
       "contact",

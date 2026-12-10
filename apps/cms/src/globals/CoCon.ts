@@ -1,3 +1,9 @@
+import {
+  feeFields,
+  journeysField,
+  placesField,
+  sessionsField,
+} from "../fields/cocon";
 import { heroField, itemsField, sectionField } from "../fields/page-sections";
 import { pageGlobal } from "./page-global";
 
@@ -34,6 +40,16 @@ export const CoCon = pageGlobal({
               "Aviso opcional sobre el estado de la edición. Se muestra sobre las secciones.",
           },
         },
+        {
+          name: "dateline",
+          type: "text",
+          label: "Fecha y lugar",
+          localized: true,
+          admin: {
+            description:
+              "Se muestra bajo el título, en grande. Por ejemplo: 22–25 de abril de 2027 · València.",
+          },
+        },
       ],
     },
     {
@@ -44,14 +60,14 @@ export const CoCon = pageGlobal({
           label: "Información general",
           description:
             "Fechas, sede, alojamiento y datos prácticos para preparar la asistencia.",
-          fields: [cardsField()],
+          fields: [placesField(), cardsField()],
         }),
         sectionField({
           name: "arrival",
           label: "Llegada y transporte",
           description:
-            "Puntos de encuentro, traslados y recomendaciones de viaje.",
-          fields: [cardsField()],
+            "Cómo llegar desde cada aeropuerto y moverse por la ciudad.",
+          fields: [journeysField(), cardsField()],
         }),
         sectionField({
           name: "programme",
@@ -112,7 +128,7 @@ export const CoCon = pageGlobal({
           label: "Talleres",
           description:
             "Sesiones prácticas, elección de talleres y aprendizaje.",
-          fields: [cardsField()],
+          fields: [sessionsField(), cardsField()],
         }),
         sectionField({
           name: "team",
@@ -226,6 +242,7 @@ export const CoCon = pageGlobal({
           label: "Cuotas",
           description: "Cuotas de inscripción según el tipo de participante.",
           fields: [
+            ...feeFields(),
             itemsField({ label: "Cuotas", singular: "Cuota", maxRows: 12 }),
           ],
         }),
