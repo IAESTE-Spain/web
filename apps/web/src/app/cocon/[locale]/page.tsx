@@ -44,6 +44,7 @@ export default async function CoConPage({ params }: PageProps) {
   return (
     <>
       <CoconHero
+        badge
         before={
           page.eyebrow ? (
             <p className="text-sky text-sm font-semibold">{page.eyebrow}</p>

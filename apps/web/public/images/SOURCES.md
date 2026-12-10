@@ -43,6 +43,8 @@ the hero, up to 1200px for portraits), re-encoded as JPEG and stripped of EXIF d
 | `cocon-vaea-tesan.jpg`          | Organiser portrait            |
 | `Logo Cocon27.png`              | Header logo on the CoCon page |
 
+`cocon-badge/front.webp`, `back.webp` and `strap.webp` are the textures of the 3D badge on the CoCon home hero. `apps/web/src/app/cocon/_components/badge/build-artwork.ts` draws them from the fan lockup in the CoCon 2027 graphic chart, with the lettering set in Jost.
+
 ## Transit icons
 
 The CoCon page marks its transport mentions with operators' line icons and
