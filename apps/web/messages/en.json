@@ -68,6 +68,101 @@
       "excluded": "Not included"
     }
   },
+  "CoConPaella": {
+    "trigger": "Are you hungry?",
+    "title": "Paella police",
+    "close": "Close",
+    "pantry": "Pantry",
+    "hint": "Press an ingredient to add it, and again to take it out. The order matters.",
+    "start": "Let it cook",
+    "off": "Take it off the heat",
+    "stir": "Give it a stir",
+    "again": "Make another",
+    "heatLabel": "Time on the heat",
+    "mood": "Grandma's mood",
+    "zones": {
+      "soup": "Soup",
+      "socarrat": "Socarrat",
+      "charcoal": "Charcoal"
+    },
+    "headline": "Açò no és paella, és arròs amb coses.",
+    "headlineMeaning": "This isn't paella, it's rice with stuff.",
+    "says": {
+      "hello": "Hello. Shall we make a paella?",
+      "dinner": "Paella for dinner? Oh, go on then.",
+      "removed": "Okay, out it goes.",
+      "first": "Not yet. First: {list}.",
+      "late": "It's too late for that.",
+      "grudging": "Good, but take out: {list}.",
+      "soup": "Now we wait.",
+      "socarrat": "Can you hear it crackle?",
+      "charcoal": "I smell burning…",
+      "stir": "Don't stir it!"
+    },
+    "verdicts": {
+      "socarrat": {
+        "title": "Paella valenciana. Grandma approves.",
+        "text": "It came out really well.",
+        "debatable": "Really good. I don't add {list}, though."
+      },
+      "soup": {
+        "title": "This is soup.",
+        "text": "It needed a bit longer."
+      },
+      "charcoal": {
+        "title": "This is charcoal.",
+        "text": "It got burnt."
+      },
+      "crime": {
+        "text": "The problem: {list}.",
+        "stir": "stirring the rice"
+      }
+    },
+    "names": {
+      "chicken": "Chicken",
+      "peas": "Peas",
+      "garrofo": "Garrofó beans",
+      "saffron": "Saffron",
+      "onion": "Onion",
+      "oil": "Olive oil",
+      "chorizo": "Chorizo",
+      "rosemary": "Rosemary",
+      "bajoqueta": "Flat beans",
+      "water": "Water",
+      "colouring": "Food colouring",
+      "rabbit": "Rabbit",
+      "seafood": "Seafood",
+      "tomato": "Tomato",
+      "snails": "Snails",
+      "pepper": "Red pepper",
+      "salt": "Salt",
+      "rice": "Rice",
+      "artichoke": "Artichoke",
+      "paprika": "Paprika"
+    },
+    "lines": {
+      "oil": "A good splash.",
+      "chicken": "Let it brown.",
+      "rabbit": "Rabbit, very good.",
+      "bajoqueta": "Fry the beans well.",
+      "garrofo": "Garrofó, my favourite.",
+      "tomato": "That smells good.",
+      "saffron": "Just a little.",
+      "water": "Fill it right up.",
+      "salt": "Only a little.",
+      "rice": "And now, don't touch it.",
+      "paprika": "Careful, it burns.",
+      "rosemary": "One sprig is enough.",
+      "snails": "Snails! Lovely.",
+      "artichoke": "Artichoke? Well, all right.",
+      "onion": "Onion? I don't add it.",
+      "colouring": "Food colouring? Just this once.",
+      "pepper": "Red pepper? Not in my house.",
+      "chorizo": "Chorizo? No way!",
+      "peas": "Peas? Oh, no.",
+      "seafood": "Seafood? That's a different dish."
+    }
+  },
   "Footer": {
     "tagline": "Paid technical internships abroad, run by student volunteers at universities across Spain.",
     "programme": "The programme",

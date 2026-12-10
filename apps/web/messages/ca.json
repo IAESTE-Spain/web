@@ -68,6 +68,101 @@
       "excluded": "No inclou"
     }
   },
+  "CoConPaella": {
+    "trigger": "Tens fam?",
+    "title": "Policia de la paella",
+    "close": "Tancar",
+    "pantry": "Rebost",
+    "hint": "Toca un ingredient per a tirar-lo i una altra vegada per a traure'l. L'ordre importa.",
+    "start": "Deixar coure",
+    "off": "Traure del foc",
+    "stir": "Remenar un poc",
+    "again": "Fer-ne una altra",
+    "heatLabel": "Temps al foc",
+    "mood": "Humor de la iaia",
+    "zones": {
+      "soup": "Sopa",
+      "socarrat": "Socarrat",
+      "charcoal": "Carbó"
+    },
+    "headline": "Açò no és paella, és arròs amb coses.",
+    "headlineMeaning": "",
+    "says": {
+      "hello": "Hola. Fem una paella?",
+      "dinner": "Paella per a sopar? Bo, va.",
+      "removed": "Val, fora.",
+      "first": "Encara no. Primer: {list}.",
+      "late": "Per a això ja és tard.",
+      "grudging": "Bé, però trau: {list}.",
+      "soup": "Ara, a esperar.",
+      "socarrat": "Sents com cruix?",
+      "charcoal": "Fa olor de cremat…",
+      "stir": "No ho remenes!"
+    },
+    "verdicts": {
+      "socarrat": {
+        "title": "Paella valenciana. La iaia aprova.",
+        "text": "T'ha eixit molt bona.",
+        "debatable": "Molt bona. Encara que jo no li pose {list}."
+      },
+      "soup": {
+        "title": "Açò és sopa.",
+        "text": "Li faltava una estona."
+      },
+      "charcoal": {
+        "title": "Açò és carbó.",
+        "text": "S'ha cremat."
+      },
+      "crime": {
+        "text": "El problema: {list}.",
+        "stir": "remenar l'arròs"
+      }
+    },
+    "names": {
+      "chicken": "Pollastre",
+      "peas": "Pésols",
+      "garrofo": "Garrofó",
+      "saffron": "Safrà",
+      "onion": "Ceba",
+      "oil": "Oli d'oliva",
+      "chorizo": "Xoriço",
+      "rosemary": "Romer",
+      "bajoqueta": "Bajoqueta",
+      "water": "Aigua",
+      "colouring": "Colorant",
+      "rabbit": "Conill",
+      "seafood": "Marisc",
+      "tomato": "Tomaca",
+      "snails": "Caragols",
+      "pepper": "Pimentó roig",
+      "salt": "Sal",
+      "rice": "Arròs",
+      "artichoke": "Carxofa",
+      "paprika": "Pebre roig"
+    },
+    "lines": {
+      "oil": "Un bon raig.",
+      "chicken": "Que es daure bé.",
+      "rabbit": "Molt bé, conill.",
+      "bajoqueta": "La verdura, ben fregida.",
+      "garrofo": "El garrofó, el meu preferit.",
+      "tomato": "Que bé que olora.",
+      "saffron": "Un poquet, res més.",
+      "water": "Fins dalt d'aigua.",
+      "salt": "Només un poc.",
+      "rice": "I ara, ni tocar-lo.",
+      "paprika": "Compte, que es crema.",
+      "rosemary": "Una rameta i ja està.",
+      "snails": "Caragols! Que bons.",
+      "artichoke": "Carxofa? Bo, val.",
+      "onion": "Ceba? Jo no en pose.",
+      "colouring": "Colorant? Per esta vegada.",
+      "pepper": "Pimentó? A ma casa, no.",
+      "chorizo": "Xoriço? Ni parlar-ne!",
+      "peas": "Pésols? Ai, no.",
+      "seafood": "Marisc? Això és un altre plat."
+    }
+  },
   "Footer": {
     "tagline": "Pràctiques tècniques remunerades a l'estranger, gestionades per estudiants voluntaris a universitats d'arreu d'Espanya.",
     "programme": "El programa",

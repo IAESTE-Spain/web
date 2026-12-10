@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 import { PageHero } from "@/components/sections/page-hero";
 import { BadgeLoader } from "./badge/badge-loader";
@@ -14,7 +14,7 @@ export function CoconHero({
   badge = false,
   ...props
 }: Omit<ComponentProps<typeof PageHero>, "subtitle"> & {
-  dateline?: string;
+  dateline?: ReactNode;
   badge?: boolean;
 }) {
   return (

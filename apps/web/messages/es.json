@@ -68,6 +68,101 @@
       "excluded": "No incluye"
     }
   },
+  "CoConPaella": {
+    "trigger": "¿Tienes hambre?",
+    "title": "Policía de la paella",
+    "close": "Cerrar",
+    "pantry": "Despensa",
+    "hint": "Toca un ingrediente para echarlo y otra vez para sacarlo. El orden importa.",
+    "start": "Dejar cocer",
+    "off": "Retirar del fuego",
+    "stir": "Remover un poco",
+    "again": "Hacer otra",
+    "heatLabel": "Tiempo en el fuego",
+    "mood": "Humor de la iaia",
+    "zones": {
+      "soup": "Sopa",
+      "socarrat": "Socarrat",
+      "charcoal": "Carbón"
+    },
+    "headline": "Açò no és paella, és arròs amb coses.",
+    "headlineMeaning": "Esto no es paella, es arroz con cosas.",
+    "says": {
+      "hello": "Hola. ¿Hacemos una paella?",
+      "dinner": "¿Paella para cenar? Bueno, venga.",
+      "removed": "Vale, fuera.",
+      "first": "Aún no. Primero: {list}.",
+      "late": "Para eso ya es tarde.",
+      "grudging": "Bien, pero quita: {list}.",
+      "soup": "Ahora, a esperar.",
+      "socarrat": "¿Oyes cómo cruje?",
+      "charcoal": "Huele a quemado…",
+      "stir": "¡No lo remuevas!"
+    },
+    "verdicts": {
+      "socarrat": {
+        "title": "Paella valenciana. La iaia aprueba.",
+        "text": "Te ha salido muy buena.",
+        "debatable": "Muy buena. Aunque yo no le pongo {list}."
+      },
+      "soup": {
+        "title": "Esto es sopa.",
+        "text": "Le faltaba un rato."
+      },
+      "charcoal": {
+        "title": "Esto es carbón.",
+        "text": "Se ha quemado."
+      },
+      "crime": {
+        "text": "El problema: {list}.",
+        "stir": "remover el arroz"
+      }
+    },
+    "names": {
+      "chicken": "Pollo",
+      "peas": "Guisantes",
+      "garrofo": "Garrofó",
+      "saffron": "Azafrán",
+      "onion": "Cebolla",
+      "oil": "Aceite de oliva",
+      "chorizo": "Chorizo",
+      "rosemary": "Romero",
+      "bajoqueta": "Bajoqueta",
+      "water": "Agua",
+      "colouring": "Colorante",
+      "rabbit": "Conejo",
+      "seafood": "Marisco",
+      "tomato": "Tomate",
+      "snails": "Caracoles",
+      "pepper": "Pimiento rojo",
+      "salt": "Sal",
+      "rice": "Arroz",
+      "artichoke": "Alcachofa",
+      "paprika": "Pimentón"
+    },
+    "lines": {
+      "oil": "Un buen chorro.",
+      "chicken": "Que se dore bien.",
+      "rabbit": "Muy bien, conejo.",
+      "bajoqueta": "La verdura, bien frita.",
+      "garrofo": "El garrofó, mi favorito.",
+      "tomato": "Qué bien huele.",
+      "saffron": "Un poquito, nada más.",
+      "water": "Hasta arriba de agua.",
+      "salt": "Solo un poco.",
+      "rice": "Y ahora, ni tocarlo.",
+      "paprika": "Cuidado, que se quema.",
+      "rosemary": "Una ramita y ya está.",
+      "snails": "¡Caracoles! Qué ricos.",
+      "artichoke": "¿Alcachofa? Bueno, vale.",
+      "onion": "¿Cebolla? Yo no le pongo.",
+      "colouring": "¿Colorante? Por esta vez.",
+      "pepper": "¿Pimiento? En mi casa, no.",
+      "chorizo": "¿Chorizo? ¡Ni hablar!",
+      "peas": "¿Guisantes? Ay, no.",
+      "seafood": "¿Marisco? Ese es otro plato."
+    }
+  },
   "Footer": {
     "tagline": "Prácticas técnicas remuneradas en el extranjero, gestionadas por estudiantes voluntarios en universidades de toda España.",
     "programme": "El programa",
