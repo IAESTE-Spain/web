@@ -25,9 +25,9 @@ export const legalEs = {
       h("h3", "Formularios"),
       p("Cuando envías un formulario de la web, guardamos estos datos:"),
       ul([
-        "Tu nombre y tu correo electrónico.",
+        "Tu nombre, tu correo electrónico y tu mensaje, si escribes uno.",
         "Si eres estudiante, tu universidad y, si los indicas, qué estudias y tu número de WhatsApp.",
-        "Si nos escribes por otro motivo, el nombre de tu empresa o universidad y tu mensaje.",
+        "Si nos escribes por otro motivo, el nombre de tu empresa o universidad.",
         "El idioma de la página desde la que envías el formulario.",
         "Las etiquetas de campaña utm_source, utm_medium y utm_campaign, cuando llegas desde un enlace de campaña. Son las de la primera página que visitas si aceptas las cookies, y las de la página del formulario si no.",
         "Si pides la newsletter, la fecha, la hora y la dirección IP desde la que das tu consentimiento.",
