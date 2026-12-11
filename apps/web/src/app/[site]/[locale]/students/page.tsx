@@ -6,6 +6,7 @@ import type { Locale } from "@iaeste/validators/locale";
 import { Button } from "@iaeste/ui/components/button";
 
 import { FactList } from "@/components/content/fact-list";
+import { Volunteers } from "@/components/content/volunteers";
 import { LeadSection } from "@/components/leads/lead-section";
 import { FaqSection } from "@/components/sections/faq-section";
 import { PageSections } from "@/components/sections/page-sections";
@@ -62,6 +63,7 @@ export default async function StudentsPage({ params }: PageProps) {
         ),
       }}
     >
+      <Volunteers content={content} locale={locale} />
       <LeadSection
         title={closing?.title ?? t("Finder.formTitle")}
         lead={closing?.lead ?? t("Finder.formLead")}

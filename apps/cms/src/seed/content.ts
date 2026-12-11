@@ -56,6 +56,7 @@ const EXPERIENCES_PUBLISHED_AT = "2024-12-01T09:00:00.000Z";
 /** A story as the seed writes it; `committeeSlug` is optional. */
 type StorySeed = Omit<CommitteeExperienceSeed, "committeeSlug"> & {
   committeeSlug?: string;
+  kind?: Experience["kind"];
   /** Host country; volunteering, or hosting an intern, is in Spain. */
   country?: string;
 };
@@ -70,6 +71,7 @@ export async function seedExperiences(payload: Payload, req: PayloadRequest) {
   const stories: StorySeed[] = [
     ...experiences.map((experience) => ({
       ...experience,
+      kind: "volunteer" as const,
       publishedAt: EXPERIENCES_PUBLISHED_AT,
       // The national office's stories, so they stay on iaeste.es.
       alsoOnNational: true,
@@ -103,6 +105,7 @@ export async function seedExperiences(payload: Payload, req: PayloadRequest) {
         _status: "published",
         publishedAt: experience.publishedAt,
         consent: true,
+        kind: experience.kind ?? "internship",
         featured: experience.featured ?? false,
         title: experience.title.es,
         slug: experience.slug.es,

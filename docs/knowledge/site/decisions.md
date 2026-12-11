@@ -39,7 +39,7 @@ Pages carry a student-facing summary. Blog posts carry the full mechanics, inclu
 
 ## Experiences
 
-Only real people and their own words. The six volunteer testimonials from the old site's Experiencias page are seeded as published, consent ticked, because each person put the same text and photo there. Offices are not stated as current (the presidency has changed since the texts were written), so titles read as what the person did. Four people were unnamed on the old page; their first names come from the photo file names and the office can correct them in the admin. No invented internship stories.
+Only real people and their own words. The six volunteer testimonials from the old site's Experiencias page are seeded as published, consent ticked, because each person put the same text and photo there. Offices are not stated as current (the presidency has changed since the texts were written), so titles read as what the person did. Four people were unnamed on the old page; their first names come from the photo file names and the office can correct them in the admin. No invented internship stories. The Experiences page is for internships; the volunteers' stories are a type of their own, shown as «Nuestros voluntarios» on the students page and on their committee's join page.
 
 ## Legal
 

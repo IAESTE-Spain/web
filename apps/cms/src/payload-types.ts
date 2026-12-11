@@ -450,6 +450,10 @@ export interface Experience {
    * Se rellena al publicar por primera vez si está vacía.
    */
   publishedAt?: string | null;
+  /**
+   * Las prácticas salen en Experiencias; el voluntariado, en la página de Estudiantes y en la de unirse del comité.
+   */
+  kind: 'internship' | 'volunteer';
   featured?: boolean | null;
   /**
    * Obligatorio para publicar: la persona ha aceptado que se publiquen su nombre, su foto y su texto.
@@ -1781,6 +1785,7 @@ export interface ExperiencesSelect<T extends boolean = true> {
   generateSlug?: T;
   slug?: T;
   publishedAt?: T;
+  kind?: T;
   featured?: T;
   consent?: T;
   alsoOnNational?: T;

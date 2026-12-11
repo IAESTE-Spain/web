@@ -40,7 +40,7 @@ export default async function ExperiencesPage({ params }: PageProps) {
   const { locale } = await params;
   const [page, experiences, t, origin, site] = await Promise.all([
     content.getStaticPage("experiences", locale),
-    content.listExperiences(locale),
+    content.listExperiences(locale, { kind: "internship" }),
     getTranslations({ locale }),
     provenanceFor(content, "/experiences/[slug]", locale),
     currentSiteKey(),

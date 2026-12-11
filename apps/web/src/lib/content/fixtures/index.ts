@@ -164,6 +164,7 @@ export function fixtureSource(scope: SiteScope): ContentSource {
         limit(
           experiences(locale)
             .filter((doc) => !options?.featured || doc.featured)
+            .filter((doc) => !options?.kind || doc.kind === options.kind)
             .sort(byPublishedDesc),
           options,
         ),

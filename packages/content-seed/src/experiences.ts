@@ -39,7 +39,6 @@ export const experiences: ExperienceSeed[] = [
     studentName: "Irene Delgado",
     committeeSlug: "zaragoza",
     city: "Zaragoza",
-    featured: true,
     photo: IMAGES.cardExample,
     role: {
       es: "De voluntaria en Zaragoza a Secretaria Nacional",
@@ -178,7 +177,6 @@ export const experiences: ExperienceSeed[] = [
   },
   {
     studentName: "Naty",
-    featured: true,
     photo: IMAGES.cardExample,
     role: {
       es: "Voluntaria de IAESTE España",
@@ -282,7 +280,6 @@ export const experiences: ExperienceSeed[] = [
     committeeSlug: "valencia",
     city: "Valencia",
     homeUniversity: "Universitat Politècnica de València",
-    featured: true,
     photo: IMAGES.cardExample,
     role: {
       es: "Delegado de IAESTE en la Comunitat Valenciana",

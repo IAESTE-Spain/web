@@ -10,6 +10,7 @@ import { NATIONAL_SITE } from "@iaeste/validators/site";
 import type { AppPathname } from "@/i18n/routing";
 import type {
   ContentSource,
+  Experience,
   PageSection,
   RichText,
   StaticPageKey,
@@ -78,6 +79,17 @@ function writer(
   };
 }
 
+function experienceList(docs: Experience[], w: Writer): string {
+  return list(
+    docs.map((doc) => {
+      const path = localizedPath(w.locale, "/experiences/[slug]", {
+        slug: doc.slug,
+      });
+      return `${w.link(doc.title, path)}: ${doc.excerpt}`;
+    }),
+  );
+}
+
 async function collectionIndex(
   key: StaticPageKey,
   w: Writer,
@@ -85,15 +97,10 @@ async function collectionIndex(
   const { locale } = w;
   switch (key) {
     case "experiences": {
-      const docs = await w.content.listExperiences(locale);
-      return list(
-        docs.map((doc) => {
-          const path = localizedPath(locale, "/experiences/[slug]", {
-            slug: doc.slug,
-          });
-          return `${w.link(doc.title, path)}: ${doc.excerpt}`;
-        }),
-      );
+      const docs = await w.content.listExperiences(locale, {
+        kind: "internship",
+      });
+      return experienceList(docs, w);
     }
     case "blog": {
       const docs = await w.content.listPosts(locale);
@@ -163,6 +170,12 @@ async function pageAppendix(
       })
       .filter(Boolean)
       .join("\n\n");
+  }
+  if (key === "students") {
+    const docs = await w.content.listExperiences(locale, { kind: "volunteer" });
+    return docs.length > 0
+      ? `## ${t.volunteers}\n\n${experienceList(docs, w)}`
+      : null;
   }
   if (key === "contact") {
     const [settings, page] = await Promise.all([

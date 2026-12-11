@@ -195,9 +195,12 @@ export async function resolvePage(
       alternates: slugAlternates(route, doc.slugs),
       title: doc.seo?.title ?? doc.title,
       description: doc.seo?.description ?? doc.excerpt,
-      eyebrow: [section.title, doc.country ?? doc.city]
-        .filter(Boolean)
-        .join(" · "),
+      eyebrow:
+        doc.kind === "volunteer"
+          ? siteName
+          : [section.title, doc.country ?? doc.city]
+              .filter(Boolean)
+              .join(" · "),
       image: doc.seo?.image ?? doc.photo,
       updatedAt: doc.updatedAt,
       publishedAt: doc.publishedAt,

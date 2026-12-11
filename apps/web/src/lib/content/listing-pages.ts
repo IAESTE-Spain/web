@@ -23,11 +23,11 @@ const pages: Record<Locale, Record<ListingPageKey, ListingCopy>> = {
   es: {
     experiences: {
       title: "Experiencias",
-      lead: "Personas de la red cuentan lo que han vivido con IAESTE.",
+      lead: "Estudiantes que se han ido de prácticas con IAESTE cuentan cómo les fue.",
       seo: {
         title: "Opiniones y experiencias de estudiantes",
         description:
-          "Estudiantes que se han ido de prácticas con IAESTE y voluntarios de los comités cuentan cómo les fue, dónde estuvieron y qué se llevan de todo ello.",
+          "Estudiantes que se han ido de prácticas con IAESTE cuentan cómo les fue, dónde estuvieron, qué hicieron y qué se llevan de todo ello.",
       },
     },
     blog: {
@@ -71,11 +71,11 @@ const pages: Record<Locale, Record<ListingPageKey, ListingCopy>> = {
   en: {
     experiences: {
       title: "Experiences",
-      lead: "People from the network on what IAESTE has meant to them.",
+      lead: "Students who went abroad with IAESTE on how their internship went.",
       seo: {
         title: "Student reviews and experiences",
         description:
-          "Students who have been on an IAESTE internship and committee volunteers on how it went, where they were and what they took away from it.",
+          "Students who have been on an IAESTE internship on how it went, where they were, what they did and what they took away from it.",
       },
     },
     blog: {
@@ -119,11 +119,11 @@ const pages: Record<Locale, Record<ListingPageKey, ListingCopy>> = {
   ca: {
     experiences: {
       title: "Experiències",
-      lead: "Persones de la xarxa expliquen el que han viscut amb IAESTE.",
+      lead: "Estudiants que han marxat de pràctiques amb IAESTE expliquen com els va anar.",
       seo: {
         title: "Opinions i experiències d'estudiants",
         description:
-          "Estudiants que han marxat de pràctiques amb IAESTE i voluntaris dels comitès expliquen com els va anar, on van ser i què se n'enduen de tot plegat.",
+          "Estudiants que han marxat de pràctiques amb IAESTE expliquen com els va anar, on van ser, què hi van fer i què se n'enduen de tot plegat.",
       },
     },
     blog: {

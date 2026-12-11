@@ -94,6 +94,13 @@ describe("mapExperience", () => {
     assert.equal(doc.slug, "3");
   });
 
+  it("takes a story for an internship unless it says volunteering", () => {
+    const kind = (value?: string) =>
+      mapExperience({ id: 3, kind: value }, undefined, es).kind;
+    assert.equal(kind("volunteer"), "volunteer");
+    assert.equal(kind(), "internship");
+  });
+
   it("accepts lower-case codes", () => {
     assert.equal(countryName("fr", "es"), "Francia");
   });

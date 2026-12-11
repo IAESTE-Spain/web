@@ -1,4 +1,4 @@
-import { PlaneIcon } from "lucide-react";
+import { MapPinIcon, PlaneIcon } from "lucide-react";
 
 import { cn } from "@iaeste/ui/lib/utils";
 
@@ -38,6 +38,7 @@ export function ExperienceCard({
   committee?: string;
   away?: string | null;
 }) {
+  const PlaceIcon = experience.kind === "volunteer" ? MapPinIcon : PlaneIcon;
   return (
     <article className={cn("group relative flex flex-col", className)}>
       <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
@@ -93,7 +94,7 @@ export function ExperienceCard({
           tone === "night" ? "text-white/70" : "text-ink-soft",
         )}
       >
-        <PlaneIcon
+        <PlaceIcon
           aria-hidden
           className={cn(
             "size-3.5 shrink-0",

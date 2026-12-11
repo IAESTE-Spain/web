@@ -106,6 +106,7 @@ export async function createDocument(
           alsoOnNational,
           _status,
           consent: true,
+          kind: "internship",
           studentName: "Ana G.",
           country: "DE",
           quote: "Una cita.",
