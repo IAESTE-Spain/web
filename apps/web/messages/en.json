@@ -409,6 +409,23 @@
       "invalid": "Something in the form does not add up. Check your details and send it again."
     }
   },
+  "OrganisationForm": {
+    "title": "Write to us",
+    "orEmail": "You can also email",
+    "jump": "Send us a message",
+    "lead": {
+      "company": "Tell us what kind of internships you have in mind and we will reply by email.",
+      "university": "Tell us what you are interested in. If your university does not have a committee yet, we can also help you create one.",
+      "contact": "Send us your question or proposal and we will reply by email."
+    },
+    "organisation": {
+      "company": "Company",
+      "university": "University",
+      "contact": "Company or university"
+    },
+    "message": "Message",
+    "submit": "Send"
+  },
   "Brand": {
     "metaTitle": "Brand",
     "metaDescription": "How iaeste.es looks and writes: logo, colours, type, components, voice and social media templates.",

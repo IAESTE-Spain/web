@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
 
+import { OrganisationSection } from "@/components/leads/organisation-section";
 import { FaqSection } from "@/components/sections/faq-section";
 import { StaticPageView } from "@/components/sections/static-page";
 import { siteContent } from "@/lib/content";
@@ -29,7 +30,7 @@ export default async function UniversitiesPage({ params }: PageProps) {
   ]);
 
   return (
-    <StaticPageView page={page} locale={locale}>
+    <StaticPageView page={page} locale={locale} closing={null}>
       <FaqSection
         title={
           page.faq?.title ??
@@ -37,6 +38,7 @@ export default async function UniversitiesPage({ params }: PageProps) {
         }
         items={faqs}
       />
+      <OrganisationSection interest="university" locale={locale} />
     </StaticPageView>
   );
 }

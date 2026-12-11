@@ -21,4 +21,14 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
   );
 }
 
-export { Input };
+function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
+  return (
+    <textarea
+      data-slot="textarea"
+      className={cn(fieldClassName, "min-h-32 resize-y py-3", className)}
+      {...props}
+    />
+  );
+}
+
+export { Input, Textarea };

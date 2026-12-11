@@ -409,6 +409,23 @@
       "invalid": "Algo no cuadra en el formulario. Revisa los datos y vuelve a enviarlo."
     }
   },
+  "OrganisationForm": {
+    "title": "Escríbenos",
+    "orEmail": "También puedes escribir a",
+    "jump": "Escríbenos un mensaje",
+    "lead": {
+      "company": "Cuéntanos qué tipo de prácticas tienes en mente y te respondemos por correo.",
+      "university": "Cuéntanos qué te interesa. Si tu universidad aún no tiene comité, también podemos ayudarte a crear uno.",
+      "contact": "Cuéntanos tu duda o tu propuesta y te respondemos por correo."
+    },
+    "organisation": {
+      "company": "Empresa",
+      "university": "Universidad",
+      "contact": "Empresa o universidad"
+    },
+    "message": "Mensaje",
+    "submit": "Enviar"
+  },
   "Brand": {
     "metaTitle": "Marca",
     "metaDescription": "Cómo se ve y cómo escribe iaeste.es: logo, colores, letra, componentes, tono y plantillas para redes.",
