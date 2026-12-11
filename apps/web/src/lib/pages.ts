@@ -21,7 +21,7 @@ import { contentFor } from "@/lib/content";
 import { localizedPath, staticRoutes } from "@/lib/routes";
 import { SITE_NAME } from "@/lib/site";
 import { homeSiteOf } from "@/lib/sites/links";
-import { isNationalOnly } from "@/lib/sites/routes";
+import { isCommitteeOnly, isNationalOnly } from "@/lib/sites/routes";
 
 export type PageKind = "home" | "page" | "experience" | "post" | "event";
 
@@ -111,6 +111,7 @@ export async function resolvePage(
 ): Promise<ResolvedPage | null> {
   const content = contentFor(site);
   const { locale, route, params } = match;
+  if (isCommitteeOnly(route) && !isCommitteeSite(site)) return null;
   const [committeeSite, liveSites] = await Promise.all([
     content.getCommitteeSite(locale),
     content.listCommitteeSites(),

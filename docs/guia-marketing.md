@@ -73,18 +73,18 @@ Todo el panel está en español, independientemente del idioma en el que escriba
 
 Cada página fija de la web corresponde a un documento en **Páginas**. La tabla dice qué documento editar para cada página y en qué dirección se ve en la web (en español; las versiones inglesa y catalana añaden `/en/` o `/ca/`, con la ruta traducida).
 
-| Documento en el panel | Página en la web                                                                     |
-| --------------------- | ------------------------------------------------------------------------------------ |
+| Documento en el panel | Página en la web                                                                  |
+| --------------------- | --------------------------------------------------------------------------------- |
 | Inicio                | `iaeste.es`                                                                       |
 | Quiénes somos         | `iaeste.es/sobre-nosotros`                                                        |
 | Estudiantes           | `iaeste.es/estudiantes`                                                           |
 | Empresas              | `iaeste.es/empresas`                                                              |
 | Universidades         | `iaeste.es/universidades`                                                         |
-| Participa             | `iaeste.es/unete`                                                                 |
+| Participa             | `iaeste.es/estudiantes` (la vida en un comité y qué hacer si no hay uno)          |
 | CoCon                 | `cocon.iaeste.es`                                                                 |
 | Contacto              | `iaeste.es/contacto`                                                              |
 | Textos legales        | `iaeste.es/privacidad` (política de privacidad y aviso legal, en la misma página) |
-| Ajustes del sitio     | No es una página; alimenta datos que aparecen en varias páginas (ver más abajo).     |
+| Ajustes del sitio     | No es una página; alimenta datos que aparecen en varias páginas (ver más abajo).  |
 
 Cada página fija está organizada en pestañas: una por sección de la página, en el mismo orden en que aparecen al desplazarte hacia abajo, más una pestaña final de **SEO** (ver la sección 12). Dentro de cada pestaña encontrarás bloques repetidos en varias páginas:
 
@@ -95,7 +95,7 @@ Cada página fija está organizada en pestañas: una por sección de la página,
 
 ### Inicio
 
-Cabecera con dos botones, tres tarjetas «para quién» (estudiantes, empresas, universidades, cada una con imagen), la sección «Qué es IAESTE», las cifras, un carrusel de experiencias destacadas (marca cada experiencia como destacada desde **Contenido → Experiencias**, no aquí), los próximos eventos (solo aparece si hay eventos publicados con fecha futura) y el mapa de la red de comités.
+Cabecera con dos botones y el próximo evento (solo aparece si hay eventos publicados con fecha futura), las cifras, un carrusel de experiencias destacadas (marca cada experiencia como destacada desde **Contenido → Experiencias**, no aquí), la sección «Qué es IAESTE», la vida en un comité (el texto está en **Participa**; las noticias son las dos últimas de los comités marcadas para salir también en iaeste.es), el mapa de la red de comités, el formulario para estudiantes (su título y su texto son los de la llamada a la acción) y una línea con enlaces para empresas y universidades (pestaña «para quién»).
 
 ### Quiénes somos
 
@@ -103,11 +103,11 @@ Cabecera sin botón principal, «Quiénes somos» (título, texto e imagen), la 
 
 ### Estudiantes, empresas y universidades
 
-Las tres páginas de audiencia comparten la misma estructura: cabecera con dos botones, ventajas, cómo funciona (pasos numerados), una sección de detalle (requisitos y condiciones, o condiciones de la empresa, o centros miembros, según la página), las cifras, preguntas frecuentes (se gestionan en **Contenido → Preguntas frecuentes**, filtradas por sección) y la llamada a la acción final. La página de Empresas añade además los logotipos de entidades patrocinadoras: sube solo los que hayan aceptado aparecer.
+La página de Estudiantes muestra además las dos secciones de **Participa** y el formulario. Las tres páginas de audiencia comparten la misma estructura: cabecera con dos botones, ventajas, cómo funciona (pasos numerados), una sección de detalle (requisitos y condiciones, o condiciones de la empresa, o centros miembros, según la página), las cifras, preguntas frecuentes (se gestionan en **Contenido → Preguntas frecuentes**, filtradas por sección) y la llamada a la acción final. La página de Empresas añade además los logotipos de entidades patrocinadoras: sube solo los que hayan aceptado aparecer.
 
 ### Participa
 
-Cabecera con dos botones, «hazte voluntario» (qué hace un voluntario, hasta 6 tareas), «funda un comité» (pasos para abrir uno en una ciudad sin comité), el mapa y buscador de comités (los comités se gestionan en **Red de comités**, no aquí) y la llamada a la acción final.
+No es una página propia. «Hazte voluntario» (la vida en un comité y hasta 6 tareas) sale en la página de Estudiantes, y su título y su introducción también en la portada. «Sin comité» (qué hacer si en tu universidad no hay uno) sale en la página de Estudiantes. La cabecera, el mapa y la llamada a la acción no se ven en la web.
 
 ### CoCon
 

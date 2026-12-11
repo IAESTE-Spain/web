@@ -60,7 +60,7 @@ export const pagesEs = {
     network: {
       heading: "Ocho comités en toda España",
       intro:
-        "Cada comité local es un grupo de estudiantes de tu universidad. Consiguen empresas, reciben a quienes llegan y deciden quién se va. Si en tu campus no hay ninguno, te ayudamos a fundarlo.",
+        "Cada comité local es un grupo de estudiantes voluntarios de una universidad. Elige el tuyo para ver cómo contactar.",
     },
     cta: {
       heading: "Empieza por tu comité",
@@ -186,56 +186,56 @@ export const pagesEs = {
     hero: {
       heading: "Participa en IAESTE",
       subheading:
-        "Únete al comité de tu universidad o funda uno nuevo. Aquí se aprende haciendo, y el trabajo que haces es lo que te da derecho a una plaza.",
+        "Únete al comité de tu universidad o crea uno nuevo. Aquí se aprende haciendo, y el trabajo que haces es lo que te da derecho a una plaza.",
       primaryCta: committeesLink("Encuentra tu comité"),
       secondaryCta: interestForm("No hay comité en mi universidad"),
     },
     volunteer: {
-      heading: "Hazte voluntario",
+      heading: "La vida en un comité",
       intro:
-        "Un comité local es un grupo de estudiantes que hace funcionar el intercambio en su ciudad. Hay trabajo para todos los perfiles, y cada año la asociación se reúne en la Asamblea General de noviembre y en la conferencia internacional de enero.",
+        "Para conseguir una plaza tienes que participar en tu comité durante el curso. Hablamos con empresas de la zona, recibimos a estudiantes de otros países y hacemos actividades, así que también conoces a gente nueva y coges experiencia.",
       items: [
         {
           title: "Empresas",
           description:
-            "Buscas empresas de tu ciudad y las convences para acoger a un estudiante extranjero. Cada oferta que consigues es una plaza fuera para tu comité.",
+            "Buscamos empresas de la zona que quieran acoger a un estudiante de otro país. Cada práctica que conseguimos es una plaza fuera para el comité.",
         },
         {
-          title: "Recepción",
+          title: "Estudiantes de otros países",
           description:
-            "Recoges a quien llega, le ayudas con el alojamiento y le acompañas el primer día de trabajo.",
+            "Vamos a buscarlos cuando llegan, les ayudamos con el alojamiento y les acompañamos el primer día de trabajo.",
         },
         {
-          title: "Eventos y programa social",
+          title: "Actividades",
           description:
-            "Organizas las actividades para los estudiantes que están de prácticas en tu ciudad y las sesiones informativas en tu universidad.",
+            "Hacemos planes con los estudiantes que están de prácticas en la ciudad. También damos charlas en la universidad y llevamos las redes y la web.",
         },
         {
-          title: "Marketing, finanzas y tecnología",
+          title: "Viajes y encuentros",
           description:
-            "Redes sociales, cuentas, web y las herramientas del comité. Lo que aprendes aquí sale en tu currículum.",
+            "Vamos a la asamblea general, a la subasta nacional y a la CoCon, donde coincidimos con comités de toda España.",
         },
       ],
     },
     startCommittee: {
-      heading: "Funda un comité",
+      heading: "¿No hay comité en tu universidad?",
       intro:
-        "Si tu escuela o facultad no es centro miembro, te ayudamos a ponerlo en marcha.",
+        "Si en tu universidad todavía no hay comité, escríbenos y te ayudamos a encontrar uno cerca o a crear uno nuevo.",
       steps: [
         {
           title: "Escríbenos",
           description:
-            "Déjanos tus datos o escribe a office@iaeste.es. Te contamos los plazos de la campaña en curso y la cuota de centro.",
+            "Déjanos tus datos y te decimos qué comité te queda más cerca.",
         },
         {
           title: "Habla con tu universidad",
           description:
-            "El centro solicita el alta a la Secretaría General con una carta avalada por su secretaría académica. Hacen falta un profesor responsable y un delegado de centro, el estudiante que coordina el día a día.",
+            "Para crear un comité, tu escuela o facultad tiene que pedir el alta a la Secretaría General con una carta. También hacen falta un profesor responsable y un estudiante que coordine el día a día.",
         },
         {
-          title: "Consigue las primeras empresas",
+          title: "Busca las primeras empresas",
           description:
-            "Las ofertas se entregan a mediados de diciembre. Cada práctica que consigas en tu ciudad es una plaza en el extranjero para tu comité.",
+            "Las empresas se buscan entre octubre y diciembre, así que conviene empezar a principio de curso.",
         },
       ],
     },
@@ -266,7 +266,7 @@ export const pagesEs = {
       {
         label: "Universidades",
         email: "office@iaeste.es",
-        description: "Hacerse centro miembro o fundar un comité.",
+        description: "Hacerse centro miembro o crear un comité.",
       },
       {
         label: "Otras consultas",

@@ -58,14 +58,10 @@ export function MissingCity({
           empty ? "text-display-xs" : "text-xl",
         )}
       >
-        {empty ? t("emptyTitle") : t("missingTitle")}
+        {t("missingTitle")}
       </h3>
       <p className="text-ink-soft max-w-prose">
-        {empty && query
-          ? t("emptyBodyQuery", { query })
-          : empty
-            ? t("emptyBody")
-            : t("missingBody")}
+        {empty && query ? t("emptyBodyQuery", { query }) : t("missingBody")}
       </p>
       <Button
         asChild

@@ -28,7 +28,6 @@ export const primaryNav: NavItem[] = [
   { key: "universities", href: "/universities" },
   { key: "experiences", href: "/experiences" },
   { key: "committees", href: "/committees" },
-  { key: "getInvolved", href: "/get-involved" },
 ];
 
 /** Everything else, listed small under the main destinations in the menu. */
@@ -59,7 +58,6 @@ export const footerNav: {
     title: "network",
     items: [
       { key: "committees", href: "/committees" },
-      { key: "getInvolved", href: "/get-involved" },
       { key: "experiences", href: "/experiences" },
       { key: "events", href: "/events" },
     ],

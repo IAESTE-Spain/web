@@ -13,7 +13,7 @@ export const audiencesEn = {
     hero: {
       heading: "Do your internship in another country",
       subheading:
-        "Paid internships in your field, from 4 to 52 weeks, at companies, labs and universities in more than 100 countries. You earn your place by working in your committee.",
+        "Paid internships in your field, from 4 to 52 weeks, at companies, labs and universities in more than 100 countries.",
       primaryCta: interestForm("I want an internship abroad"),
       secondaryCta: committeesLink("Find your committee"),
     },

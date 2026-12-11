@@ -444,7 +444,7 @@ export interface HomePage {
    * are the site's own copy (`Home.steps` in the messages), not content.
    */
   about?: SectionIntro & { link?: CallToAction };
-  network?: SectionIntro & { cta?: CallToAction };
+  network?: SectionIntro;
   experiences?: SectionIntro;
   events?: SectionIntro;
   cta?: Closing;

@@ -17,16 +17,19 @@ import { PageSections } from "./page-sections";
  * The template for fixed pages: hero, the page's own sections and figures,
  * then whatever the route adds (lists, FAQs), then the closing band. Pass
  * `closing` to replace the page's own closing band, or `null` for none,
- * as on pages that end with the lead form.
+ * as on pages with the lead form.
  */
 export async function StaticPageView({
   page,
   locale,
   children,
   closing,
+  sectionActions,
 }: {
   page: StaticPage;
   locale: Locale;
+  /** Buttons under a section's heading, by section id. */
+  sectionActions?: Partial<Record<string, ReactNode>>;
   children?: ReactNode;
   closing?: ReactNode;
 }) {
@@ -70,7 +73,7 @@ export async function StaticPageView({
           </Actions>
         ) : null}
       </PageHero>
-      <PageSections sections={page.sections} />
+      <PageSections sections={page.sections} actions={sectionActions} />
       {page.facts?.length ? (
         <FactList facts={page.facts} locale={locale} title={t("figures")} />
       ) : null}

@@ -12,7 +12,7 @@ export const audiencesEs = {
     hero: {
       heading: "Haz tus prácticas en otro país",
       subheading:
-        "Prácticas remuneradas en tu campo, de 4 a 52 semanas, en empresas, laboratorios y universidades de más de 100 países. La plaza te la ganas trabajando en tu comité.",
+        "Prácticas remuneradas en tu campo, de 4 a 52 semanas, en empresas, laboratorios y universidades de más de 100 países.",
       primaryCta: interestForm("Quiero irme de prácticas"),
       secondaryCta: committeesLink("Encuentra tu comité"),
     },

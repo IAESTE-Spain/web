@@ -2571,7 +2571,7 @@ export interface Home {
     };
   };
   /**
-   * Tres tarjetas que llevan a las páginas de estudiantes, empresas y universidades.
+   * La última línea de la portada: los textos de los enlaces de empresas y universidades. El título, la introducción y la tarjeta de estudiantes no se ven en la web.
    */
   audiences: {
     heading?: string | null;
@@ -3324,7 +3324,7 @@ export interface University {
   createdAt?: string | null;
 }
 /**
- * Hacerse voluntario en un comité local o fundar uno en una ciudad nueva.
+ * La vida en un comité y qué hacer si no hay uno: salen en la página de estudiantes, y la primera también en la portada. La cabecera, el mapa y la llamada a la acción no se ven en la web.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "join".
