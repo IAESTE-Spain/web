@@ -46,7 +46,11 @@ export async function PostRow({
       >
         <Photo
           image={post.cover}
-          sizes={featured ? "(min-width: 768px) 55vw, 100vw" : "12rem"}
+          sizes={
+            featured
+              ? "(min-width: 768px) 55vw, 100vw"
+              : "(min-width: 640px) 12rem, 100vw"
+          }
           tone="paper"
           className="absolute inset-0 transition-transform duration-700 ease-(--ease-out-expo) group-hover:scale-[1.03]"
         />

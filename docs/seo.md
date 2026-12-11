@@ -12,7 +12,7 @@ These files are per host. A committee's site (`lleida.iaeste.es`) publishes the 
 
 Every CMS document has one home: its committee's site while that site is published, otherwise the national site. The national site lists the committee posts, events and experiences the national office ticks for iaeste.es, but links them to their home; requesting one on the national host redirects there (307, since a committee's site can be switched off). Each sitemap lists only the documents whose home it is, and a committee's sitemap leaves out the pages only the national site has.
 
-`/sitemap.xml` lists every fixed page and every published CMS document with its alternates. `/robots.txt` points at it and keeps `/api/` and `/md/` out of the index. Old iaeste.es URLs redirect permanently (`apps/web/src/lib/seo/legacy-redirects.ts`).
+`/sitemap.xml` lists every fixed page and every published CMS document with its alternates. `/robots.txt` points at it and keeps `/api/` and `/md/` out of the index. Old iaeste.es URLs redirect permanently (`apps/web/src/lib/seo/legacy-redirects.ts`). So does the national site's `/unete`, in every language, to `/estudiantes` (`apps/web/src/proxy.ts`): only committee sites have a join page.
 
 ## Checking a running site
 

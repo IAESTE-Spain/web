@@ -8,14 +8,16 @@ import { isLocale } from "@iaeste/validators/locale";
 import { SectionList } from "@/components/committee/sections";
 import { FactList } from "@/components/content/fact-list";
 import { Audiences } from "@/components/home/audiences";
+import { CommitteeLife } from "@/components/home/committee-life";
 import { Exchange } from "@/components/home/exchange";
 import { ExperiencesRail } from "@/components/home/experiences-rail";
 import { HomeHero } from "@/components/home/hero";
 import { Network } from "@/components/home/network";
 import { NextEvent } from "@/components/home/next-event";
-import { CtaBand } from "@/components/sections/cta-band";
+import { LeadSection } from "@/components/leads/lead-section";
 import { siteContent } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/seo/metadata";
+import { committeeLife } from "@/lib/students-page";
 
 interface HomeProps {
   params: Promise<{ locale: Locale }>;
@@ -29,10 +31,11 @@ export async function generateMetadata({
 }
 
 /**
- * The order tells the story a first-time visitor needs: the offer and its
- * proof, how the exchange works, which way in is theirs, the network that
- * makes it real, people who did it, and the ask. A committee's home has the
- * same hero, then the sections the committee picked.
+ * The order tells the story a student needs: the offer and its proof, people
+ * who did it, how the exchange works, life in a committee, where the
+ * committees are, and the form. Companies and universities get one line at
+ * the end. A committee's home has the same hero, then the sections the
+ * committee picked.
  */
 export default async function HomePage({ params }: HomeProps) {
   const content = await siteContent();
@@ -65,14 +68,16 @@ export default async function HomePage({ params }: HomeProps) {
     );
   }
 
-  const [t, home, featured, latest, committees, events] = await Promise.all([
-    getTranslations({ locale, namespace: "Home" }),
-    content.getHomePage(locale),
-    content.listExperiences(locale, { featured: true, limit: 3 }),
-    content.listExperiences(locale, { limit: 12 }),
-    content.listCommittees(locale),
-    content.listEvents(locale, { limit: 1 }),
-  ]);
+  const [t, home, life, featured, latest, committees, events] =
+    await Promise.all([
+      getTranslations({ locale }),
+      content.getHomePage(locale),
+      committeeLife(content, locale),
+      content.listExperiences(locale, { featured: true, limit: 3 }),
+      content.listExperiences(locale, { limit: 12 }),
+      content.listCommittees(locale),
+      content.listEvents(locale, { limit: 1 }),
+    ]);
   // Featured experiences lead; without any, the latest ones.
   const experiences = featured.length > 0 ? featured : latest.slice(0, 3);
   // The hero says where each person went, so it needs both.
@@ -97,14 +102,19 @@ export default async function HomePage({ params }: HomeProps) {
         variant="strip"
         facts={home.facts}
         locale={locale}
-        title={t("factsLabel")}
+        title={t("Home.factsLabel")}
       />
-      {home.about ? <Exchange exchange={home.about} locale={locale} /> : null}
-      <Audiences
-        audiences={home.audiences}
-        headingId="audiences-title"
-        heading={home.hero.title}
+      <ExperiencesRail
+        intro={home.experiences}
+        experiences={experiences}
+        locale={locale}
       />
+      {home.about ? (
+        <Exchange exchange={home.about} locale={locale} tone="paper" />
+      ) : null}
+      {life ? (
+        <CommitteeLife life={life} content={content} locale={locale} />
+      ) : null}
       {home.network ? (
         <Network
           network={home.network}
@@ -112,21 +122,14 @@ export default async function HomePage({ params }: HomeProps) {
           locale={locale}
         />
       ) : null}
-      <ExperiencesRail
-        intro={home.experiences}
-        experiences={experiences}
+      <LeadSection
+        title={home.cta?.title ?? t("Finder.formTitle")}
+        lead={home.cta?.lead ?? t("Finder.formLead")}
+        image={home.cta?.image}
+        committees={committees}
         locale={locale}
       />
-      {home.cta ? (
-        <CtaBand
-          id="info"
-          title={home.cta.title}
-          lead={home.cta.lead}
-          image={home.cta.image}
-          primary={home.cta.primary}
-          secondary={home.cta.secondary}
-        />
-      ) : null}
+      <Audiences items={home.audiences.items} label={t("Home.organisations")} />
     </>
   );
 }
