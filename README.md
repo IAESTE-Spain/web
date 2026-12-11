@@ -76,4 +76,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents should also read [AGENTS.m
 
 ## License
 
-[MIT](LICENSE)
+Copyright (C) 2026 Joel Taylor Pedrós and the contributors listed in [AUTHORS.md](AUTHORS.md).
+
+Free software under the [GNU Affero General Public License, version 3 only](LICENSE), with [additional terms](LICENSE-ADDITIONAL-TERMS.md) that require every copy and every site built from it to keep the author credit. IAESTE's names and logos, the photos and texts quoted from others are not covered: see [NOTICE](NOTICE).

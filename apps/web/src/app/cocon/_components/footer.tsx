@@ -94,7 +94,10 @@ export async function CoconFooter({
             </a>
           ))}
           <CookieSettingsButton label={t("Footer.cookies")} />
-          <SiteCredit label={t("Footer.credit")} />
+          <SiteCredit
+            label={t("Footer.credit")}
+            sourceLabel={t("Footer.source")}
+          />
         </p>
         <p>
           <a href="https://iaeste.org" className={linkClass}>

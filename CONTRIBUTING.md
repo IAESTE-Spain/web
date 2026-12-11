@@ -12,6 +12,16 @@ Thanks for helping with the IAESTE Spain website. This page covers how changes g
 
 Keep pull requests small and focused. A refactor and a feature are two pull requests.
 
+## Licence and credit
+
+The project is licensed under the GNU AGPL, version 3 only, with the additional terms in `LICENSE-ADDITIONAL-TERMS.md`. By opening a pull request you agree that:
+
+- your contribution is licensed under those same terms;
+- you keep the copyright on your contribution, and you also grant Joel Taylor Pedrós, the project's original author, a perpetual, worldwide, non-exclusive, royalty-free and irrevocable licence to use, modify and license it under other terms too, so the project can be offered under another licence without asking every contributor again;
+- you have the right to contribute it.
+
+In your first pull request, add your name to `AUTHORS.md`. Never remove or reword the author credit on the site, in the structured data or in the notices; the licence forbids it (see `LICENSE-ADDITIONAL-TERMS.md`).
+
 ## Commit messages
 
 We use [Conventional Commits](https://www.conventionalcommits.org/). The format is `type(scope): summary`, with the summary in the imperative and lower case.
