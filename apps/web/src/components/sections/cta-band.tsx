@@ -12,7 +12,8 @@ import { SectionHeading } from "./section";
 
 /**
  * The closing call to action: a night photo band with the white emblem. The
- * lead sentence and the buttons are optional.
+ * lead sentence and the buttons are optional. `place` is where analytics says
+ * a button was clicked.
  */
 export function CtaBand({
   id,
@@ -21,6 +22,7 @@ export function CtaBand({
   image,
   primary,
   secondary,
+  place = "cta-band",
 }: {
   id?: string;
   title: string;
@@ -28,6 +30,7 @@ export function CtaBand({
   image?: Media;
   primary?: CallToAction;
   secondary?: CallToAction;
+  place?: string;
 }) {
   const headingId = `${id ?? "cta"}-title`;
   return (
@@ -47,7 +50,7 @@ export function CtaBand({
                 <SmartLink
                   href={primary.href}
                   data-track="cta-click"
-                  data-track-place="cta-band"
+                  data-track-place={place}
                 >
                   {primary.label}
                   <ArrowRightIcon />
@@ -59,7 +62,7 @@ export function CtaBand({
                 <SmartLink
                   href={secondary.href}
                   data-track="cta-click"
-                  data-track-place="cta-band"
+                  data-track-place={place}
                 >
                   {secondary.label}
                 </SmartLink>

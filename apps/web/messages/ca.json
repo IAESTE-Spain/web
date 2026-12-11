@@ -340,6 +340,18 @@
     "retry": "Torna-ho a provar",
     "home": "Vés a l'inici"
   },
+  "ClosingCta": {
+    "students": {
+      "title": "Vols marxar de pràctiques?",
+      "lead": "Deixa'ns les teves dades i et posem en contacte amb el comitè de la teva universitat. Si encara no n'hi ha, t'ajudem a trobar-ne un a prop o a crear-ne un de nou.",
+      "button": "Deixa'ns les teves dades"
+    },
+    "companies": {
+      "title": "Vols acollir un estudiant?",
+      "lead": "A la pàgina per a empreses tens les condicions, els terminis i com escriure'ns.",
+      "button": "Acollir un estudiant"
+    }
+  },
   "Finder": {
     "title": "Cerca el teu comitè",
     "search": "Ciutat o universitat",

@@ -7,6 +7,7 @@ import type { Locale } from "@iaeste/validators/locale";
 import { ExperienceCard } from "@/components/content/experience-card";
 import { RichText } from "@/components/content/rich-text";
 import { initials, Photo } from "@/components/media/photo";
+import { ClosingCta } from "@/components/sections/closing-cta";
 import { Container } from "@/components/sections/container";
 import { NightBand } from "@/components/sections/night-band";
 import { Section, SectionHeading } from "@/components/sections/section";
@@ -174,6 +175,7 @@ export default async function ExperiencePage({ params }: PageProps) {
         </Section>
       ) : null}
 
+      <ClosingCta locale={locale} place="experience" />
       <JsonLd
         data={articleJsonLd(
           doc,
