@@ -410,6 +410,19 @@
       "invalid": "Something in the form does not add up. Check your details and send it again."
     }
   },
+  "OrganisationForm": {
+    "title": "Write to us",
+    "orEmail": "You can also email",
+    "jump": "Send us a message",
+    "lead": "Tell us what you need and we will reply by email.",
+    "organisation": {
+      "company": "Company",
+      "university": "University",
+      "contact": "Company or university"
+    },
+    "message": "Message",
+    "submit": "Send"
+  },
   "Brand": {
     "metaTitle": "Brand",
     "metaDescription": "How iaeste.es looks and writes: logo, colours, type, components, voice and social media templates.",

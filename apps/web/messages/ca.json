@@ -410,6 +410,19 @@
       "invalid": "Alguna cosa no quadra al formulari. Revisa les dades i torna a enviar-lo."
     }
   },
+  "OrganisationForm": {
+    "title": "Escriu-nos",
+    "orEmail": "També pots escriure a",
+    "jump": "Envia'ns un missatge",
+    "lead": "Explica'ns què necessites i et responem per correu.",
+    "organisation": {
+      "company": "Empresa",
+      "university": "Universitat",
+      "contact": "Empresa o universitat"
+    },
+    "message": "Missatge",
+    "submit": "Envia"
+  },
   "Brand": {
     "metaTitle": "Marca",
     "metaDescription": "Com es veu i com escriu iaeste.es: logo, colors, lletra, components, to i plantilles per a xarxes.",
