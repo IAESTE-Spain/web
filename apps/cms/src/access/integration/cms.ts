@@ -3,10 +3,12 @@ import { mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import type { Payload } from "payload";
-import { BasePayload, Forbidden, NotFound } from "payload";
+import { Forbidden, NotFound } from "payload";
 
 import type { User } from "../../payload-types";
 import type { Fixtures } from "./fixtures";
+import { configureContentMigrations } from "../../content/apply";
+import { startLocalPayload, stopLocalPayload } from "../../lib/local-payload";
 import { seedFixtures } from "./fixtures";
 
 /** The signed-in users the fixtures create. */
@@ -31,28 +33,9 @@ export class TestCms {
 
   async start(databaseUrl: string): Promise<void> {
     this.#mediaDir = await mkdtemp(path.join(os.tmpdir(), "iaeste-cms-"));
-    // Imported here so a skipped run never builds the configuration.
-    const { createConfig } = await import("../../config");
-    const config = await createConfig({
-      databaseUrl,
-      mediaDir: this.#mediaDir,
-      generateTypes: false,
-    });
-    // `getPayload` would also connect to the Next.js dev server's HMR socket.
-    const payload = await new BasePayload().init({
-      config,
-      disableDBConnect: true,
-    });
-    payload.logger.level = "warn";
-
-    // The adapter's own pool keeps one client checked out for good, so it
-    // could never be ended and the test process would not exit. `connect()`
-    // uses a pool that is already there as it is.
-    const { pg } = payload.db;
-    assert.ok(pg, "the Postgres adapter has no pg module");
-    payload.db.pool = new pg.Pool(payload.db.poolOptions);
-    await payload.db.connect?.();
-
+    const payload = await startLocalPayload(databaseUrl, this.#mediaDir);
+    // The fixtures build their own content, so the content migrations stay out.
+    configureContentMigrations({ enabled: false });
     await payload.db.migrateFresh({ forceAcceptWarning: true });
     this.#payload = payload;
     this.#fixtures = await seedFixtures(payload, this.system);
@@ -60,10 +43,7 @@ export class TestCms {
 
   async stop(): Promise<void> {
     const payload = this.#payload;
-    if (payload) {
-      await payload.destroy();
-      await payload.db.pool.end();
-    }
+    if (payload) await stopLocalPayload(payload);
     if (this.#mediaDir) {
       await rm(this.#mediaDir, { recursive: true, force: true });
     }

@@ -193,10 +193,10 @@ events and team members, and every experience's photo (the people's own
 photos are kept outside this repository), and are intentionally abstract so they read as a placeholder rather than
 finished photography. Re-run the script to regenerate them.
 
-## CMS seed
+## CMS content
 
 `packages/content-seed/src/images.ts` lists the images the starting content
-uses. `apps/cms/src/seed/media.ts` uploads them as
-`media` documents and attaches them to the seeded pages and content, and the
-web fixtures link to the same files, so a freshly seeded CMS and the fixture
-content show the same pictures.
+uses. The CMS's content migrations upload them as `media` documents and
+attach them to the pages and content, and the web fixtures link to the same
+files, so the CMS and the fixture content show the same pictures. A content
+migration uploads from this folder, so an image it uses stays here.

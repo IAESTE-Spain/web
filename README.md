@@ -30,8 +30,8 @@ pnpm install
 cp .env.example .env
 pnpm db:up                                       # Postgres on localhost:5432 with both databases
 pnpm --filter @iaeste/api db:migrate </dev/null  # API schema
-pnpm --filter @iaeste/cms migrate </dev/null     # CMS schema
-pnpm --filter @iaeste/cms seed                   # CMS administrator and starting content
+pnpm --filter @iaeste/cms migrate </dev/null     # CMS schema and content
+pnpm --filter @iaeste/cms seed                   # CMS administrator and development examples
 pnpm dev                                         # web :3000, cms :3001, api :3002
 ```
 

@@ -819,6 +819,7 @@
     },
     "link": "Before you leave your details, read <link>how the exchange works</link> and talk to your committee.",
     "post": {
+      "committee": "IAESTE Valencia",
       "tagA": "Internships",
       "tagB": "Applications",
       "title": "How to get your application ready for March"

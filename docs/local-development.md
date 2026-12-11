@@ -11,8 +11,8 @@ pnpm install
 cp .env.example .env
 pnpm db:up                                     # Postgres with iaeste_app and iaeste_cms
 pnpm --filter @iaeste/api db:migrate </dev/null  # API schema
-pnpm --filter @iaeste/cms migrate </dev/null     # CMS schema
-pnpm --filter @iaeste/cms seed                 # admin user and starting content
+pnpm --filter @iaeste/cms migrate </dev/null     # CMS schema and content
+pnpm --filter @iaeste/cms seed                 # admin user and development examples
 pnpm dev                                       # web :3000, cms :3001, api :3002
 ```
 
@@ -20,7 +20,7 @@ If port 5432 is taken, set `POSTGRES_PORT` in `.env` and change the port in `DAT
 
 Both databases change only through migrations, development included. After pulling, run the two migrate commands again before `pnpm dev`. The `</dev/null` stops Payload from waiting on a prompt if the database was ever pushed to in development mode; if it asks, start from a fresh database.
 
-The seed creates the administrator from `CMS_SEED_ADMIN_EMAIL`, a published page for each page global, the committees and sample content. It only adds what is missing, so running it again is safe.
+The migrations write the site's content (`docs/knowledge/site/where-copy-lives.md`). The seed creates the administrator from `CMS_SEED_ADMIN_EMAIL` and a few development examples. It only adds what is missing, so running it again is safe.
 
 ## Where things are
 

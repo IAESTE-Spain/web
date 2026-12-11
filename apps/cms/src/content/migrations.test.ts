@@ -1,0 +1,86 @@
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
+
+import type { ContentChanges } from "./types";
+import { CONTENT_MIGRATION_SOURCE, isContentMigration } from "./migration-file";
+
+const dir = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../migrations",
+);
+
+const migrations = readdirSync(dir)
+  .filter((file) => file.endsWith(".ts") && file !== "index.ts")
+  .map((file) => file.slice(0, -3));
+
+/**
+ * Every migration is either a schema migration, SQL written by
+ * `payload migrate:create`, or a content migration written by
+ * `pnpm content:create`. Content changes go through the content migration's
+ * checks, which never overwrite what editors changed; a hand-written
+ * Local API call in a migration would skip them.
+ */
+describe("migrations", () => {
+  for (const name of migrations) {
+    const source = readFileSync(path.join(dir, `${name}.ts`), "utf8");
+
+    if (isContentMigration(name)) {
+      it(`${name} is a content migration as content:create writes it`, () => {
+        assert.equal(
+          source,
+          CONTENT_MIGRATION_SOURCE,
+          "a content migration's source is never edited",
+        );
+        const data = path.join(dir, "content", `${name}.json`);
+        assert.ok(
+          existsSync(data),
+          `${name} has no data file in migrations/content`,
+        );
+        const changes = JSON.parse(
+          readFileSync(data, "utf8"),
+        ) as ContentChanges;
+        assert.ok(
+          Array.isArray(changes.operations),
+          "the data file lists operations",
+        );
+      });
+    } else {
+      it(`${name} changes the schema only`, () => {
+        assert.doesNotMatch(
+          source,
+          /\b(payload|req)\s*\.\s*\w+/,
+          "write content changes with `pnpm --filter @iaeste/cms content:create`, not in a schema migration",
+        );
+        assert.doesNotMatch(
+          source,
+          /^import (?!.*'@payloadcms\/db-postgres').*$/m,
+          "a schema migration imports nothing else",
+        );
+      });
+    }
+  }
+
+  it("every content data file belongs to a content migration", () => {
+    const contentDir = path.join(dir, "content");
+    const data = existsSync(contentDir) ? readdirSync(contentDir) : [];
+    for (const file of data) {
+      assert.ok(
+        migrations.includes(file.replace(/\.json$/, "")),
+        `${file} has no migration`,
+      );
+    }
+  });
+
+  it("the index lists every migration", () => {
+    const index = readFileSync(path.join(dir, "index.ts"), "utf8");
+    for (const name of migrations) {
+      assert.ok(
+        index.includes(`name: '${name}'`),
+        `${name} is missing from migrations/index.ts`,
+      );
+    }
+  });
+});

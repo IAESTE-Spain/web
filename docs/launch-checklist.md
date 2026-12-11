@@ -104,7 +104,7 @@ Set on each Coolify resource, real values only. Never as Docker build args; see 
 
 ### Seed data and the first administrator
 
-- [ ] Run `pnpm --filter @iaeste/cms seed` once against the production `CMS_DATABASE_URL`, with `CMS_SEED_ADMIN_EMAIL` set to the first administrator's real address. This creates that account and starter headings for each page global.
+- [ ] Run `pnpm --filter @iaeste/cms seed` once against the production `CMS_DATABASE_URL`, with `CMS_SEED_ADMIN_EMAIL` set to the first administrator's real address. This creates that account. The site's content is already there: the CMS writes it with its migrations when it starts.
 - [ ] Sign in as that account at `https://cms.iaeste.es/admin`, with Google or with the emailed link.
 - [ ] Create named accounts for the rest of the marketing team (step 9 of Part 1), with the right role for each.
 
