@@ -31,10 +31,10 @@ export type SubmitLeadResult =
        * `ignored`: honeypot filled, nothing stored. `pending`: opt-in email
        * sent. `updated`: already confirmed, lead unchanged, team told.
        * `throttled`: submitted moments ago, nothing sent again.
-       * `opted_out`: newsletter box unticked, no opt-in email. A new address
-       * is stored as unsubscribed; a known one is left as it is.
+       * `stored`: newsletter box unticked, no opt-in email. A new address
+       * is stored; a known one is left as it is.
        */
-      outcome: "ignored" | "pending" | "updated" | "throttled" | "opted_out";
+      outcome: "ignored" | "pending" | "updated" | "throttled" | "stored";
     }
   | { ok: false; error: "email_failed"; detail: string };
 
@@ -126,9 +126,9 @@ export function createLeadService({
      * Stores a form submission. The email is unique, so a repeat submission
      * updates the existing lead: a pending or unsubscribed lead is (re)sent
      * the opt-in. A confirmed lead is left as it is, and the team is sent
-     * what was submitted. A newsletter opt-out stores a new address as
-     * unsubscribed, with no opt-in and no consent, and leaves a known one as
-     * it is, whatever its status; the team is sent what was submitted. The
+     * what was submitted. Without the newsletter, a new address is stored
+     * with no opt-in and no consent, and a known one is left as it is,
+     * whatever its status; the team is sent what was submitted. The
      * team hears about every lead except a repeat from one still pending,
      * which it has already been told about.
      */
@@ -139,14 +139,20 @@ export function createLeadService({
       if (form.website) return { ok: true, outcome: "ignored" };
 
       const at = now();
-      const committee = await committees.forUniversity(form.university);
+      const student = "university" in form ? form : null;
+      const committee = student
+        ? await committees.forUniversity(student.university)
+        : null;
       const details = {
         name: form.name,
-        university: form.university,
-        universityKey: nameKey(form.university),
+        university: student?.university ?? null,
+        universityKey: student ? nameKey(student.university) : null,
         committee: committee?.slug ?? null,
-        degree: form.degree,
-        studyYear: form.studyYear,
+        degree: student?.degree ?? null,
+        phone: student?.phone ?? null,
+        organisation:
+          "organisation" in form ? (form.organisation ?? null) : null,
+        message: form.message ?? null,
         interest: form.interest,
         locale: form.locale,
         utmSource: form.utmSource ?? null,
@@ -154,39 +160,37 @@ export function createLeadService({
         utmCampaign: form.utmCampaign ?? null,
       } satisfies LeadPatch;
 
-      if (form.newsletterOptOut) {
+      if (!form.newsletter) {
         let existing = await leads.findByEmail(form.email);
         if (!existing) {
           const lead = await leads.insert({
             email: form.email,
             ...details,
-            status: "unsubscribed",
-            unsubscribedAt: at,
+            status: "not_subscribed",
             unsubscribeToken: createToken(),
           });
           if (lead) {
             await notifyTeam(lead, committee, false);
-            return { ok: true, outcome: "opted_out" };
+            return { ok: true, outcome: "stored" };
           }
           // Lost a race with a concurrent submission of the same address,
           // which has just told the team.
           existing = await leads.findByEmail(form.email);
           if (!existing) throw new Error("A lead vanished while saving.");
         }
-        // Anyone can submit any address, so an opt-out never changes a known
-        // lead: not its status, details, consent or links. The team gets the
-        // submitted details and newsletter choice instead; touching the lead
-        // starts the cooldown.
+        // Anyone can submit any address, so this never changes a known lead:
+        // not its status, details, consent or links. The team gets the
+        // submitted details instead; touching the lead starts the cooldown.
         const elapsed = at.getTime() - existing.updatedAt.getTime();
         if (elapsed >= RESUBMIT_COOLDOWN_MS) {
           await leads.update(existing.id, {});
           await notifyTeam(
-            { ...existing, ...details, status: "unsubscribed" },
+            { ...existing, ...details, status: "not_subscribed" },
             committee,
             true,
           );
         }
-        return { ok: true, outcome: "opted_out" };
+        return { ok: true, outcome: "stored" };
       }
 
       const consent = { consentAt: at, consentIp: meta.ip ?? null };

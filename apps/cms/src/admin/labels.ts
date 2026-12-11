@@ -12,12 +12,15 @@ export const leadStatusLabels: Record<LeadStatus, string> = {
   pending: "Pendiente de confirmar",
   confirmed: "Confirmado",
   unsubscribed: "Dado de baja",
+  not_subscribed: "No suscrito",
 };
 
 export const interestLabels: Record<LeadInterest, string> = {
   go_abroad: "Hacer prácticas fuera",
   join_committee: "Unirse a un comité",
   company: "Empresa",
+  university: "Universidad",
+  contact: "Otra consulta",
 };
 
 export const studyYearLabels: Record<StudyYear, string> = {
@@ -58,6 +61,7 @@ export const leadStatusPill: Record<LeadStatus, PillStyle> = {
   pending: "warning",
   confirmed: "success",
   unsubscribed: "light-gray",
+  not_subscribed: "light",
 };
 
 export const broadcastStatusPill: Record<BroadcastStatus, PillStyle> = {
@@ -94,6 +98,16 @@ export function formatDateTime(iso: string | null | undefined): string {
 export function formatDate(iso: string | null | undefined): string {
   return iso ? dateOnly.format(new Date(iso)) : "—";
 }
+
+const month = new Intl.DateTimeFormat("es-ES", {
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+/** "diciembre de 2026" from "2026-12". */
+export const formatMonth = (value: string): string =>
+  month.format(new Date(`${value}-01T00:00:00Z`));
 
 const number = new Intl.NumberFormat("es-ES");
 

@@ -190,7 +190,7 @@ export const audiencesCa = {
     faq: { heading: "Preguntes freqüents d'empreses" },
     cta: {
       heading: "Tens pràctiques per oferir?",
-      body: "Escriu-nos i t'enviem el formulari d'oferta.",
+      body: "Explica'ns quin tipus de pràctiques tens en ment i t'enviem el formulari d'oferta.",
       button: contactLink("Contacta'ns"),
     },
   },
@@ -267,7 +267,7 @@ export const audiencesCa = {
     faq: { heading: "Preguntes freqüents d'universitats" },
     cta: {
       heading: "En parlem?",
-      body: "Escriu-nos i t'expliquem els terminis de la campanya en curs.",
+      body: "Escriu-nos i t'expliquem els terminis de la campanya en curs. Si encara no teniu comitè, us ajudem a crear-ne un.",
       button: contactLink("Contacta'ns"),
     },
   },

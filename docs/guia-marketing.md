@@ -203,15 +203,21 @@ En cuanto publicas un cambio (o lo guardas, si el documento no tiene borrador), 
 
 ## 10. Contactos
 
-**Contactos** es la lista de todas las personas que han rellenado el formulario de interés de la web (estudiantes que quieren ir fuera, gente que quiere unirse a un comité, o empresas). Cada fila muestra su nombre, correo, estado (pendiente de confirmar, confirmado o dado de baja), qué interés marcó, universidad, comité, titulación, curso y fecha de alta.
+**Contactos** es la lista de todas las personas que han rellenado un formulario de la web (estudiantes, empresas, universidades o cualquier otra consulta). Cada fila muestra su nombre, correo, newsletter (no suscrito, pendiente de confirmar, confirmado o dado de baja), interés, universidad u organización, comité, titulación, WhatsApp y fecha de alta. Si alguien escribió un mensaje, está en su ficha.
 
-**A quién llega cada contacto.** El formulario pregunta la universidad: se elige de la lista de universidades de los comités activos o, con «Otra universidad», se escribe. Si la universidad es de un comité, el aviso del nuevo contacto llega al correo de ese comité y no a la oficina nacional. Si no es de ningún comité, o el comité no tiene correo, llega a la oficina nacional. El comité de cada contacto se decide cuando rellena el formulario: si después se añade una universidad a un comité, los contactos anteriores no cambian.
+**A quién llega cada contacto.** El formulario de estudiantes pregunta la universidad: se elige de la lista de universidades de los comités activos o, con «Otra universidad», se escribe. Si la universidad es de un comité, el aviso del nuevo contacto llega al correo de ese comité y no a la oficina nacional. Si no es de ningún comité, o el comité no tiene correo, llega a la oficina nacional. Los mensajes de empresas y universidades llegan siempre a la oficina nacional. El comité de cada contacto se decide cuando rellena el formulario: si después se añade una universidad a un comité, los contactos anteriores no cambian.
 
-Solo los contactos **confirmados** reciben envíos: han abierto el enlace de confirmación que reciben por correo al rellenar el formulario y han pulsado el botón de la página, es decir, han dado consentimiento explícito. Quien marca «No quiero recibir la newsletter de IAESTE» no recibe ese correo, pero su comité o la oficina nacional reciben igualmente sus datos. Si es la primera vez que deja sus datos, queda como dado de baja; si su correo ya estaba en la lista, su contacto no cambia.
+Solo los contactos **confirmados** reciben envíos: han abierto el enlace de confirmación que reciben por correo al rellenar el formulario y han pulsado el botón de la página, es decir, han dado consentimiento explícito. Ese correo solo lo recibe quien marca «Quiero recibir la newsletter de IAESTE». Los demás quedan como «No suscrito», y su comité o la oficina nacional reciben igualmente sus datos. Si alguien que ya estaba en la lista vuelve a rellenar el formulario sin marcarla, su contacto no cambia y el aviso llega con los datos nuevos.
 
-**Filtros.** Puedes filtrar por estado, interés, comité (o «Sin comité»), universidad, titulación, curso, idioma, un texto de búsqueda libre (nombre o correo) y un rango de fechas de alta. Los filtros se combinan entre sí.
+**Filtros.** Puedes filtrar por newsletter, interés, comité (o «Sin comité»), universidad, titulación, curso, idioma, un texto de búsqueda libre (nombre o correo) y un rango de fechas de alta. Los filtros se combinan entre sí.
 
 **Exportar CSV.** Con el botón «Exportar CSV» descargas la lista tal como está filtrada en ese momento, en un archivo que Excel abre sin problemas de acentos (hasta 50.000 filas).
+
+**Quién se une.** Cuando alguien entra en un comité, abre su ficha y pulsa «Se ha unido al comité». Lo puede hacer también el propio comité con sus contactos.
+
+**Contactos por mes.** Debajo de la lista, la oficina nacional ve cuántas personas escriben cada mes: estudiantes con comité, estudiantes sin comité, empresas y cuántas de ellas se han unido.
+
+**Saber de dónde vienen.** En las redes y en los carteles, usa un enlace propio por comité y por sitio, para saber cuál funciona. Por ejemplo, el de la biografía de Instagram de Lleida es `https://iaeste.es/estudiantes?utm_source=instagram&utm_medium=social&utm_campaign=lleida#info` y el del QR de sus carteles `https://iaeste.es/estudiantes?utm_source=cartel&utm_medium=qr&utm_campaign=lleida#info`. Cambia solo `lleida` por tu comité y `instagram` por la red, siempre en minúsculas y sin acentos. Los tres valores aparecen en la ficha de cada contacto y en el CSV, y en el informe UTM de Umami.
 
 **Universidades sin comité.** Al final de la lista hay un panel con las universidades de los contactos que no tenían comité cuando rellenaron el formulario. Sirve para decidir dónde tiene sentido abrir el siguiente comité: cuantas más personas confirmadas tenga una universidad sin cubrir, más urgente es.
 
@@ -222,7 +228,7 @@ Solo los contactos **confirmados** reciben envíos: han abierto el enlace de con
 **Envíos** es donde se preparan y mandan los correos a los contactos confirmados. Cada envío pasa por estos pasos:
 
 1. **Escribir el mensaje.** Asunto y texto en markdown (`**negrita**`, `*cursiva*`, `[enlace](https://…)`, listas con `-`; un salto de línea se respeta tal cual). Puedes usar `{{name}}` y `{{university}}` para que cada persona reciba el mensaje con su propio nombre y universidad. Cualquier otro `{{...}}` da un error al guardar, así que solo se pueden usar esos dos.
-2. **Elegir a quién llega.** Los mismos filtros que en Contactos (interés, comité, universidad, titulación, curso, idioma, búsqueda, fechas), pero siempre limitado a contactos confirmados: no hace falta filtrar por estado porque los demás nunca reciben envíos. Sin ningún filtro, llega a todos los confirmados. El panel muestra en todo momento a cuántas personas llegará con los filtros actuales.
+2. **Elegir a quién llega.** Los mismos filtros que en Contactos (interés, comité, universidad, titulación, curso, idioma, búsqueda, fechas), pero siempre limitado a contactos confirmados: no hace falta filtrar por newsletter porque los demás nunca reciben envíos. Sin ningún filtro, llega a todos los confirmados. El panel muestra en todo momento a cuántas personas llegará con los filtros actuales.
 3. **Guardar como borrador.** El envío se guarda para retomarlo más tarde; nada se manda todavía.
 4. **Vista previa.** Un panel al lado muestra cómo quedará el correo, con datos de ejemplo en los huecos de `{{...}}`. Puedes cambiar el idioma del pie de página entre español, inglés y catalán para revisarlos: cada persona recibe el correo en el suyo propio.
 5. **Enviarme una prueba.** Manda una copia a tu propio correo, con «[Prueba]» delante del asunto, para verlo tal cual llega a una bandeja de entrada real antes de mandarlo a nadie más.

@@ -34,7 +34,7 @@ beforeEach(async () => {
     name: "Bruno",
     email: "bruno@example.com",
     university: "Universitat de Lleida",
-    interest: "join_committee",
+    interest: "go_abroad",
   });
   await seed(
     {
@@ -96,7 +96,7 @@ describe("GET /v1/admin/leads", () => {
       "Ana",
       "Bruno",
     ]);
-    assert.deepEqual(await names({ interest: "join_committee" }), ["Bruno"]);
+    assert.deepEqual(await names({ interest: "go_abroad" }), ["Bruno"]);
     assert.deepEqual(await names({ degree: "civil" }), ["Dani"]);
     assert.deepEqual(await names({ q: "BRUNO@" }), ["Bruno"]);
   });
@@ -138,7 +138,10 @@ describe("GET /v1/admin/leads/export.csv", () => {
     assert.match(res.headers.get("content-type") ?? "", /text\/csv/);
     assert.match(res.headers.get("content-disposition") ?? "", /attachment/);
     assert.equal(lines.length, 3);
-    assert.match(lines[0] ?? "", /^id,email,name,university,committee,/);
+    assert.match(
+      lines[0] ?? "",
+      /^id,email,name,university,organisation,committee,/,
+    );
   });
 });
 
@@ -160,7 +163,33 @@ describe("GET /v1/admin/leads/uncovered-universities", () => {
   });
 });
 
+describe("GET /v1/admin/leads/monthly", () => {
+  it("counts the month's leads", async () => {
+    const res = await admin().v1.admin.leads.monthly.$get();
+    const { items } = await jsonOf(res, 200);
+
+    assert.equal(items.length, 1);
+    assert.equal(items[0]?.withCommittee, 2);
+    assert.equal(items[0].withoutCommittee, 2);
+  });
+});
+
 describe("single lead", () => {
+  it("marks a lead as a member, and takes the mark back", async () => {
+    const lead = await t.leads.findByEmail("bruno@example.com");
+    assert.ok(lead);
+    const mark = async (joined: boolean) => {
+      const res = await admin().v1.admin.leads[":id"].$patch({
+        param: { id: lead.id },
+        json: { joined },
+      });
+      return (await jsonOf(res, 200)).joinedAt;
+    };
+
+    assert.ok(await mark(true));
+    assert.equal(await mark(false), null);
+  });
+
   it("reads and erases a lead", async () => {
     const lead = await t.leads.findByEmail("bruno@example.com");
     assert.ok(lead);

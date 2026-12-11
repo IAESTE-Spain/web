@@ -5,10 +5,15 @@ import { localeSchema } from "./locale-schema";
 import { oneOrMany, paginationSchema, searchTerm } from "./query";
 
 /**
- * Where a lead is in the double opt-in. Only `confirmed` leads receive
- * broadcasts.
+ * Where a lead is in the newsletter's double opt-in. `not_subscribed` never
+ * asked for it. Only `confirmed` leads receive broadcasts.
  */
-export const leadStatuses = ["pending", "confirmed", "unsubscribed"] as const;
+export const leadStatuses = [
+  "pending",
+  "confirmed",
+  "unsubscribed",
+  "not_subscribed",
+] as const;
 export type LeadStatus = (typeof leadStatuses)[number];
 
 /** `committee` filter value for leads whose university has no committee. */
@@ -55,26 +60,49 @@ export const leadRecordSchema = z.object({
   id: z.uuid(),
   email: z.email(),
   name: z.string(),
-  university: z.string(),
+  /** Null for a lead that is not a student. */
+  university: z.string().nullable(),
+  /** The company or university someone writes for. */
+  organisation: z.string().nullable(),
   /** Slug of the committee the lead belongs to, or null for the national office. */
   committee: z.string().nullable(),
-  degree: z.string(),
-  studyYear: z.enum(studyYears),
+  degree: z.string().nullable(),
+  studyYear: z.enum(studyYears).nullable(),
+  phone: z.string().nullable(),
+  message: z.string().nullable(),
   interest: z.enum(leadInterests),
   locale: localeSchema,
   utmSource: z.string().nullable(),
   utmMedium: z.string().nullable(),
   utmCampaign: z.string().nullable(),
   status: z.enum(leadStatuses),
-  /** Null when the person opted out of the newsletter without consenting before. */
+  /** Null when the person has never asked for the newsletter. */
   consentAt: z.iso.datetime().nullable(),
   consentIp: z.string().nullable(),
   confirmedAt: z.iso.datetime().nullable(),
   unsubscribedAt: z.iso.datetime().nullable(),
+  /** When the team marked the person as a committee member. */
+  joinedAt: z.iso.datetime().nullable(),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
 });
 export type LeadRecord = z.output<typeof leadRecordSchema>;
+
+/** `PATCH /v1/admin/leads/:id` body. */
+export const leadUpdateSchema = z.object({ joined: z.boolean() });
+
+/** The leads of one calendar month, in Spanish time. */
+export interface MonthlyLeads {
+  /** `YYYY-MM`. */
+  month: string;
+  /** Students whose university has a committee. */
+  withCommittee: number;
+  /** Students whose university has none. */
+  withoutCommittee: number;
+  companies: number;
+  /** The month's leads since marked as members. */
+  joined: number;
+}
 
 /** `GET /v1/admin/leads/uncovered-universities` query. */
 export const uncoveredUniversitiesQuerySchema = z.object({

@@ -189,7 +189,7 @@ export const audiencesEs = {
     faq: { heading: "Preguntas frecuentes de empresas" },
     cta: {
       heading: "¿Tienes una práctica que ofrecer?",
-      body: "Escríbenos y te mandamos el formulario de oferta.",
+      body: "Cuéntanos qué tipo de prácticas tienes en mente y te mandamos el formulario de oferta.",
       button: contactLink("Contactar"),
     },
   },
@@ -266,7 +266,7 @@ export const audiencesEs = {
     faq: { heading: "Preguntas frecuentes de universidades" },
     cta: {
       heading: "¿Hablamos?",
-      body: "Escríbenos y te explicamos los plazos de la campaña en curso.",
+      body: "Escríbenos y te explicamos los plazos de la campaña en curso. Si todavía no tenéis comité, os ayudamos a crear uno.",
       button: contactLink("Contactar"),
     },
   },

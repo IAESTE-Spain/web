@@ -190,7 +190,7 @@ export const audiencesEn = {
     faq: { heading: "Questions from companies" },
     cta: {
       heading: "Have an internship to offer?",
-      body: "Write to us and we will send you the offer form.",
+      body: "Tell us what kind of internship you have in mind and we will send you the offer form.",
       button: contactLink("Contact us"),
     },
   },
@@ -267,7 +267,7 @@ export const audiencesEn = {
     faq: { heading: "Questions from universities" },
     cta: {
       heading: "Shall we talk?",
-      body: "Write to us and we will explain the deadlines of the current campaign.",
+      body: "Write to us and we will explain the deadlines of the current campaign. If you have no committee yet, we will help you start one.",
       button: contactLink("Contact us"),
     },
   },

@@ -106,9 +106,9 @@ export const validLead = {
   email: "ana@example.com",
   university: "Universitat Politècnica de València",
   degree: "Ingeniería Informática",
-  studyYear: "3",
-  interest: "go_abroad",
+  interest: "join_committee",
   locale: "es",
+  newsletter: true,
 } satisfies LeadFormInput;
 
 export function postJson(path: string, body: unknown, headers = {}) {

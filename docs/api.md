@@ -16,27 +16,35 @@ Timestamps are ISO 8601 strings in UTC.
 
 | Method and path                  | Does                                                                                   | Answers                                                                                   |
 | -------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `POST /v1/leads`                 | Stores or updates the lead, sends the opt-in, tells the lead's committee or `LEADS_NOTIFY_TO`. | `202 { status: "accepted" }`, `400`, `429 { error: "rate_limited", retryAfterSeconds }`, `502 { error: "email_failed" }` |
+| `POST /v1/leads`                 | Stores or updates the lead, sends the opt-in if it asks for the newsletter, tells the lead's committee or `LEADS_NOTIFY_TO`. | `202 { status: "accepted" }`, `400`, `429 { error: "rate_limited", retryAfterSeconds }`, `502 { error: "email_failed" }` |
 | `POST /v1/leads/confirm?token=`  | Confirms the lead. Called by the site's confirmation page.                             | `200 { status: "confirmed", locale }`, `404 { error: "invalid", locale? }`, `410 { error: "expired", locale }` |
 | `GET /v1/leads/confirm?token=`   | Changes nothing.                                                                       | `303` to the site's confirmation page, see below                                          |
 | `POST /v1/unsubscribe?token=`    | Unsubscribes. RFC 8058 one-click: this is the URL in `List-Unsubscribe`. The site's unsubscribe page calls it too. | `200 { status: "unsubscribed" }`, `404 { error: "invalid_token" }`                         |
 | `GET /v1/unsubscribe?token=`     | Changes nothing.                                                                       | `303` to the site's unsubscribe page, see below                                           |
 
-`POST /v1/leads` takes `leadFormSchema`. It answers 202 for a new address, a pending one and a confirmed one alike, so the form cannot reveal who is on the list. A filled `website` honeypot also gets 202 and nothing is stored. The per-IP limit is 60 submissions per 15 minutes, sized for a lecture hall behind one university address.
+`POST /v1/leads` takes `leadFormSchema`. Every lead has a `name`, an `email`, a `locale` and an `interest`, which decides the rest:
 
-When the address already exists:
+| `interest`                    | Also required             | Optional          |
+| ----------------------------- | ------------------------- | ----------------- |
+| `join_committee`, `go_abroad` | `university`              | `degree`, `phone`, `message` |
+| `company`, `university`       | `organisation`, `message` |                   |
+| `contact`                     | `message`                 | `organisation`    |
+
+It answers 202 for a new address, a pending one and a confirmed one alike, so the form cannot reveal who is on the list. A filled `website` honeypot also gets 202 and nothing is stored. The per-IP limit is 60 submissions per 15 minutes, sized for a lecture hall behind one university address.
+
+When the address already exists and the submission has `newsletter: true`:
 
 - `pending`: details are updated and the opt-in is sent again with a new link, unless the last submission was under a minute ago and its opt-in went out.
 - `confirmed`: nothing stored changes and no opt-in is sent, because anyone can submit any address. The committee of the submitted university, or `LEADS_NOTIFY_TO`, gets a "Contacto actualizado" email with the submitted details, at most once a minute per address.
-- `unsubscribed`: the lead goes back to `pending` and gets a new opt-in. Submitting the form is fresh consent.
+- `unsubscribed` or `not_subscribed`: the lead goes back to `pending` and gets a new opt-in. Submitting the form is fresh consent.
 
-`newsletterOptOut: true` is the form's "No quiero recibir la newsletter" box. No opt-in email is sent. A new address is stored `unsubscribed`, with a null `consentAt`, and the team is told about it as usual. A known address is left exactly as it is, whatever its status: status, details, consent and links. Anyone can submit any address, so the form cannot unsubscribe someone or rewrite their details. The committee of the submitted university, or `LEADS_NOTIFY_TO`, gets a "Contacto actualizado" email with the submitted details instead, at most once a minute per address.
+`newsletter` is the form's newsletter box, false when left out. Without it no opt-in email is sent. A new address is stored `not_subscribed`, with a null `consentAt`, and the team is told about it as usual. A known address is left exactly as it is, whatever its status: status, details, consent and links. Anyone can submit any address, so the form cannot rewrite someone's details. The team gets a "Contacto actualizado" email with the submitted details instead, at most once a minute per address.
 
 ### Committees
 
-`university` is the name the person picked from the form's list or typed in. The API matches it against the `name` and `shortName` of every university of the active committees in the CMS (`GET {CMS_INTERNAL_URL}/api/committees`, cached for five minutes), ignoring case, accents and punctuation, and stores the committee's slug in `committee`. The match is made when the form is submitted and is not revisited.
+A student's `university` is the name the person picked from the form's list or typed in. The API matches it against the `name` and `shortName` of every university of the active committees in the CMS (`GET {CMS_INTERNAL_URL}/api/committees`, cached for five minutes), ignoring case, accents and punctuation, and stores the committee's slug in `committee`. The match is made when the form is submitted and is not revisited.
 
-The team notification goes to the committee's `email` and only there. A lead whose university no committee lists, or whose committee has no email, goes to `LEADS_NOTIFY_TO`. The CMS refuses to list one university on two committees; if two still match, the API logs a warning and treats the lead as having no committee rather than pick one. If the CMS cannot be read, the API logs the error and keeps using the last list it read for another five minutes. With no list yet, it treats the lead as having no committee and does not ask the CMS again for 30 seconds.
+The team notification goes to the committee's `email` and only there. A lead that is not a student, whose university no committee lists, or whose committee has no email, goes to `LEADS_NOTIFY_TO`. The CMS refuses to list one university on two committees; if two still match, the API logs a warning and treats the lead as having no committee rather than pick one. If the CMS cannot be read, the API logs the error and keeps using the last list it read for another five minutes. With no list yet, it treats the lead as having no committee and does not ask the CMS again for 30 seconds.
 
 ### Pages the site must provide
 
@@ -61,9 +69,9 @@ Leads, the CSV export and broadcast audiences share `leadFiltersSchema`. Every f
 
 | Field                      | Matches                                                                   |
 | -------------------------- | ------------------------------------------------------------------------- |
-| `status`                   | `pending`, `confirmed`, `unsubscribed`. Not allowed on broadcasts.        |
-| `interest`                 | `go_abroad`, `join_committee`, `company`                                  |
-| `studyYear`                | `1` to `6`, `master`, `phd`, `graduated`                                  |
+| `status`                   | `pending`, `confirmed`, `unsubscribed`, `not_subscribed`. Not allowed on broadcasts.        |
+| `interest`                 | `go_abroad`, `join_committee`, `company`, `university`, `contact`                                  |
+| `studyYear`                | `1` to `6`, `master`, `phd`, `graduated`. The form does not ask for it.                                  |
 | `locale`                   | `es`, `en`, `ca`                                                          |
 | `committee`                | Committee slug, or `none` for leads without a committee                   |
 | `university`, `degree`     | Substring, ignoring case                                                  |
@@ -79,14 +87,20 @@ Lists take `page` (from 1) and `pageSize` (1 to 200, default 50) and answer `{ i
 | `GET /v1/admin/leads`                      | filters, `page`, `pageSize`                      | `200 Page<LeadRecord>`, newest first                |
 | `GET /v1/admin/leads/export.csv`           | filters                                          | `200 text/csv` (UTF-8 with BOM, up to 50,000 rows)  |
 | `GET /v1/admin/leads/uncovered-universities` | optional `status`                              | `200 { items: UncoveredUniversity[] }`              |
+| `GET /v1/admin/leads/monthly`              |                                                  | `200 { items: MonthlyLeads[] }`                     |
 | `GET /v1/admin/leads/:id`                  |                                                  | `200 LeadRecord`, `404`                             |
+| `PATCH /v1/admin/leads/:id`                | `{ joined: boolean }`                            | `200 LeadRecord`, `404`                             |
 | `DELETE /v1/admin/leads/:id`               |                                                  | `204`, `404`. Erases the lead and its send log.     |
 
-`LeadRecord` has `id, email, name, university, committee, degree, studyYear, interest, locale, utmSource, utmMedium, utmCampaign, status, consentAt, consentIp, confirmedAt, unsubscribedAt, createdAt, updatedAt`. `committee` is a slug or null; `consentAt` is null for a lead that opted out of the newsletter without having consented before. Tokens never leave the API.
+`LeadRecord` has `id, email, name, university, organisation, committee, degree, studyYear, phone, message, interest, locale, utmSource, utmMedium, utmCampaign, status, consentAt, consentIp, confirmedAt, unsubscribedAt, joinedAt, createdAt, updatedAt`. `committee` is a slug or null; `consentAt` is null for a lead that has never asked for the newsletter. `university`, `organisation`, `degree`, `studyYear`, `phone` and `message` are null when the lead did not give them. Tokens never leave the API.
 
 The API does no per-committee authorisation. The CMS shows a committee editor only their committee's leads by sending `committee=<slug>` with every list and export, and by checking `committee` on a single lead.
 
-`uncovered-universities` groups the leads without a committee by university, ignoring case and accents. Each item is `{ university, leads, confirmed, latestAt }`, most leads first. `university` is the spelling most people used.
+`joinedAt` is when the team marked the person as a committee member, or null.
+
+`monthly` covers the last twelve months that have leads, newest first. Each item is `{ month, withCommittee, withoutCommittee, companies, joined }`, with `month` as `YYYY-MM` in Spanish time. The first two count students by whether their university has a committee, and `joined` the month's leads since marked as members.
+
+`uncovered-universities` groups the student leads without a committee by university, ignoring case and accents. Each item is `{ university, leads, confirmed, latestAt }`, most leads first. `university` is the spelling most people used.
 
 ### Broadcasts
 

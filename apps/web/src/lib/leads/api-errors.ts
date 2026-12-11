@@ -30,8 +30,9 @@ const fieldMessage: Partial<Record<LeadField, LeadFormMessageKey>> = {
   name: "nameRequired",
   email: "emailInvalid",
   university: "universityRequired",
-  degree: "degreeRequired",
-  studyYear: "studyYearInvalid",
+  phone: "phoneInvalid",
+  organisation: "organisationRequired",
+  message: "messageRequired",
   interest: "interestInvalid",
 };
 

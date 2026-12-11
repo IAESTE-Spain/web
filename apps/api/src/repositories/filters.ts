@@ -15,16 +15,16 @@ export function dayAfter(day: string): Date {
   return date;
 }
 
-const includes = (haystack: string, needle: string) =>
-  haystack.toLowerCase().includes(needle.toLowerCase());
+const includes = (haystack: string | null, needle: string) =>
+  (haystack ?? "").toLowerCase().includes(needle.toLowerCase());
 
 /**
  * The lead filter as a predicate. Mirrors `leadConditions` in
  * `drizzle-leads.ts`; the repository contract tests hold the two together.
  */
 export function matchesLeadFilters(lead: Lead, filters: LeadFilters): boolean {
-  const inList = <T>(list: readonly T[] | undefined, value: T) =>
-    !list?.length || list.includes(value);
+  const inList = <T>(list: readonly T[] | undefined, value: T | null) =>
+    !list?.length || (value !== null && list.includes(value));
 
   return (
     inList(filters.status, lead.status) &&

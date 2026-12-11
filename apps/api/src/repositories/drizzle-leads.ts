@@ -7,6 +7,7 @@ import {
   gte,
   ilike,
   inArray,
+  isNotNull,
   isNull,
   lt,
   or,
@@ -16,6 +17,7 @@ import {
 import type { Database } from "@iaeste/db/client";
 import type { LeadFilters, LeadStatus } from "@iaeste/validators/lead-admin";
 import { leads } from "@iaeste/db/schema";
+import { studentInterests } from "@iaeste/validators/lead";
 import { NO_COMMITTEE } from "@iaeste/validators/lead-admin";
 
 import type { LeadRepository, UniversityRollupRow } from "./types";
@@ -153,7 +155,7 @@ export function createDrizzleLeadRepository(db: Database): LeadRepository {
       const total = count();
       const rows = await db
         .select({
-          universityKey: leads.universityKey,
+          universityKey: sql<string>`${leads.universityKey}`,
           university: sql<string>`mode() within group (order by ${leads.university})`,
           leads: total,
           confirmed: sql<number>`(count(*) filter (where ${leads.status} = 'confirmed'))::int`,
@@ -165,12 +167,35 @@ export function createDrizzleLeadRepository(db: Database): LeadRepository {
         .where(
           and(
             isNull(leads.committee),
+            isNotNull(leads.universityKey),
             statuses.length ? inArray(leads.status, [...statuses]) : undefined,
           ),
         )
         .groupBy(leads.universityKey)
         .orderBy(desc(total), leads.universityKey);
       return rows;
+    },
+
+    monthly() {
+      const month = sql<string>`to_char(${leads.createdAt} at time zone 'Europe/Madrid', 'YYYY-MM')`;
+      const countIf = (condition: SQL | undefined) =>
+        sql<number>`(count(*) filter (where ${condition}))::int`;
+      const student = inArray(leads.interest, [...studentInterests]);
+      return (
+        db
+          .select({
+            month,
+            withCommittee: countIf(and(student, isNotNull(leads.committee))),
+            withoutCommittee: countIf(and(student, isNull(leads.committee))),
+            companies: countIf(eq(leads.interest, "company")),
+            joined: countIf(isNotNull(leads.joinedAt)),
+          })
+          .from(leads)
+          // By position: Postgres cannot tell two parametrised expressions apart.
+          .groupBy(sql`1`)
+          .orderBy(sql`1 desc`)
+          .limit(12)
+      );
     },
   };
 }

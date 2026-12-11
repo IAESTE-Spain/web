@@ -10,6 +10,7 @@ import { canDeleteLeads } from "../auth";
 import { AdminPage } from "../components/AdminPage";
 import { Notice } from "../components/Notice";
 import {
+  formatDate,
   formatDateTime,
   interestLabels,
   leadStatusLabels,
@@ -25,6 +26,7 @@ import {
   leadsCommittee,
 } from "./committees";
 import { DeleteLeadButton } from "./DeleteLeadButton";
+import { JoinedButton } from "./JoinedButton";
 import { getLead } from "./service";
 
 function leadId(view: AdminViewServerProps): string {
@@ -105,7 +107,7 @@ async function LeadDetail({
       <header className="iaeste-view__header">
         <h1 className="iaeste-view__title">{lead.name}</h1>
         <Pill pillStyle={leadStatusPill[lead.status]}>
-          {leadStatusLabels[lead.status]}
+          Newsletter: {leadStatusLabels[lead.status].toLowerCase()}
         </Pill>
       </header>
 
@@ -117,14 +119,42 @@ async function LeadDetail({
               <a href={`mailto:${lead.email}`}>{lead.email}</a>
             </Row>
             <Row label="Interés">{interestLabels[lead.interest]}</Row>
-            <Row label="Universidad">{lead.university}</Row>
-            <Row label="Comité">
-              {committeeLabel(lead.committee, committees)}
-            </Row>
-            <Row label="Titulación">{lead.degree}</Row>
-            <Row label="Curso">{studyYearLabels[lead.studyYear]}</Row>
+            {lead.phone ? (
+              <Row label="WhatsApp">
+                <a href={`tel:${lead.phone.replace(/[^+\d]/g, "")}`}>
+                  {lead.phone}
+                </a>
+              </Row>
+            ) : null}
+            {lead.university ? (
+              <>
+                <Row label="Universidad">{lead.university}</Row>
+                <Row label="Comité">
+                  {committeeLabel(lead.committee, committees)}
+                </Row>
+                <Row label="Titulación">{orDash(lead.degree)}</Row>
+              </>
+            ) : (
+              <Row label="Organización">{orDash(lead.organisation)}</Row>
+            )}
+            {lead.studyYear ? (
+              <Row label="Curso">{studyYearLabels[lead.studyYear]}</Row>
+            ) : null}
+            {lead.message ? (
+              <Row label="Mensaje">
+                <span style={{ whiteSpace: "pre-line" }}>{lead.message}</span>
+              </Row>
+            ) : null}
             <Row label="Idioma">{localeLabels[lead.locale]}</Row>
+            {lead.joinedAt ? (
+              <Row label="Miembro desde">{formatDate(lead.joinedAt)}</Row>
+            ) : null}
           </dl>
+          {lead.university ? (
+            <div style={{ marginTop: "var(--base)" }}>
+              <JoinedButton id={lead.id} joined={lead.joinedAt !== null} />
+            </div>
+          ) : null}
         </section>
 
         <section className="iaeste-panel">

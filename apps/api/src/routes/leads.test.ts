@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
 
+import { leadStatuses } from "@iaeste/validators/lead-admin";
+
 import {
   createTestApp,
   LLEIDA_EMAIL,
@@ -73,18 +75,48 @@ describe("POST /v1/leads", () => {
     assert.equal(t.email.outbox[1]?.to, NOTIFY_TO);
   });
 
-  it("stores an opt-out as unsubscribed and sends no opt-in", async () => {
-    await submit({ ...validLead, newsletterOptOut: true });
+  it("stores a lead without the newsletter and sends no opt-in", async () => {
+    await submit({
+      ...validLead,
+      newsletter: false,
+      phone: "+34 600 000 000",
+      message: "¿Puedo empezar en febrero?",
+    });
 
     const lead = onlyLead();
-    assert.equal(lead.status, "unsubscribed");
+    assert.equal(lead.status, "not_subscribed");
+    assert.equal(lead.phone, "+34 600 000 000");
+    assert.equal(lead.message, "¿Puedo empezar en febrero?");
     assert.equal(lead.consentAt, null);
     assert.equal(lead.confirmTokenHash, null);
-    assert.deepEqual(lead.unsubscribedAt, t.clock.now());
+    assert.equal(lead.unsubscribedAt, null);
     const [notice, ...rest] = t.email.outbox;
     assert.equal(notice?.to, NOTIFY_TO);
-    assert.match(notice.text ?? "", /no recibir la newsletter/);
+    assert.match(notice.text ?? "", /No la ha pedido/);
     assert.equal(rest.length, 0);
+  });
+
+  it("sends a company's message to the national inbox", async () => {
+    const res = await submit({
+      name: "Marta",
+      email: "marta@example.com",
+      interest: "company",
+      organisation: "Universitat de Lleida",
+      message: "Queremos acoger a alguien.",
+      locale: "es",
+    });
+
+    assert.equal(res.status, 202);
+    const lead = onlyLead();
+    assert.equal(lead.organisation, "Universitat de Lleida");
+    assert.equal(lead.message, "Queremos acoger a alguien.");
+    assert.equal(lead.university, null);
+    assert.equal(lead.universityKey, null);
+    assert.equal(lead.committee, null);
+    assert.deepEqual(
+      t.email.outbox.map((message) => message.to),
+      [NOTIFY_TO],
+    );
   });
 
   it("does not tell the team twice when a concurrent submission stored the address first", async () => {
@@ -94,10 +126,10 @@ describe("POST /v1/leads", () => {
       return undefined;
     };
 
-    const res = await submit({ ...validLead, newsletterOptOut: true });
+    const res = await submit({ ...validLead, newsletter: false });
 
     assert.equal(res.status, 202);
-    assert.equal(onlyLead().status, "unsubscribed");
+    assert.equal(onlyLead().status, "not_subscribed");
     assert.equal(t.email.outbox.length, 0, "the other submission told them");
   });
 
@@ -215,23 +247,23 @@ describe("POST /v1/leads", () => {
       assert.equal(t.email.outbox.length, 1, "not told again within a minute");
     });
 
-    it("never changes a known lead from an opt-out, and tells the team at most once a minute", async () => {
-      for (const status of ["pending", "confirmed", "unsubscribed"] as const) {
+    it("never changes a known lead without the newsletter, and tells the team at most once a minute", async () => {
+      for (const status of leadStatuses) {
         t = createTestApp();
         await submit(validLead, { "x-forwarded-for": "203.0.113.9" });
         const before = await t.leads.update(onlyLead().id, { status });
         assert.ok(before);
         t.email.clear();
         t.clock.advance(61_000);
-        const optOut = {
+        const again = {
           ...validLead,
           name: "Otra Persona",
           university: "UdL",
           locale: "en",
-          newsletterOptOut: true,
+          newsletter: false,
         };
 
-        const res = await submit(optOut, { "x-forwarded-for": "198.51.100.7" });
+        const res = await submit(again, { "x-forwarded-for": "198.51.100.7" });
 
         assert.equal(res.status, 202);
         const stored = onlyLead();
@@ -244,17 +276,26 @@ describe("POST /v1/leads", () => {
         const [notice, ...rest] = t.email.outbox;
         assert.equal(notice?.to, LLEIDA_EMAIL, "the submitted university's");
         assert.match(notice.subject, /Contacto actualizado: Otra Persona/);
-        assert.match(notice.text ?? "", /no recibir la newsletter/);
         assert.match(notice.text ?? "", /no ha cambiado/);
         assert.equal(rest.length, 0, "no opt-in");
 
-        await submit(optOut);
+        await submit(again);
         assert.equal(
           t.email.outbox.length,
           1,
           "not told again within a minute",
         );
       }
+    });
+
+    it("starts the opt-in when someone asks for the newsletter later", async () => {
+      await submit({ ...validLead, newsletter: false });
+      t.email.clear();
+
+      await submit();
+
+      assert.equal(onlyLead().status, "pending");
+      assert.ok(t.email.outbox.some((m) => m.to === "ana@example.com"));
     });
 
     it("puts an unsubscribed lead back through the opt-in", async () => {

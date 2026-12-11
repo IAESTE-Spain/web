@@ -1,5 +1,8 @@
 import { randomUUID } from "node:crypto";
 
+import type { MonthlyLeads } from "@iaeste/validators/lead-admin";
+import { studentInterests } from "@iaeste/validators/lead";
+
 import type {
   Broadcast,
   BroadcastRecipient,
@@ -54,11 +57,14 @@ export function createMemoryLeadRepository(
         id: values.id ?? randomUUID(),
         email: values.email,
         name: values.name,
-        university: values.university,
-        universityKey: values.universityKey,
+        university: values.university ?? null,
+        universityKey: values.universityKey ?? null,
+        organisation: values.organisation ?? null,
         committee: values.committee ?? null,
-        degree: values.degree,
-        studyYear: values.studyYear,
+        degree: values.degree ?? null,
+        studyYear: values.studyYear ?? null,
+        phone: values.phone ?? null,
+        message: values.message ?? null,
         interest: values.interest,
         locale: values.locale,
         utmSource: values.utmSource ?? null,
@@ -72,6 +78,7 @@ export function createMemoryLeadRepository(
         unsubscribeToken: values.unsubscribeToken,
         confirmedAt: values.confirmedAt ?? null,
         unsubscribedAt: values.unsubscribedAt ?? null,
+        joinedAt: values.joinedAt ?? null,
         createdAt: values.createdAt ?? at,
         updatedAt: values.updatedAt ?? at,
       };
@@ -124,13 +131,14 @@ export function createMemoryLeadRepository(
         if (lead.committee !== null) continue;
         if (statuses.length && !statuses.includes(lead.status)) continue;
         const key = lead.universityKey;
+        if (key === null) continue;
         groups.set(key, [...(groups.get(key) ?? []), lead]);
       }
 
       const rows: UniversityRollupRow[] = [...groups].map(([key, members]) => {
         const spellings = new Map<string, number>();
         for (const lead of members) {
-          const name = lead.university;
+          const name = lead.university ?? key;
           spellings.set(name, (spellings.get(name) ?? 0) + 1);
         }
         const [university = key] = [...spellings]
@@ -152,6 +160,33 @@ export function createMemoryLeadRepository(
           (a, b) =>
             b.leads - a.leads || a.universityKey.localeCompare(b.universityKey),
         ),
+      );
+    },
+
+    monthly() {
+      const months = new Map<string, MonthlyLeads>();
+      for (const lead of all()) {
+        const month = lead.createdAt
+          .toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" })
+          .slice(0, 7);
+        const row = months.get(month) ?? {
+          month,
+          withCommittee: 0,
+          withoutCommittee: 0,
+          companies: 0,
+          joined: 0,
+        };
+        months.set(month, row);
+        if (studentInterests.some((interest) => interest === lead.interest)) {
+          row[lead.committee ? "withCommittee" : "withoutCommittee"] += 1;
+        }
+        if (lead.interest === "company") row.companies += 1;
+        if (lead.joinedAt) row.joined += 1;
+      }
+      return Promise.resolve(
+        [...months.values()]
+          .sort((a, b) => b.month.localeCompare(a.month))
+          .slice(0, 12),
       );
     },
   };
@@ -279,7 +314,7 @@ export function createMemoryBroadcastRepository(
                   email: row.email,
                   leadStatus: lead.status,
                   name: lead.name,
-                  university: lead.university,
+                  university: lead.university ?? lead.organisation ?? "",
                   locale: lead.locale,
                   unsubscribeToken: lead.unsubscribeToken,
                 },

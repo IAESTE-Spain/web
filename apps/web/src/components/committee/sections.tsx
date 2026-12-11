@@ -255,7 +255,6 @@ export async function SectionList({
                 ? committee.universities[0]
                 : undefined
             }
-            initialInterest="join_committee"
             locale={locale}
           />
         );

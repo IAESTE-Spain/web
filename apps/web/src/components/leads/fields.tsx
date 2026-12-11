@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 import { ChevronDownIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { fieldClassName } from "@iaeste/ui/components/input";
 import { cn } from "@iaeste/ui/lib/utils";
@@ -63,6 +64,17 @@ export function Field({
       ) : null}
       <FieldError id={id} error={error} />
     </div>
+  );
+}
+
+/** A field's label, saying it may be left empty. */
+export function OptionalLabel({ children }: { children: ReactNode }) {
+  const t = useTranslations("LeadForm");
+  return (
+    <>
+      {children}{" "}
+      <span className="text-ink-soft font-normal">({t("optional")})</span>
+    </>
   );
 }
 
