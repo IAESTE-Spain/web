@@ -18,27 +18,8 @@ export function p(...parts: Part[]): Block {
   return { type: "paragraph", children: parts.map(inline) };
 }
 
-export function h2(text: string): Block {
-  return { type: "heading", level: 2, text };
-}
-
 export function h3(text: string): Block {
   return { type: "heading", level: 3, text };
-}
-
-/** A bulleted list. Each item is a string, or a bold lead-in plus text. */
-export function ul(...items: (string | [string, string])[]): Block {
-  return {
-    type: "list",
-    items: items.map((item) =>
-      typeof item === "string"
-        ? [{ type: "text", text: item }]
-        : [
-            { type: "text", text: item[0], bold: true },
-            { type: "text", text: ` ${item[1]}` },
-          ],
-    ),
-  };
 }
 
 export function quote(text: string, cite?: string): Block {

@@ -7,6 +7,7 @@ import { Badge } from "@iaeste/ui/components/badge";
 
 import { RichText } from "@/components/content/rich-text";
 import { Photo } from "@/components/media/photo";
+import { ClosingCta } from "@/components/sections/closing-cta";
 import { Container } from "@/components/sections/container";
 import { PageHero } from "@/components/sections/page-hero";
 import { Link } from "@/i18n/navigation";
@@ -92,6 +93,7 @@ export default async function PostPage({ params }: PageProps) {
           <RichText value={doc.body} />
         </div>
       </Container>
+      <ClosingCta locale={locale} place="post" tags={doc.tags} />
       <JsonLd
         data={articleJsonLd(
           doc,

@@ -1,3 +1,4 @@
+import type { Locale } from "@iaeste/validators/locale";
 import type { SiteKey } from "@iaeste/validators/site";
 
 import type {
@@ -9,8 +10,9 @@ import type {
   SiteSettings,
 } from "@/lib/content";
 import type { Site } from "@/lib/sites/registry";
-import { absoluteUrl, SITE_NAME } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
 import { SITE_AUTHOR } from "@/lib/site-author";
+import { SITE_NAMES } from "@/lib/site-name";
 
 type Thing = Record<string, unknown>;
 
@@ -54,7 +56,11 @@ export function plainText(value: RichText): string {
  * The organisation behind a site. A committee is its own NGO, part of
  * IAESTE Spain, which is in turn part of IAESTE.
  */
-export function organizationJsonLd(settings: SiteSettings, site: Site): Thing {
+export function organizationJsonLd(
+  settings: SiteSettings,
+  site: Site,
+  locale: Locale,
+): Thing {
   const url = (path: string) => absoluteUrl(path, site.key);
   const contact = {
     ...(settings.emails.general ? { email: settings.emails.general } : {}),
@@ -73,7 +79,7 @@ export function organizationJsonLd(settings: SiteSettings, site: Site): Thing {
       parentOrganization: {
         "@type": "NGO",
         "@id": absoluteUrl("/#organization"),
-        name: SITE_NAME,
+        name: SITE_NAMES[locale],
         url: absoluteUrl("/"),
       },
     };
@@ -82,8 +88,8 @@ export function organizationJsonLd(settings: SiteSettings, site: Site): Thing {
     "@context": "https://schema.org",
     "@type": "NGO",
     "@id": url("/#organization"),
-    name: SITE_NAME,
-    alternateName: ["IAESTE España", "IAESTE Spain"],
+    name: SITE_NAMES[locale],
+    alternateName: Object.values(SITE_NAMES),
     url: url("/"),
     logo: url("/brand/lockup-navy.svg"),
     ...(settings.emails.general ? { email: settings.emails.general } : {}),
@@ -107,13 +113,13 @@ export function organizationJsonLd(settings: SiteSettings, site: Site): Thing {
 }
 
 /** The site itself: published by its organisation, built by its author. */
-export function websiteJsonLd(site: Site): Thing {
+export function websiteJsonLd(site: Site, locale: Locale): Thing {
   const url = (path: string) => absoluteUrl(path, site.key);
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": url("/#website"),
-    name: site.kind === "committee" ? site.name : SITE_NAME,
+    name: site.kind === "committee" ? site.name : SITE_NAMES[locale],
     url: url("/"),
     publisher: { "@id": url("/#organization") },
     creator: {

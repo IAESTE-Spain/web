@@ -10,6 +10,11 @@ import { p, richText, ul } from "./rich-text";
 /** Students, companies and universities pages, in Catalan. See `pages-ca.ts`. */
 export const audiencesCa = {
   students: {
+    seo: {
+      title: "Pràctiques a l'estranger per a estudiants",
+      description:
+        "Pràctiques pagades de 4 a 52 setmanes en empreses i universitats d'altres països. T'expliquem què cal, quant costa i com aconseguir una plaça.",
+    },
     hero: {
       heading: "Fes les pràctiques en un altre país",
       subheading:
@@ -77,7 +82,7 @@ export const audiencesCa = {
         ul([
           "Estar matriculat en un grau, màster o doctorat d'un centre membre d'IAESTE Espanya, o haver acabat fa menys d'un any. La majoria d'ofertes són d'enginyeria, ciències, arquitectura, informàtica i altres estudis tècnics.",
           "Complir el que demana cada oferta. Moltes exigeixen dos cursos aprovats, un nivell d'anglès i de vegades una altra llengua o una eina concreta.",
-          "La quota d'estudiant és de 220 € (320 € si el teu centre no és membre) i es paga en presentar la candidatura. Es retorna sencera si l'empresa cancel·la per motius aliens al teu perfil, i la meitat si hi renuncies amb almenys 45 dies d'antelació.",
+          "La quota d'estudiant és de 220 € i es paga en presentar la candidatura. Es retorna sencera si l'empresa cancel·la per motius aliens al teu perfil, i la meitat si hi renuncies amb almenys 45 dies d'antelació.",
           "Necessites una assegurança de viatge, salut i accidents per a tota l'estada. Recomanem Swisscare. El viatge, el visat i l'assegurança els pagues tu.",
           "No contactis amb l'empresa fins que t'accepti. La candidatura passa sempre pel teu comitè i per la plataforma d'intercanvi d'IAESTE.",
         ]),
@@ -95,6 +100,11 @@ export const audiencesCa = {
     },
   },
   companies: {
+    seo: {
+      title: "Acull un estudiant estranger en pràctiques",
+      description:
+        "Ofereix unes pràctiques i rep un estudiant tècnic d'un altre país. Tu fixes el perfil i les dates, i nosaltres portem els tràmits sense cobrar-te res.",
+    },
     hero: {
       heading: "Incorpora talent internacional",
       subheading:
@@ -180,11 +190,16 @@ export const audiencesCa = {
     faq: { heading: "Preguntes freqüents d'empreses" },
     cta: {
       heading: "Tens pràctiques per oferir?",
-      body: "Escriu-nos i t'enviem el formulari d'oferta.",
+      body: "Explica'ns quin tipus de pràctiques tens en ment i t'enviem el formulari d'oferta.",
       button: contactLink("Contacta'ns"),
     },
   },
   universities: {
+    seo: {
+      title: "Pràctiques internacionals per al teu alumnat",
+      description:
+        "Fes de la teva escola o facultat un centre membre i els teus estudiants podran optar a pràctiques tècniques pagades a més de 100 països. Així és l'alta.",
+    },
     hero: {
       heading: "Obre el món al teu alumnat",
       subheading:
@@ -252,7 +267,7 @@ export const audiencesCa = {
     faq: { heading: "Preguntes freqüents d'universitats" },
     cta: {
       heading: "En parlem?",
-      body: "Escriu-nos i t'expliquem els terminis de la campanya en curs.",
+      body: "Escriu-nos i t'expliquem els terminis de la campanya en curs. Si encara no teniu comitè, us ajudem a crear-ne un.",
       button: contactLink("Contacta'ns"),
     },
   },

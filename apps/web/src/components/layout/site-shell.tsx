@@ -72,8 +72,8 @@ export async function SiteShell({
         </NextIntlClientProvider>
         <JsonLd
           data={[
-            organizationJsonLd(settings, publisher),
-            websiteJsonLd(publisher),
+            organizationJsonLd(settings, publisher, locale),
+            websiteJsonLd(publisher, locale),
           ]}
         />
         {env.UMAMI_URL && env.UMAMI_WEBSITE_ID && !draft.isEnabled ? (

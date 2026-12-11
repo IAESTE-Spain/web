@@ -1,9 +1,8 @@
-import type { PostBlock } from "@iaeste/content-seed/posts";
 import { IMAGES } from "@iaeste/content-seed/images";
-import { posts } from "@iaeste/content-seed/posts";
+import { postBody, posts } from "@iaeste/content-seed/posts";
 
-import type { Block, Locale, Post } from "../types";
-import { h2, p, rich, ul } from "./helpers";
+import type { Locale, Post } from "../types";
+import { lexicalToBlocks } from "../payload/lexical";
 import { image } from "./media";
 
 /**
@@ -11,11 +10,6 @@ import { image } from "./media";
  * (`@iaeste/content-seed/posts`), so the site reads identical copy from
  * either backend.
  */
-export function block(value: PostBlock): Block {
-  if (typeof value === "string") return p(value);
-  return "h2" in value ? h2(value.h2) : ul(...value.ul);
-}
-
 export function postsFor(locale: Locale): Post[] {
   return posts.map((post, index) => ({
     id: `post-${String(index + 1)}`,
@@ -25,8 +19,9 @@ export function postsFor(locale: Locale): Post[] {
     excerpt: post.excerpt[locale],
     tags: post.tags.map((tag) => tag[locale]),
     cover: image(IMAGES[post.cover], locale),
-    body: rich(...post.body[locale].map(block)),
+    body: lexicalToBlocks(postBody(post.body[locale]), ""),
+    seo: post.seo[locale],
     publishedAt: post.publishedAt,
-    updatedAt: "2026-09-25",
+    updatedAt: "2026-12-11",
   }));
 }

@@ -9,6 +9,11 @@ import { p, richText, ul } from "./rich-text";
 /** Students, companies and universities pages, in Spanish. See `pages-es.ts`. */
 export const audiencesEs = {
   students: {
+    seo: {
+      title: "Prácticas en el extranjero para estudiantes",
+      description:
+        "Prácticas pagadas de 4 a 52 semanas en empresas y universidades de otros países. Te contamos qué hace falta, cuánto cuesta y cómo conseguir plaza.",
+    },
     hero: {
       heading: "Haz tus prácticas en otro país",
       subheading:
@@ -76,7 +81,7 @@ export const audiencesEs = {
         ul([
           "Estar matriculado en un grado, máster o doctorado de un centro miembro de IAESTE España, o haber terminado hace menos de un año. La mayoría de las ofertas son de ingeniería, ciencias, arquitectura, informática y otras carreras técnicas.",
           "Cumplir lo que pide cada oferta. Muchas exigen dos cursos aprobados, un nivel de inglés y a veces otro idioma o una herramienta concreta.",
-          "La cuota de estudiante es de 220 € (320 € si tu centro no es miembro) y se paga al presentar la candidatura. Se devuelve entera si la empresa cancela por motivos ajenos a tu perfil, y la mitad si renuncias con al menos 45 días de antelación.",
+          "La cuota de estudiante es de 220 € y se paga al presentar la candidatura. Se devuelve entera si la empresa cancela por motivos ajenos a tu perfil, y la mitad si renuncias con al menos 45 días de antelación.",
           "Necesitas un seguro de viaje, salud y accidentes para toda la estancia. Recomendamos Swisscare. El viaje, el visado y el seguro los pagas tú.",
           "No contactes con la empresa hasta que te acepte. La candidatura va siempre a través de tu comité y de la plataforma de intercambio de IAESTE.",
         ]),
@@ -94,6 +99,11 @@ export const audiencesEs = {
     },
   },
   companies: {
+    seo: {
+      title: "Acoge a un estudiante extranjero en prácticas",
+      description:
+        "Ofrece unas prácticas y recibe a un estudiante técnico de otro país. Tú fijas el perfil y las fechas, y nosotros llevamos los trámites sin cobrarte.",
+    },
     hero: {
       heading: "Incorpora talento internacional",
       subheading:
@@ -179,11 +189,16 @@ export const audiencesEs = {
     faq: { heading: "Preguntas frecuentes de empresas" },
     cta: {
       heading: "¿Tienes una práctica que ofrecer?",
-      body: "Escríbenos y te mandamos el formulario de oferta.",
+      body: "Cuéntanos qué tipo de prácticas tienes en mente y te mandamos el formulario de oferta.",
       button: contactLink("Contactar"),
     },
   },
   universities: {
+    seo: {
+      title: "Prácticas internacionales para tu alumnado",
+      description:
+        "Haz de tu escuela o facultad un centro miembro y tus estudiantes podrán optar a prácticas técnicas pagadas en más de 100 países. Así es el alta.",
+    },
     hero: {
       heading: "Abre el mundo a tu alumnado",
       subheading:
@@ -251,7 +266,7 @@ export const audiencesEs = {
     faq: { heading: "Preguntas frecuentes de universidades" },
     cta: {
       heading: "¿Hablamos?",
-      body: "Escríbenos y te explicamos los plazos de la campaña en curso.",
+      body: "Escríbenos y te explicamos los plazos de la campaña en curso. Si todavía no tenéis comité, os ayudamos a crear uno.",
       button: contactLink("Contactar"),
     },
   },

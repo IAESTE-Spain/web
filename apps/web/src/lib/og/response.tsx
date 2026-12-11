@@ -7,7 +7,7 @@ import type { Media } from "@/lib/content";
 import { loadEmblem, loadOgFonts, loadPhoto } from "@/lib/og/assets";
 import { OgCard } from "@/lib/og/card";
 import { OG_IMAGE_SIZE } from "@/lib/seo/metadata";
-import { siteOrigin } from "@/lib/site";
+import { SITE_NAME, siteOrigin } from "@/lib/site";
 
 /**
  * Renders a social card.
@@ -19,7 +19,13 @@ import { siteOrigin } from "@/lib/site";
  */
 export async function ogImageResponse(
   request: Request,
-  page: { title: string; eyebrow: string; image?: Media; site: SiteKey },
+  page: {
+    siteName?: string;
+    title: string;
+    eyebrow: string;
+    image?: Media;
+    site: SiteKey;
+  },
 ): Promise<Response> {
   const [fonts, emblem, photo] = await Promise.all([
     loadOgFonts(),
@@ -30,6 +36,7 @@ export async function ogImageResponse(
   ]);
   const png = new ImageResponse(
     <OgCard
+      siteName={page.siteName ?? SITE_NAME}
       title={page.title}
       eyebrow={page.eyebrow}
       emblem={emblem}

@@ -339,6 +339,18 @@
     "retry": "Reintentar",
     "home": "Ir al inicio"
   },
+  "ClosingCta": {
+    "students": {
+      "title": "¿Quieres irte de prácticas?",
+      "lead": "Déjanos tus datos y te ponemos en contacto con el comité de tu universidad. Si todavía no hay, te ayudamos a encontrar uno cerca o a crear uno nuevo.",
+      "button": "Déjanos tus datos"
+    },
+    "companies": {
+      "title": "¿Quieres acoger a un estudiante?",
+      "lead": "En la página para empresas tienes las condiciones, los plazos y cómo escribirnos.",
+      "button": "Acoger a un estudiante"
+    }
+  },
   "Finder": {
     "title": "Busca tu comité",
     "search": "Ciudad o universidad",
@@ -406,6 +418,19 @@
       "unavailable": "No hemos podido enviar tus datos. Inténtalo de nuevo en unos minutos o escríbenos a office@iaeste.es.",
       "invalid": "Algo no cuadra en el formulario. Revisa los datos y vuelve a enviarlo."
     }
+  },
+  "OrganisationForm": {
+    "title": "Escríbenos",
+    "orEmail": "También puedes escribir a",
+    "jump": "Escríbenos un mensaje",
+    "lead": "Cuéntanos qué necesitas y te respondemos por correo.",
+    "organisation": {
+      "company": "Empresa",
+      "university": "Universidad",
+      "contact": "Empresa o universidad"
+    },
+    "message": "Mensaje",
+    "submit": "Enviar"
   },
   "Brand": {
     "metaTitle": "Marca",

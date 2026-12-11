@@ -2,6 +2,7 @@ import { committeeEvents } from "@iaeste/content-seed/committee-events";
 import { committeeExperiences } from "@iaeste/content-seed/committee-experiences";
 import { committeePosts } from "@iaeste/content-seed/committee-posts";
 import { IMAGES } from "@iaeste/content-seed/images";
+import { postBody } from "@iaeste/content-seed/posts";
 
 import type {
   CommitteeRef,
@@ -13,10 +14,10 @@ import type {
 } from "../types";
 import type { LocalizedDoc } from "./helpers";
 import { countryName } from "../payload/collections";
+import { lexicalToBlocks } from "../payload/lexical";
 import { committeeRef } from "./committees";
 import { localizeDoc, p, rich } from "./helpers";
 import { image } from "./media";
-import { block } from "./posts";
 
 /**
  * Development fixtures owned by the Lleida committee, so its site has
@@ -120,7 +121,7 @@ export function committeePostsFor(locale: Locale): FixturePost[] {
     excerpt: post.excerpt[locale],
     tags: post.tags.map((tag) => tag[locale]),
     cover: image(IMAGES[post.photo], locale),
-    body: rich(...post.body[locale].map(block)),
+    body: lexicalToBlocks(postBody(post.body[locale]), ""),
     publishedAt: post.publishedAt,
     updatedAt: UPDATED_AT,
     committee: committeeRef(post.committeeSlug),

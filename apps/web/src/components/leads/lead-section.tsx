@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { Card } from "@iaeste/ui/components/card";
 
 import type { Committee, Media } from "@/lib/content";
@@ -9,26 +11,24 @@ import { SectionHeading } from "../sections/section";
 import { LeadForm } from "./lead-form";
 
 /**
- * The lead form on a night band: the pitch on the left, the form on a white
+ * A lead form on a night band: the pitch on the left, the form on a white
  * card on the right. Pages give it the `info` id so links can land on it.
  */
-export function LeadSection({
+export function FormSection({
   id = "info",
   title,
   lead,
   image,
-  committees,
-  initialUniversity,
-  locale,
+  aside,
+  children,
 }: {
   id?: string;
   title: string;
   lead: string;
   image?: Media;
-  committees: Committee[];
-  /** Preselected in the form, e.g. the university of a committee's site. */
-  initialUniversity?: string;
-  locale: string;
+  /** Shown under the pitch, e.g. an email address as an alternative. */
+  aside?: ReactNode;
+  children: ReactNode;
 }) {
   const headingId = `${id}-title`;
 
@@ -41,14 +41,36 @@ export function LeadSection({
         <div className="lg:sticky lg:top-[calc(var(--header-height)+3rem)]">
           <Emblem className="mb-6 w-12 sm:w-16 lg:mb-8" />
           <SectionHeading id={headingId} title={title} lead={lead} />
+          {aside}
         </div>
-        <Card className="shadow-lift p-5 sm:p-8 lg:p-10">
-          <LeadForm
-            universityGroups={groupUniversities(committees, locale)}
-            initialUniversity={initialUniversity}
-          />
-        </Card>
+        <Card className="shadow-lift p-5 sm:p-8 lg:p-10">{children}</Card>
       </Container>
     </NightBand>
+  );
+}
+
+/** The student lead form in its section. */
+export function LeadSection({
+  committees,
+  initialUniversity,
+  locale,
+  ...section
+}: {
+  id?: string;
+  title: string;
+  lead: string;
+  image?: Media;
+  committees: Committee[];
+  /** Preselected in the form, e.g. the university of a committee's site. */
+  initialUniversity?: string;
+  locale: string;
+}) {
+  return (
+    <FormSection {...section}>
+      <LeadForm
+        universityGroups={groupUniversities(committees, locale)}
+        initialUniversity={initialUniversity}
+      />
+    </FormSection>
   );
 }

@@ -129,7 +129,7 @@ export function FilterFields({
   return (
     <div className="iaeste-filters__grid">
       {text("q", "Buscar", "Nombre o email")}
-      {showStatus ? list("status", "Estado", statusOptions) : null}
+      {showStatus ? list("status", "Newsletter", statusOptions) : null}
       {list("interest", "Interés", interestOptions)}
       {committees ? list("committee", "Comité", committees) : null}
       {text("university", "Universidad")}
