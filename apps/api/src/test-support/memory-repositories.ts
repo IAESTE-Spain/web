@@ -1,5 +1,8 @@
 import { randomUUID } from "node:crypto";
 
+import type { MonthlyLeads } from "@iaeste/validators/lead-admin";
+import { studentInterests } from "@iaeste/validators/lead";
+
 import type {
   Broadcast,
   BroadcastRecipient,
@@ -75,6 +78,7 @@ export function createMemoryLeadRepository(
         unsubscribeToken: values.unsubscribeToken,
         confirmedAt: values.confirmedAt ?? null,
         unsubscribedAt: values.unsubscribedAt ?? null,
+        joinedAt: values.joinedAt ?? null,
         createdAt: values.createdAt ?? at,
         updatedAt: values.updatedAt ?? at,
       };
@@ -156,6 +160,33 @@ export function createMemoryLeadRepository(
           (a, b) =>
             b.leads - a.leads || a.universityKey.localeCompare(b.universityKey),
         ),
+      );
+    },
+
+    monthly() {
+      const months = new Map<string, MonthlyLeads>();
+      for (const lead of all()) {
+        const month = lead.createdAt
+          .toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" })
+          .slice(0, 7);
+        const row = months.get(month) ?? {
+          month,
+          withCommittee: 0,
+          withoutCommittee: 0,
+          companies: 0,
+          joined: 0,
+        };
+        months.set(month, row);
+        if (studentInterests.some((interest) => interest === lead.interest)) {
+          row[lead.committee ? "withCommittee" : "withoutCommittee"] += 1;
+        }
+        if (lead.interest === "company") row.companies += 1;
+        if (lead.joinedAt) row.joined += 1;
+      }
+      return Promise.resolve(
+        [...months.values()]
+          .sort((a, b) => b.month.localeCompare(a.month))
+          .slice(0, 12),
       );
     },
   };

@@ -256,6 +256,39 @@ for (const target of targets) {
         assert.equal(confirmedOnly[0]?.leads, 2);
       });
 
+      it("counts each month's leads by who wrote", async () => {
+        const at = (createdAt: string, values: Partial<NewLead> = {}) =>
+          leads.insert(
+            leadValues({ createdAt: new Date(createdAt), ...values }),
+          );
+        await at("2026-03-15T12:00:00Z", { committee: "lleida" });
+        await at("2026-03-16T12:00:00Z", {
+          interest: "join_committee",
+          joinedAt: new Date("2026-05-01T12:00:00Z"),
+        });
+        await at("2026-03-17T12:00:00Z", { interest: "company" });
+        await at("2026-03-18T12:00:00Z", { interest: "contact" });
+        // Already April in Spain.
+        await at("2026-03-31T22:30:00Z");
+
+        assert.deepEqual(await leads.monthly(), [
+          {
+            month: "2026-04",
+            withCommittee: 0,
+            withoutCommittee: 1,
+            companies: 0,
+            joined: 0,
+          },
+          {
+            month: "2026-03",
+            withCommittee: 1,
+            withoutCommittee: 1,
+            companies: 1,
+            joined: 1,
+          },
+        ]);
+      });
+
       it("deletes a lead and its send log", async () => {
         const lead = await leads.insert(leadValues());
         assert.ok(lead);
