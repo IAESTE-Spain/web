@@ -57,6 +57,7 @@ describe("diffSnapshots", () => {
       before,
       after,
       order,
+      false,
     );
     assert.equal(onlyIntoEmptyDatabase, undefined);
     assert.deepEqual(
@@ -77,7 +78,9 @@ describe("diffSnapshots", () => {
   });
 
   it("keeps the deleted document so the delete can check it is unchanged", () => {
-    const deletion = diffSnapshots(before, after, order).operations.at(-1);
+    const deletion = diffSnapshots(before, after, order, false).operations.at(
+      -1,
+    );
     assert.deepEqual(deletion, {
       op: "delete",
       collection: "committees",
@@ -87,11 +90,13 @@ describe("diffSnapshots", () => {
   });
 
   it("marks changes written against an empty database", () => {
-    const changes = diffSnapshots(snapshot({}), after, order);
+    const changes = diffSnapshots(snapshot({}), after, order, true);
     assert.equal(changes.onlyIntoEmptyDatabase, true);
   });
 
   it("finds nothing to do between equal snapshots", () => {
-    assert.deepEqual(diffSnapshots(after, after, order), { operations: [] });
+    assert.deepEqual(diffSnapshots(after, after, order, true), {
+      operations: [],
+    });
   });
 });

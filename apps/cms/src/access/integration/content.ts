@@ -9,7 +9,11 @@ import type { ContentChanges } from "../../content/types";
 import type { TestCms } from "./cms";
 import { applyContent, configureContentMigrations } from "../../content/apply";
 import { flattenDoc } from "../../content/normalize";
-import { collectionShape, ContentIndex } from "../../content/snapshot";
+import {
+  collectionShape,
+  ContentIndex,
+  isEmptyDatabase,
+} from "../../content/snapshot";
 
 const ABOUT = "footer.about";
 
@@ -221,5 +225,33 @@ export function contentMigrationCases(cms: TestCms): void {
       ],
     });
     assert.deepEqual(report, { applied: [], skipped: [] });
+  });
+
+  // Last, because it empties the database.
+  describe("into a database with only its migrations", () => {
+    before(async () => {
+      await cms.payload.db.migrateFresh({ forceAcceptWarning: true });
+    });
+
+    it("counts it as empty, though its globals read back default values", async () => {
+      assert.equal(await isEmptyDatabase(cms.payload, req), true);
+    });
+
+    it("applies the starting content", async () => {
+      const report = await apply({
+        onlyIntoEmptyDatabase: true,
+        operations: [
+          {
+            op: "create",
+            collection: "tags",
+            key: "nueva",
+            doc: { "name@es": "Nueva", "slug@es": "nueva" },
+          },
+        ],
+      });
+      assert.equal(report.applied.length, 1);
+      assert.deepEqual(report.skipped, []);
+      assert.equal(await isEmptyDatabase(cms.payload, req), false);
+    });
   });
 }

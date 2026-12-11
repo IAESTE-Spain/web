@@ -173,12 +173,26 @@ export async function readSnapshot(
   return { globals, collections };
 }
 
-/** Whether a snapshot holds no content at all. */
-export function isEmptySnapshot(snapshot: ContentSnapshot): boolean {
-  return (
-    Object.keys(snapshot.globals).length === 0 &&
-    Object.values(snapshot.collections).every(
-      (docs) => Object.keys(docs).length === 0,
-    )
-  );
+/**
+ * Whether a database holds no content: no content documents, and no global
+ * anyone has saved. A global nobody has saved still reads back its fields'
+ * default values, so only its missing `createdAt` tells it apart.
+ */
+export async function isEmptyDatabase(
+  payload: Payload,
+  req: PayloadRequest,
+): Promise<boolean> {
+  for (const { slug } of contentCollections) {
+    const { totalDocs } = await payload.count({
+      collection: slug as CollectionSlug,
+      req,
+      trash: true,
+    });
+    if (totalDocs > 0) return false;
+  }
+  for (const { slug } of payload.config.globals) {
+    const raw = await readGlobal(payload, req, slug);
+    if (raw.createdAt !== undefined) return false;
+  }
+  return true;
 }

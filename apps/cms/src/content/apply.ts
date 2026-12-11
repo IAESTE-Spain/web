@@ -23,13 +23,14 @@ import type {
 } from "./types";
 import { revalidateEverything } from "../hooks/revalidate";
 import { translations, withRowIds } from "../seed/localize";
-import { contentCollection, contentCollections } from "./collections";
+import { contentCollection } from "./collections";
 import { flattenDoc, toLocaleData, topField } from "./normalize";
 import {
   asRaw,
   collectionShape,
   ContentIndex,
   globalShape,
+  isEmptyDatabase,
   readGlobal,
 } from "./snapshot";
 
@@ -81,29 +82,6 @@ function describe(op: ContentOperation, change?: FieldChange): string {
 
 function statusOf(flat: FlatDoc): Status {
   return flat._status === "draft" ? "draft" : "published";
-}
-
-async function hasContent(
-  payload: Payload,
-  req: PayloadRequest,
-): Promise<boolean> {
-  for (const { slug } of contentCollections) {
-    const { totalDocs } = await payload.count({
-      collection: slug as CollectionSlug,
-      req,
-      trash: true,
-    });
-    if (totalDocs > 0) return true;
-  }
-  for (const { slug } of payload.config.globals) {
-    const flat = flattenDoc(
-      globalShape(payload, slug),
-      await readGlobal(payload, req, slug),
-      () => undefined,
-    );
-    if (Object.keys(flat).length > 0) return true;
-  }
-  return false;
 }
 
 /** A document to write, wherever it lives. */
@@ -405,7 +383,10 @@ export async function applyContent(
   const skipRevalidation = req.context.skipRevalidation;
   req.context.skipRevalidation = true;
   try {
-    if (changes.onlyIntoEmptyDatabase && (await hasContent(payload, req))) {
+    if (
+      changes.onlyIntoEmptyDatabase &&
+      !(await isEmptyDatabase(payload, req))
+    ) {
       payload.logger.info(
         "Content migration: the database already has content; starting content not applied",
       );

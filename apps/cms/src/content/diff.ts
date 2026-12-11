@@ -7,7 +7,6 @@ import type {
   FieldChange,
   FlatDoc,
 } from "./types";
-import { isEmptySnapshot } from "./snapshot";
 
 /** The fields that differ between two versions of a document. */
 export function diffDocs(before: FlatDoc, after: FlatDoc): FieldChange[] {
@@ -32,11 +31,14 @@ export function diffDocs(before: FlatDoc, after: FlatDoc): FieldChange[] {
  * What turns a database holding `before` into one holding `after`.
  * `order` is the order collections are created in; deletions run in
  * reverse, so nothing is deleted while something still points to it.
+ * `beforeIsEmpty` (see `isEmptyDatabase`) marks the changes as starting
+ * content, applied only into a database without content.
  */
 export function diffSnapshots(
   before: ContentSnapshot,
   after: ContentSnapshot,
   order: readonly string[],
+  beforeIsEmpty: boolean,
 ): ContentChanges {
   const operations: ContentOperation[] = [];
 
@@ -84,7 +86,7 @@ export function diffSnapshots(
     }
   }
 
-  return isEmptySnapshot(before) && operations.length > 0
+  return beforeIsEmpty && operations.length > 0
     ? { onlyIntoEmptyDatabase: true, operations }
     : { operations };
 }
