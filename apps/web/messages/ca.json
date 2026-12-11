@@ -852,7 +852,7 @@
   },
   "CookieBanner": {
     "title": "Galetes",
-    "body": "Fem servir galetes pròpies per recordar les teves preferències i saber com ens has conegut. Pots acceptar-les o rebutjar-les, i el web funciona igual.",
+    "body": "Fem servir galetes pròpies per recordar les teves preferències i saber com ens has conegut. Pots acceptar-les o rebutjar-les.",
     "reject": "Rebutjar",
     "accept": "Acceptar",
     "more": "Més informació"

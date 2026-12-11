@@ -852,7 +852,7 @@
   },
   "CookieBanner": {
     "title": "Cookies",
-    "body": "Usamos cookies propias para recordar tus preferencias y saber cómo nos has conocido. Puedes aceptarlas o rechazarlas, y la web funciona igual.",
+    "body": "Usamos cookies propias para recordar tus preferencias y saber cómo nos has conocido. Puedes aceptarlas o rechazarlas.",
     "reject": "Rechazar",
     "accept": "Aceptar",
     "more": "Más información"

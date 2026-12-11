@@ -3,7 +3,7 @@ export const settingsCopy = {
   es: {
     cookieBanner: {
       title: "Cookies",
-      text: "Usamos cookies propias para recordar tus preferencias y saber cómo nos has conocido. Puedes aceptarlas o rechazarlas, y la web funciona igual.",
+      text: "Usamos cookies propias para recordar tus preferencias y saber cómo nos has conocido. Puedes aceptarlas o rechazarlas.",
     },
     emails: { general: "office@iaeste.es", companies: "office@iaeste.es" },
     socials: [
@@ -39,7 +39,7 @@ export const settingsCopy = {
   en: {
     cookieBanner: {
       title: "Cookies",
-      text: "We use our own cookies to remember your preferences and see how you found us. You can accept or reject them, and the site works the same either way.",
+      text: "We use our own cookies to remember your preferences and see how you found us. You can accept or reject them.",
     },
     footer: {
       about:
@@ -53,7 +53,7 @@ export const settingsCopy = {
   ca: {
     cookieBanner: {
       title: "Galetes",
-      text: "Fem servir galetes pròpies per recordar les teves preferències i saber com ens has conegut. Pots acceptar-les o rebutjar-les, i el web funciona igual.",
+      text: "Fem servir galetes pròpies per recordar les teves preferències i saber com ens has conegut. Pots acceptar-les o rebutjar-les.",
     },
     footer: {
       about:
