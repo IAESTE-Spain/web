@@ -1,0 +1,29 @@
+IAESTE Spain website
+Copyright (C) 2026 Joel Taylor Pedrós and the contributors listed in AUTHORS.md.
+
+Original author: Joel Taylor Pedrós (https://joeltaylor.business).
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU Affero General Public License, version 3 only
+(LICENSE), with the additional terms in LICENSE-ADDITIONAL-TERMS.md, which
+require every copy and every site built from it to keep the author credit.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+License for more details.
+
+Not covered by that licence:
+
+- The names and logos of IAESTE, IAESTE Spain and its local committees,
+  and the IAESTE brand files in apps/web/public/brand. They are trademarks
+  of their owners, included so the site can run. Using them elsewhere
+  needs their permission.
+- The photographs and other images in apps/web/public/images, which
+  belong to the people and organisations listed in
+  apps/web/public/images/SOURCES.md and are used as recorded there.
+- Texts published by others and quoted on the site: the internship
+  stories from https://iaeste.org/student-testimonials
+  (packages/content-seed/src/intern-stories.json) belong to their authors
+  and to IAESTE, and texts taken from the websites of IAESTE Spain and its
+  committees belong to them.

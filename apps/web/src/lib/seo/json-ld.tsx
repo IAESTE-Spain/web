@@ -112,7 +112,10 @@ export function organizationJsonLd(
   };
 }
 
-/** The site itself: published by its organisation, built by its author. */
+/**
+ * The site itself: published by its organisation, built by its author. The
+ * `creator` is a condition of the licence: see LICENSE-ADDITIONAL-TERMS.md.
+ */
 export function websiteJsonLd(site: Site, locale: Locale): Thing {
   const url = (path: string) => absoluteUrl(path, site.key);
   return {

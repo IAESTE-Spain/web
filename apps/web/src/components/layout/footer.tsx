@@ -114,7 +114,10 @@ export async function Footer({ locale }: { locale: Locale }) {
               : t("Footer.rights", { year: new Date().getFullYear() })}
           </span>
           <CookieSettingsButton label={t("Footer.cookies")} />
-          <SiteCredit label={t("Footer.credit")} />
+          <SiteCredit
+            label={t("Footer.credit")}
+            sourceLabel={t("Footer.source")}
+          />
         </p>
         <p>
           <a

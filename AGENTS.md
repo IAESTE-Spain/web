@@ -78,7 +78,7 @@ CI fails when the committed Payload types or import map are stale.
 
 **Keep the editor guides in step with the admin.** `docs/guias` holds step-by-step PDFs whose screenshots are taken by Playwright. When a change alters a CMS screen or label that a guide shows, rerun that guide's screenshots and check its rebuilt PDF (`docs/guias/README.md`; the PDFs are build output and not committed), and fix the guide's text if the steps changed.
 
-**Keep the author credit.** Every site's footer links to the person who built it, and the `WebSite` JSON-LD names them as its `creator` (`apps/web/src/lib/site-author.ts`). Do not remove or change either. `.github/CODEOWNERS` requires their review on the files involved.
+**Keep the author credit.** Every site's footer links to the person who built it, and the `WebSite` JSON-LD names them as its `creator` (`apps/web/src/lib/site-author.ts`). Both are conditions of the licence (`LICENSE-ADDITIONAL-TERMS.md`, under section 7(b) of the AGPL): removing or rewording either breaks the licence and ends the right to use the code. Do not remove or change them, `AUTHORS.md`, `NOTICE` or the licence files. `.github/CODEOWNERS` requires the author's review on all of them.
 
 **Keep files short.** ESLint warns above 450 lines and errors above 900 (blank lines and comments excluded). Split the file rather than raising the limit or disabling the rule.
 
