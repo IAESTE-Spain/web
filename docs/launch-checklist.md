@@ -58,7 +58,7 @@ This feeds the `Committees` collection in the CMS (`apps/cms/src/collections/Com
 
 ### 8. Reviewed legal texts
 
-- [ ] A privacy policy and a legal notice, reviewed and approved by whoever handles legal matters for IAESTE Spain, ready to paste into the CMS's `Legal` global (`/privacidad` on the live site). The lead form links to the privacy policy, so this blocks turning lead capture on in production.
+- [ ] A privacy policy, a cookie policy and a legal notice, reviewed and approved by whoever handles legal matters for IAESTE Spain, ready to paste into the CMS's `Legal` global (`/privacidad`, `/cookies` and `/aviso-legal` on the live site). The lead form links to the privacy policy, so this blocks turning lead capture on in production.
 
 ### 9. The marketing people who need CMS accounts
 

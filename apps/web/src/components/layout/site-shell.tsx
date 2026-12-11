@@ -65,7 +65,7 @@ export async function SiteShell({
           <CookieBanner
             title={settings.cookieBanner?.title}
             text={settings.cookieBanner?.text}
-            privacyHref={absoluteUrl(localizedPath(locale, "/privacy"))}
+            policyHref={absoluteUrl(localizedPath(locale, "/cookies"))}
           />
           {draft.isEnabled ? <PreviewBar locale={locale} /> : null}
           <SmoothScroll />

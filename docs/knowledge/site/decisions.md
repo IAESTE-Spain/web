@@ -31,7 +31,7 @@ The site states facts as its own. No "Fuentes" lists, no "checked on" dates, no 
 - About: "from one month to a year" became "4 to 52 weeks", most summer internships 8 to 12.
 - Students page gained the platform, the documents, the fee and refunds, the calendar.
 - Home and about pages gained Spain's own numbers.
-- Office: Edificio 8K, phone +34 963 699 480 added; "Secretaría General" instead of "Secretariado Nacional".
+- Office: Edificio 8H, phone +34 963 699 480 added; "Secretaría General" instead of "Secretariado Nacional".
 
 ## Depth
 

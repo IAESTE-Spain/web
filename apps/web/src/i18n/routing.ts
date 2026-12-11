@@ -43,6 +43,12 @@ export const pathnames = {
   "/contact": { es: "/contacto", en: "/contact", ca: "/contacte" },
   "/faq": "/faq",
   "/privacy": { es: "/privacidad", en: "/privacy", ca: "/privacitat" },
+  "/cookies": { es: "/cookies", en: "/cookies", ca: "/galetes" },
+  "/legal-notice": {
+    es: "/aviso-legal",
+    en: "/legal-notice",
+    ca: "/avis-legal",
+  },
   // Outcome pages for the links in lead emails; the API redirects here.
   "/confirmed": { es: "/confirmado", en: "/confirmed", ca: "/confirmat" },
   "/unsubscribed": { es: "/baja", en: "/unsubscribed", ca: "/baixa" },

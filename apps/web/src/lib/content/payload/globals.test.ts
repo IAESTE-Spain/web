@@ -203,28 +203,33 @@ describe("mapStaticPage", () => {
     assert.deepEqual(page.team, { title: "Equipo" });
   });
 
-  it("maps the legal global to the privacy page", () => {
-    const page = mapStaticPage(
-      "privacy",
-      {
-        privacy: {
-          title: "Política de privacidad",
-          updatedOn: "2026-09-01T00:00:00.000Z",
-          body: paragraph("Datos"),
-        },
-        legalNotice: { title: "Aviso legal", body: paragraph("Aviso") },
+  it("maps each text of the legal global to its own page", () => {
+    const wire = {
+      privacy: {
+        title: "Política de privacidad",
+        updatedOn: "2026-09-01T00:00:00.000Z",
+        body: paragraph("Datos"),
       },
-      es,
-    );
-    assert.equal(page.title, "Política de privacidad");
-    assert.equal(page.eyebrow, "Actualizado el 1 de septiembre de 2026");
+      legalNotice: { title: "Aviso legal", body: paragraph("Aviso") },
+      seo: { title: "Privacidad en IAESTE" },
+    };
+    const privacy = mapStaticPage("privacy", wire, es);
+    assert.equal(privacy.title, "Política de privacidad");
+    assert.equal(privacy.eyebrow, "Actualizado el 1 de septiembre de 2026");
     assert.deepEqual(
-      page.sections.map((section) => [section.id, section.heading]),
-      [
-        ["privacy", undefined],
-        ["legal-notice", "Aviso legal"],
-      ],
+      privacy.sections.map((section) => section.id),
+      ["privacy"],
     );
+    assert.equal(privacy.seo?.title, "Privacidad en IAESTE");
+
+    const notice = mapStaticPage("legal-notice", wire, es);
+    assert.equal(notice.title, "Aviso legal");
+    assert.equal(notice.eyebrow, undefined);
+    assert.equal(notice.seo?.title, undefined);
+
+    const cookies = mapStaticPage("cookies", wire, es);
+    assert.equal(cookies.title, "Política de cookies");
+    assert.deepEqual(cookies.sections, []);
   });
 
   it("keeps complete contact channels only", () => {

@@ -9,7 +9,7 @@
 
 ## Office and contacts
 
-- Secretaría General (national office): Universitat Politècnica de València, Edificio 8K, Camino de Vera s/n, 46022 Valencia. iaeste.org lists Edificio 8H; every Spanish document says 8K.
+- Secretaría General (national office): Universitat Politècnica de València, Edificio 8H, Camino de Vera s/n, 46022 Valencia. Older Spanish documents say Edificio 8K.
 - Phone +34 963 699 480.
 - Email office@iaeste.es. The old site's footer showed iaestesp@gmail.com and the 2000s dossier iaestesp@upvnet.upv.es; the legal notice, the company pages and iaeste.org all use office@iaeste.es.
 - Website iaeste.es. The old WordPress site is now a static copy served from GitHub Pages (iaestespain.github.io); the new site is this repository.

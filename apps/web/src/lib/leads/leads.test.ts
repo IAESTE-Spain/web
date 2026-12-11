@@ -36,6 +36,7 @@ const filled = {
   degree: "Ingeniería Química",
   phone: "",
   interest: "join_committee",
+  privacy: "on",
   website: "",
 };
 

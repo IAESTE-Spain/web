@@ -3807,7 +3807,7 @@ export interface Contact {
   createdAt?: string | null;
 }
 /**
- * Política de privacidad y aviso legal.
+ * Política de privacidad, política de cookies y aviso legal.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "legal".
@@ -3815,6 +3815,25 @@ export interface Contact {
 export interface Legal {
   id: number;
   privacy?: {
+    title?: string | null;
+    updatedOn?: string | null;
+    body?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+  };
+  cookies?: {
     title?: string | null;
     updatedOn?: string | null;
     body?: {
@@ -3909,12 +3928,12 @@ export interface SiteSetting {
     legalName?: string | null;
   };
   /**
-   * El aviso que pide permiso para las cookies. Los botones y el enlace a la política de privacidad no cambian. Si dejas un campo vacío, se usa el texto por defecto.
+   * El aviso que pide permiso para las cookies. Los botones y el enlace a la política de cookies no cambian. Si dejas un campo vacío, se usa el texto por defecto.
    */
   cookieBanner?: {
     title?: string | null;
     /**
-     * Di para qué se usan las cookies. Si añades cookies nuevas, actualiza también la política de privacidad.
+     * Di para qué se usan las cookies. Si añades cookies nuevas, actualiza también la política de cookies.
      */
     text?: string | null;
   };
@@ -4975,6 +4994,13 @@ export interface ContactSelect<T extends boolean = true> {
  */
 export interface LegalSelect<T extends boolean = true> {
   privacy?:
+    | T
+    | {
+        title?: T;
+        updatedOn?: T;
+        body?: T;
+      };
+  cookies?:
     | T
     | {
         title?: T;

@@ -38,4 +38,3 @@ Provenance for `committees.ts`. All sources were checked on 2026-09-25. IAESTE S
 - Official committee names: "IAESTE Aragón" or "IAESTE LC Zaragoza", and whether Elche and Alicante are committees of their own or part of the Valencian delegation.
 - A contact email for Elche, Granada, Santander and Sevilla, and whether the committees prefer an `@iaeste.es` address (Málaga uses one).
 - Founding years. Only Lleida publishes one (2007, on its LinkedIn page), so `foundedYear` is empty everywhere else.
-- The national office address: the old iaeste.es gives Edificio 8K at UPV, iaeste.org gives Edificio 8H.

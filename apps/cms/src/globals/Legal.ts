@@ -33,21 +33,26 @@ function legalDocument(name: string, label: string): GroupField {
 }
 
 /**
- * Privacy policy and legal notice. The interest form links to the privacy
+ * Privacy policy, cookie policy and legal notice. The lead forms link to the privacy
  * policy, so it must be published before the form goes live.
  */
 export const Legal = pageGlobal({
   slug: "legal",
   label: "Textos legales",
-  description: "Política de privacidad y aviso legal.",
+  description: "Política de privacidad, política de cookies y aviso legal.",
   tracked: [
     { path: "privacy.body", label: "política de privacidad" },
+    { path: "cookies.body", label: "política de cookies" },
     { path: "legalNotice.body", label: "aviso legal" },
   ],
   tabs: [
     {
       label: "Privacidad",
       fields: [legalDocument("privacy", "Política de privacidad")],
+    },
+    {
+      label: "Cookies",
+      fields: [legalDocument("cookies", "Política de cookies")],
     },
     {
       label: "Aviso legal",

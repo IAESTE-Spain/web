@@ -54,7 +54,7 @@ export const audiencesEs = {
         "Es un intercambio. Las prácticas que consigue tu comité en tu ciudad se cambian una por una por plazas en otros países, y el calendario es el mismo cada curso.",
       steps: [
         {
-          title: "Entra en tu comité, en septiembre",
+          title: "Entra en tu comité",
           description:
             "Apúntate en el comité de tu universidad y participa. Cuanto antes empieces, más puntos tendrás cuando se repartan las plazas.",
         },

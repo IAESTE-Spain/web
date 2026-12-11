@@ -55,7 +55,7 @@ export const audiencesCa = {
         "És un intercanvi. Les pràctiques que aconsegueix el teu comitè a la teva ciutat es canvien una per una per places en altres països, i el calendari és el mateix cada curs.",
       steps: [
         {
-          title: "Entra al teu comitè, al setembre",
+          title: "Entra al teu comitè",
           description:
             "Apunta't al comitè de la teva universitat i participa-hi. Com més aviat comencis, més punts tindràs quan es reparteixin les places.",
         },

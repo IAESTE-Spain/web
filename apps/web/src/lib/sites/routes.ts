@@ -25,6 +25,8 @@ export const routeAvailability = {
   "/contact": "national",
   "/faq": "national",
   "/privacy": "national",
+  "/cookies": "national",
+  "/legal-notice": "national",
   "/confirmed": "national",
   "/unsubscribed": "national",
   "/brand": "national",

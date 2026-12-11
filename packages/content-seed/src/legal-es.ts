@@ -12,7 +12,7 @@ export const legalEs = {
         "El responsable del tratamiento de tus datos es IAESTE España, con CIF V78838323.",
       ),
       ul([
-        "Dirección: Universitat Politècnica de València, Edificio 8K, planta baja, ala oeste, despachos 11-13, 46022 Valencia",
+        "Dirección: Universitat Politècnica de València, Edificio 8H, Camino de Vera s/n, 46022 Valencia",
         "Correo electrónico: office@iaeste.es",
         "Teléfono: 963 699 480",
       ]),
@@ -107,20 +107,11 @@ export const legalEs = {
         "No registra lo que escribes en el formulario ni lo que buscas en el buscador de comités. IAESTE España no cede estos datos a terceros, no los usa para publicidad y no los combina con los datos del formulario.",
       ),
       h("h2", "Cookies y tecnologías similares"),
-      p(
-        "Esta web no usa cookies de publicidad, y Umami, la herramienta de estadísticas, no usa cookies. La web usa estas:",
-      ),
-      ul([
-        "iaeste_consent guarda si has aceptado o rechazado las cookies, para no volver a preguntarte. Dura un año. Es necesaria para recordar tu decisión y no requiere consentimiento.",
-        "iaeste_utm guarda las etiquetas de campaña (utm_source, utm_medium y utm_campaign) de la primera página que visitas, para saber desde qué campaña llegó tu solicitud si nos envías el formulario. Se borra al cerrar el navegador. Solo la guardamos si la aceptas.",
+      p([
+        "Las cookies que usa esta web se explican en la ",
+        { text: "política de cookies", href: "/cookies" },
+        ".",
       ]),
-      p(
-        "Puedes cambiar tu decisión cuando quieras desde el enlace «Configurar cookies» del pie de página. Si rechazas las cookies, la web funciona igual.",
-      ),
-      p(
-        "Las personas que editan la web en el gestor de contenidos reciben una cookie al iniciar sesión. Es estrictamente necesaria para que puedan entrar.",
-      ),
-      p("Si añadimos otras cookies, antes actualizaremos esta política."),
       h("h2", "Política de protección de datos"),
       p(
         "La Dirección / Órgano de Gobierno de IAESTE España (en adelante, el responsable del tratamiento) asume la máxima responsabilidad y compromiso con el establecimiento, implementación y mantenimiento de la presente Política de Protección de Datos, garantizando la mejora continua del responsable del tratamiento con el objetivo de alcanzar la excelencia en relación con el cumplimiento del Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos) (DOUE L 119/1, 04-05-2016), y de la normativa española de protección de datos de carácter personal (Ley Orgánica, legislación sectorial específica y sus normas de desarrollo).",
@@ -154,6 +145,25 @@ export const legalEs = {
       ),
     ),
   },
+  cookies: {
+    title: "Política de cookies",
+    body: richText(
+      p(
+        "Esta web no usa cookies de publicidad, y Umami, la herramienta de estadísticas, no usa cookies. La web usa estas:",
+      ),
+      ul([
+        "iaeste_consent guarda si has aceptado o rechazado las cookies, para no volver a preguntarte. Dura un año. Es necesaria para recordar tu decisión y no requiere consentimiento.",
+        "iaeste_utm guarda las etiquetas de campaña (utm_source, utm_medium y utm_campaign) de la primera página que visitas, para saber desde qué campaña llegó tu solicitud si nos envías el formulario. Se borra al cerrar el navegador. Solo la guardamos si la aceptas.",
+      ]),
+      p(
+        "Puedes cambiar tu decisión cuando quieras desde el enlace «Configurar cookies» del pie de página. Si rechazas las cookies, la web funciona igual.",
+      ),
+      p(
+        "Las personas que editan la web en el gestor de contenidos reciben una cookie al iniciar sesión. Es estrictamente necesaria para que puedan entrar.",
+      ),
+      p("Si añadimos otras cookies, antes actualizaremos esta política."),
+    ),
+  },
   legalNotice: {
     title: "Aviso legal",
     body: richText(
@@ -164,7 +174,7 @@ export const legalEs = {
         "Denominación social: IAESTE España",
         "CIF/NIF: V78838323",
         "Actividad: asociación sin ánimo de lucro de prácticas en el extranjero para estudiantes",
-        "Dirección: Universitat Politècnica de València, Edificio 8K, planta baja, ala oeste, despachos 11-13, 46022 Valencia",
+        "Dirección: Universitat Politècnica de València, Edificio 8H, Camino de Vera s/n, 46022 Valencia",
         "Teléfono: 963 699 480",
         "Correo electrónico: office@iaeste.es",
         "Web: www.iaeste.es",

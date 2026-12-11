@@ -104,6 +104,7 @@ describe("POST /v1/leads", () => {
       organisation: "Universitat de Lleida",
       message: "Queremos acoger a alguien.",
       locale: "es",
+      privacy: true,
     });
 
     assert.equal(res.status, 202);

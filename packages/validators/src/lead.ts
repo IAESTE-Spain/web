@@ -13,6 +13,7 @@ const englishMessages: Record<LeadFormMessageKey, string> = {
   phoneInvalid: "Enter a valid phone number.",
   organisationRequired: "Enter your company or university.",
   messageRequired: "Write a message.",
+  privacyRequired: "Accept the privacy policy.",
   interestInvalid: "Choose what you are interested in.",
   tooLong: "This answer is too long.",
 };
@@ -63,6 +64,8 @@ export function createLeadFormSchema(
      * their address from the opt-in email before any newsletter is sent.
      */
     newsletter: z.boolean().default(false),
+    /** The box that accepts the privacy policy. */
+    privacy: z.literal(true, { error: t("privacyRequired") }),
     /**
      * Honeypot. Hidden from people, so a value means a bot. It is accepted
      * here on purpose: the API drops the submission quietly instead of

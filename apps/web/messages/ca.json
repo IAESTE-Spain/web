@@ -33,6 +33,8 @@
     "faq": "Preguntes freqüents",
     "contact": "Contacte",
     "privacy": "Privadesa",
+    "cookies": "Galetes",
+    "legalNotice": "Avís legal",
     "brand": "Marca"
   },
   "CoCon": {
@@ -395,7 +397,8 @@
     "phone": "WhatsApp",
     "addMessage": "Vols afegir un missatge?",
     "newsletter": "Vull rebre el butlletí d'IAESTE",
-    "privacy": "IAESTE España fa servir les teves dades per respondre't, tal com explica la <link>política de privadesa</link>.",
+    "privacy": "He llegit i accepto la <link>política de privadesa</link>",
+    "dataUse": "IAESTE España fa servir les teves dades per respondre't.",
     "honeypot": "Deixa aquest camp buit",
     "optional": "opcional",
     "submit": "Vull informació",
@@ -411,6 +414,7 @@
       "phoneInvalid": "Escriu un número vàlid, com ara 600 000 000.",
       "organisationRequired": "Escriu el nom de la teva empresa o universitat.",
       "messageRequired": "Escriu un missatge.",
+      "privacyRequired": "Marca la casella per acceptar la política de privadesa.",
       "interestInvalid": "Tria què t'interessa.",
       "tooLong": "És massa llarg. Escurça'l una mica.",
       "rateLimited": "Hem rebut molts enviaments des de la teva connexió. Torna-ho a provar d'aquí a {minutes} minuts.",

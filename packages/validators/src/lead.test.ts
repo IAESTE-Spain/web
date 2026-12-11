@@ -10,6 +10,7 @@ const validLead = {
   university: "Universitat Politècnica de València",
   interest: "join_committee",
   locale: "es",
+  privacy: true,
 } satisfies LeadFormInput;
 
 /** Parses input that must fail and returns the first issue. */
@@ -26,6 +27,14 @@ describe("leadFormSchema", () => {
     assert.equal(lead.name, "Ana García");
     assert.equal(lead.email, "ana.garcia@example.com");
     assert.equal(lead.newsletter, false, "the newsletter is opt-in");
+  });
+
+  it("requires accepting the privacy policy", () => {
+    for (const privacy of [undefined, false]) {
+      assert.deepEqual(firstIssue({ ...validLead, privacy })?.path, [
+        "privacy",
+      ]);
+    }
   });
 
   it("takes phone numbers however people write them, and nothing else", () => {

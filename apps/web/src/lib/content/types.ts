@@ -354,7 +354,9 @@ export type GlobalPageKey =
   | "get-involved"
   | "cocon"
   | "contact"
-  | "privacy";
+  | "privacy"
+  | "cookies"
+  | "legal-notice";
 
 /**
  * Collection indexes. Their heading and lead are part of the site, not the
