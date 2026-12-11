@@ -12,12 +12,15 @@ export const leadStatusLabels: Record<LeadStatus, string> = {
   pending: "Pendiente de confirmar",
   confirmed: "Confirmado",
   unsubscribed: "Dado de baja",
+  not_subscribed: "Sin newsletter",
 };
 
 export const interestLabels: Record<LeadInterest, string> = {
   go_abroad: "Hacer prácticas fuera",
   join_committee: "Unirse a un comité",
   company: "Empresa",
+  university: "Universidad",
+  contact: "Otra consulta",
 };
 
 export const studyYearLabels: Record<StudyYear, string> = {
@@ -58,6 +61,7 @@ export const leadStatusPill: Record<LeadStatus, PillStyle> = {
   pending: "warning",
   confirmed: "success",
   unsubscribed: "light-gray",
+  not_subscribed: "light",
 };
 
 export const broadcastStatusPill: Record<BroadcastStatus, PillStyle> = {

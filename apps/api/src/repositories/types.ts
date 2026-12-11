@@ -65,6 +65,7 @@ export interface QueuedRecipient {
   email: string;
   leadStatus: LeadStatus;
   name: string;
+  /** The lead's university, or the organisation they write for. */
   university: string;
   locale: Locale;
   unsubscribeToken: string;

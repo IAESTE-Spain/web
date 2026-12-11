@@ -34,7 +34,7 @@ beforeEach(async () => {
     name: "Bruno",
     email: "bruno@example.com",
     university: "Universitat de Lleida",
-    interest: "join_committee",
+    interest: "go_abroad",
   });
   await seed(
     {
@@ -96,7 +96,7 @@ describe("GET /v1/admin/leads", () => {
       "Ana",
       "Bruno",
     ]);
-    assert.deepEqual(await names({ interest: "join_committee" }), ["Bruno"]);
+    assert.deepEqual(await names({ interest: "go_abroad" }), ["Bruno"]);
     assert.deepEqual(await names({ degree: "civil" }), ["Dani"]);
     assert.deepEqual(await names({ q: "BRUNO@" }), ["Bruno"]);
   });
@@ -138,7 +138,10 @@ describe("GET /v1/admin/leads/export.csv", () => {
     assert.match(res.headers.get("content-type") ?? "", /text\/csv/);
     assert.match(res.headers.get("content-disposition") ?? "", /attachment/);
     assert.equal(lines.length, 3);
-    assert.match(lines[0] ?? "", /^id,email,name,university,committee,/);
+    assert.match(
+      lines[0] ?? "",
+      /^id,email,name,university,organisation,committee,/,
+    );
   });
 });
 

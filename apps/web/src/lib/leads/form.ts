@@ -1,5 +1,5 @@
-import type { LeadFormInput } from "@iaeste/validators/lead";
 import type { Locale } from "@iaeste/validators/locale";
+import { studentInterests } from "@iaeste/validators/lead-options";
 
 import type { Utm } from "./utm";
 import { normalize } from "../text";
@@ -12,7 +12,7 @@ import { utmFromFormData } from "./utm";
 export const OTHER_UNIVERSITY = "other";
 
 /**
- * The fields a person fills in, in the order the form shows them.
+ * The fields of every lead form, in the order a form shows them.
  * `universityOther` exists only on the form: it becomes `university`.
  */
 export const leadFields = [
@@ -21,9 +21,11 @@ export const leadFields = [
   "university",
   "universityOther",
   "degree",
-  "studyYear",
+  "phone",
   "interest",
-  "newsletterOptOut",
+  "organisation",
+  "message",
+  "newsletter",
 ] as const;
 export type LeadField = (typeof leadFields)[number];
 
@@ -48,7 +50,7 @@ export type LeadFormState =
   | {
       status: "success";
       email: string;
-      /** False when the person opted out, so no opt-in email is coming. */
+      /** True when an email to confirm the newsletter is on its way. */
       newsletter: boolean;
     };
 
@@ -68,7 +70,7 @@ function text(formData: FormData, name: string): string | undefined {
 export function leadInputFromFormData(
   formData: FormData,
   { locale, utm = utmFromFormData(formData) }: { locale: Locale; utm?: Utm },
-): Record<keyof LeadFormInput, unknown> {
+): Record<string, unknown> {
   const optional = (name: string) => {
     const value = text(formData, name)?.trim();
     return value === "" ? undefined : value;
@@ -81,16 +83,27 @@ export function leadInputFromFormData(
       university === OTHER_UNIVERSITY
         ? (text(formData, "universityOther") ?? "")
         : university,
-    degree: text(formData, "degree") ?? "",
-    studyYear: text(formData, "studyYear") ?? "",
+    degree: optional("degree"),
+    phone: optional("phone"),
+    organisation: optional("organisation"),
+    message: text(formData, "message"),
     interest: text(formData, "interest") ?? "",
     locale,
     utmSource: utm.utmSource,
     utmMedium: utm.utmMedium,
     utmCampaign: utm.utmCampaign,
-    newsletterOptOut: formData.get("newsletterOptOut") === "on",
+    newsletter: formData.get("newsletter") === "on",
     website: optional("website"),
   };
+}
+
+/**
+ * Who a submission comes from, for analytics: a student whose university has
+ * a committee (`member`) or not (`new-committee`), or the form's interest.
+ */
+export function leadAudience(interest: string, university: string): string {
+  if (!studentInterests.some((option) => option === interest)) return interest;
+  return university === OTHER_UNIVERSITY ? "new-committee" : "member";
 }
 
 /** The visible fields as submitted, to put back into the form. */

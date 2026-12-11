@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import type { LeadFormMessageKey, LeadFormTranslator } from "./lead-options";
-import { leadInterests, studyYears } from "./lead-options";
+import { organisationInterests, studentInterests } from "./lead-options";
 import { localeSchema } from "./locale-schema";
 
 export * from "./lead-options";
@@ -10,8 +10,9 @@ const englishMessages: Record<LeadFormMessageKey, string> = {
   nameRequired: "Enter your name.",
   emailInvalid: "Enter a valid email address.",
   universityRequired: "Choose or enter your university.",
-  degreeRequired: "Enter your degree.",
-  studyYearInvalid: "Choose your year of study.",
+  phoneInvalid: "Enter a valid phone number.",
+  organisationRequired: "Enter your company or university.",
+  messageRequired: "Write a message.",
   interestInvalid: "Choose what you are interested in.",
   tooLong: "This answer is too long.",
 };
@@ -19,8 +20,9 @@ const englishMessages: Record<LeadFormMessageKey, string> = {
 const defaultTranslator: LeadFormTranslator = (key) => englishMessages[key];
 
 /**
- * The lead capture form. One shape, used by the web form for instant feedback
- * and by the API as the actual boundary.
+ * The lead capture forms, used by the web forms for instant feedback and by
+ * the API as the actual boundary. `interest` decides the rest of the shape:
+ * a student gives a university, anyone else writes a message.
  *
  * Pass a translator to get localised messages; the shape never changes.
  * Consent timestamp and IP are recorded by the API, not sent by the client.
@@ -44,7 +46,7 @@ export function createLeadFormSchema(
       .max(max, { error: t("tooLong") })
       .optional();
 
-  return z.object({
+  const common = {
     name: text(120, "nameRequired"),
     email: z
       .string({ error: t("emailInvalid") })
@@ -52,27 +54,56 @@ export function createLeadFormSchema(
       .toLowerCase()
       .max(254, { error: t("tooLong") })
       .pipe(z.email({ error: t("emailInvalid") })),
-    university: text(200, "universityRequired"),
-    degree: text(200, "degreeRequired"),
-    studyYear: z.enum(studyYears, { error: t("studyYearInvalid") }),
-    interest: z.enum(leadInterests, { error: t("interestInvalid") }),
     locale: localeSchema,
     utmSource: optionalText(200),
     utmMedium: optionalText(200),
     utmCampaign: optionalText(200),
     /**
-     * The form's "I don't want the newsletter" box. Unticked, the person
-     * still has to confirm their address from the opt-in email before any
-     * newsletter is sent.
+     * The form's newsletter box. Ticked, the person still has to confirm
+     * their address from the opt-in email before any newsletter is sent.
      */
-    newsletterOptOut: z.boolean().default(false),
+    newsletter: z.boolean().default(false),
     /**
      * Honeypot. Hidden from people, so a value means a bot. It is accepted
      * here on purpose: the API drops the submission quietly instead of
      * telling the bot what went wrong.
      */
     website: z.string().max(500).optional(),
-  });
+  };
+  const message = text(4000, "messageRequired");
+
+  return z.discriminatedUnion(
+    "interest",
+    [
+      z.object({
+        ...common,
+        interest: z.enum(studentInterests),
+        university: text(200, "universityRequired"),
+        degree: optionalText(200),
+        /** A number to call or message. Loose: people write them many ways. */
+        phone: z
+          .string()
+          .trim()
+          .regex(/^(?=(?:\D*\d){6})[+\d\s().-]{6,30}$/, {
+            error: t("phoneInvalid"),
+          })
+          .optional(),
+      }),
+      z.object({
+        ...common,
+        interest: z.enum(organisationInterests),
+        organisation: text(200, "organisationRequired"),
+        message,
+      }),
+      z.object({
+        ...common,
+        interest: z.literal("contact"),
+        organisation: optionalText(200),
+        message,
+      }),
+    ],
+    { error: t("interestInvalid") },
+  );
 }
 
 export const leadFormSchema = createLeadFormSchema();

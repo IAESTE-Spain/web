@@ -8,7 +8,6 @@ import {
   interestLabels,
   leadStatusLabels,
   leadStatusPill,
-  studyYearLabels,
 } from "../labels";
 import { paths } from "../paths";
 import { committeeLabel } from "./committees";
@@ -33,10 +32,10 @@ export function LeadsTable({
             <th>Email</th>
             <th>Estado</th>
             <th>Interés</th>
-            <th>Universidad</th>
+            <th>Universidad u organización</th>
             {committees ? <th>Comité</th> : null}
             <th>Titulación</th>
-            <th>Curso</th>
+            <th>WhatsApp</th>
             <th>Alta</th>
           </tr>
         </thead>
@@ -55,12 +54,16 @@ export function LeadsTable({
                 </Pill>
               </td>
               <td>{interestLabels[lead.interest]}</td>
-              <td>{lead.university}</td>
+              <td>{lead.university ?? lead.organisation ?? "—"}</td>
               {committees ? (
-                <td>{committeeLabel(lead.committee, committees)}</td>
+                <td>
+                  {lead.university
+                    ? committeeLabel(lead.committee, committees)
+                    : "—"}
+                </td>
               ) : null}
-              <td>{lead.degree}</td>
-              <td>{studyYearLabels[lead.studyYear]}</td>
+              <td>{lead.degree ?? "—"}</td>
+              <td className="iaeste-table__nowrap">{lead.phone ?? "—"}</td>
               <td className="iaeste-table__nowrap">
                 {formatDateTime(lead.createdAt)}
               </td>

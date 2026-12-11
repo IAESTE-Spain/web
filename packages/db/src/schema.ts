@@ -12,8 +12,9 @@ import { leadStatuses } from "@iaeste/validators/lead-admin";
 export const leadStatus = pgEnum("lead_status", leadStatuses);
 
 /**
- * People who filled in the lead form. A row starts as `pending` and becomes
- * `confirmed` after the double opt-in.
+ * People who filled in a lead form. With the newsletter box ticked a row
+ * starts as `pending` and becomes `confirmed` after the double opt-in;
+ * otherwise it is `not_subscribed`.
  *
  * `email` is unique: submitting the form again reuses the row rather than
  * adding one.
@@ -24,21 +25,26 @@ export const leads = pgTable(
     id: t.uuid().primaryKey().defaultRandom(),
     email: t.text().notNull().unique(),
     name: t.text().notNull(),
-    university: t.text().notNull(),
+    /** Null for a lead that is not a student, with `universityKey`. */
+    university: t.text(),
     /**
      * `nameKey()` of `university`. Filters and the report of universities
      * without a committee group by it, so spellings that differ only in case
      * or accents count as one university.
      */
-    universityKey: t.text("university_key").notNull(),
+    universityKey: t.text("university_key"),
     /**
      * Slug of the local committee whose university the person chose, or null
      * when no active committee lists it. The CMS owns committees, so this is
      * a plain value rather than a foreign key.
      */
     committee: t.text(),
-    degree: t.text().notNull(),
-    studyYear: t.text("study_year").$type<StudyYear>().notNull(),
+    degree: t.text(),
+    studyYear: t.text("study_year").$type<StudyYear>(),
+    phone: t.text(),
+    /** The company or university someone writes for. */
+    organisation: t.text(),
+    message: t.text(),
     interest: t.text().$type<LeadInterest>().notNull(),
     locale: t.text().$type<Locale>().notNull(),
     utmSource: t.text("utm_source"),
@@ -47,8 +53,7 @@ export const leads = pgTable(
     status: leadStatus().notNull().default("pending"),
     /**
      * When and from where marketing consent was last given. Null when the
-     * person opted out of the newsletter on the form without having given
-     * it before.
+     * person has never asked for the newsletter.
      */
     consentAt: t.timestamp("consent_at", { withTimezone: true }),
     consentIp: t.text("consent_ip"),

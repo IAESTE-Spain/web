@@ -5,8 +5,8 @@ import { MailCheckIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 /**
- * Replaces the form once the API has the lead. Unless the person opted out
- * of the newsletter, an opt-in email is on its way.
+ * Replaces the form once the API has the lead. If the person asked for the
+ * newsletter, an email to confirm it is on its way.
  */
 export function LeadSuccess({
   email,
@@ -33,10 +33,10 @@ export function LeadSuccess({
         tabIndex={-1}
         className="type-display text-display-xs text-navy outline-none"
       >
-        {t(newsletter ? "successTitle" : "successOptOutTitle")}
+        {t("successTitle")}
       </h3>
       <p className="text-ink max-w-prose text-lg leading-relaxed">
-        {t.rich(newsletter ? "successBody" : "successOptOutBody", {
+        {t.rich("successBody", {
           email,
           strong: (chunks) => (
             <strong className="font-semibold break-all">{chunks}</strong>
@@ -44,7 +44,7 @@ export function LeadSuccess({
         })}
       </p>
       {newsletter ? (
-        <p className="text-ink-soft max-w-prose">{t("successHint")}</p>
+        <p className="text-ink-soft max-w-prose">{t("successNewsletter")}</p>
       ) : null}
     </div>
   );

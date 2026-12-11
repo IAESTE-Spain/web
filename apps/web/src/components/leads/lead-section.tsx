@@ -1,4 +1,3 @@
-import type { LeadInterest } from "@iaeste/validators/lead-options";
 import { Card } from "@iaeste/ui/components/card";
 
 import type { Committee, Media } from "@/lib/content";
@@ -20,7 +19,6 @@ export function LeadSection({
   image,
   committees,
   initialUniversity,
-  initialInterest,
   locale,
 }: {
   id?: string;
@@ -30,7 +28,6 @@ export function LeadSection({
   committees: Committee[];
   /** Preselected in the form, e.g. the university of a committee's site. */
   initialUniversity?: string;
-  initialInterest?: LeadInterest;
   locale: string;
 }) {
   const headingId = `${id}-title`;
@@ -49,7 +46,6 @@ export function LeadSection({
           <LeadForm
             universityGroups={groupUniversities(committees, locale)}
             initialUniversity={initialUniversity}
-            initialInterest={initialInterest}
           />
         </Card>
       </Container>

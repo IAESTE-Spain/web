@@ -6,6 +6,7 @@ import { leadStateFromApi } from "./api-errors";
 import { clientIpFromHeaders } from "./client-ip";
 import {
   groupUniversities,
+  leadAudience,
   leadFormValues,
   leadInputFromFormData,
   universityPrefill,
@@ -33,8 +34,8 @@ const filled = {
   university: "Universitat Politècnica de València",
   universityOther: "ignored",
   degree: "Ingeniería Química",
-  studyYear: "3",
-  interest: "go_abroad",
+  phone: "",
+  interest: "join_committee",
   website: "",
 };
 
@@ -50,8 +51,10 @@ describe("leadInputFromFormData and validateLead", () => {
     assert.equal(result.data.name, "Ana García");
     assert.equal(result.data.locale, "en");
     assert.equal(result.data.utmSource, "instagram");
+    assert.ok("university" in result.data);
     assert.equal(result.data.university, "Universitat Politècnica de València");
-    assert.equal(result.data.newsletterOptOut, false);
+    assert.equal(result.data.phone, undefined);
+    assert.equal(result.data.newsletter, false);
     assert.equal(result.data.website, undefined);
   });
 
@@ -83,24 +86,33 @@ describe("leadInputFromFormData and validateLead", () => {
       );
     const given = typed(" Universidad de Soria ");
     const empty = typed(" ");
-    assert.ok(given.ok);
+    assert.ok(given.ok && "university" in given.data);
     assert.equal(given.data.university, "Universidad de Soria");
     assert.ok(!empty.ok);
     assert.deepEqual(empty.fieldErrors, { university: "universityRequired" });
   });
 
-  it("reads the newsletter opt-out box", () => {
-    const input = leadInputFromFormData(
-      form({ ...filled, newsletterOptOut: "on" }),
-      { locale: "es" },
-    );
+  it("reads the newsletter box", () => {
+    const input = leadInputFromFormData(form({ ...filled, newsletter: "on" }), {
+      locale: "es",
+    });
     const result = validateLead(input, t);
     assert.ok(result.ok);
-    assert.equal(result.data.newsletterOptOut, true);
+    assert.equal(result.data.newsletter, true);
   });
 
   it("keeps what the person typed for the next render", () => {
     assert.equal(leadFormValues(form(filled)).degree, "Ingeniería Química");
+  });
+});
+
+describe("leadAudience", () => {
+  it("tells students with a committee from those without one", () => {
+    assert.equal(leadAudience("join_committee", "UPV"), "member");
+    assert.equal(leadAudience("join_committee", "other"), "new-committee");
+  });
+  it("keeps anyone else's interest", () => {
+    assert.equal(leadAudience("company", ""), "company");
   });
 });
 
@@ -177,7 +189,7 @@ describe("leadStateFromApi", () => {
           issues: [
             { path: ["email"], message: "Enter a valid email address." },
             { path: ["email"], message: "again" },
-            { path: ["degree"], message: "Enter your degree." },
+            { path: ["phone"], message: "Enter a valid phone number." },
             { path: ["unknown"], message: "?" },
           ],
         },
@@ -186,7 +198,7 @@ describe("leadStateFromApi", () => {
     );
     assert.deepEqual(state, {
       status: "error",
-      fieldErrors: { email: "emailInvalid", degree: "degreeRequired" },
+      fieldErrors: { email: "emailInvalid", phone: "phoneInvalid" },
       formError: undefined,
       values: { name: "Ana" },
     });
