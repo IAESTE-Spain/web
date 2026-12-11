@@ -1,13 +1,9 @@
 import { h, p, richText, ul } from "./rich-text";
 
-const REVIEW_NOTE =
-  "Pendent de revisió legal. Una persona qualificada ha de revisar aquest text i aprovar-lo abans de publicar-lo. Quan l'aprovi, ha d'esborrar aquest paràgraf.";
-
 export const legalCa = {
   privacy: {
     title: "Política de privadesa",
     body: richText(
-      p(REVIEW_NOTE),
       p(
         "Aquesta política explica quines dades personals tracta IAESTE España en aquest web, per a què les fa servir i quins drets tens. S'hi apliquen el Reglament (UE) 2016/679 del Parlament Europeu i del Consell, de 27 d'abril de 2016, conegut com a Reglament general de protecció de dades o RGPD, i la Llei orgànica 3/2018, de 5 de desembre, de protecció de dades personals i garantia dels drets digitals, coneguda com a LOPDGDD.",
       ),
@@ -161,7 +157,6 @@ export const legalCa = {
   legalNotice: {
     title: "Avís legal",
     body: richText(
-      p(REVIEW_NOTE),
       p(
         "En compliment de la Llei 34/2002, d'11 de juliol, de serveis de la societat de la informació i de comerç electrònic, coneguda com a LSSI, s'informa del següent:",
       ),

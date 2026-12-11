@@ -1,13 +1,9 @@
 import { h, p, richText, ul } from "./rich-text";
 
-const REVIEW_NOTE =
-  "Pending legal review. A qualified person must review this text and approve it before it is published. On approval, delete this paragraph.";
-
 export const legalEn = {
   privacy: {
     title: "Privacy policy",
     body: richText(
-      p(REVIEW_NOTE),
       p(
         "This policy explains what personal data IAESTE España processes on this website, what it uses it for and what rights you have. It is governed by Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016, known as the General Data Protection Regulation or GDPR, and by Spanish Organic Law 3/2018 of 5 December on the Protection of Personal Data and the Guarantee of Digital Rights, known as LOPDGDD.",
       ),
@@ -161,7 +157,6 @@ export const legalEn = {
   legalNotice: {
     title: "Legal notice",
     body: richText(
-      p(REVIEW_NOTE),
       p(
         "In compliance with Spanish Law 34/2002 of 11 July on Information Society Services and Electronic Commerce, known as LSSI, we provide the following information:",
       ),
