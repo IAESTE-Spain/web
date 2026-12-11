@@ -1,6 +1,6 @@
 /**
  * Minimal Lexical documents for seed data, in the shape the editor stores:
- * paragraphs, h2–h4 headings and bulleted lists of plain text.
+ * paragraphs with links, h2–h4 headings and bulleted lists of plain text.
  */
 
 const blockBase = {
@@ -22,13 +22,38 @@ function text(value: string) {
   };
 }
 
-export function p(value: string) {
+/**
+ * A link to a full URL or to one of the site's own routes as the site names
+ * them internally (`/students#info`), which every language turns into its
+ * own URL.
+ */
+export interface TextLink {
+  text: string;
+  href: string;
+}
+
+/** A paragraph's text: a string, or strings and links in order. */
+export type TextRun = string | (string | TextLink)[];
+
+function link(value: TextLink) {
+  return {
+    ...blockBase,
+    type: "link",
+    version: 3,
+    fields: { linkType: "custom", newTab: false, url: value.href },
+    children: [text(value.text)],
+  };
+}
+
+export function p(value: TextRun) {
   return {
     ...blockBase,
     type: "paragraph",
     textFormat: 0,
     textStyle: "",
-    children: [text(value)],
+    children: (typeof value === "string" ? [value] : value).map((part) =>
+      typeof part === "string" ? text(part) : link(part),
+    ),
   };
 }
 

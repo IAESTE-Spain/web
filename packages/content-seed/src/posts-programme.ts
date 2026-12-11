@@ -1,5 +1,5 @@
 import type { PostSeed } from "./post-seed";
-import { tags } from "./post-seed";
+import { STUDENT_FORM, tags } from "./post-seed";
 
 /** How the exchange, the calendar, the auction and the fee work. */
 export const programmePosts: PostSeed[] = [
@@ -19,12 +19,29 @@ export const programmePosts: PostSeed[] = [
       en: "Every internship a committee finds in its city for a foreign student is swapped for a place in another country. That is how places are shared, and how you earn one.",
       ca: "Cada pràctica que un comitè aconsegueix a la seva ciutat per a un estudiant estranger es canvia per una plaça en un altre país. Així es reparteixen, i així te la guanyes.",
     },
+    seo: {
+      es: {
+        title: "Qué es IAESTE y cómo funciona",
+        description:
+          "IAESTE organiza prácticas pagadas en otros países para estudiantes universitarios. Te contamos de dónde salen las plazas y cómo se consigue una.",
+      },
+      en: {
+        title: "What IAESTE is and how it works",
+        description:
+          "IAESTE arranges paid internships in other countries for university students. Here is where the places come from and what you do to get one.",
+      },
+      ca: {
+        title: "Què és IAESTE i com funciona",
+        description:
+          "IAESTE organitza pràctiques pagades en altres països per a estudiants universitaris. T'expliquem d'on surten les places i com se n'aconsegueix una.",
+      },
+    },
     tags: [tags.students, tags.programme],
     cover: "coverExchange",
     publishedAt: "2026-09-01T09:00:00.000Z",
     body: {
       es: [
-        "IAESTE no es una bolsa de empleo ni una agencia de colocación. Es un intercambio entre países, y el número de estudiantes que salen de España cada año depende de cuántas prácticas consiguen los comités en empresas españolas. Alrededor de 60 estudiantes se van cada año, y otros tantos vienen.",
+        "IAESTE es una asociación internacional sin ánimo de lucro que desde 1948 organiza prácticas remuneradas en el extranjero para universitarios, sobre todo de carreras técnicas, y en España la llevamos estudiantes voluntarios. Funciona como un intercambio entre países, así que cuántos estudiantes salen de España cada año depende de cuántas prácticas consiguen los comités en empresas españolas. Alrededor de 60 se van cada año, y otros tantos vienen.",
         { h2: "Una oferta por una plaza" },
         "Entre octubre y diciembre, los comités locales visitan empresas, laboratorios y departamentos universitarios de su ciudad y les piden una práctica para un estudiante extranjero. La empresa rellena la oferta con el campo de estudios, el nivel, los idiomas, la duración, las fechas y la remuneración.",
         "En la tercera semana de enero, la Secretaría General lleva todas las ofertas a la conferencia anual de IAESTE, donde se reúnen delegados de más de 80 países. Allí cada oferta española se cambia, una por una, por una oferta de otro país. Nunca se regalan plazas. Si un centro aporta cinco prácticas, cinco plazas vuelven para sus estudiantes.",
@@ -35,10 +52,14 @@ export const programmePosts: PostSeed[] = [
         "Si te acepta, el comité de IAESTE del país de destino se ocupa de tu alojamiento y de recogerte al llegar. Tú te ocupas del viaje, el seguro y, si hace falta, el visado.",
         { h2: "Por qué funciona así" },
         "El intercambio uno por uno mantiene el programa equilibrado desde 1948. Cada país recibe tantos estudiantes como envía, las empresas reciben candidatos ya filtrados y los estudiantes saben que la plaza depende de lo que hacen, no de a quién conocen.",
-        "Si quieres irte, el primer paso es entrar en el comité de tu universidad. Si no hay, te ayudamos a fundarlo.",
+        [
+          "Si quieres irte, el primer paso es entrar en el comité de tu universidad. ",
+          { text: "Déjanos tus datos", href: STUDENT_FORM },
+          " y te ponemos en contacto con él, y si en tu universidad todavía no hay, te ayudamos a encontrar uno cerca o a crear uno nuevo.",
+        ],
       ],
       en: [
-        "IAESTE is not a job board or a placement agency. It is an exchange between countries, and the number of students who leave Spain each year depends on how many internships the committees secure at Spanish companies. Around 60 students go each year, and about as many arrive.",
+        "IAESTE is an international non-profit association that since 1948 has arranged paid internships abroad for university students, mostly on technical degrees, and in Spain it is run by student volunteers. It works as an exchange between countries, so how many students leave Spain each year depends on how many internships the committees secure at Spanish companies. Around 60 go each year, and about as many arrive.",
         { h2: "One offer for one place" },
         "Between October and December, local committees visit companies, labs and university departments in their city and ask for an internship for a foreign student. The company fills in the offer with the field of study, the level, the languages, the duration, the dates and the pay.",
         "In the third week of January, the General Secretariat takes every offer to the IAESTE annual conference, where delegates from more than 80 countries meet. There each Spanish offer is swapped, one for one, for an offer from another country. Places are never given away. If a centre brings five internships, five places come back for its students.",
@@ -49,10 +70,14 @@ export const programmePosts: PostSeed[] = [
         "If they accept you, the IAESTE committee in the host country takes care of your housing and meets you when you land. You take care of travel, insurance and, if needed, the visa.",
         { h2: "Why it works this way" },
         "The one-for-one exchange has kept the programme balanced since 1948. Each country receives as many students as it sends, employers get candidates already screened, and students know the place depends on what they do, not on who they know.",
-        "If you want to go, the first step is joining the committee at your university. If there is none, we will help you start one.",
+        [
+          "If you want to go, the first step is joining the committee at your university. ",
+          { text: "Leave your details", href: STUDENT_FORM },
+          " and we will put you in touch with it, and if your university does not have one yet, we will help you find one nearby or start a new one.",
+        ],
       ],
       ca: [
-        "IAESTE no és una borsa de treball ni una agència de col·locació. És un intercanvi entre països, i el nombre d'estudiants que surten d'Espanya cada any depèn de quantes pràctiques aconsegueixen els comitès en empreses espanyoles. Cada any se'n van uns 60 estudiants, i en venen uns altres tants.",
+        "IAESTE és una associació internacional sense ànim de lucre que des del 1948 organitza pràctiques remunerades a l'estranger per a universitaris, sobretot d'estudis tècnics, i a Espanya la portem estudiants voluntaris. Funciona com un intercanvi entre països, de manera que quants estudiants surten d'Espanya cada any depèn de quantes pràctiques aconsegueixen els comitès en empreses espanyoles. Cada any en marxen uns 60, i en venen uns altres tants.",
         { h2: "Una oferta per una plaça" },
         "Entre octubre i desembre, els comitès locals visiten empreses, laboratoris i departaments universitaris de la seva ciutat i els demanen una pràctica per a un estudiant estranger. L'empresa omple l'oferta amb el camp d'estudis, el nivell, els idiomes, la durada, les dates i la remuneració.",
         "La tercera setmana de gener, la Secretaria General porta totes les ofertes a la conferència anual d'IAESTE, on es reuneixen delegats de més de 80 països. Allà cada oferta espanyola es canvia, una per una, per una oferta d'un altre país. Mai no es regalen places. Si un centre aporta cinc pràctiques, tornen cinc places per als seus estudiants.",
@@ -63,7 +88,11 @@ export const programmePosts: PostSeed[] = [
         "Si t'accepta, el comitè d'IAESTE del país de destinació s'encarrega del teu allotjament i de recollir-te quan arribis. Tu t'encarregues del viatge, l'assegurança i, si cal, el visat.",
         { h2: "Per què funciona així" },
         "L'intercanvi un per un manté el programa equilibrat des del 1948. Cada país rep tants estudiants com n'envia, les empreses reben candidats ja filtrats i els estudiants saben que la plaça depèn del que fan, no de qui coneixen.",
-        "Si vols marxar, el primer pas és entrar al comitè de la teva universitat. Si no n'hi ha, t'ajudem a fundar-lo.",
+        [
+          "Si vols marxar, el primer pas és entrar al comitè de la teva universitat. ",
+          { text: "Deixa'ns les teves dades", href: STUDENT_FORM },
+          " i t'hi posem en contacte, i si a la teva universitat encara no n'hi ha, t'ajudem a trobar-ne un a prop o a crear-ne un de nou.",
+        ],
       ],
     },
   },
@@ -82,6 +111,23 @@ export const programmePosts: PostSeed[] = [
       es: "De las sesiones informativas de septiembre a los vuelos de verano. Qué pasa cada mes en IAESTE España y qué plazos no puedes dejar pasar.",
       en: "From the September information sessions to the summer flights. What happens each month at IAESTE Spain and which deadlines you cannot miss.",
       ca: "De les sessions informatives de setembre als vols d'estiu. Què passa cada mes a IAESTE Espanya i quins terminis no pots deixar passar.",
+    },
+    seo: {
+      es: {
+        title: "Plazos para irte de prácticas al extranjero",
+        description:
+          "Cuándo apuntarte, cuándo se reparten las plazas y cuándo te vas. El calendario de un curso en IAESTE, de septiembre a las prácticas de verano.",
+      },
+      en: {
+        title: "Deadlines for an internship abroad",
+        description:
+          "When to sign up, when places are shared out and when you leave. A year at IAESTE, month by month, from September to the summer internships.",
+      },
+      ca: {
+        title: "Terminis per marxar de pràctiques a fora",
+        description:
+          "Quan t'has d'apuntar, quan es reparteixen les places i quan marxes. El calendari d'un curs a IAESTE, des del setembre fins a les pràctiques d'estiu.",
+      },
     },
     tags: [tags.students, tags.programme],
     cover: "coverCalendar",
@@ -103,7 +149,11 @@ export const programmePosts: PostSeed[] = [
         "Se cierran las aceptaciones, los visados y el alojamiento. Los comités preparan la recepción de los estudiantes que llegan a España.",
         { h2: "De julio en adelante" },
         "Las prácticas. La mayoría duran entre 8 y 12 semanas en verano, pero pueden empezar en cualquier momento entre junio y diciembre. Los comités organizan el programa social para los estudiantes que están en su ciudad.",
-        "Si quieres irte el verano que viene, cuenta hacia atrás. Tienes que estar en tu comité en septiembre u octubre, y el trabajo que hagas hasta diciembre es el que decide tu orden en febrero.",
+        [
+          "Si quieres irte el verano que viene, cuenta hacia atrás. Tienes que estar en tu comité en septiembre u octubre, y el trabajo que hagas hasta diciembre es el que decide tu orden en febrero. ",
+          { text: "Déjanos tus datos", href: STUDENT_FORM },
+          " y te ponemos en contacto con tu comité.",
+        ],
       ],
       en: [
         "An IAESTE Spain campaign lasts a whole academic year. It starts in September and ends when the last student comes back from their internship. These are the dates that repeat every year.",
@@ -121,7 +171,11 @@ export const programmePosts: PostSeed[] = [
         "Acceptances, visas and housing are settled. Committees prepare to welcome the students arriving in Spain.",
         { h2: "July onwards" },
         "The internships. Most last between 8 and 12 weeks in summer, but they can start at any time between June and December. Committees run the social programme for the students in their city.",
-        "If you want to go next summer, count backwards. You need to be in your committee by September or October, and the work you do until December is what decides your turn in February.",
+        [
+          "If you want to go next summer, count backwards. You need to be in your committee by September or October, and the work you do until December is what decides your turn in February. ",
+          { text: "Leave your details", href: STUDENT_FORM },
+          " and we will put you in touch with your committee.",
+        ],
       ],
       ca: [
         "Una campanya d'IAESTE Espanya dura un curs sencer. Comença al setembre i acaba quan l'últim estudiant torna de la seva pràctica. Aquestes són les dates que es repeteixen cada any.",
@@ -139,7 +193,11 @@ export const programmePosts: PostSeed[] = [
         "Es tanquen les acceptacions, els visats i l'allotjament. Els comitès preparen la recepció dels estudiants que arriben a Espanya.",
         { h2: "A partir de juliol" },
         "Les pràctiques. La majoria duren entre 8 i 12 setmanes a l'estiu, però poden començar en qualsevol moment entre juny i desembre. Els comitès organitzen el programa social per als estudiants que són a la seva ciutat.",
-        "Si vols marxar l'estiu vinent, compta enrere. Has de ser al teu comitè al setembre o a l'octubre, i la feina que facis fins al desembre és la que decideix el teu torn al febrer.",
+        [
+          "Si vols marxar l'estiu vinent, compta enrere. Has de ser al teu comitè al setembre o a l'octubre, i la feina que facis fins al desembre és la que decideix el teu torn al febrer. ",
+          { text: "Deixa'ns les teves dades", href: STUDENT_FORM },
+          " i et posem en contacte amb el teu comitè.",
+        ],
       ],
     },
   },
@@ -158,6 +216,23 @@ export const programmePosts: PostSeed[] = [
       es: "Cómo se puntúa cada oferta, cómo se calcula cuántas plazas le tocan a cada centro y en qué orden se eligen.",
       en: "How each offer is scored, how the number of places per centre is worked out and in what order they are chosen.",
       ca: "Com es puntua cada oferta, com es calcula quantes places toquen a cada centre i en quin ordre es trien.",
+    },
+    seo: {
+      es: {
+        title: "Cómo se reparten las plazas de prácticas",
+        description:
+          "Las plazas en el extranjero se reparten en febrero según las ofertas que ha conseguido cada comité. Cómo se puntúan y quién elige primero.",
+      },
+      en: {
+        title: "How internship places are shared out",
+        description:
+          "Places abroad are shared out in February according to the offers each committee has brought in. How they are scored and who chooses first.",
+      },
+      ca: {
+        title: "Com es reparteixen les places de pràctiques",
+        description:
+          "Les places a l'estranger es reparteixen al febrer segons les ofertes que ha aconseguit cada comitè. Com es puntuen i qui tria primer.",
+      },
     },
     tags: [tags.students, tags.committees],
     cover: "coverAuction",
@@ -226,6 +301,23 @@ export const programmePosts: PostSeed[] = [
       en: "The fee, what you get back in each case, what you pay and what the employer pays.",
       ca: "La quota, el que et tornen segons el cas, el que pagues tu i el que paga l'empresa.",
     },
+    seo: {
+      es: {
+        title: "Cuánto cuestan las prácticas en el extranjero",
+        description:
+          "La cuota de estudiante es de 220 € y las prácticas son pagadas. Qué incluye la cuota, cuándo te la devuelven y qué gastos corren de tu cuenta.",
+      },
+      en: {
+        title: "What an internship abroad costs",
+        description:
+          "The student fee is 220 € and the internships are paid. What the fee includes, when you get it back and which expenses you cover yourself.",
+      },
+      ca: {
+        title: "Quant costen les pràctiques a l'estranger",
+        description:
+          "La quota d'estudiant és de 220 € i les pràctiques són pagades. Què inclou la quota, quan te la tornen i quines despeses van a càrrec teu.",
+      },
+    },
     tags: [tags.students],
     cover: "coverCost",
     publishedAt: "2026-09-08T09:00:00.000Z",
@@ -233,7 +325,12 @@ export const programmePosts: PostSeed[] = [
       es: [
         "Irse de prácticas con IAESTE tiene un coste fijo y unos gastos variables. Aquí están todos, con las reglas de devolución.",
         { h2: "La cuota de estudiante" },
-        "220 €, o 320 € si tu centro no es miembro de IAESTE España. Cubre la tramitación de tu candidatura y su envío al país de destino. Se paga cuando tu comité te nomina, a finales de febrero o principios de marzo. La Comisión Permanente fija el importe y la Asamblea General lo aprueba cada año.",
+        "Son 220 €, que cubren la tramitación de tu candidatura y su envío al país de destino. Se paga cuando tu comité te nomina, a finales de febrero o principios de marzo. La Comisión Permanente fija el importe y la Asamblea General lo aprueba cada año.",
+        [
+          "Si tu centro no es miembro de IAESTE España, ",
+          { text: "escríbenos", href: STUDENT_FORM },
+          " y vemos juntos qué opciones hay.",
+        ],
         { h2: "Cuándo te la devuelven" },
         {
           ul: [
@@ -262,7 +359,12 @@ export const programmePosts: PostSeed[] = [
       en: [
         "An IAESTE internship has one fixed cost and some variable expenses. Here are all of them, with the refund rules.",
         { h2: "The student fee" },
-        "220 €, or 320 € if your centre is not a member of IAESTE Spain. It covers processing your application and sending it to the host country. You pay it when your committee nominates you, in late February or early March. The Standing Committee sets the amount and the General Assembly approves it every year.",
+        "It is 220 €, which covers processing your application and sending it to the host country. You pay it when your committee nominates you, in late February or early March. The Standing Committee sets the amount and the General Assembly approves it every year.",
+        [
+          "If your centre is not a member of IAESTE Spain, ",
+          { text: "write to us", href: STUDENT_FORM },
+          " and we will look at the options together.",
+        ],
         { h2: "When you get it back" },
         {
           ul: [
@@ -291,7 +393,12 @@ export const programmePosts: PostSeed[] = [
       ca: [
         "Marxar de pràctiques amb IAESTE té un cost fix i unes despeses variables. Aquí les tens totes, amb les regles de devolució.",
         { h2: "La quota d'estudiant" },
-        "220 €, o 320 € si el teu centre no és membre d'IAESTE Espanya. Cobreix la tramitació de la teva candidatura i l'enviament al país de destinació. Es paga quan el teu comitè et nomina, a final de febrer o a principi de març. La Comissió Permanent fixa l'import i l'Assemblea General l'aprova cada any.",
+        "Són 220 €, que cobreixen la tramitació de la teva candidatura i l'enviament al país de destinació. Es paga quan el teu comitè et nomina, a final de febrer o a principi de març. La Comissió Permanent fixa l'import i l'Assemblea General l'aprova cada any.",
+        [
+          "Si el teu centre no és membre d'IAESTE Espanya, ",
+          { text: "escriu-nos", href: STUDENT_FORM },
+          " i mirem junts quines opcions hi ha.",
+        ],
         { h2: "Quan te la tornen" },
         {
           ul: [

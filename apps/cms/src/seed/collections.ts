@@ -2,12 +2,12 @@ import type { Payload, PayloadRequest } from "payload";
 
 import type { CommitteeEventSeed } from "@iaeste/content-seed/committee-events";
 import type { CommitteePostSeed } from "@iaeste/content-seed/committee-posts";
-import type { PostBlock, PostSeed } from "@iaeste/content-seed/posts";
+import type { PostSeed } from "@iaeste/content-seed/posts";
 import type { Locale } from "@iaeste/validators/locale";
 import { committeeEvents } from "@iaeste/content-seed/committee-events";
 import { committeePosts } from "@iaeste/content-seed/committee-posts";
-import { posts } from "@iaeste/content-seed/posts";
-import { h, p, paragraphs, richText, ul } from "@iaeste/content-seed/rich-text";
+import { postBody, posts } from "@iaeste/content-seed/posts";
+import { paragraphs } from "@iaeste/content-seed/rich-text";
 
 import { findCommittee } from "./committees";
 import { translations } from "./localize";
@@ -32,18 +32,6 @@ async function exists(
     locale: "es",
   });
   return result.totalDocs > 0;
-}
-
-function postBody(blocks: PostBlock[]) {
-  return richText(
-    ...blocks.map((block) =>
-      typeof block === "string"
-        ? p(block)
-        : "h2" in block
-          ? h("h2", block.h2)
-          : ul(block.ul),
-    ),
-  );
 }
 
 /** Finds a tag by its Spanish name, or creates it in every language. */
@@ -85,7 +73,7 @@ async function seedPost(
   post: PostSeed | CommitteePostSeed,
   cover: number,
 ) {
-  if (await exists(payload, req, "posts", "title", post.title.es)) return;
+  if (await exists(payload, req, "posts", "slug", post.slug.es)) return;
   const committee =
     "committeeSlug" in post
       ? await findCommittee(payload, req, post.committeeSlug)
@@ -106,6 +94,7 @@ async function seedPost(
       excerpt: post.excerpt.es,
       cover,
       body: postBody(post.body.es),
+      seo: "seo" in post ? post.seo.es : undefined,
       tags,
       committee: committee?.id,
       alsoOnNational: "alsoOnNational" in post && post.alsoOnNational,
@@ -124,6 +113,7 @@ async function seedPost(
         generateSlug: false,
         excerpt: post.excerpt[locale],
         body: postBody(post.body[locale]),
+        seo: "seo" in post ? post.seo[locale] : undefined,
       },
     });
   }

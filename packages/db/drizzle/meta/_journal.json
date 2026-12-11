@@ -43,6 +43,13 @@
       "when": 1796951834383,
       "tag": "0005_lead_contact_details",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796952538999,
+      "tag": "0006_lead_joined_at",
+      "breakpoints": true
     }
   ]
 }

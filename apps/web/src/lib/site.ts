@@ -2,6 +2,8 @@ import type { SiteKey } from "@iaeste/validators/site";
 import { env } from "@iaeste/env/web";
 import { NATIONAL_SITE, siteOrigin as originOf } from "@iaeste/validators/site";
 
+import { SITE_NAMES } from "@/lib/site-name";
+
 /**
  * The origin a site is served from, without a trailing slash:
  * `https://iaeste.es`, or `https://lleida.iaeste.es` for a committee.
@@ -18,4 +20,5 @@ export function absoluteUrl(
   return new URL(path, `${siteOrigin(site)}/`).toString();
 }
 
-export const SITE_NAME = "IAESTE Spain";
+/** The national site's name where no language applies, and on CoCon's site. */
+export const SITE_NAME = SITE_NAMES.en;

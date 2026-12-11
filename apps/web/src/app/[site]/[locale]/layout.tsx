@@ -12,8 +12,9 @@ import { SiteShell } from "@/components/layout/site-shell";
 import { routing } from "@/i18n/routing";
 import { contentFor, loadSiteSettings, prerenderAtBuild } from "@/lib/content";
 import { localizedPath } from "@/lib/routes";
-import { absoluteUrl, SITE_NAME, siteOrigin } from "@/lib/site";
+import { absoluteUrl, siteOrigin } from "@/lib/site";
 import { SITE_AUTHOR } from "@/lib/site-author";
+import { SITE_NAMES } from "@/lib/site-name";
 import { resolveSite } from "@/lib/sites/registry";
 
 import "../../globals.css";
@@ -52,7 +53,7 @@ export async function generateMetadata({
     resolveSite(siteKey),
   ]);
   const committee = site?.kind === "committee" ? site : null;
-  const name = committee?.name ?? SITE_NAME;
+  const name = committee?.name ?? SITE_NAMES[locale];
   // A committee's mark replaces the national icons in `app/`.
   const icon = committee?.logo?.icon?.url;
 

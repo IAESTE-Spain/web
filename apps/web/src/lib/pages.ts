@@ -19,7 +19,7 @@ import type {
 import type { RouteMatch, RouteParams } from "@/lib/routes";
 import { contentFor } from "@/lib/content";
 import { localizedPath, staticRoutes } from "@/lib/routes";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAMES } from "@/lib/site-name";
 import { homeSiteOf } from "@/lib/sites/links";
 import { isCommitteeOnly, isNationalOnly } from "@/lib/sites/routes";
 
@@ -30,7 +30,7 @@ export interface ResolvedPage {
   match: RouteMatch;
   /** The site the page was requested on. */
   site: SiteKey;
-  /** That site's name in titles: «IAESTE Spain» or «IAESTE LC Lleida». */
+  /** That site's name in titles: «IAESTE España» or «IAESTE LC Lleida». */
   siteName: string;
   /**
    * The site where the page's URL is canonical: the requesting site for
@@ -50,12 +50,6 @@ export interface ResolvedPage {
   updatedAt: string;
   publishedAt?: string;
 }
-
-const SITE_LABEL: Record<Locale, string> = {
-  es: "IAESTE España",
-  en: "IAESTE Spain",
-  ca: "IAESTE Espanya",
-};
 
 /**
  * Descriptions for fixed pages whose content has no lead, so search results
@@ -116,8 +110,7 @@ export async function resolvePage(
     content.getCommitteeSite(locale),
     content.listCommitteeSites(),
   ]);
-  const siteName = committeeSite?.committee.name ?? SITE_NAME;
-  const siteLabel = committeeSite?.committee.name ?? SITE_LABEL[locale];
+  const siteName = committeeSite?.committee.name ?? SITE_NAMES[locale];
   const base = {
     match,
     site,
@@ -134,7 +127,7 @@ export async function resolvePage(
       alternates: everyLocale(route),
       title: home.seo?.title ?? home.hero.title,
       description: home.seo?.description ?? home.hero.lead ?? "",
-      eyebrow: siteLabel,
+      eyebrow: siteName,
       image: home.seo?.image ?? home.hero.image,
       updatedAt: home.updatedAt,
     };
@@ -153,7 +146,7 @@ export async function resolvePage(
         (page.lead !== ""
           ? page.lead
           : (FALLBACK_DESCRIPTION[staticKey]?.[locale] ?? "")),
-      eyebrow: siteLabel,
+      eyebrow: siteName,
       image: page.seo?.image ?? page.heroImage,
       updatedAt: page.updatedAt,
     };
@@ -171,7 +164,7 @@ export async function resolvePage(
       alternates: slugAlternates(route, doc.slugs),
       title: doc.seo?.title ?? doc.title,
       description: doc.seo?.description ?? doc.hero.lead ?? "",
-      eyebrow: siteLabel,
+      eyebrow: siteName,
       image: doc.seo?.image ?? doc.hero.image,
       updatedAt: doc.updatedAt,
     };

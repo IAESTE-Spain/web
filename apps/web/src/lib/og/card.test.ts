@@ -27,8 +27,9 @@ test("the card's text reads on a white photo", async () => {
     .jpeg()
     .toBuffer();
   const card = OgCard({
+    siteName: "IAESTE España",
     title: "CoCon",
-    eyebrow: "IAESTE Spain",
+    eyebrow: "Blog",
     emblem: await loadEmblem(),
     photo: `data:image/jpeg;base64,${white.toString("base64")}`,
     host: "iaeste.test",

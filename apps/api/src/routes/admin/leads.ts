@@ -3,12 +3,14 @@ import { z } from "zod";
 
 import type {
   LeadRecord,
+  MonthlyLeads,
   UncoveredUniversity,
 } from "@iaeste/validators/lead-admin";
 import type { Page } from "@iaeste/validators/query";
 import {
   leadFiltersSchema,
   leadListQuerySchema,
+  leadUpdateSchema,
   uncoveredUniversitiesQuerySchema,
 } from "@iaeste/validators/lead-admin";
 
@@ -41,6 +43,7 @@ const csvColumns = [
   "consentIp",
   "confirmedAt",
   "unsubscribedAt",
+  "joinedAt",
   "createdAt",
 ] as const satisfies readonly (keyof LeadRecord)[];
 
@@ -88,12 +91,30 @@ export function createAdminLeadRoutes({ leads }: { leads: LeadRepository }) {
         return c.json({ items }, 200);
       },
     )
+    .get("/monthly", async (c) => {
+      const items: MonthlyLeads[] = await leads.monthly();
+      return c.json({ items }, 200);
+    })
     .get("/:id", validate("param", idParamSchema), async (c) => {
       const lead = await leads.findById(c.req.valid("param").id);
       return lead
         ? c.json(toLeadRecord(lead), 200)
         : c.json({ error: "not_found" as const }, 404);
     })
+    .patch(
+      "/:id",
+      validate("param", idParamSchema),
+      validate("json", leadUpdateSchema),
+      async (c) => {
+        const { joined } = c.req.valid("json");
+        const lead = await leads.update(c.req.valid("param").id, {
+          joinedAt: joined ? new Date() : null,
+        });
+        return lead
+          ? c.json(toLeadRecord(lead), 200)
+          : c.json({ error: "not_found" as const }, 404);
+      },
+    )
     .delete("/:id", validate("param", idParamSchema), async (c) => {
       const deleted = await leads.delete(c.req.valid("param").id);
       return deleted

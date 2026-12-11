@@ -31,7 +31,7 @@ En el menú, en **Comunicación**, pulsa **Contactos**.
 
 ## La lista de contactos
 
-Son las personas que han rellenado un formulario de la web. **Estado** dice si reciben la newsletter.
+Son las personas que han rellenado un formulario de la web. **Newsletter** dice si la reciben.
 
 > Con una cuenta de comité solo ves los contactos de las universidades de tu comité.
 
@@ -44,7 +44,7 @@ Son las personas que han rellenado un formulario de la web. **Estado** dice si r
 
 ## Filtra la lista
 
-Elige los filtros: estado, interés, universidad, titulación, curso, idioma o fechas. Pulsa **Aplicar filtros**.
+Elige los filtros: newsletter, interés, universidad, titulación, curso, idioma o fechas. Pulsa **Aplicar filtros**.
 
 > El filtro **Comité** solo lo ve la oficina nacional.
 
@@ -81,7 +81,7 @@ Al final de la lista, **Universidades sin comité** muestra las universidades de
 
 ## La ficha de un contacto
 
-Pulsa un nombre para ver su ficha.
+Pulsa un nombre para ver su ficha. Cuando esa persona entre en un comité, pulsa **Se ha unido al comité**.
 
 > **Borrar contacto** borra sus datos para siempre y no se puede deshacer. Úsalo solo si la persona pide que borremos sus datos. Solo lo puede usar un administrador.
 
