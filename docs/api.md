@@ -26,7 +26,7 @@ Timestamps are ISO 8601 strings in UTC.
 
 | `interest`                    | Also required             | Optional          |
 | ----------------------------- | ------------------------- | ----------------- |
-| `join_committee`, `go_abroad` | `university`              | `degree`, `phone` |
+| `join_committee`, `go_abroad` | `university`              | `degree`, `phone`, `message` |
 | `company`, `university`       | `organisation`, `message` |                   |
 | `contact`                     | `message`                 | `organisation`    |
 

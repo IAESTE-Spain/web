@@ -1,12 +1,13 @@
 "use client";
 
+import { ChevronDownIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { Input } from "@iaeste/ui/components/input";
+import { Input, Textarea } from "@iaeste/ui/components/input";
 
 import type { UniversityGroup } from "@/lib/leads/form";
 import { OTHER_UNIVERSITY, universityPrefill } from "@/lib/leads/form";
-import { Field, NativeSelect, OptionalLabel } from "./fields";
+import { Field, FieldError, NativeSelect, OptionalLabel } from "./fields";
 import { LeadFormFrame } from "./lead-form-frame";
 
 /**
@@ -108,6 +109,34 @@ export function LeadForm({
               maxLength={30}
             />
           </Field>
+
+          <details
+            open={values.message || errors.message ? true : undefined}
+            className="group sm:col-span-2"
+          >
+            <summary
+              id={`${fieldId("message")}-label`}
+              className="text-ink flex w-fit cursor-pointer list-none items-center gap-1.5 text-sm font-semibold [&::-webkit-details-marker]:hidden"
+            >
+              <span>
+                <OptionalLabel>{t("addMessage")}</OptionalLabel>
+              </span>
+              <ChevronDownIcon
+                aria-hidden
+                className="text-ink-soft size-4 transition-transform group-open:rotate-180"
+              />
+            </summary>
+            <div className="mt-2 flex flex-col gap-2">
+              <Textarea
+                {...control("message")}
+                aria-labelledby={`${fieldId("message")}-label`}
+                rows={4}
+                defaultValue={values.message}
+                maxLength={4000}
+              />
+              <FieldError id={fieldId("message")} error={errors.message} />
+            </div>
+          </details>
         </>
       )}
     </LeadFormFrame>
