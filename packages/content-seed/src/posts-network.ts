@@ -1,5 +1,5 @@
 import type { PostSeed } from "./post-seed";
-import { tags } from "./post-seed";
+import { STUDENT_FORM, tags } from "./post-seed";
 
 /** Committees, hosting companies, the trip itself and the history. */
 export const networkPosts: PostSeed[] = [
@@ -10,14 +10,31 @@ export const networkPosts: PostSeed[] = [
       ca: "que-es-un-comite-local",
     },
     title: {
-      es: "Qué es un comité local y cómo se funda uno",
+      es: "Qué es un comité local y cómo se crea uno",
       en: "What a local committee is and how to start one",
-      ca: "Què és un comitè local i com se'n funda un",
+      ca: "Què és un comitè local i com se'n crea un",
     },
     excerpt: {
       es: "Un comité local es el grupo de estudiantes de una escuela o facultad miembro. Qué hace, quién lo forma y qué hace falta para crear uno donde no hay.",
       en: "A local committee is the group of students at a member school or faculty. What it does, who is in it and what it takes to start one where there is none.",
       ca: "Un comitè local és el grup d'estudiants d'una escola o facultat membre. Què fa, qui el forma i què cal per crear-ne un on no n'hi ha.",
+    },
+    seo: {
+      es: {
+        title: "Cómo crear un comité de IAESTE en tu universidad",
+        description:
+          "Si quieres crear un comité en tu universidad, escríbenos y te ayudamos. Aquí tienes qué hace un comité local durante el curso y quién lo forma.",
+      },
+      en: {
+        title: "How to start an IAESTE committee at your university",
+        description:
+          "If you want to start a committee at your university, write to us and we will help. Here is what a local committee does in a year and who is in it.",
+      },
+      ca: {
+        title: "Com crear un comitè d'IAESTE a la teva universitat",
+        description:
+          "Si vols crear un comitè a la teva universitat, escriu-nos i t'ajudem. Aquí tens què fa un comitè local durant el curs i qui el forma.",
+      },
     },
     tags: [tags.committees],
     cover: "coverCommittee",
@@ -41,9 +58,12 @@ export const networkPosts: PostSeed[] = [
           ],
         },
         "Además, cada año hay reuniones nacionales, como la Asamblea de noviembre y la subasta de febrero, y encuentros internacionales de comités, donde voluntarios de distintos países trabajan juntos.",
-        { h2: "Cómo fundar uno" },
-        "Si tu escuela o facultad no es centro miembro, hace falta una carta a la Secretaría General avalada por la secretaría académica del centro. Debe indicar las especialidades que imparte, la universidad, el profesor responsable y el delegado. La Comisión Permanente decide y, si acepta, el centro recibe su código y puede aportar ofertas desde que paga la cuota.",
-        "Antes de eso, lo que hace falta es un grupo de estudiantes con ganas y un profesor que os apoye. Déjanos tus datos y te ayudamos con el resto, incluida la primera ronda de empresas.",
+        { h2: "Cómo crear uno" },
+        [
+          { text: "Escríbenos", href: STUDENT_FORM },
+          " y te ayudamos. No hace falta que tengas nada preparado ni que seáis muchos, porque podemos mirar juntos por dónde empezar y acompañaros con las primeras empresas. Si hay un comité cerca, también puedes empezar por ahí y crear el tuyo más adelante.",
+        ],
+        "Para que el comité sea oficial, tu escuela o facultad tiene que hacerse centro miembro. Eso pide un profesor responsable, una carta de la escuela a la Secretaría General y una cuota anual que paga el centro, y con todo ello también te echamos una mano.",
       ],
       en: [
         "IAESTE Spain is made up of centres, not people. A centre is a school or faculty, or the student association that represents it, admitted as a member. The local committee is the group of students who do the work at that centre.",
@@ -64,8 +84,11 @@ export const networkPosts: PostSeed[] = [
         },
         "On top of that, every year there are national meetings, such as the November Assembly and the February auction, and international committee gatherings where volunteers from different countries work together.",
         { h2: "How to start one" },
-        "If your school or faculty is not a member centre, it takes a letter to the General Secretariat backed by the centre's academic office. It must name the degrees it teaches, the university, the responsible lecturer and the delegate. The Standing Committee decides and, if it accepts, the centre receives its code and can contribute offers from the moment it pays the fee.",
-        "Before that, what you need is a group of motivated students and a lecturer who backs you. Leave your details and we will help with the rest, including the first round of companies.",
+        [
+          { text: "Write to us", href: STUDENT_FORM },
+          " and we will help you. You do not need to have anything ready or be a big group, because we can work out together where to start and be with you for the first companies. If there is a committee nearby, you can also begin there and start your own later on.",
+        ],
+        "For the committee to be official, your school or faculty has to become a member centre. That takes a responsible lecturer, a letter from the school to the General Secretariat and an annual fee paid by the centre, and we will give you a hand with all of it.",
       ],
       ca: [
         "IAESTE Espanya està formada per centres, no per persones. Un centre és una escola o facultat, o l'associació d'estudiants que la representa, admesa com a membre. El comitè local és el grup d'estudiants que fa la feina en aquest centre.",
@@ -85,9 +108,12 @@ export const networkPosts: PostSeed[] = [
           ],
         },
         "A més, cada any hi ha reunions nacionals, com l'Assemblea de novembre i la subhasta de febrer, i trobades internacionals de comitès, on voluntaris de diferents països treballen junts.",
-        { h2: "Com fundar-ne un" },
-        "Si la teva escola o facultat no és centre membre, cal una carta a la Secretaria General avalada per la secretaria acadèmica del centre. Ha d'indicar les especialitats que s'hi imparteixen, la universitat, el professor responsable i el delegat. La Comissió Permanent decideix i, si l'accepta, el centre rep el seu codi i pot aportar ofertes des del moment que paga la quota.",
-        "Abans d'això, el que cal és un grup d'estudiants amb ganes i un professor que us doni suport. Deixa'ns les teves dades i t'ajudem amb la resta, inclosa la primera ronda d'empreses.",
+        { h2: "Com crear-ne un" },
+        [
+          { text: "Escriu-nos", href: STUDENT_FORM },
+          " i t'ajudem. No cal que tinguis res preparat ni que sigueu molts, perquè podem mirar junts per on començar i acompanyar-vos amb les primeres empreses. Si hi ha un comitè a prop, també pots començar per allà i crear el teu més endavant.",
+        ],
+        "Perquè el comitè sigui oficial, la teva escola o facultat s'ha de fer centre membre. Això demana un professor responsable, una carta de l'escola a la Secretaria General i una quota anual que paga el centre, i amb tot plegat també et donem un cop de mà.",
       ],
     },
   },
@@ -107,6 +133,23 @@ export const networkPosts: PostSeed[] = [
       en: "From the offer form to the final report. What you fill in, what you pay, what IAESTE does and what to expect from the student.",
       ca: "Del formulari d'oferta a l'informe final. Què emplenes, què pagues, què fa IAESTE i què pots esperar de l'estudiant.",
     },
+    seo: {
+      es: {
+        title: "Cómo acoger a un estudiante en prácticas",
+        description:
+          "Qué rellena la empresa, cuánto paga, cómo se elige al candidato y de qué se ocupa IAESTE. El proceso, desde la oferta hasta el informe final.",
+      },
+      en: {
+        title: "How to host an international intern",
+        description:
+          "What the company fills in, what it pays, how the candidate is chosen and what IAESTE does. The process, from the offer to the final report.",
+      },
+      ca: {
+        title: "Com acollir un estudiant en pràctiques",
+        description:
+          "Què emplena l'empresa, quant paga, com es tria el candidat i de què s'encarrega IAESTE. El procés, des de l'oferta fins a l'informe final.",
+      },
+    },
     tags: [tags.companies],
     cover: "coverHosting",
     publishedAt: "2026-09-12T09:00:00.000Z",
@@ -114,7 +157,11 @@ export const networkPosts: PostSeed[] = [
       es: [
         "Más de 3000 organizaciones acogen estudiantes IAESTE cada año. Para una empresa española, el proceso tiene cinco pasos y ningún coste de gestión.",
         { h2: "1. Contacta con un comité" },
-        "Escribe a office@iaeste.es o al comité local más cercano. Las ofertas que se entregan antes de mediados de diciembre entran en el intercambio de enero, que es de donde salen la mayoría de los candidatos. Una oferta en cualquier otra fecha también se tramita.",
+        [
+          "Escribe a ",
+          { text: "office@iaeste.es", href: "mailto:office@iaeste.es" },
+          " o al comité local más cercano. Las ofertas que se entregan antes de mediados de diciembre entran en el intercambio de enero, que es de donde salen la mayoría de los candidatos. Una oferta en cualquier otra fecha también se tramita.",
+        ],
         { h2: "2. Rellena la oferta" },
         "El formulario de oferta describe la práctica. Especialidad y nivel de estudios, idiomas y nivel exigido, duración en semanas o como intervalo, periodo de inicio, remuneración, tareas y requisitos concretos como programas, lenguajes o técnicas. Puedes incluir varias especialidades en una misma oferta.",
         "Algunas condiciones hacen la oferta más difícil de intercambiar. Pedir español obligatorio la orienta hacia Latinoamérica, y una duración larga la orienta hacia la Unión Europea, porque los estudiantes de fuera del Espacio Económico Europeo suelen quedarse hasta 12 semanas. Cuanto más abierta, más fácil encontrar candidato.",
@@ -125,12 +172,20 @@ export const networkPosts: PostSeed[] = [
         "Los compromisos de la empresa son tres. Aceptar a un estudiante que cumpla la oferta, asignarle tareas y supervisión acordes con su formación, y pagarle lo indicado. El pago mínimo en España es de 800 € netos al mes, la empresa asume la Seguridad Social y el IRPF, y el primer pago se hace como máximo seis semanas después de empezar.",
         { h2: "5. Cierra la práctica" },
         "Al terminar, la empresa rellena un breve informe y el estudiante otro. Si la práctica ha ido bien, la empresa puede ofrecer un contrato o una segunda práctica. Una oferta reservada permite repetir con el mismo estudiante fuera del calendario, con un mes de antelación.",
-        "Cada práctica que tu empresa ofrece en España se convierte en una plaza en el extranjero para un estudiante de tu ciudad. Ese es el intercambio.",
+        [
+          "Cada práctica que tu empresa ofrece en España se convierte en una plaza en el extranjero para un estudiante de tu ciudad. Si quieres ofrecer una, en la ",
+          { text: "página para empresas", href: "/companies" },
+          " tienes las condiciones y las preguntas que más nos hacen.",
+        ],
       ],
       en: [
         "More than 3,000 organisations host IAESTE interns every year. For a Spanish company, the process has five steps and no management fee.",
         { h2: "1. Contact a committee" },
-        "Email office@iaeste.es or the nearest local committee. Offers handed in before mid-December go into the January exchange, which is where most candidates come from. An offer at any other time is processed too.",
+        [
+          "Email ",
+          { text: "office@iaeste.es", href: "mailto:office@iaeste.es" },
+          " or the nearest local committee. Offers handed in before mid-December go into the January exchange, which is where most candidates come from. An offer at any other time is processed too.",
+        ],
         { h2: "2. Fill in the offer" },
         "The offer form describes the internship. Field and level of study, languages and the level required, duration in weeks or as a range, start period, pay, tasks and specific requirements such as software, programming languages or techniques. You can include several fields in one offer.",
         "Some conditions make an offer harder to exchange. Requiring Spanish steers it towards Latin America, and a long duration steers it towards the European Union, because students from outside the European Economic Area usually stay up to 12 weeks. The more open the offer, the easier it is to find a candidate.",
@@ -141,12 +196,20 @@ export const networkPosts: PostSeed[] = [
         "The company commits to three things. Accepting a student who meets the offer, assigning tasks and supervision that match their training, and paying what the offer states. The minimum pay in Spain is 800 € net a month, the company covers social security and income tax, and the first payment is made within six weeks of starting.",
         { h2: "5. Close the internship" },
         "At the end, the company fills in a short report and so does the student. If the internship went well, the company can offer a contract or a second internship. A reserved offer lets you repeat with the same student outside the calendar, with a month's notice.",
-        "Every internship your company offers in Spain becomes a place abroad for a student from your city. That is the exchange.",
+        [
+          "Every internship your company offers in Spain becomes a place abroad for a student from your city. If you would like to offer one, the ",
+          { text: "companies page", href: "/companies" },
+          " has the terms and the questions we get asked most.",
+        ],
       ],
       ca: [
         "Més de 3000 organitzacions acullen estudiants d'IAESTE cada any. Per a una empresa espanyola, el procés té cinc passos i cap cost de gestió.",
         { h2: "1. Contacta amb un comitè" },
-        "Escriu a office@iaeste.es o al comitè local més proper. Les ofertes que s'entreguen abans de mitjan desembre entren a l'intercanvi de gener, que és d'on surten la majoria dels candidats. Una oferta en qualsevol altra data també es tramita.",
+        [
+          "Escriu a ",
+          { text: "office@iaeste.es", href: "mailto:office@iaeste.es" },
+          " o al comitè local més proper. Les ofertes que s'entreguen abans de mitjan desembre entren a l'intercanvi de gener, que és d'on surten la majoria dels candidats. Una oferta en qualsevol altra data també es tramita.",
+        ],
         { h2: "2. Emplena l'oferta" },
         "El formulari d'oferta descriu la pràctica. Especialitat i nivell d'estudis, idiomes i nivell exigit, durada en setmanes o com a interval, període d'inici, remuneració, tasques i requisits concrets com ara programes, llenguatges o tècniques. Pots incloure diverses especialitats en una mateixa oferta.",
         "Algunes condicions fan que l'oferta sigui més difícil d'intercanviar. Exigir castellà l'orienta cap a Llatinoamèrica, i una durada llarga l'orienta cap a la Unió Europea, perquè els estudiants de fora de l'Espai Econòmic Europeu solen quedar-se fins a 12 setmanes. Com més oberta sigui, més fàcil és trobar candidat.",
@@ -157,7 +220,11 @@ export const networkPosts: PostSeed[] = [
         "L'empresa es compromet a tres coses. Acceptar un estudiant que compleixi els requisits de l'oferta, assignar-li tasques i supervisió d'acord amb la seva formació, i pagar-li el que s'hi indica. El pagament mínim a Espanya és de 800 € nets al mes, l'empresa assumeix la Seguretat Social i l'IRPF, i el primer pagament es fa com a màxim sis setmanes després de començar.",
         { h2: "5. Tanca la pràctica" },
         "En acabar, l'empresa emplena un informe breu i l'estudiant, un altre. Si la pràctica ha anat bé, l'empresa pot oferir un contracte o una segona pràctica. Una oferta reservada permet repetir amb el mateix estudiant fora del calendari, amb un mes d'antelació.",
-        "Cada pràctica que la teva empresa ofereix a Espanya es converteix en una plaça a l'estranger per a un estudiant de la teva ciutat. Això és l'intercanvi.",
+        [
+          "Cada pràctica que la teva empresa ofereix a Espanya es converteix en una plaça a l'estranger per a un estudiant de la teva ciutat. Si en vols oferir una, a la ",
+          { text: "pàgina per a empreses", href: "/companies" },
+          " tens les condicions i les preguntes que més ens fan.",
+        ],
       ],
     },
   },
@@ -176,6 +243,23 @@ export const networkPosts: PostSeed[] = [
       es: "Plazos de respuesta, visado, alojamiento, llegada, primer día, informe y certificado. Lo que pasa después de la subasta.",
       en: "Response deadlines, visa, housing, arrival, first day, report and certificate. What happens after the auction.",
       ca: "Terminis de resposta, visat, allotjament, arribada, primer dia, informe i certificat. El que passa després de la subhasta.",
+    },
+    seo: {
+      es: {
+        title: "Preparar unas prácticas en el extranjero",
+        description:
+          "Qué pasa desde que te aceptan hasta que vuelves. Los plazos de respuesta, el visado, el seguro, el alojamiento, los primeros días y el certificado.",
+      },
+      en: {
+        title: "Getting ready for an internship abroad",
+        description:
+          "What happens from the day you are accepted until you come home. Response deadlines, visa, insurance, housing, the first days and the certificate.",
+      },
+      ca: {
+        title: "Preparar unes pràctiques a l'estranger",
+        description:
+          "Què passa des que t'accepten fins que tornes. Els terminis de resposta, el visat, l'assegurança, l'allotjament, els primers dies i el certificat.",
+      },
     },
     tags: [tags.students],
     cover: "coverAfterAuction",
@@ -204,7 +288,11 @@ export const networkPosts: PostSeed[] = [
         "Tienes un supervisor para el trabajo y una persona de contacto para los trámites, como abrir una cuenta bancaria o registrarte. El comité organiza el programa social y te pone en contacto con los demás estudiantes IAESTE de la zona. Si hay un problema en el trabajo o con el alojamiento, avisa al comité de destino cuanto antes. Si no lo resuelven, escribe a tu comité en España y, en última instancia, a la defensoría de IAESTE.",
         "Cortar una práctica antes de tiempo solo debe hacerse por una emergencia, y avisando a la empresa y al comité de inmediato.",
         { h2: "Al volver" },
-        "Rellenas el informe de estudiante, la empresa rellena el suyo y tu comité te da un certificado de la práctica. Ponlo en el currículum. Y si quieres, cuéntanos cómo fue para publicarlo aquí.",
+        [
+          "Rellenas el informe de estudiante, la empresa rellena el suyo y tu comité te da un certificado de la práctica. Ponlo en el currículum. Y si quieres, ",
+          { text: "cuéntanos cómo fue", href: "/contact" },
+          " para publicarlo aquí.",
+        ],
       ],
       en: [
         "You have a place and you have sent your application. This is what happens from here, with the deadlines IAESTE sets for every country.",
@@ -229,7 +317,11 @@ export const networkPosts: PostSeed[] = [
         "You have a supervisor for the work and a contact person for the paperwork, such as opening a bank account or registering. The committee runs the social programme and puts you in touch with the other IAESTE students in the area. If there is a problem at work or with the housing, tell the host committee as soon as you can. If they cannot solve it, write to your committee in Spain and, as a last resort, to the IAESTE ombudsperson.",
         "Cutting an internship short should only happen in an emergency, and you must tell the employer and the committee straight away.",
         { h2: "When you get back" },
-        "You fill in the student report, the employer fills in theirs and your committee gives you a certificate for the internship. Put it on your CV. And if you like, tell us how it went so we can publish it here.",
+        [
+          "You fill in the student report, the employer fills in theirs and your committee gives you a certificate for the internship. Put it on your CV. And if you like, ",
+          { text: "tell us how it went", href: "/contact" },
+          " so we can publish it here.",
+        ],
       ],
       ca: [
         "Tens plaça i has enviat la candidatura. Això és el que passa a partir d'aquí, amb els terminis que IAESTE fixa per a tots els països.",
@@ -254,7 +346,11 @@ export const networkPosts: PostSeed[] = [
         "Tens un supervisor per a la feina i una persona de contacte per als tràmits, com obrir un compte bancari o registrar-te. El comitè organitza el programa social i et posa en contacte amb els altres estudiants d'IAESTE de la zona. Si tens un problema a la feina o amb l'allotjament, avisa el comitè de destinació com més aviat millor. Si no el resolen, escriu al teu comitè a Espanya i, en última instància, a la defensoria d'IAESTE.",
         "Una pràctica només s'ha d'interrompre abans d'hora per una emergència, i cal avisar l'empresa i el comitè de seguida.",
         { h2: "En tornar" },
-        "Emplenes l'informe d'estudiant, l'empresa emplena el seu i el teu comitè et dona un certificat de la pràctica. Posa'l al currículum. I si vols, explica'ns com va anar perquè ho publiquem aquí.",
+        [
+          "Emplenes l'informe d'estudiant, l'empresa emplena el seu i el teu comitè et dona un certificat de la pràctica. Posa'l al currículum. I si vols, ",
+          { text: "explica'ns com va anar", href: "/contact" },
+          " perquè ho publiquem aquí.",
+        ],
       ],
     },
   },
@@ -274,6 +370,23 @@ export const networkPosts: PostSeed[] = [
       en: "Ten countries at Imperial College London, two engineering schools in Spain and 374,000 students later.",
       ca: "Deu països a l'Imperial College de Londres, dues escoles d'enginyers a Espanya i 374 000 estudiants després.",
     },
+    seo: {
+      es: {
+        title: "Historia de la asociación desde 1948",
+        description:
+          "IAESTE nació en Londres en 1948 y España entró en 1951. Cómo pasó de diez países a más de 100 y cómo se fueron organizando los comités de aquí.",
+      },
+      en: {
+        title: "History of the association since 1948",
+        description:
+          "IAESTE began in London in 1948 and Spain joined in 1951. How it went from ten countries to more than 100, and how the Spanish committees took shape.",
+      },
+      ca: {
+        title: "Història de l'associació des del 1948",
+        description:
+          "IAESTE va néixer a Londres el 1948 i Espanya hi va entrar el 1951. Com va passar de deu països a més de 100 i com es van organitzar els comitès d'aquí.",
+      },
+    },
     tags: [tags.history],
     cover: "coverHistory",
     publishedAt: "2026-09-18T09:00:00.000Z",
@@ -284,7 +397,7 @@ export const networkPosts: PostSeed[] = [
         "España entró en 1951, tres años después de la fundación, y es uno de los miembros más antiguos. Al principio solo participaban las escuelas de Ingeniería Industrial de Madrid y Barcelona. Bilbao se organizó el mismo año, con el apoyo de la escuela de ingenieros y del colegio de ingenieros industriales. España acogió la conferencia anual en 1958, 1972 y 1997.",
         "En 1959, con una ayuda de la UNESCO, IAESTE salió de Europa hacia Asia, Sudamérica y África. En 1972 ya había 42 países miembros y cerca de 7000 intercambios al año.",
         { h2: "Las delegaciones" },
-        "Con el crecimiento, los centros españoles se agruparon por zonas. Cataluña se constituyó como delegación en 1981, la primera con un modelo descentralizado, con sede en el Campus Nord de la UPC. Valencia se organizó como federación de asociaciones en 1986, con sede en la Universitat Politècnica de València, que hoy acoge también la Secretaría General. Andalucía nació en 1993, cuando estudiantes de Ingeniería Industrial de Málaga fundaron un comité que después se extendió a Granada y Sevilla. Madrid, activa desde los años cincuenta, pasó de la escuela de aeronáuticos a la de telecomunicaciones.",
+        "Con el crecimiento, los centros españoles se agruparon por zonas. Cataluña se constituyó como delegación en 1981, la primera con un modelo descentralizado, con sede en el Campus Nord de la UPC. Valencia se organizó como federación de asociaciones en 1986, con sede en la Universitat Politècnica de València, que hoy acoge también la Secretaría General. Andalucía nació en 1993, cuando estudiantes de Ingeniería Industrial de Málaga crearon un comité que después se extendió a Granada y Sevilla. Madrid, activa desde los años cincuenta, pasó de la escuela de aeronáuticos a la de telecomunicaciones.",
         { h2: "IAESTE hoy" },
         "En 1985 IAESTE celebró su estudiante número 200 000. En 1996 se creó la red de antiguos alumnos. En 2005 la asociación se registró en Luxemburgo como asociación sin ánimo de lucro, con estatus consultivo ante el Consejo Económico y Social de Naciones Unidas y la UNESCO. En 2020 abrió las prácticas remotas y en 2021 empezó a admitir estudiantes de países sin comité.",
         "Hoy IAESTE tiene presencia en más de 100 países, más de 3000 organizaciones acogen estudiantes y más de 374 000 han hecho una práctica desde 1948. En España, ocho comités locales y unos 300 voluntarios envían alrededor de 60 estudiantes cada año y reciben a otros tantos.",
@@ -296,7 +409,7 @@ export const networkPosts: PostSeed[] = [
         "Spain joined in 1951, three years after the founding, and is one of the oldest members. At first only the industrial engineering schools of Madrid and Barcelona took part. Bilbao organised the same year, with the backing of its engineering school and the industrial engineers' professional body. Spain hosted the annual conference in 1958, 1972 and 1997.",
         "In 1959, with a UNESCO grant, IAESTE left Europe for Asia, South America and Africa. By 1972 there were 42 member countries and close to 7,000 exchanges a year.",
         { h2: "The delegations" },
-        "As it grew, the Spanish centres grouped by region. Catalonia became a delegation in 1981, the first with a decentralised model, based at the UPC's Campus Nord. Valencia organised as a federation of associations in 1986, based at the Universitat Politècnica de València, which today also hosts the General Secretariat. Andalusia was born in 1993, when industrial engineering students in Málaga founded a committee that later spread to Granada and Seville. Madrid, active since the 1950s, moved from the aeronautics school to the telecommunications school.",
+        "As it grew, the Spanish centres grouped by region. Catalonia became a delegation in 1981, the first with a decentralised model, based at the UPC's Campus Nord. Valencia organised as a federation of associations in 1986, based at the Universitat Politècnica de València, which today also hosts the General Secretariat. Andalusia was born in 1993, when industrial engineering students in Málaga started a committee that later spread to Granada and Seville. Madrid, active since the 1950s, moved from the aeronautics school to the telecommunications school.",
         { h2: "IAESTE today" },
         "In 1985 IAESTE celebrated its 200,000th student. In 1996 the alumni network was created. In 2005 the association registered in Luxembourg as a non-profit, with consultative status at the UN Economic and Social Council and UNESCO. In 2020 it opened remote internships and in 2021 it began accepting students from countries without a committee.",
         "Today IAESTE is present in more than 100 countries, more than 3,000 organisations host interns and more than 374,000 students have done an internship since 1948. In Spain, eight local committees and some 300 volunteers send around 60 students each year and welcome about as many.",
@@ -308,7 +421,7 @@ export const networkPosts: PostSeed[] = [
         "Espanya hi va entrar el 1951, tres anys després de la fundació, i és un dels membres més antics. Al principi només hi participaven les escoles d'Enginyeria Industrial de Madrid i Barcelona. Bilbao es va organitzar el mateix any, amb el suport de l'escola d'enginyers i del col·legi d'enginyers industrials. Espanya va acollir la conferència anual el 1958, el 1972 i el 1997.",
         "El 1959, amb una ajuda de la UNESCO, IAESTE va sortir d'Europa cap a l'Àsia, l'Amèrica del Sud i l'Àfrica. El 1972 ja hi havia 42 països membres i prop de 7000 intercanvis l'any.",
         { h2: "Les delegacions" },
-        "A mesura que creixia, els centres espanyols es van agrupar per zones. Catalunya es va constituir com a delegació el 1981, la primera amb un model descentralitzat, amb seu al Campus Nord de la UPC. València es va organitzar com a federació d'associacions el 1986, amb seu a la Universitat Politècnica de València, que avui també acull la Secretaria General. Andalusia va néixer el 1993, quan estudiants d'Enginyeria Industrial de Màlaga van fundar un comitè que després es va estendre a Granada i Sevilla. Madrid, activa des dels anys cinquanta, va passar de l'escola d'enginyeria aeronàutica a la de telecomunicacions.",
+        "A mesura que creixia, els centres espanyols es van agrupar per zones. Catalunya es va constituir com a delegació el 1981, la primera amb un model descentralitzat, amb seu al Campus Nord de la UPC. València es va organitzar com a federació d'associacions el 1986, amb seu a la Universitat Politècnica de València, que avui també acull la Secretaria General. Andalusia va néixer el 1993, quan estudiants d'Enginyeria Industrial de Màlaga van crear un comitè que després es va estendre a Granada i Sevilla. Madrid, activa des dels anys cinquanta, va passar de l'escola d'enginyeria aeronàutica a la de telecomunicacions.",
         { h2: "IAESTE avui" },
         "El 1985 IAESTE va celebrar el seu estudiant número 200 000. El 1996 es va crear la xarxa d'antics alumnes. El 2005 l'associació es va registrar a Luxemburg com a associació sense ànim de lucre, amb estatus consultiu davant el Consell Econòmic i Social de les Nacions Unides i la UNESCO. El 2020 va obrir les pràctiques en remot i el 2021 va començar a admetre estudiants de països sense comitè.",
         "Avui IAESTE és present en més de 100 països, més de 3000 organitzacions acullen estudiants i més de 374 000 n'han fet una pràctica des del 1948. A Espanya, vuit comitès locals i uns 300 voluntaris envien uns 60 estudiants cada any i en reben més o menys els mateixos.",

@@ -9,6 +9,11 @@ import { p, richText, ul } from "./rich-text";
 /** Students, companies and universities pages, in Spanish. See `pages-es.ts`. */
 export const audiencesEs = {
   students: {
+    seo: {
+      title: "Prácticas en el extranjero para estudiantes",
+      description:
+        "Prácticas pagadas de 4 a 52 semanas en empresas y universidades de otros países. Te contamos qué hace falta, cuánto cuesta y cómo conseguir plaza.",
+    },
     hero: {
       heading: "Haz tus prácticas en otro país",
       subheading:
@@ -94,6 +99,11 @@ export const audiencesEs = {
     },
   },
   companies: {
+    seo: {
+      title: "Acoge a un estudiante extranjero en prácticas",
+      description:
+        "Ofrece unas prácticas y recibe a un estudiante técnico de otro país. Tú fijas el perfil y las fechas, y nosotros llevamos los trámites sin cobrarte.",
+    },
     hero: {
       heading: "Incorpora talento internacional",
       subheading:
@@ -184,6 +194,11 @@ export const audiencesEs = {
     },
   },
   universities: {
+    seo: {
+      title: "Prácticas internacionales para tu alumnado",
+      description:
+        "Haz de tu escuela o facultad un centro miembro y tus estudiantes podrán optar a prácticas técnicas pagadas en más de 100 países. Así es el alta.",
+    },
     hero: {
       heading: "Abre el mundo a tu alumnado",
       subheading:

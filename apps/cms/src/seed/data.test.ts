@@ -16,6 +16,7 @@ import { internStories } from "@iaeste/content-seed/intern-stories";
 import { pagesCa } from "@iaeste/content-seed/pages-ca";
 import { pagesEn } from "@iaeste/content-seed/pages-en";
 import { pagesEs } from "@iaeste/content-seed/pages-es";
+import { posts } from "@iaeste/content-seed/posts";
 import { reservedPageSlugs } from "@iaeste/validators/routes";
 
 import { COUNTRY_CODES } from "../fields/country";
@@ -72,6 +73,20 @@ describe("page seed data", () => {
     }
   });
 
+  it("fits every search title and description in its CMS field", () => {
+    const pages = [pagesEs, pagesEn, pagesCa].flatMap((copy) =>
+      Object.values(copy),
+    );
+    const texts = [
+      ...pages.flatMap((page) => ("seo" in page ? [page.seo] : [])),
+      ...posts.flatMap((post) => Object.values(post.seo)),
+    ];
+    for (const { title, description } of texts) {
+      assert.ok(title.length <= 70, title);
+      assert.ok(description.length <= 200, description);
+    }
+  });
+
   it("names every image exactly as its file, letter case included", () => {
     const files = readdirSync(
       new URL("../../../web/public/images/", import.meta.url),
@@ -91,6 +106,38 @@ describe("page seed data", () => {
           faq.question.es,
         );
       }
+    }
+  });
+});
+
+describe("post seed data", () => {
+  /** Each block's kind, with the links in it or how many items it lists. */
+  const shape = (blocks: (typeof posts)[number]["body"]["es"]) =>
+    blocks.map((block) => {
+      if (typeof block === "string") return "p";
+      if (Array.isArray(block)) {
+        return block.filter((part) => typeof part !== "string").length;
+      }
+      return "ul" in block ? `ul ${String(block.ul.length)}` : "h2";
+    });
+
+  it("has the same blocks and links in every language", () => {
+    for (const post of posts) {
+      for (const locale of translations) {
+        assert.deepEqual(
+          shape(post.body[locale]),
+          shape(post.body.es),
+          `${post.slug.es} ${locale}`,
+        );
+      }
+    }
+  });
+
+  it("gives every post a valid slug no other post has, in every language", () => {
+    for (const locale of ["es", ...translations] as const) {
+      const slugs = posts.map((post) => post.slug[locale]);
+      for (const slug of slugs) assert.ok(isValidSlug(slug), slug);
+      assert.equal(new Set(slugs).size, slugs.length, locale);
     }
   });
 });

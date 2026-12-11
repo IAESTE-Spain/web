@@ -10,6 +10,11 @@ import { p, richText, ul } from "./rich-text";
 /** Students, companies and universities pages, in Catalan. See `pages-ca.ts`. */
 export const audiencesCa = {
   students: {
+    seo: {
+      title: "Pràctiques a l'estranger per a estudiants",
+      description:
+        "Pràctiques pagades de 4 a 52 setmanes en empreses i universitats d'altres països. T'expliquem què cal, quant costa i com aconseguir una plaça.",
+    },
     hero: {
       heading: "Fes les pràctiques en un altre país",
       subheading:
@@ -95,6 +100,11 @@ export const audiencesCa = {
     },
   },
   companies: {
+    seo: {
+      title: "Acull un estudiant estranger en pràctiques",
+      description:
+        "Ofereix unes pràctiques i rep un estudiant tècnic d'un altre país. Tu fixes el perfil i les dates, i nosaltres portem els tràmits sense cobrar-te res.",
+    },
     hero: {
       heading: "Incorpora talent internacional",
       subheading:
@@ -185,6 +195,11 @@ export const audiencesCa = {
     },
   },
   universities: {
+    seo: {
+      title: "Pràctiques internacionals per al teu alumnat",
+      description:
+        "Fes de la teva escola o facultat un centre membre i els teus estudiants podran optar a pràctiques tècniques pagades a més de 100 països. Així és l'alta.",
+    },
     hero: {
       heading: "Obre el món al teu alumnat",
       subheading:

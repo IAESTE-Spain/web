@@ -10,6 +10,11 @@ import { p, richText, ul } from "./rich-text";
 /** Students, companies and universities pages, in English. See `pages-en.ts`. */
 export const audiencesEn = {
   students: {
+    seo: {
+      title: "Internships abroad for students",
+      description:
+        "Paid internships of 4 to 52 weeks at companies and universities in other countries. Here is what you need, what it costs and how to get a place.",
+    },
     hero: {
       heading: "Do your internship in another country",
       subheading:
@@ -95,6 +100,11 @@ export const audiencesEn = {
     },
   },
   companies: {
+    seo: {
+      title: "Host an international student intern",
+      description:
+        "Offer an internship and host a technical student from another country. You set the profile and the dates, and we do the paperwork at no charge.",
+    },
     hero: {
       heading: "Bring in international talent",
       subheading:
@@ -185,6 +195,11 @@ export const audiencesEn = {
     },
   },
   universities: {
+    seo: {
+      title: "International internships for your students",
+      description:
+        "Make your school or faculty a member centre and your students can apply for paid technical internships in more than 100 countries. Here is how to join.",
+    },
     hero: {
       heading: "Open the world to your students",
       subheading:

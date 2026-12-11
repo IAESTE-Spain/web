@@ -3,7 +3,7 @@ import type { PostSeed } from "./post-seed";
 import { tags } from "./post-seed";
 
 /** A post written by a local committee, shown on the committee's site. */
-export type CommitteePostSeed = Omit<PostSeed, "cover"> & {
+export type CommitteePostSeed = Omit<PostSeed, "cover" | "seo"> & {
   /** Cover, one of the committee's own photos. */
   photo: ImageKey;
   /** Slug of a committee in `committees.ts`. */

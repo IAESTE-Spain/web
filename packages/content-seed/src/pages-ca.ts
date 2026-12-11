@@ -8,6 +8,11 @@ import { h, p, richText } from "./rich-text";
 
 export const pagesCa = {
   home: {
+    seo: {
+      title: "Pràctiques remunerades a l'estranger",
+      description:
+        "Estudiants que aconsegueixen pràctiques pagades a més de 100 països per a altres estudiants. Entra al comitè de la teva universitat o ajuda'ns a crear-ne un.",
+    },
     hero: {
       eyebrow: "Work · Experience · Discover",
       heading: "Pràctiques remunerades a l'estranger",
@@ -64,6 +69,11 @@ export const pagesCa = {
     },
   },
   about: {
+    seo: {
+      title: "Qui som i què fem",
+      description:
+        "Som una associació d'estudiants voluntaris que aconsegueix pràctiques pagades en altres països, i Espanya forma part de la xarxa des del 1951.",
+    },
     hero: {
       heading: "Sobre IAESTE Espanya",
       subheading:
@@ -246,6 +256,11 @@ export const pagesCa = {
   },
   cocon: coconCa,
   contact: {
+    seo: {
+      title: "Contacta amb nosaltres",
+      description:
+        "Escriu-nos si vols marxar de pràctiques, acollir un estudiant a la teva empresa o crear un comitè a la teva universitat. Tenim l'oficina a València.",
+    },
     hero: {
       heading: "Contacte",
       subheading:

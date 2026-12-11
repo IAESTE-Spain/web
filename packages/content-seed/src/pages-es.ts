@@ -13,6 +13,11 @@ import { h, p, richText } from "./rich-text";
 
 export const pagesEs = {
   home: {
+    seo: {
+      title: "Prácticas remuneradas en el extranjero",
+      description:
+        "Estudiantes que consiguen prácticas pagadas en más de 100 países para otros estudiantes. Entra en el comité de tu universidad o ayúdanos a crear uno.",
+    },
     hero: {
       eyebrow: "Work · Experience · Discover",
       heading: "Prácticas remuneradas en el extranjero",
@@ -69,6 +74,11 @@ export const pagesEs = {
     },
   },
   about: {
+    seo: {
+      title: "Quiénes somos y qué hacemos",
+      description:
+        "Somos una asociación de estudiantes voluntarios que consigue prácticas pagadas en otros países, y España forma parte de la red desde 1951.",
+    },
     hero: {
       heading: "Sobre IAESTE España",
       subheading:
@@ -251,6 +261,11 @@ export const pagesEs = {
   },
   cocon: coconEs,
   contact: {
+    seo: {
+      title: "Contacta con nosotros",
+      description:
+        "Escríbenos si quieres irte de prácticas, acoger a un estudiante en tu empresa o crear un comité en tu universidad. Tenemos la oficina en Valencia.",
+    },
     hero: {
       heading: "Contacto",
       subheading:
