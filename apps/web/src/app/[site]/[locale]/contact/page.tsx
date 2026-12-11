@@ -43,7 +43,7 @@ export default async function ContactPage({ params }: PageProps) {
     <>
       <PageHero title={page.title} lead={page.lead} size="compact">
         <Button asChild size="lg">
-          <a href="#info">
+          <a href="#info" data-track="cta-click" data-track-place="page">
             {t("OrganisationForm.jump")}
             <ArrowRightIcon />
           </a>
@@ -147,7 +147,11 @@ export default async function ContactPage({ params }: PageProps) {
           </ul>
         </Card>
       </Container>
-      <OrganisationSection interest="contact" locale={locale} />
+      <OrganisationSection
+        interest="contact"
+        intro={page.form}
+        locale={locale}
+      />
     </>
   );
 }

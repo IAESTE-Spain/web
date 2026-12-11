@@ -3,7 +3,10 @@ import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
 
-import { OrganisationSection } from "@/components/leads/organisation-section";
+import {
+  linkToOwnForm,
+  OrganisationSection,
+} from "@/components/leads/organisation-section";
 import { FaqSection } from "@/components/sections/faq-section";
 import { StaticPageView } from "@/components/sections/static-page";
 import { siteContent } from "@/lib/content";
@@ -29,8 +32,9 @@ export default async function CompaniesPage({ params }: PageProps) {
     getTranslations({ locale }),
   ]);
 
+  // The form is the page's closing ask, so no closing band follows it.
   return (
-    <StaticPageView page={page} locale={locale} closing={null}>
+    <StaticPageView page={linkToOwnForm(page)} locale={locale} closing={null}>
       <FaqSection
         title={
           page.faq?.title ??
@@ -38,7 +42,11 @@ export default async function CompaniesPage({ params }: PageProps) {
         }
         items={faqs}
       />
-      <OrganisationSection interest="company" locale={locale} />
+      <OrganisationSection
+        interest="company"
+        intro={page.closing}
+        locale={locale}
+      />
     </StaticPageView>
   );
 }
