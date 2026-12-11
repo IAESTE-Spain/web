@@ -55,7 +55,7 @@ export const audiencesEn = {
         "It is an exchange. The internships your committee finds in your city are swapped one for one for places in other countries, and the calendar is the same every year.",
       steps: [
         {
-          title: "Join your committee, in September",
+          title: "Join your committee",
           description:
             "Sign up with the committee at your university and take part. The earlier you start, the more points you have when places are shared out.",
         },
