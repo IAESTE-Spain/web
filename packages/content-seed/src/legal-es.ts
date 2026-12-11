@@ -22,22 +22,22 @@ export const legalEs = {
         "Delegado de protección de datos: [CONFIRMAR: delegado de protección de datos, si existe]",
       ]),
       h("h2", "Qué datos tratamos y para qué"),
-      h("h3", "Formulario de interés"),
-      p("Cuando envías el formulario de interés, guardamos estos datos:"),
+      h("h3", "Formularios"),
+      p("Cuando envías un formulario de la web, guardamos estos datos:"),
       ul([
-        "Tu nombre, tu correo electrónico y tu universidad.",
-        "Lo que te interesa: irte de prácticas al extranjero, unirte a un comité o fundar uno, o acoger a un estudiante en tu empresa.",
-        "Qué estudias y en qué curso estás, si lo indicas.",
+        "Tu nombre, tu correo electrónico y tu mensaje, si escribes uno.",
+        "Si eres estudiante, tu universidad y, si los indicas, qué estudias y tu número de WhatsApp.",
+        "Si nos escribes por otro motivo, el nombre de tu empresa o universidad.",
         "El idioma de la página desde la que envías el formulario.",
         "Las etiquetas de campaña utm_source, utm_medium y utm_campaign, cuando llegas desde un enlace de campaña. Son las de la primera página que visitas si aceptas las cookies, y las de la página del formulario si no.",
-        "La fecha, la hora y la dirección IP desde la que das tu consentimiento.",
+        "Si pides la newsletter, la fecha, la hora y la dirección IP desde la que das tu consentimiento.",
       ]),
       p(
-        "Usamos estos datos para responder a tu solicitud. La enviamos al comité local de IAESTE de la universidad que eliges. Si ningún comité cubre esa universidad, la enviamos a la oficina nacional de IAESTE España. Las etiquetas de campaña nos dicen desde qué campaña llegó la solicitud. La fecha, la hora y la dirección IP nos permiten demostrar cuándo y desde dónde diste tu consentimiento.",
+        "Usamos estos datos para responder a tu solicitud. Si eres estudiante, la enviamos al comité local de IAESTE de la universidad que eliges. Si ningún comité cubre esa universidad, o nos escribes por otro motivo, la enviamos a la oficina nacional de IAESTE España. Las etiquetas de campaña nos dicen desde qué campaña llegó la solicitud. La fecha, la hora y la dirección IP nos permiten demostrar cuándo y desde dónde diste tu consentimiento.",
       ),
       h("h3", "Newsletter"),
       p(
-        "Si no marcas la casilla para no recibir la newsletter, te enviamos un correo con un enlace para confirmar tu dirección. El enlace caduca a los 7 días. Solo te apuntamos a la newsletter si pulsas ese enlace. Cada correo de la newsletter lleva un enlace para darte de baja y una cabecera que permite a tu programa de correo darte de baja con un clic. La baja es gratuita y se aplica en el momento.",
+        "Si marcas la casilla para recibir la newsletter, te enviamos un correo con un enlace para confirmar tu dirección. El enlace caduca a los 7 días. Solo te apuntamos a la newsletter si pulsas ese enlace. Cada correo de la newsletter lleva un enlace para darte de baja y una cabecera que permite a tu programa de correo darte de baja con un clic. La baja es gratuita y se aplica en el momento.",
       ),
       h("h3", "Estadísticas de uso"),
       p(
@@ -45,13 +45,13 @@ export const legalEs = {
       ),
       h("h2", "Base legal"),
       ul([
-        "Responder al formulario de interés: atender la solicitud que tú nos haces, como medida precontractual aplicada a petición tuya, según el artículo 6.1.b del RGPD, y el interés legítimo de IAESTE España en responder a quien se interesa por sus programas, según el artículo 6.1.f del RGPD.",
+        "Responder a los formularios: atender la solicitud que tú nos haces, como medida precontractual aplicada a petición tuya, según el artículo 6.1.b del RGPD, y el interés legítimo de IAESTE España en responder a quien se interesa por sus programas, según el artículo 6.1.f del RGPD.",
         "Enviarte la newsletter: tu consentimiento, según el artículo 6.1.a del RGPD, que das al confirmar tu correo. Puedes retirarlo en cualquier momento dándote de baja.",
         "Estadísticas de uso: el interés legítimo de IAESTE España en saber cómo se usa la web y mejorarla, según el artículo 6.1.f del RGPD.",
       ]),
       h("h2", "Quién recibe tus datos"),
       p(
-        "Tu solicitud la recibe el comité local de IAESTE de la universidad que eliges. Si ningún comité cubre esa universidad, la recibe la oficina nacional de IAESTE España.",
+        "Si eres estudiante, tu solicitud la recibe el comité local de IAESTE de la universidad que eliges. Si ningún comité cubre esa universidad, o nos escribes por otro motivo, la recibe la oficina nacional de IAESTE España.",
       ),
       p(
         "Estos proveedores tratan datos por cuenta de IAESTE España, como encargados del tratamiento:",
@@ -67,8 +67,8 @@ export const legalEs = {
       ),
       h("h2", "Cuánto tiempo guardamos tus datos"),
       ul([
-        "Contactos del formulario y de la newsletter: hasta que te des de baja o pidas que los borremos. Revisamos los contactos cada dos años y borramos los que ya no hacen falta.",
-        "Contactos que no confirman su correo: los borramos a los 30 días de caducar el enlace de confirmación.",
+        "Contactos de los formularios y de la newsletter: hasta que te des de baja o pidas que los borremos. Revisamos los contactos cada dos años y borramos los que ya no hacen falta.",
+        "Contactos que piden la newsletter y no confirman su correo: los borramos a los 30 días de caducar el enlace de confirmación.",
         "Estadísticas de uso: 25 meses.",
       ]),
       h("h2", "Tus derechos"),

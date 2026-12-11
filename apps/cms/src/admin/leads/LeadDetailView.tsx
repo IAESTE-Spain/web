@@ -117,12 +117,32 @@ async function LeadDetail({
               <a href={`mailto:${lead.email}`}>{lead.email}</a>
             </Row>
             <Row label="Interés">{interestLabels[lead.interest]}</Row>
-            <Row label="Universidad">{lead.university}</Row>
-            <Row label="Comité">
-              {committeeLabel(lead.committee, committees)}
-            </Row>
-            <Row label="Titulación">{lead.degree}</Row>
-            <Row label="Curso">{studyYearLabels[lead.studyYear]}</Row>
+            {lead.phone ? (
+              <Row label="WhatsApp">
+                <a href={`tel:${lead.phone.replace(/[^+\d]/g, "")}`}>
+                  {lead.phone}
+                </a>
+              </Row>
+            ) : null}
+            {lead.university ? (
+              <>
+                <Row label="Universidad">{lead.university}</Row>
+                <Row label="Comité">
+                  {committeeLabel(lead.committee, committees)}
+                </Row>
+                <Row label="Titulación">{orDash(lead.degree)}</Row>
+              </>
+            ) : (
+              <Row label="Organización">{orDash(lead.organisation)}</Row>
+            )}
+            {lead.studyYear ? (
+              <Row label="Curso">{studyYearLabels[lead.studyYear]}</Row>
+            ) : null}
+            {lead.message ? (
+              <Row label="Mensaje">
+                <span style={{ whiteSpace: "pre-line" }}>{lead.message}</span>
+              </Row>
+            ) : null}
             <Row label="Idioma">{localeLabels[lead.locale]}</Row>
           </dl>
         </section>

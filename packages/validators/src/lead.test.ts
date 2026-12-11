@@ -8,9 +8,7 @@ const validLead = {
   name: "  Ana García ",
   email: " Ana.Garcia@Example.com ",
   university: "Universitat Politècnica de València",
-  degree: "Ingeniería Informática",
-  studyYear: "3",
-  interest: "go_abroad",
+  interest: "join_committee",
   locale: "es",
 } satisfies LeadFormInput;
 
@@ -27,13 +25,35 @@ describe("leadFormSchema", () => {
 
     assert.equal(lead.name, "Ana García");
     assert.equal(lead.email, "ana.garcia@example.com");
-    assert.equal(lead.newsletterOptOut, false, "the newsletter is opt-out");
+    assert.equal(lead.newsletter, false, "the newsletter is opt-in");
   });
 
-  it("keeps a newsletter opt-out", () => {
-    const lead = leadFormSchema.parse({ ...validLead, newsletterOptOut: true });
+  it("takes phone numbers however people write them, and nothing else", () => {
+    for (const phone of ["600000000", "+34 600 00 00 00", "(973) 70-33-64"]) {
+      assert.ok(leadFormSchema.safeParse({ ...validLead, phone }).success);
+    }
+    for (const phone of ["12", "no tengo", "+ . ( ) - -"]) {
+      const issue = firstIssue({ ...validLead, phone });
+      assert.deepEqual(issue?.path, ["phone"]);
+    }
+  });
 
-    assert.equal(lead.newsletterOptOut, true);
+  it("asks an organisation for its name and a message", () => {
+    const { university: _none, ...person } = validLead;
+    const company = { ...person, interest: "company", message: "Hola" };
+
+    assert.deepEqual(firstIssue(company)?.path, ["organisation"]);
+    assert.ok(
+      leadFormSchema.safeParse({ ...company, organisation: "Acme" }).success,
+    );
+    assert.ok(
+      leadFormSchema.safeParse({ ...company, interest: "contact" }).success,
+      "anyone else may leave the organisation out",
+    );
+    assert.deepEqual(
+      firstIssue({ ...company, organisation: "Acme", message: " " })?.path,
+      ["message"],
+    );
   });
 
   it("rejects an invalid email", () => {

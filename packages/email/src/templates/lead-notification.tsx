@@ -13,11 +13,14 @@ export interface LeadNotificationProps {
   lead: {
     name: string;
     email: string;
-    university: string;
+    university: string | null;
+    organisation?: string | null;
     /** Slug of the committee the lead was routed to, if any. */
     committee: string | null;
-    degree: string;
-    studyYear: StudyYear;
+    degree: string | null;
+    studyYear: StudyYear | null;
+    phone?: string | null;
+    message?: string | null;
     interest: LeadInterest;
     locale: Locale;
     status: LeadStatus;
@@ -26,9 +29,9 @@ export interface LeadNotificationProps {
     utmCampaign?: string | null;
   };
   /**
-   * The address had already filled in the form before. A returning lead that
-   * is `confirmed`, or `unsubscribed` because the newsletter box was unticked,
-   * is what was submitted: the stored contact was left as it was.
+   * The address had already filled in a form before. A returning lead that is
+   * `confirmed` or `not_subscribed` is what was submitted: the stored contact
+   * was left as it was.
    */
   returning: boolean;
   siteUrl: string;
@@ -38,12 +41,15 @@ const interestLabels: Record<LeadInterest, string> = {
   go_abroad: "Hacer prácticas en el extranjero",
   join_committee: "Unirse a un comité o crear uno",
   company: "Empresa interesada en acoger estudiantes",
+  university: "Universidad interesada en IAESTE",
+  contact: "Otra consulta",
 };
 
 const newsletterLabels: Record<LeadStatus, string> = {
   pending: "Pendiente de confirmar su correo",
   confirmed: "Suscrito",
-  unsubscribed: "No quiere recibirla",
+  unsubscribed: "Se dio de baja",
+  not_subscribed: "No la ha pedido",
 };
 
 const localeLabels: Record<Locale, string> = {
@@ -68,7 +74,8 @@ export function leadNotificationSubject({
   lead,
   returning,
 }: Pick<LeadNotificationProps, "lead" | "returning">): string {
-  return `${returning ? "Contacto actualizado" : "Nuevo contacto"}: ${lead.name} (${lead.university})`;
+  const from = lead.university ?? lead.organisation;
+  return `${returning ? "Contacto actualizado" : "Nuevo contacto"}: ${lead.name}${from ? ` (${from})` : ""}`;
 }
 
 function Field({ label, value }: { label: string; value: string }) {
@@ -78,7 +85,16 @@ function Field({ label, value }: { label: string; value: string }) {
         <Text style={{ ...smallText, margin: 0 }}>{label}</Text>
       </Column>
       <Column style={{ padding: "8px 0" }}>
-        <Text style={{ ...text, fontSize: "15px", margin: 0 }}>{value}</Text>
+        <Text
+          style={{
+            ...text,
+            fontSize: "15px",
+            margin: 0,
+            whiteSpace: "pre-line",
+          }}
+        >
+          {value}
+        </Text>
       </Column>
     </Row>
   );
@@ -93,6 +109,8 @@ export function LeadNotificationEmail({
   returning,
   siteUrl,
 }: LeadNotificationProps) {
+  const from = lead.university ?? lead.organisation;
+  const isStudent = lead.university !== null;
   const utm = [lead.utmSource, lead.utmMedium, lead.utmCampaign]
     .filter(Boolean)
     .join(" / ");
@@ -100,7 +118,7 @@ export function LeadNotificationEmail({
   return (
     <EmailLayout
       locale="es"
-      preview={`${lead.name}, ${lead.university}`}
+      preview={from ? `${lead.name}, ${from}` : lead.name}
       siteUrl={siteUrl}
     >
       <Heading as="h1" style={heading}>
@@ -109,21 +127,31 @@ export function LeadNotificationEmail({
       <Text style={text}>
         {returning && lead.status === "confirmed"
           ? "Alguien que ya está suscrito ha vuelto a rellenar el formulario con estos datos. El contacto guardado no ha cambiado."
-          : returning && lead.status === "unsubscribed"
-            ? "Alguien ha vuelto a rellenar el formulario con una dirección que ya estaba en la lista y ha pedido no recibir la newsletter. El contacto guardado no ha cambiado."
+          : returning && lead.status === "not_subscribed"
+            ? "Alguien ha vuelto a rellenar el formulario con una dirección que ya estaba en la lista. El contacto guardado no ha cambiado."
             : returning
               ? "Alguien que ya estaba en la lista ha vuelto a rellenar el formulario. Estos son sus datos actuales."
-              : lead.status === "unsubscribed"
-                ? "Alguien ha rellenado el formulario de la web y ha pedido no recibir la newsletter."
-                : "Alguien ha rellenado el formulario de la web. Recibirá un correo para confirmar su dirección."}
+              : "Alguien ha rellenado el formulario de la web."}{" "}
+        Para escribirle, responde a este correo.
       </Text>
       <Section>
         <Field label="Nombre" value={lead.name} />
         <Field label="Correo" value={lead.email} />
-        <Field label="Universidad" value={lead.university} />
-        <Field label="Comité" value={lead.committee ?? "Sin comité"} />
-        <Field label="Estudios" value={lead.degree} />
-        <Field label="Curso" value={studyYearLabels[lead.studyYear]} />
+        {lead.phone ? <Field label="WhatsApp" value={lead.phone} /> : null}
+        {lead.organisation ? (
+          <Field label="Organización" value={lead.organisation} />
+        ) : null}
+        {isStudent ? (
+          <>
+            <Field label="Universidad" value={lead.university ?? ""} />
+            <Field label="Comité" value={lead.committee ?? "Sin comité"} />
+          </>
+        ) : null}
+        {lead.degree ? <Field label="Estudios" value={lead.degree} /> : null}
+        {lead.studyYear ? (
+          <Field label="Curso" value={studyYearLabels[lead.studyYear]} />
+        ) : null}
+        {lead.message ? <Field label="Mensaje" value={lead.message} /> : null}
         <Field label="Interés" value={interestLabels[lead.interest]} />
         <Field label="Idioma" value={localeLabels[lead.locale]} />
         <Field label="Newsletter" value={newsletterLabels[lead.status]} />

@@ -31,7 +31,7 @@ En el menú, en **Comunicación**, pulsa **Contactos**.
 
 ## La lista de contactos
 
-Son las personas que han rellenado el formulario de interés de la web. **Estado** dice si han confirmado su correo.
+Son las personas que han rellenado un formulario de la web. **Estado** dice si reciben la newsletter.
 
 > Con una cuenta de comité solo ves los contactos de las universidades de tu comité.
 

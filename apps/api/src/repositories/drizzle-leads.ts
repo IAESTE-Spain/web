@@ -7,6 +7,7 @@ import {
   gte,
   ilike,
   inArray,
+  isNotNull,
   isNull,
   lt,
   or,
@@ -153,7 +154,7 @@ export function createDrizzleLeadRepository(db: Database): LeadRepository {
       const total = count();
       const rows = await db
         .select({
-          universityKey: leads.universityKey,
+          universityKey: sql<string>`${leads.universityKey}`,
           university: sql<string>`mode() within group (order by ${leads.university})`,
           leads: total,
           confirmed: sql<number>`(count(*) filter (where ${leads.status} = 'confirmed'))::int`,
@@ -165,6 +166,7 @@ export function createDrizzleLeadRepository(db: Database): LeadRepository {
         .where(
           and(
             isNull(leads.committee),
+            isNotNull(leads.universityKey),
             statuses.length ? inArray(leads.status, [...statuses]) : undefined,
           ),
         )

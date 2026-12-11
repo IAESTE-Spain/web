@@ -54,11 +54,14 @@ export function createMemoryLeadRepository(
         id: values.id ?? randomUUID(),
         email: values.email,
         name: values.name,
-        university: values.university,
-        universityKey: values.universityKey,
+        university: values.university ?? null,
+        universityKey: values.universityKey ?? null,
+        organisation: values.organisation ?? null,
         committee: values.committee ?? null,
-        degree: values.degree,
-        studyYear: values.studyYear,
+        degree: values.degree ?? null,
+        studyYear: values.studyYear ?? null,
+        phone: values.phone ?? null,
+        message: values.message ?? null,
         interest: values.interest,
         locale: values.locale,
         utmSource: values.utmSource ?? null,
@@ -124,13 +127,14 @@ export function createMemoryLeadRepository(
         if (lead.committee !== null) continue;
         if (statuses.length && !statuses.includes(lead.status)) continue;
         const key = lead.universityKey;
+        if (key === null) continue;
         groups.set(key, [...(groups.get(key) ?? []), lead]);
       }
 
       const rows: UniversityRollupRow[] = [...groups].map(([key, members]) => {
         const spellings = new Map<string, number>();
         for (const lead of members) {
-          const name = lead.university;
+          const name = lead.university ?? key;
           spellings.set(name, (spellings.get(name) ?? 0) + 1);
         }
         const [university = key] = [...spellings]
@@ -279,7 +283,7 @@ export function createMemoryBroadcastRepository(
                   email: row.email,
                   leadStatus: lead.status,
                   name: lead.name,
-                  university: lead.university,
+                  university: lead.university ?? lead.organisation ?? "",
                   locale: lead.locale,
                   unsubscribeToken: lead.unsubscribeToken,
                 },

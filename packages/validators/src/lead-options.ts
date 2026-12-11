@@ -4,15 +4,30 @@
  * `./lead` and loads when the form is first used.
  */
 
-/** What the person wants from IAESTE. Drives segmentation and follow-up. */
+/**
+ * What a student wants. The form sends `join_committee`: joining one is how
+ * a student goes abroad.
+ */
+export const studentInterests = ["go_abroad", "join_committee"] as const;
+
+/** Who someone writes for when it is an organisation. */
+export const organisationInterests = ["company", "university"] as const;
+
+/**
+ * What the person wants from IAESTE, `contact` being anything else. Drives
+ * segmentation and follow-up.
+ */
 export const leadInterests = [
-  "go_abroad",
-  "join_committee",
-  "company",
+  ...studentInterests,
+  ...organisationInterests,
+  "contact",
 ] as const;
 export type LeadInterest = (typeof leadInterests)[number];
 
-/** Year of study. `graduated` covers recent graduates still eligible. */
+/**
+ * Year of study, on leads that gave one; the form does not ask for it.
+ * `graduated` covers recent graduates still eligible.
+ */
 export const studyYears = [
   "1",
   "2",
@@ -30,8 +45,9 @@ export type LeadFormMessageKey =
   | "nameRequired"
   | "emailInvalid"
   | "universityRequired"
-  | "degreeRequired"
-  | "studyYearInvalid"
+  | "phoneInvalid"
+  | "organisationRequired"
+  | "messageRequired"
   | "interestInvalid"
   | "tooLong";
 

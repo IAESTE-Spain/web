@@ -134,9 +134,9 @@ export async function prepararContactos(): Promise<void> {
           email,
           university,
           degree,
-          studyYear: "3",
           interest,
           locale: "es",
+          newsletter: true,
         }),
       });
       if (respuesta.status !== 202) {

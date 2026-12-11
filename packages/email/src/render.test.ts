@@ -102,18 +102,19 @@ describe("renderLeadNotification", () => {
     assert.match(email.text, /instagram/);
   });
 
-  it("names the committee and a newsletter opt-out", async () => {
+  it("names the committee and says how to reach the person", async () => {
     const email = await renderLeadNotification({
       lead: {
         name: "Pau",
         email: "pau@example.com",
         university: "Universitat de Lleida",
         committee: "lleida",
-        degree: "Agronomia",
-        studyYear: "2",
-        interest: "go_abroad",
+        degree: null,
+        studyYear: null,
+        phone: "+34 600 000 000",
+        interest: "join_committee",
         locale: "ca",
-        status: "unsubscribed",
+        status: "not_subscribed",
       },
       returning: false,
       siteUrl,
@@ -121,11 +122,37 @@ describe("renderLeadNotification", () => {
 
     assert.equal(email.subject, "Nuevo contacto: Pau (Universitat de Lleida)");
     assert.match(email.text, /lleida/);
-    assert.match(email.text, /ha pedido no recibir la newsletter/);
-    assert.match(email.text, /No quiere recibirla/);
+    assert.match(email.text, /600 000 000/);
+    assert.match(email.text, /responde a este correo/);
+    assert.match(email.text, /No la ha pedido/);
+    assert.doesNotMatch(email.text, /Estudios|Curso/);
   });
 
-  it("says a known address that opted out was left as it was", async () => {
+  it("shows a company's message and no student details", async () => {
+    const email = await renderLeadNotification({
+      lead: {
+        name: "Marta",
+        email: "marta@example.com",
+        university: null,
+        organisation: "Acme",
+        committee: null,
+        degree: null,
+        studyYear: null,
+        message: "Queremos acoger a alguien en verano.",
+        interest: "company",
+        locale: "es",
+        status: "not_subscribed",
+      },
+      returning: false,
+      siteUrl,
+    });
+
+    assert.equal(email.subject, "Nuevo contacto: Marta (Acme)");
+    assert.match(email.text, /Queremos acoger a alguien en verano/);
+    assert.doesNotMatch(email.text, /Universidad\b|Comité|Sin comité/);
+  });
+
+  it("says a known address was left as it was", async () => {
     const email = await renderLeadNotification({
       lead: {
         name: "Pau",
@@ -136,14 +163,13 @@ describe("renderLeadNotification", () => {
         studyYear: "2",
         interest: "go_abroad",
         locale: "ca",
-        status: "unsubscribed",
+        status: "not_subscribed",
       },
       returning: true,
       siteUrl,
     });
 
     assert.equal(email.subject, "Contacto actualizado: Pau (UdL)");
-    assert.match(email.text, /ha pedido no recibir la newsletter/);
     assert.match(email.text, /El contacto guardado no ha cambiado/);
   });
 });

@@ -112,7 +112,7 @@ export function createDrizzleBroadcastRepository(
           email: broadcastRecipients.email,
           leadStatus: leads.status,
           name: leads.name,
-          university: leads.university,
+          university: sql<string>`coalesce(${leads.university}, ${leads.organisation}, '')`,
           locale: leads.locale,
           unsubscribeToken: leads.unsubscribeToken,
         })
