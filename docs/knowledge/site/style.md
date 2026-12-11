@@ -13,4 +13,4 @@ Rules for text that ends up on the site, in the admin, in emails or in these doc
 - Address the reader as tú in Spanish and you in English. Companies are vosotros where the old site used it, otherwise the company.
 - Spanish first, English mirrors it slot for slot. English is British (organise, programme, centre).
 - Figures as the site writes them: `374 000+` with a non-breaking space in Spanish and English alike, `800 €` with a space before the sign, `4–52 weeks`.
-- Names: IAESTE España in Spanish, IAESTE Spain in English, Secretaría General (not Secretariado Nacional), comité local, centro miembro, delegación, subasta.
+- Names: IAESTE España in Spanish, IAESTE Spain in English, Secretaría General (not Secretariado Nacional), comité local, centro miembro, delegación, subasta. Committees are never founded: the verb is crear in Spanish and Catalan, start in English.

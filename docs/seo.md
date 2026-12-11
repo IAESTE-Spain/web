@@ -2,13 +2,17 @@
 
 `apps/web` publishes, for every page in every language:
 
-- a `<title>` (`<page> · IAESTE Spain`; the home page reads `IAESTE Spain · <headline>`), a meta description and a canonical URL;
+- a `<title>` (`<page> · <site name>`; the home page reads `<site name> · <page>`), a meta description and a canonical URL;
 - `hreflang` links for `es`, `en`, `ca` and `x-default` (the Spanish page), matching the sitemap;
 - Open Graph and Twitter tags pointing at a social card from `/og/<page path>`: a 1200×630 JPEG, well under 300 KB;
 - a markdown version at `<page>.md` (`/index.md` for the Spanish home page), also served for `Accept: text/markdown`, linked from the page with `<link rel="alternate" type="text/markdown">` and listed in `/llms.txt`;
 - JSON-LD: `NGO` and `WebSite` on every page (the `WebSite` names the site's author as its `creator`, with the same `@id` as the Person on their own site), `Article` on posts and experiences, `Event` on events, `FAQPage` where questions are listed.
 
-These files are per host. A committee's site (`lleida.iaeste.es`) publishes the same set for its own pages, with the committee's name where the national site says IAESTE Spain and an `NGO` whose `parentOrganization` is IAESTE Spain. A host that names a committee without a published site gets a `robots.txt` that disallows everything, an empty sitemap and 404s from `/llms.txt`, `/md/...` and `/og/...`.
+The national site's name is IAESTE España in Spanish, IAESTE Spain in English and IAESTE Espanya in Catalan, in titles, `og:site_name`, social cards and JSON-LD (`apps/web/src/lib/site-name.ts`). CoCon's site says IAESTE Spain in every language.
+
+A page or post's search title and description (the SEO fields in the CMS) replace its own title and summary here. The site name is added to the search title, so it should not repeat it, and up to about 44 characters fit in a Google result. Collection indexes have no page in the CMS; theirs are in `apps/web/src/lib/content/listing-pages.ts`.
+
+These files are per host. A committee's site (`lleida.iaeste.es`) publishes the same set for its own pages, with the committee's name as the site name and an `NGO` whose `parentOrganization` is the national association. A host that names a committee without a published site gets a `robots.txt` that disallows everything, an empty sitemap and 404s from `/llms.txt`, `/md/...` and `/og/...`.
 
 Every CMS document has one home: its committee's site while that site is published, otherwise the national site. The national site lists the committee posts, events and experiences the national office ticks for iaeste.es, but links them to their home; requesting one on the national host redirects there (307, since a committee's site can be switched off). Each sitemap lists only the documents whose home it is, and a committee's sitemap leaves out the pages only the national site has.
 

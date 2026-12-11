@@ -27,8 +27,8 @@ describe("the site's JSON-LD", () => {
       content.listFaqs("es"),
     ]);
     const organization = [
-      organizationJsonLd(settings, nationalSite),
-      websiteJsonLd(nationalSite),
+      organizationJsonLd(settings, nationalSite, "es"),
+      websiteJsonLd(nationalSite, "es"),
     ];
     assert.ok(experiences.length > 0 && posts.length > 0 && events.length > 0);
 
@@ -120,14 +120,14 @@ describe("a committee site's JSON-LD", () => {
       key: "lleida",
       name: "IAESTE LC Lleida",
     } as const;
-    const organization = organizationJsonLd(settings, site);
-    const website = websiteJsonLd(site);
+    const organization = organizationJsonLd(settings, site, "es");
+    const website = websiteJsonLd(site, "es");
     assert.deepEqual(validateJsonLd([organization, website]), []);
     assert.equal(website.name, "IAESTE LC Lleida");
     assert.equal(organization.name, "IAESTE LC Lleida");
     assert.match(String(organization.url), /\/\/lleida\./);
     const parent = organization.parentOrganization as { name: string };
-    assert.equal(parent.name, "IAESTE Spain");
+    assert.equal(parent.name, "IAESTE España");
   });
 });
 
@@ -139,7 +139,10 @@ describe("the WebSite JSON-LD", () => {
       name: "IAESTE LC Lleida",
     } as const;
     for (const site of [nationalSite, committee]) {
-      const creator = websiteJsonLd(site).creator as Record<string, unknown>;
+      const creator = websiteJsonLd(site, "es").creator as Record<
+        string,
+        unknown
+      >;
       assert.equal(creator["@id"], SITE_AUTHOR.id);
       assert.equal(creator.url, SITE_AUTHOR.url);
     }

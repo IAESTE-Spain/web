@@ -29,6 +29,7 @@ import type {
   WireSiteSettings,
 } from "./wire";
 import { timeZone } from "@/i18n/routing";
+import { SITE_NAMES } from "@/lib/site-name";
 import { mapCoCon } from "./cocon";
 import { LABELS } from "./labels";
 import { lexicalToBlocks, textToBlocks } from "./lexical";
@@ -410,7 +411,7 @@ export function mapSettings(
   const emails = settings.emails;
 
   return compact({
-    name: LABELS[ctx.locale].name,
+    name: SITE_NAMES[ctx.locale],
     description:
       str(settings.seo?.description) ?? str(settings.footer?.about) ?? "",
     emails: compact({

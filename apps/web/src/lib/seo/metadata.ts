@@ -25,7 +25,7 @@ export const OG_LOCALE: Record<Locale, string> = {
  * Raise when the card's design changes: cards are cached as immutable, so
  * only a new URL makes browsers and social networks fetch the new one.
  */
-const OG_CARD_REVISION = "2";
+const OG_CARD_REVISION = "3";
 
 function hash(input: string): string {
   let value = 5381;

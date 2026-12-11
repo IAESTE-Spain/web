@@ -340,6 +340,18 @@
     "retry": "Try again",
     "home": "Go to the home page"
   },
+  "ClosingCta": {
+    "students": {
+      "title": "Want to do an internship abroad?",
+      "lead": "Leave your details and we will put you in touch with the committee at your university. If there is none yet, we will help you find one nearby or start a new one.",
+      "button": "Leave your details"
+    },
+    "companies": {
+      "title": "Would you like to host a student?",
+      "lead": "The companies page has the terms, the dates and how to write to us.",
+      "button": "Host a student"
+    }
+  },
   "Finder": {
     "title": "Find your committee",
     "search": "City or university",
