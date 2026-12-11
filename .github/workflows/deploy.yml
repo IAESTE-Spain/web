@@ -126,8 +126,8 @@ jobs:
           echo "include=$include" >> "$GITHUB_OUTPUT"
 
   # Builds only the affected images and pushes both a moving `main` tag and
-  # an immutable `sha-<full sha>` tag, which the rollback dispatch input
-  # targets. One job per image via the matrix, so a slow apps/cms build
+  # an immutable `sha-<full sha>` tag, which every deploy and rollback pins
+  # in Coolify. One job per image via the matrix, so a slow apps/cms build
   # never blocks apps/api's image from being ready to deploy.
   build:
     name: Build ${{ matrix.app }} image
@@ -218,8 +218,7 @@ jobs:
           COOLIFY_DEPLOY_WEBHOOK: ${{ secrets.COOLIFY_API_DEPLOY_WEBHOOK }}
           COOLIFY_HEALTH_URL: ${{ vars.COOLIFY_API_HEALTH_URL }}
           COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
-          IMAGE_TAG: ${{ inputs.image_tag }}
-          ROLLBACK: ${{ github.event_name == 'workflow_dispatch' }}
+          IMAGE_TAG: ${{ inputs.image_tag || format('sha-{0}', github.sha) }}
 
   deploy-cms:
     name: Deploy cms
@@ -243,8 +242,7 @@ jobs:
           COOLIFY_DEPLOY_WEBHOOK: ${{ secrets.COOLIFY_CMS_DEPLOY_WEBHOOK }}
           COOLIFY_HEALTH_URL: ${{ vars.COOLIFY_CMS_HEALTH_URL }}
           COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
-          IMAGE_TAG: ${{ inputs.image_tag }}
-          ROLLBACK: ${{ github.event_name == 'workflow_dispatch' }}
+          IMAGE_TAG: ${{ inputs.image_tag || format('sha-{0}', github.sha) }}
 
   deploy-web:
     name: Deploy web
@@ -266,8 +264,7 @@ jobs:
           COOLIFY_DEPLOY_WEBHOOK: ${{ secrets.COOLIFY_WEB_DEPLOY_WEBHOOK }}
           COOLIFY_HEALTH_URL: ${{ vars.COOLIFY_WEB_HEALTH_URL }}
           COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
-          IMAGE_TAG: ${{ inputs.image_tag }}
-          ROLLBACK: ${{ github.event_name == 'workflow_dispatch' }}
+          IMAGE_TAG: ${{ inputs.image_tag || format('sha-{0}', github.sha) }}
 
   # Moves the `deployed` tag to this commit once every app the push
   # affected has deployed and passed its health check, so the next push's

@@ -245,8 +245,8 @@ On a push, only the affected images build, in a matrix so a slow
 `apps/cms` build never blocks `apps/api` from being ready to deploy. Each
 image receives two tags:
 
-- `main`, the moving production tag configured in Coolify;
-- `sha-<full commit SHA>`, the immutable rollback tag.
+- `main`, the moving tag of the newest build;
+- `sha-<full commit SHA>`, the immutable tag that deploys and rollbacks use.
 
 `docker/metadata-action` also attaches OCI source and revision labels.
 Each image has its own GitHub Actions layer cache (`type=gha`, scoped per
@@ -273,8 +273,10 @@ anywhere on that chain blocks the deployments downstream of it. An
 unaffected app is skipped, not treated as a failure, so it never blocks the
 apps after it.
 
-`.github/scripts/deploy-coolify.mjs` triggers each resource's authenticated
-Coolify deploy webhook, then polls `GET /api/v1/deployments/{uuid}`. An
+`.github/scripts/deploy-coolify.mjs` first sets the resource's image tag in
+Coolify to this commit's `sha-` tag, so Coolify always names the exact image
+it runs. It then triggers the resource's authenticated Coolify deploy webhook
+and polls `GET /api/v1/deployments/{uuid}`. An
 accepted webhook is not treated as a successful deployment. Once Coolify
 reports `finished`, the script also polls the resource's public health URL
 until it responds `ok`.
@@ -285,7 +287,7 @@ Add these Actions secrets:
 
 | Secret | Purpose |
 | --- | --- |
-| `COOLIFY_TOKEN` | Coolify API token with deploy permission |
+| `COOLIFY_TOKEN` | Coolify API token with write and deploy permissions: each deploy updates the resource's image tag |
 | `COOLIFY_API_DEPLOY_WEBHOOK` | Deploy webhook copied from the API resource |
 | `COOLIFY_CMS_DEPLOY_WEBHOOK` | Deploy webhook copied from the CMS resource |
 | `COOLIFY_WEB_DEPLOY_WEBHOOK` | Deploy webhook copied from the web resource |
@@ -382,7 +384,11 @@ is up. Every other page on the host redirects to the national site. No committee
 
 Open the **Deploy** workflow in GitHub Actions and choose **Run workflow**.
 Enter an existing `sha-<40 lowercase hex characters>` tag and select one
-resource, or `all`. `all` runs the API rollback first and waits for
+resource, or `all`. The run points each resource at that tag and deploys
+it through the same path as a forward deploy, health checks included.
+Coolify's own rollback endpoint is not used: it accepts only images Coolify
+has already deployed or still holds locally. `all` runs the API rollback
+first and waits for
 migration, deployment completion and health before rolling back `apps/cms`
 and then `apps/web`. The workflow rejects `main` and malformed tags, so a
 rollback can never silently select the moving image.

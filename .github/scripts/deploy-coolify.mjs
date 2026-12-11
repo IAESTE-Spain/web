@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Triggers a Coolify deployment (or rollback) through its authenticated
-// deploy webhook, waits for Coolify to report the deployment finished, then
-// polls the resource's own public health URL. An accepted webhook only
-// means Coolify queued the work — this script does not return success
-// until the replacement container is actually serving traffic.
+// Deploys one image tag to a Coolify resource (a rollback is an older tag)
+// through its authenticated deploy webhook, waits for Coolify to report the
+// deployment finished, then polls the resource's own public health URL. An
+// accepted webhook only means Coolify queued the work — this script does not
+// return success until the replacement container is actually serving traffic.
 
 const pollIntervalMs = 5_000;
 const deploymentAttempts = 120; // ~10 minutes
@@ -38,26 +38,12 @@ function apiUrl(webhook, path) {
   return new URL(`/api/v1/${path.replace(/^\//, "")}`, webhook.origin);
 }
 
-async function queueDeployment(webhook, token, rollback, imageTag) {
-  const headers = { Authorization: `Bearer ${token}` };
-
-  if (!rollback) {
-    // POST, not GET: Coolify's `/api/v1/deploy` is a POST route, and the
-    // webhook URL already carries `uuid` and `force` as query parameters,
-    // so there is no body to send.
-    const response = await fetch(webhook, { method: "POST", headers });
-    const body = await readJson(response, "Coolify deploy webhook");
-    const deploymentUuid = body.deployments?.[0]?.deployment_uuid;
-    if (!deploymentUuid) {
-      throw new Error("Coolify deploy webhook returned no deployment UUID");
-    }
-    return deploymentUuid;
-  }
-
+// Points the resource at one immutable image tag, then deploys it. Coolify's
+// own rollback endpoint accepts only images it has deployed or kept locally,
+// so a rollback is the same pin-and-deploy with an older tag.
+async function queueDeployment(webhook, token, imageTag) {
   if (!/^sha-[0-9a-f]{40}$/.test(imageTag)) {
-    throw new Error(
-      "Rollback image tag must match sha-<40 lowercase hex characters>",
-    );
+    throw new Error("Image tag must match sha-<40 lowercase hex characters>");
   }
 
   const resourceUuid = webhook.searchParams.get("uuid");
@@ -65,22 +51,29 @@ async function queueDeployment(webhook, token, rollback, imageTag) {
     throw new Error("Coolify deploy webhook has no resource UUID");
   }
 
-  const response = await fetch(
-    apiUrl(
-      webhook,
-      `applications/${encodeURIComponent(resourceUuid)}/rollback`,
+  const headers = { Authorization: `Bearer ${token}` };
+  await readJson(
+    await fetch(
+      apiUrl(webhook, `applications/${encodeURIComponent(resourceUuid)}`),
+      {
+        method: "PATCH",
+        headers: { ...headers, "Content-Type": "application/json" },
+        body: JSON.stringify({ docker_registry_image_tag: imageTag }),
+      },
     ),
-    {
-      method: "POST",
-      headers: { ...headers, "Content-Type": "application/json" },
-      body: JSON.stringify({ commit: imageTag }),
-    },
+    "Coolify image tag update",
   );
-  const body = await readJson(response, "Coolify rollback request");
-  if (!body.deployment_uuid) {
-    throw new Error("Coolify rollback request returned no deployment UUID");
+
+  // POST, not GET: Coolify's `/api/v1/deploy` is a POST route, and the
+  // webhook URL already carries `uuid` and `force` as query parameters,
+  // so there is no body to send.
+  const response = await fetch(webhook, { method: "POST", headers });
+  const body = await readJson(response, "Coolify deploy webhook");
+  const deploymentUuid = body.deployments?.[0]?.deployment_uuid;
+  if (!deploymentUuid) {
+    throw new Error("Coolify deploy webhook returned no deployment UUID");
   }
-  return body.deployment_uuid;
+  return deploymentUuid;
 }
 
 async function waitForDeployment(webhook, token, deploymentUuid) {
@@ -138,15 +131,9 @@ async function waitForHealth(healthUrl) {
 const webhook = new URL(requiredEnvironmentVariable("COOLIFY_DEPLOY_WEBHOOK"));
 const token = requiredEnvironmentVariable("COOLIFY_TOKEN");
 const healthUrl = new URL(requiredEnvironmentVariable("COOLIFY_HEALTH_URL"));
-const rollback = process.env.ROLLBACK === "true";
-const imageTag = process.env.IMAGE_TAG?.trim() ?? "";
+const imageTag = requiredEnvironmentVariable("IMAGE_TAG");
 
-const deploymentUuid = await queueDeployment(
-  webhook,
-  token,
-  rollback,
-  imageTag,
-);
+const deploymentUuid = await queueDeployment(webhook, token, imageTag);
 console.log("Coolify accepted the deployment");
 await waitForDeployment(webhook, token, deploymentUuid);
 await waitForHealth(healthUrl);
