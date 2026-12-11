@@ -22,7 +22,7 @@ const defaultTranslator: LeadFormTranslator = (key) => englishMessages[key];
 /**
  * The lead capture forms, used by the web forms for instant feedback and by
  * the API as the actual boundary. `interest` decides the rest of the shape:
- * a student gives a university, anyone else writes a message.
+ * a student gives a university, anyone else has to write a message.
  *
  * Pass a translator to get localised messages; the shape never changes.
  * Consent timestamp and IP are recorded by the API, not sent by the client.
@@ -88,6 +88,7 @@ export function createLeadFormSchema(
             error: t("phoneInvalid"),
           })
           .optional(),
+        message: optionalText(4000),
       }),
       z.object({
         ...common,

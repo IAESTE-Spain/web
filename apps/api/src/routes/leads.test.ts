@@ -76,11 +76,17 @@ describe("POST /v1/leads", () => {
   });
 
   it("stores a lead without the newsletter and sends no opt-in", async () => {
-    await submit({ ...validLead, newsletter: false, phone: "+34 600 000 000" });
+    await submit({
+      ...validLead,
+      newsletter: false,
+      phone: "+34 600 000 000",
+      message: "¿Puedo empezar en febrero?",
+    });
 
     const lead = onlyLead();
     assert.equal(lead.status, "not_subscribed");
     assert.equal(lead.phone, "+34 600 000 000");
+    assert.equal(lead.message, "¿Puedo empezar en febrero?");
     assert.equal(lead.consentAt, null);
     assert.equal(lead.confirmTokenHash, null);
     assert.equal(lead.unsubscribedAt, null);
