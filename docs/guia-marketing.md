@@ -213,6 +213,12 @@ Solo los contactos **confirmados** reciben envíos: han abierto el enlace de con
 
 **Exportar CSV.** Con el botón «Exportar CSV» descargas la lista tal como está filtrada en ese momento, en un archivo que Excel abre sin problemas de acentos (hasta 50.000 filas).
 
+**Quién se une.** Cuando alguien entra en un comité, abre su ficha y pulsa «Se ha unido al comité». Lo puede hacer también el propio comité con sus contactos.
+
+**Contactos por mes.** Debajo de la lista, la oficina nacional ve cuántas personas escriben cada mes: estudiantes con comité, estudiantes sin comité, empresas y cuántas de ellas se han unido.
+
+**Saber de dónde vienen.** En las redes y en los carteles, usa un enlace propio por comité y por sitio, para saber cuál funciona. Por ejemplo, el de la biografía de Instagram de Lleida es `https://iaeste.es/estudiantes?utm_source=instagram&utm_medium=social&utm_campaign=lleida#info` y el del QR de sus carteles `https://iaeste.es/estudiantes?utm_source=cartel&utm_medium=qr&utm_campaign=lleida#info`. Cambia solo `lleida` por tu comité y `instagram` por la red, siempre en minúsculas y sin acentos. Los tres valores aparecen en la ficha de cada contacto y en el CSV, y en el informe UTM de Umami.
+
 **Universidades sin comité.** Al final de la lista hay un panel con las universidades de los contactos que no tenían comité cuando rellenaron el formulario. Sirve para decidir dónde tiene sentido abrir el siguiente comité: cuantas más personas confirmadas tenga una universidad sin cubrir, más urgente es.
 
 **Borrar un contacto por una solicitud de protección de datos.** Dentro de la ficha de cada persona hay un botón para borrar sus datos por completo (el contacto y su historial de envíos). Solo lo puede usar un administrador; un editor lo ve desactivado. Úsalo únicamente cuando alguien pida que borréis sus datos: no tiene deshacer.

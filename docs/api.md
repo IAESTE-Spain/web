@@ -87,12 +87,18 @@ Lists take `page` (from 1) and `pageSize` (1 to 200, default 50) and answer `{ i
 | `GET /v1/admin/leads`                      | filters, `page`, `pageSize`                      | `200 Page<LeadRecord>`, newest first                |
 | `GET /v1/admin/leads/export.csv`           | filters                                          | `200 text/csv` (UTF-8 with BOM, up to 50,000 rows)  |
 | `GET /v1/admin/leads/uncovered-universities` | optional `status`                              | `200 { items: UncoveredUniversity[] }`              |
+| `GET /v1/admin/leads/monthly`              |                                                  | `200 { items: MonthlyLeads[] }`                     |
 | `GET /v1/admin/leads/:id`                  |                                                  | `200 LeadRecord`, `404`                             |
+| `PATCH /v1/admin/leads/:id`                | `{ joined: boolean }`                            | `200 LeadRecord`, `404`                             |
 | `DELETE /v1/admin/leads/:id`               |                                                  | `204`, `404`. Erases the lead and its send log.     |
 
-`LeadRecord` has `id, email, name, university, organisation, committee, degree, studyYear, phone, message, interest, locale, utmSource, utmMedium, utmCampaign, status, consentAt, consentIp, confirmedAt, unsubscribedAt, createdAt, updatedAt`. `committee` is a slug or null; `consentAt` is null for a lead that has never asked for the newsletter. `university`, `organisation`, `degree`, `studyYear`, `phone` and `message` are null when the lead did not give them. Tokens never leave the API.
+`LeadRecord` has `id, email, name, university, organisation, committee, degree, studyYear, phone, message, interest, locale, utmSource, utmMedium, utmCampaign, status, consentAt, consentIp, confirmedAt, unsubscribedAt, joinedAt, createdAt, updatedAt`. `committee` is a slug or null; `consentAt` is null for a lead that has never asked for the newsletter. `university`, `organisation`, `degree`, `studyYear`, `phone` and `message` are null when the lead did not give them. Tokens never leave the API.
 
 The API does no per-committee authorisation. The CMS shows a committee editor only their committee's leads by sending `committee=<slug>` with every list and export, and by checking `committee` on a single lead.
+
+`joinedAt` is when the team marked the person as a committee member, or null.
+
+`monthly` covers the last twelve months that have leads, newest first. Each item is `{ month, withCommittee, withoutCommittee, companies, joined }`, with `month` as `YYYY-MM` in Spanish time. The first two count students by whether their university has a committee, and `joined` the month's leads since marked as members.
 
 `uncovered-universities` groups the student leads without a committee by university, ignoring case and accents. Each item is `{ university, leads, confirmed, latestAt }`, most leads first. `university` is the spelling most people used.
 

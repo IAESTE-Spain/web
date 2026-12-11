@@ -36,6 +36,7 @@ export function toLeadRecord(lead: Lead): LeadRecord {
     consentIp: lead.consentIp,
     confirmedAt: isoOrNull(lead.confirmedAt),
     unsubscribedAt: isoOrNull(lead.unsubscribedAt),
+    joinedAt: isoOrNull(lead.joinedAt),
     createdAt: iso(lead.createdAt),
     updatedAt: iso(lead.updatedAt),
   };

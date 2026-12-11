@@ -163,7 +163,33 @@ describe("GET /v1/admin/leads/uncovered-universities", () => {
   });
 });
 
+describe("GET /v1/admin/leads/monthly", () => {
+  it("counts the month's leads", async () => {
+    const res = await admin().v1.admin.leads.monthly.$get();
+    const { items } = await jsonOf(res, 200);
+
+    assert.equal(items.length, 1);
+    assert.equal(items[0]?.withCommittee, 2);
+    assert.equal(items[0].withoutCommittee, 2);
+  });
+});
+
 describe("single lead", () => {
+  it("marks a lead as a member, and takes the mark back", async () => {
+    const lead = await t.leads.findByEmail("bruno@example.com");
+    assert.ok(lead);
+    const mark = async (joined: boolean) => {
+      const res = await admin().v1.admin.leads[":id"].$patch({
+        param: { id: lead.id },
+        json: { joined },
+      });
+      return (await jsonOf(res, 200)).joinedAt;
+    };
+
+    assert.ok(await mark(true));
+    assert.equal(await mark(false), null);
+  });
+
   it("reads and erases a lead", async () => {
     const lead = await t.leads.findByEmail("bruno@example.com");
     assert.ok(lead);

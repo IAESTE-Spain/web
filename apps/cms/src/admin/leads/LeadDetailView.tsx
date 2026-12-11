@@ -10,6 +10,7 @@ import { canDeleteLeads } from "../auth";
 import { AdminPage } from "../components/AdminPage";
 import { Notice } from "../components/Notice";
 import {
+  formatDate,
   formatDateTime,
   interestLabels,
   leadStatusLabels,
@@ -25,6 +26,7 @@ import {
   leadsCommittee,
 } from "./committees";
 import { DeleteLeadButton } from "./DeleteLeadButton";
+import { JoinedButton } from "./JoinedButton";
 import { getLead } from "./service";
 
 function leadId(view: AdminViewServerProps): string {
@@ -144,7 +146,13 @@ async function LeadDetail({
               </Row>
             ) : null}
             <Row label="Idioma">{localeLabels[lead.locale]}</Row>
+            {lead.joinedAt ? (
+              <Row label="Miembro desde">{formatDate(lead.joinedAt)}</Row>
+            ) : null}
           </dl>
+          {lead.university ? (
+            <JoinedButton id={lead.id} joined={lead.joinedAt !== null} />
+          ) : null}
         </section>
 
         <section className="iaeste-panel">

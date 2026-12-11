@@ -99,6 +99,16 @@ export function formatDate(iso: string | null | undefined): string {
   return iso ? dateOnly.format(new Date(iso)) : "—";
 }
 
+const month = new Intl.DateTimeFormat("es-ES", {
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+/** "diciembre de 2026" from "2026-12". */
+export const formatMonth = (value: string): string =>
+  month.format(new Date(`${value}-01T00:00:00Z`));
+
 const number = new Intl.NumberFormat("es-ES");
 
 export const formatNumber = (value: number): string => number.format(value);

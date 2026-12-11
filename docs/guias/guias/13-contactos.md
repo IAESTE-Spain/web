@@ -81,7 +81,7 @@ Al final de la lista, **Universidades sin comité** muestra las universidades de
 
 ## La ficha de un contacto
 
-Pulsa un nombre para ver su ficha.
+Pulsa un nombre para ver su ficha. Cuando esa persona entre en un comité, pulsa **Se ha unido al comité**.
 
 > **Borrar contacto** borra sus datos para siempre y no se puede deshacer. Úsalo solo si la persona pide que borremos sus datos. Solo lo puede usar un administrador.
 
