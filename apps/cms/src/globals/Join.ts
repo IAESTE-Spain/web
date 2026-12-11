@@ -11,11 +11,11 @@ export const Join = pageGlobal({
   slug: "join",
   label: "Participa",
   description:
-    "Hacerse voluntario en un comité local o fundar uno en una ciudad nueva.",
+    "La vida en un comité y qué hacer si no hay uno: salen en la página de estudiantes, y la primera también en la portada. La cabecera, el mapa y la llamada a la acción no se ven en la web.",
   tracked: [
     { path: "hero.heading", label: "título de la cabecera" },
     { path: "volunteer.heading", label: "hazte voluntario" },
-    { path: "startCommittee.heading", label: "funda un comité" },
+    { path: "startCommittee.heading", label: "sin comité" },
     { path: "network.heading", label: "mapa de comités" },
     { path: "cta.heading", label: "llamada a la acción" },
   ],
@@ -37,7 +37,7 @@ export const Join = pageGlobal({
         }),
         sectionField({
           name: "startCommittee",
-          label: "Funda un comité",
+          label: "Sin comité",
           description: "Para ciudades o universidades sin comité local.",
           fields: [stepsField()],
         }),

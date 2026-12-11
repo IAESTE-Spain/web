@@ -111,6 +111,15 @@ describe("renderMarkdown", () => {
     assert.match(markdown, /\(https:\/\/iaeste\.test\/estudiantes#info\)/);
   });
 
+  it("gives the students page the join texts, and the national site no join page", async () => {
+    const join = await content.getStaticPage("get-involved", "es");
+    const markdown = await renderPage("/estudiantes");
+    for (const section of join.sections) {
+      assert.ok(markdown.includes(`## ${section.heading ?? ""}`));
+    }
+    assert.equal(await render("/unete"), null);
+  });
+
   it("returns null for content that does not exist", async () => {
     assert.equal(await render("/blog/no-existe"), null);
   });

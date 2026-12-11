@@ -55,7 +55,7 @@ export const pagesCa = {
     network: {
       heading: "Vuit comitès arreu d'Espanya",
       intro:
-        "Cada comitè local és un grup d'estudiants de la teva universitat. Aconsegueixen empreses, reben els qui arriben i decideixen qui marxa. Si al teu campus no n'hi ha cap, t'ajudem a fundar-ne un.",
+        "Cada comitè local és un grup d'estudiants voluntaris d'una universitat. Tria el teu per veure com contactar-hi.",
     },
     cta: {
       heading: "Comença pel teu comitè",
@@ -181,56 +181,56 @@ export const pagesCa = {
     hero: {
       heading: "Participa a IAESTE",
       subheading:
-        "Uneix-te al comitè de la teva universitat o funda'n un de nou. Aquí s'aprèn fent, i la feina que fas és el que et dona dret a una plaça.",
+        "Uneix-te al comitè de la teva universitat o crea'n un de nou. Aquí s'aprèn fent, i la feina que fas és el que et dona dret a una plaça.",
       primaryCta: committeesLink("Troba el teu comitè"),
       secondaryCta: interestForm("A la meva universitat no hi ha comitè"),
     },
     volunteer: {
-      heading: "Fes-te voluntari",
+      heading: "La vida en un comitè",
       intro:
-        "Un comitè local és un grup d'estudiants que fa funcionar l'intercanvi a la seva ciutat. Hi ha feina per a tots els perfils, i cada any l'associació es reuneix a l'Assemblea General de novembre i a la conferència internacional de gener.",
+        "Per aconseguir una plaça has de participar en el teu comitè durant el curs. Parlem amb empreses de la zona, rebem estudiants d'altres països i fem activitats, així que també coneixes gent nova i guanyes experiència.",
       items: [
         {
           title: "Empreses",
           description:
-            "Busques empreses de la teva ciutat i les convences perquè acullin un estudiant estranger. Cada oferta que aconsegueixes és una plaça a fora per al teu comitè.",
+            "Busquem empreses de la zona que vulguin acollir un estudiant d'un altre país. Cada pràctica que aconseguim és una plaça a fora per al comitè.",
         },
         {
-          title: "Recepció",
+          title: "Estudiants d'altres països",
           description:
-            "Vas a buscar qui arriba, l'ajudes amb l'allotjament i l'acompanyes el primer dia de feina.",
+            "Els anem a buscar quan arriben, els ajudem amb l'allotjament i els acompanyem el primer dia de feina.",
         },
         {
-          title: "Esdeveniments i programa social",
+          title: "Activitats",
           description:
-            "Organitzes les activitats per als estudiants que fan pràctiques a la teva ciutat i les sessions informatives a la teva universitat.",
+            "Fem plans amb els estudiants que són de pràctiques a la ciutat. També fem xerrades a la universitat i portem les xarxes i el web.",
         },
         {
-          title: "Màrqueting, finances i tecnologia",
+          title: "Viatges i trobades",
           description:
-            "Xarxes socials, comptes, web i les eines del comitè. El que aprens aquí surt al teu currículum.",
+            "Anem a l'assemblea general, a la subhasta nacional i a la CoCon, on coincidim amb comitès de tot Espanya.",
         },
       ],
     },
     startCommittee: {
-      heading: "Funda un comitè",
+      heading: "No hi ha comitè a la teva universitat?",
       intro:
-        "Si la teva escola o facultat no és centre membre, t'ajudem a posar-lo en marxa.",
+        "Si a la teva universitat encara no hi ha comitè, escriu-nos i t'ajudem a trobar-ne un a prop o a crear-ne un de nou.",
       steps: [
         {
           title: "Escriu-nos",
           description:
-            "Deixa'ns les teves dades o escriu a office@iaeste.es. T'expliquem els terminis de la campanya en curs i la quota de centre.",
+            "Deixa'ns les teves dades i et diem quin comitè tens més a prop.",
         },
         {
           title: "Parla amb la teva universitat",
           description:
-            "El centre sol·licita l'alta a la Secretaria General amb una carta avalada per la seva secretaria acadèmica. Calen un professor responsable i un delegat de centre, l'estudiant que coordina el dia a dia.",
+            "Per crear un comitè, la teva escola o facultat ha de demanar l'alta a la Secretaria General amb una carta. També calen un professor responsable i un estudiant que coordini el dia a dia.",
         },
         {
-          title: "Aconsegueix les primeres empreses",
+          title: "Busca les primeres empreses",
           description:
-            "Les ofertes es lliuren a mitjan desembre. Cada pràctica que aconsegueixis a la teva ciutat és una plaça a l'estranger per al teu comitè.",
+            "Les empreses es busquen entre l'octubre i el desembre, així que convé començar a principi de curs.",
         },
       ],
     },
@@ -261,7 +261,7 @@ export const pagesCa = {
       {
         label: "Universitats",
         email: "office@iaeste.es",
-        description: "Fer-se centre membre o fundar un comitè.",
+        description: "Fer-se centre membre o crear un comitè.",
       },
       {
         label: "Altres consultes",

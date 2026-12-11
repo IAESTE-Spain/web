@@ -69,7 +69,7 @@ export const Home = pageGlobal({
           name: "audiences",
           label: "Para quién",
           description:
-            "Tres tarjetas que llevan a las páginas de estudiantes, empresas y universidades.",
+            "La última línea de la portada: los textos de los enlaces de empresas y universidades. El título, la introducción y la tarjeta de estudiantes no se ven en la web.",
           fields: [
             audienceCard("students", "Estudiantes"),
             audienceCard("companies", "Empresas"),

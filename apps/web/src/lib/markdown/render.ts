@@ -21,6 +21,7 @@ import { contentFor } from "@/lib/content";
 import { exchangeSteps } from "@/lib/home-steps";
 import { resolvePage } from "@/lib/pages";
 import { localizedPath, publicHref } from "@/lib/routes";
+import { committeeLife, studentsPage } from "@/lib/students-page";
 import {
   contactItem,
   feeItem,
@@ -240,7 +241,10 @@ function sectionMarkdown(section: PageSection, w: Writer): string {
 }
 
 async function staticBody(key: StaticPageKey, w: Writer): Promise<string[]> {
-  const page = await w.content.getStaticPage(key, w.locale);
+  const page =
+    key === "students"
+      ? await studentsPage(w.content, w.locale)
+      : await w.content.getStaticPage(key, w.locale);
   const sections = page.sections.map((section) => sectionMarkdown(section, w));
   const cta = linkMarkdown(page.cta, w);
   const facts = page.facts?.length ? factsMarkdown(page.facts) : "";
@@ -269,12 +273,12 @@ async function staticBody(key: StaticPageKey, w: Writer): Promise<string[]> {
 }
 
 async function homeBody(w: Writer): Promise<string[]> {
-  const home = await w.content.getHomePage(w.locale);
-  const audiences = list(
-    home.audiences.items.map(
-      (audience) =>
-        `[${audience.title}](${w.href(audience.href)}): ${audience.summary}`,
-    ),
+  const [home, life] = await Promise.all([
+    w.content.getHomePage(w.locale),
+    committeeLife(w.content, w.locale),
+  ]);
+  const audiences = home.audiences.items.filter(
+    (audience) => audience.key !== "students",
   );
   const section = (
     heading: string | undefined,
@@ -289,25 +293,27 @@ async function homeBody(w: Writer): Promise<string[]> {
   return [
     linkMarkdown(home.hero.primary, w),
     home.facts.length > 0 ? factsMarkdown(home.facts) : "",
-    home.audiences.items.length > 0
-      ? `## ${home.audiences.title ?? w.t.whoFor}\n\n${audiences}`
-      : "",
     section(
       home.about?.title,
       home.about?.lead,
       steps,
       linkMarkdown(home.about?.link, w),
     ),
-    section(
-      home.network?.title,
-      home.network?.lead,
-      linkMarkdown(home.network?.cta, w),
-    ),
+    life ? sectionMarkdown(life, w) : "",
+    section(home.network?.title, home.network?.lead),
     section(
       home.cta?.title,
       home.cta?.lead,
       linkMarkdown(home.cta?.primary, w),
     ),
+    audiences.length > 0
+      ? `## ${w.t.organisations}\n\n${list(
+          audiences.map(
+            (audience) =>
+              `[${audience.title}](${w.href(audience.href)}): ${audience.summary}`,
+          ),
+        )}`
+      : "",
   ];
 }
 

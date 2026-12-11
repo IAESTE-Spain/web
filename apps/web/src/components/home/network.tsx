@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from "lucide-react";
+import { ArrowDownIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
@@ -6,15 +6,15 @@ import { Button } from "@iaeste/ui/components/button";
 
 import type { Committee, HomePage } from "@/lib/content";
 import { Link } from "@/i18n/navigation";
-import { SmartLink } from "../content/smart-link";
 import { Actions } from "../sections/actions";
 import { Section, SectionHeading } from "../sections/section";
 import { NetworkMap } from "./network-map";
 
 /**
  * The committees on the map, with the same committees as a list of links
- * under the heading: the map shows where, the list is what you tap. On a
- * phone the order is heading, map, list, button.
+ * under the heading: the map shows where, the list is what you tap. Under
+ * it, what to do without one, with a button to the page's lead form
+ * (`#info`). On a phone the order is heading, map, list, button.
  */
 export async function Network({
   network,
@@ -25,11 +25,7 @@ export async function Network({
   committees: Committee[];
   locale: Locale;
 }) {
-  const t = await getTranslations({ locale, namespace: "Home" });
-  const cta = network.cta ?? {
-    label: t("networkCta"),
-    href: "/get-involved",
-  };
+  const t = await getTranslations({ locale });
   const sorted = [...committees].sort((a, b) =>
     a.city.localeCompare(b.city, locale),
   );
@@ -45,13 +41,16 @@ export async function Network({
         />
         <NetworkMap
           committees={committees}
-          label={t("networkMapLabel")}
-          legend={{ canaries: t("legendCanaries"), credit: t("mapCredit") }}
+          label={t("Home.networkMapLabel")}
+          legend={{
+            canaries: t("Home.legendCanaries"),
+            credit: t("Home.mapCredit"),
+          }}
           className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:-mr-8 lg:self-center"
         />
         <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
           <p className="text-ink-soft text-sm font-semibold">
-            {t("committeeCount", { count: committees.length })}
+            {t("Home.committeeCount", { count: committees.length })}
           </p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {sorted.map((committee) => (
@@ -66,18 +65,24 @@ export async function Network({
               </li>
             ))}
           </ul>
-          <Actions className="mt-8">
-            <Button asChild size="lg">
-              <SmartLink
-                href={cta.href}
-                data-track="cta-click"
-                data-track-place="network"
-              >
-                {cta.label}
-                <ArrowRightIcon />
-              </SmartLink>
-            </Button>
-          </Actions>
+          <div className="border-ink/12 mt-8 border-t pt-6">
+            <h3 className="text-ink text-lg font-bold">
+              {t("Finder.missingTitle")}
+            </h3>
+            <p className="text-ink-soft mt-1.5">{t("Finder.missingBody")}</p>
+            <Actions className="mt-5">
+              <Button asChild variant="outline">
+                <a
+                  href="#info"
+                  data-track="cta-click"
+                  data-track-place="network"
+                >
+                  {t("Contact.write")}
+                  <ArrowDownIcon />
+                </a>
+              </Button>
+            </Actions>
+          </div>
         </div>
       </div>
     </Section>

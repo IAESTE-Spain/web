@@ -12,7 +12,7 @@
     "closeMenu": "Cerrar menú",
     "menu": "Menú",
     "moreLinks": "Más",
-    "headerCta": "Quiero irme",
+    "headerCta": "Únete",
     "languageLabel": "Idioma",
     "switchTo": "Ver en {language}",
     "siteHomeLabel": "{name}, inicio",
@@ -242,13 +242,12 @@
     "experiencesRail": "Experiencias, desplázate en horizontal",
     "pauseExperiences": "Pausar las experiencias",
     "playExperiences": "Reanudar las experiencias",
-    "networkCta": "Únete o funda un comité",
+    "committeeLifeCta": "Qué se hace en un comité",
+    "organisations": "Para empresas y universidades",
     "legendCanaries": "Islas Canarias",
     "mapCredit": "Geometría: Natural Earth (dominio público) y límites autonómicos © Instituto Geográfico Nacional (CC BY 4.0)."
   },
   "Committees": {
-    "noCommittee": "¿No está tu universidad?",
-    "noCommitteeBody": "Puedes fundar un comité en tu campus. Te ayudamos a empezar.",
     "contact": "Contactar"
   },
   "Contact": {
@@ -364,14 +363,12 @@
     "peninsula": "Península y Baleares",
     "zoomIn": "Acercar",
     "zoomOut": "Alejar",
-    "emptyTitle": "¿No hay comité en tu ciudad?",
-    "emptyBody": "Déjanos tus datos igualmente. Así sabemos dónde hay interés, te avisamos de lo que se organice cerca y, si quieres, te ayudamos a fundar un comité en tu campus.",
-    "emptyBodyQuery": "No hay ningún comité en «{query}» todavía. Déjanos tus datos: así sabemos que hay interés allí y te ayudamos a empezar.",
-    "emptyCta": "Déjanos tus datos",
-    "missingTitle": "¿No está tu ciudad?",
-    "missingBody": "Cuéntanos dónde estudias y te decimos cómo participar desde allí.",
-    "formTitle": "Te ayudamos desde tu ciudad",
-    "formLead": "Dinos dónde estudias. Si hay comité, te ponemos en contacto; si no, contamos contigo para abrir uno."
+    "emptyBodyQuery": "Todavía no hay ningún comité en «{query}», pero escríbenos y te ayudamos a encontrar uno cerca o a crear uno nuevo.",
+    "emptyCta": "Escríbenos",
+    "missingTitle": "¿Tu universidad no está?",
+    "missingBody": "Si en tu universidad todavía no hay comité, escríbenos y te ayudamos a encontrar uno cerca o a crear uno nuevo.",
+    "formTitle": "Cuéntanos dónde estudias",
+    "formLead": "Te ponemos en contacto con el comité de tu universidad. Si todavía no hay, te ayudamos a encontrar uno cerca o a crear uno nuevo."
   },
   "LeadForm": {
     "name": "Nombre y apellidos",
