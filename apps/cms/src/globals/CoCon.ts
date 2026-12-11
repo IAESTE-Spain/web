@@ -1,6 +1,7 @@
 import {
   feeFields,
   journeysField,
+  pageImageField,
   placesField,
   sessionsField,
 } from "../fields/cocon";
@@ -128,7 +129,7 @@ export const CoCon = pageGlobal({
           label: "Talleres",
           description:
             "Sesiones prácticas, elección de talleres y aprendizaje.",
-          fields: [sessionsField(), cardsField()],
+          fields: [pageImageField(), sessionsField(), cardsField()],
         }),
         sectionField({
           name: "team",
@@ -195,6 +196,7 @@ export const CoCon = pageGlobal({
           description:
             "Persona de confianza, código de conducta y condiciones.",
           fields: [
+            pageImageField(),
             {
               name: "contact",
               type: "group",

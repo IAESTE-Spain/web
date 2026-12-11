@@ -3620,6 +3620,10 @@ export interface Cocon {
     heading?: string | null;
     intro?: string | null;
     /**
+     * Cabecera de la página de esta sección, en horizontal. Sin foto, sale la de la cabecera de CoCon.
+     */
+    pageImage?: (number | null) | Media;
+    /**
      * Una fila por franja del programa. La página de talleres muestra cada franja con sus talleres en paralelo.
      */
     sessions?:
@@ -3683,6 +3687,10 @@ export interface Cocon {
   policies: {
     heading?: string | null;
     intro?: string | null;
+    /**
+     * Cabecera de la página de esta sección, en horizontal. Sin foto, sale la de la cabecera de CoCon.
+     */
+    pageImage?: (number | null) | Media;
     /**
      * Tarjeta con foto que sale antes de las demás de esta sección.
      */
@@ -4853,6 +4861,7 @@ export interface CoconSelect<T extends boolean = true> {
     | {
         heading?: T;
         intro?: T;
+        pageImage?: T;
         sessions?:
           | T
           | {
@@ -4900,6 +4909,7 @@ export interface CoconSelect<T extends boolean = true> {
     | {
         heading?: T;
         intro?: T;
+        pageImage?: T;
         contact?:
           | T
           | {

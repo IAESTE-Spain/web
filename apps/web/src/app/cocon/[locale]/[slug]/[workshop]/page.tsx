@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
 
+import type { ListSection } from "@/lib/content";
 import { Container } from "@/components/sections/container";
 import styles from "../../../_components/accent.module.css";
 import { CoconHero } from "../../../_components/hero";
@@ -27,13 +28,18 @@ interface PageProps {
 /** The workshop with this slug and its session, if it has a page. */
 async function load(locale: Locale, slug: string) {
   const page = await coconPage(locale);
-  const section = page.sections.find(({ id }) => id === "workshops");
-  const sessions = section?.kind === "list" ? (section.sessions ?? []) : [];
-  for (const session of sessions) {
+  const section = page.sections.find(
+    (candidate): candidate is ListSection =>
+      candidate.id === "workshops" && candidate.kind === "list",
+  );
+  for (const session of section?.sessions ?? []) {
     const workshop = session.workshops.find(
       (candidate) => candidate.slug === slug && candidate.description,
     );
-    if (workshop) return { page, session, workshop };
+    if (workshop) {
+      const image = section?.image ?? page.heroImage;
+      return { page, image, session, workshop };
+    }
   }
   return undefined;
 }
@@ -82,7 +88,7 @@ export default async function CoconWorkshopPage({ params }: PageProps) {
         }
         title={workshop.title}
         lead={workshop.leaders}
-        image={found.page.heroImage}
+        image={found.image}
         size="compact"
       />
       <Container className="py-section grid items-start gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">

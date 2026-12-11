@@ -30,11 +30,13 @@ permission. Photos re-encoded without EXIF data; logos resized to at most
 ## CoCon
 
 Provided by the CoCon 2027 organising team. Photos resized (2400px wide for
-the hero, up to 1200px for portraits), re-encoded as JPEG and stripped of EXIF data.
+the heroes, up to 1200px for portraits), re-encoded as JPEG and stripped of EXIF data.
 
 | File                            | Use                           |
 | ------------------------------- | ----------------------------- |
 | `cocon-france.jpg`              | CoCon page hero               |
+| `cocon-norway-delegations.jpg`  | CoCon workshops page hero     |
+| `cocon-norway-spain.jpg`        | CoCon wellbeing page hero     |
 | `cocon-lucia-wenhua-torres.jpg` | Organiser portrait            |
 | `cocon-angel-moreno-arcas.jpg`  | Organiser portrait            |
 | `cocon-vicente-galdon.jpg`      | Organiser portrait            |
@@ -42,6 +44,8 @@ the hero, up to 1200px for portraits), re-encoded as JPEG and stripped of EXIF d
 | `cocon-alba-casorran.jpg`       | Organiser portrait            |
 | `cocon-vaea-tesan.jpg`          | Organiser portrait            |
 | `Logo Cocon27.png`              | Header logo on the CoCon page |
+
+`Logo Cocon27.png` is the horizontal lockup from the CoCon 2027 graphic chart, rendered from the PDF and recoloured white on transparent.
 
 `cocon-badge/front.webp`, `back.webp` and `strap.webp` are the textures of the 3D badge on the CoCon home hero. `apps/web/src/app/cocon/_components/badge/build-artwork.ts` draws them from the fan lockup in the CoCon 2027 graphic chart, with the lettering set in Jost.
 

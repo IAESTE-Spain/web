@@ -246,6 +246,8 @@ export interface ListSection {
   fee?: Fee;
   /** CoCon's workshop sessions, which have a page of their own. */
   sessions?: WorkshopSession[];
+  /** Header photo of the section's own page (CoCon's workshops and wellbeing). */
+  image?: Media;
 }
 
 /** A slot in the programme and the workshops that run in it, side by side. */

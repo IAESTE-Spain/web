@@ -36,6 +36,45 @@ describe("mapStaticPage for CoCon", () => {
     ]);
   });
 
+  it("gives the workshops and wellbeing pages their own photo when it is uploaded", () => {
+    const photo = {
+      id: 9,
+      alt: "Delegaciones",
+      url: "/api/media/file/norway.jpg",
+      width: 2400,
+      height: 1600,
+    };
+    const page = mapStaticPage(
+      "cocon",
+      {
+        hero: { heading: "CoCon" },
+        workshops: {
+          heading: "Talleres",
+          pageImage: photo,
+          items: [{ title: "A" }],
+        },
+        policies: { heading: "Normas", pageImage: 9, items: [{ title: "B" }] },
+      },
+      es,
+    );
+    const images = Object.fromEntries(
+      page.sections.map((section) => [
+        section.id,
+        section.kind === "list" ? section.image : "not a list",
+      ]),
+    );
+    // An unpopulated relation (a bare id) gives no photo, so the page keeps CoCon's.
+    assert.deepEqual(images, {
+      workshops: {
+        url: "https://cms.test/api/media/file/norway.jpg",
+        width: 2400,
+        height: 1600,
+        alt: "Delegaciones",
+      },
+      policies: undefined,
+    });
+  });
+
   it("keeps CoCon's trust person apart from the policy cards", () => {
     const policies = (contact: object) =>
       mapStaticPage(

@@ -33,7 +33,9 @@ async function load(locale: Locale, key: CoconPageKey) {
     (candidate): candidate is ListSection =>
       candidate.id === SECTION[key] && candidate.kind === "list",
   );
-  return section ? { section, image: page.heroImage } : undefined;
+  return section
+    ? { section, image: section.image ?? page.heroImage }
+    : undefined;
 }
 
 export async function generateMetadata({
