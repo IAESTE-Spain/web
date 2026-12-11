@@ -66,8 +66,8 @@ export const legalEs = {
       ),
       h("h2", "Cuánto tiempo guardamos tus datos"),
       ul([
-        "Contactos de los formularios y de la newsletter: hasta que te des de baja o pidas que los borremos. Revisamos los contactos cada dos años y borramos los que ya no hacen falta.",
-        "Contactos que piden la newsletter y no confirman su correo: los borramos a los 30 días de caducar el enlace de confirmación.",
+        "Contactos: dos años desde tu última actividad con nosotros, o antes si nos pides que los borremos. Si recibes la newsletter, mientras sigas suscrito.",
+        "Peticiones de newsletter sin confirmar: a los 30 días de caducar el enlace borramos la petición y los datos del consentimiento. El contacto sigue el plazo anterior.",
         "Estadísticas de uso: 25 meses.",
       ]),
       h("h2", "Tus derechos"),

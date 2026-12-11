@@ -9,6 +9,9 @@ import { createCommitteeDirectory } from "./lib/committee-directory";
 import { consoleLogger } from "./lib/logger";
 import { createDrizzleBroadcastRepository } from "./repositories/drizzle-broadcasts";
 import { createDrizzleLeadRepository } from "./repositories/drizzle-leads";
+import { applyRetention } from "./services/retention";
+
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 const database = createDb(env.DATABASE_URL);
 
@@ -19,6 +22,8 @@ if (!env.RESEND_API_KEY) {
   consoleLogger.info("RESEND_API_KEY is not set: emails are printed here");
 }
 
+const leads = createDrizzleLeadRepository(database.db);
+
 const app = createApp({
   adminToken: env.API_ADMIN_TOKEN,
   links: { apiPublicUrl: env.API_PUBLIC_URL, webPublicUrl: env.WEB_PUBLIC_URL },
@@ -27,7 +32,7 @@ const app = createApp({
     cmsUrl: env.CMS_INTERNAL_URL,
     logger: consoleLogger,
   }),
-  leads: createDrizzleLeadRepository(database.db),
+  leads,
   broadcasts: createDrizzleBroadcastRepository(database.db),
   email: env.RESEND_API_KEY
     ? createResendSender({ apiKey: env.RESEND_API_KEY, from: env.EMAIL_FROM })
@@ -37,6 +42,12 @@ const app = createApp({
 const server = serve({ fetch: app.fetch, port: env.API_PORT }, (info) => {
   console.log(`[api] listening on http://localhost:${info.port}`);
 });
+
+// Also on start, since a deploy or restart resets the timer.
+const removeOldData = () =>
+  void applyRetention(leads, new Date(), consoleLogger);
+removeOldData();
+setInterval(removeOldData, DAY_MS).unref();
 
 function shutdown(signal: NodeJS.Signals) {
   console.log(`[api] received ${signal}, shutting down`);

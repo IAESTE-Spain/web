@@ -126,9 +126,27 @@ The AEPD's "Guía uso de cookies para herramientas de medición de audiencia" (J
 | Only the measurements the guide lists                | Mostly met. Page views, referrers, device and browser, load times, clicks and selections, and country are on the list. Goals, funnels, journeys, retention, cohorts and UTM attribution follow one visitor across pages and visits, which is more than the guide's per-page daily figures. They rest on the pseudonymous visitor value, so they carry the most risk. Drop them if a regulator objects. |
 | Users informed, for example in the privacy policy    | Met by the "Estadísticas de uso" and "Cookies" sections of the privacy policy.                                                                                                                                                                                                                                                                                                                         |
 | Device storage lasts at most 13 months               | Not applicable. The tracker only reads the `umami.disabled` entry of `localStorage` and writes nothing. No cookies.                                                                                                                                                                                                                                                                                    |
-| Data kept at most 25 months                          | Not enforced. Umami has no automatic deletion, so delete older data by hand (or with a scheduled SQL job) every few months.                                                                                                                                                                                                                                                                            |
+| Data kept at most 25 months                          | Not enforced yet. Umami has no automatic deletion; see "Deleting old data".                                                                                                                                                                                                                                                                                                                            |
 | Periodic review of lifetimes and retention           | Review this table once a year.                                                                                                                                                                                                                                                                                                                                                                         |
 | Transfers outside the EU follow the GDPR             | Met for Umami (Hetzner, Falkenstein, Germany). Resend, which only handles email and not analytics, stores data in the United States under standard contractual clauses.                                                                                                                                                                                                                                |
+
+## Deleting old data
+
+The privacy policy says usage statistics are kept for 25 months. This SQL enforces it. Run it monthly in the Umami database, with the value of `UMAMI_WEBSITE_ID` in place of `<website id>`. Umami's database also holds other websites, so keep the website condition on every line.
+
+```sql
+begin;
+delete from event_data where website_id = '<website id>' and created_at < now() - interval '25 months';
+delete from revenue where website_id = '<website id>' and created_at < now() - interval '25 months';
+delete from session_data where website_id = '<website id>' and created_at < now() - interval '25 months';
+delete from session_link where website_id = '<website id>' and created_at < now() - interval '25 months';
+delete from website_event where website_id = '<website id>' and created_at < now() - interval '25 months';
+delete from session s where website_id = '<website id>' and created_at < now() - interval '25 months'
+  and not exists (select 1 from website_event e where e.session_id = s.session_id);
+commit;
+```
+
+Contacts are cleaned up by the API itself, every day (`apps/api/src/services/retention.ts`).
 
 ## Not tracked
 

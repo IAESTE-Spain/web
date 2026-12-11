@@ -10,6 +10,7 @@ import {
   isNotNull,
   isNull,
   lt,
+  ne,
   or,
   sql,
 } from "drizzle-orm";
@@ -115,6 +116,47 @@ export function createDrizzleLeadRepository(db: Database): LeadRepository {
         .where(eq(leads.id, id))
         .returning({ id: leads.id });
       return rows.length > 0;
+    },
+
+    async dropUnconfirmed(expiredBefore) {
+      const rows = await db
+        .update(leads)
+        .set({
+          status: "not_subscribed",
+          consentAt: null,
+          consentIp: null,
+          confirmTokenHash: null,
+          confirmTokenExpiresAt: null,
+          // Not an action of the person's, so it must not count as activity.
+          updatedAt: sql`${leads.updatedAt}`,
+        })
+        .where(
+          and(
+            eq(leads.status, "pending"),
+            or(
+              lt(leads.confirmTokenExpiresAt, expiredBefore),
+              and(
+                isNull(leads.confirmTokenExpiresAt),
+                lt(leads.updatedAt, expiredBefore),
+              ),
+            ),
+          ),
+        )
+        .returning({ id: leads.id });
+      return rows.length;
+    },
+
+    async deleteInactive(inactiveSince) {
+      const rows = await db
+        .delete(leads)
+        .where(
+          and(
+            ne(leads.status, "confirmed"),
+            lt(leads.updatedAt, inactiveSince),
+          ),
+        )
+        .returning({ id: leads.id });
+      return rows.length;
     },
 
     async list(filters, { page, pageSize }) {
