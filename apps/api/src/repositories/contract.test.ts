@@ -156,6 +156,70 @@ for (const target of targets) {
         assert.equal(await leads.update(crypto.randomUUID(), {}), undefined);
       });
 
+      it("drops unconfirmed newsletter requests and keeps the contact", async () => {
+        const cutoff = new Date("2026-05-01T00:00:00Z");
+        const pending = (overrides: Partial<NewLead>) =>
+          leads.insert(
+            leadValues({
+              status: "pending",
+              consentIp: "203.0.113.1",
+              ...overrides,
+            }),
+          );
+        const overdue = await pending({
+          confirmTokenHash: "overdue",
+          confirmTokenExpiresAt: new Date("2026-04-30T23:59:59Z"),
+          updatedAt: new Date("2026-04-23T12:00:00Z"),
+        });
+        const noLink = await pending({
+          updatedAt: new Date("2026-04-23T12:00:00Z"),
+        });
+        const waiting = await pending({
+          confirmTokenExpiresAt: new Date("2026-05-01T00:00:01Z"),
+          updatedAt: new Date("2026-04-23T12:00:00Z"),
+        });
+        const subscriber = await leads.insert(
+          leadValues({ confirmTokenExpiresAt: new Date("2026-01-01") }),
+        );
+        assert.ok(overdue && noLink && waiting && subscriber);
+
+        assert.equal(await leads.dropUnconfirmed(cutoff), 2);
+
+        assert.deepEqual(await leads.findById(overdue.id), {
+          ...overdue,
+          status: "not_subscribed",
+          consentAt: null,
+          consentIp: null,
+          confirmTokenHash: null,
+          confirmTokenExpiresAt: null,
+        });
+        const status = async (id: string) => (await leads.findById(id))?.status;
+        assert.equal(await status(noLink.id), "not_subscribed");
+        assert.equal(await status(waiting.id), "pending");
+        assert.equal(await status(subscriber.id), "confirmed");
+      });
+
+      it("erases inactive contacts but not newsletter subscribers", async () => {
+        const cutoff = new Date("2026-05-01T00:00:00Z");
+        const old = new Date("2026-04-30T23:59:59Z");
+        for (const values of [
+          { name: "Old", status: "not_subscribed", updatedAt: old },
+          { name: "Left", status: "unsubscribed", updatedAt: old },
+          { name: "Reader", status: "confirmed", updatedAt: old },
+          { name: "New", status: "not_subscribed", updatedAt: cutoff },
+        ] as const) {
+          await leads.insert(leadValues(values));
+        }
+
+        assert.equal(await leads.deleteInactive(cutoff), 2);
+
+        const left = await leads.listAll(filters({}), 10);
+        assert.deepEqual(left.map((lead) => lead.name).sort(), [
+          "New",
+          "Reader",
+        ]);
+      });
+
       it("filters, counts and pages newest first", async () => {
         await leads.insert(leadValues({ name: "Ana", status: "pending" }));
         await leads.insert(

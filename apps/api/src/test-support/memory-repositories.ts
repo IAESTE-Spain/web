@@ -37,6 +37,13 @@ export function createMemoryLeadRepository(
   now: () => Date = () => new Date(),
 ): LeadRepository {
   const all = () => [...store.leads.values()];
+  const remove = (id: string) => {
+    const existed = store.leads.delete(id);
+    for (const [key, row] of store.recipients) {
+      if (row.leadId === id) store.recipients.delete(key);
+    }
+    return existed;
+  };
   const find = (predicate: (lead: Lead) => boolean) =>
     Promise.resolve(all().find(predicate));
 
@@ -94,12 +101,33 @@ export function createMemoryLeadRepository(
       return Promise.resolve(updated);
     },
 
-    delete(id) {
-      const existed = store.leads.delete(id);
-      for (const [key, row] of store.recipients) {
-        if (row.leadId === id) store.recipients.delete(key);
+    delete: (id) => Promise.resolve(remove(id)),
+
+    dropUnconfirmed(expiredBefore) {
+      const overdue = all().filter(
+        (lead) =>
+          lead.status === "pending" &&
+          (lead.confirmTokenExpiresAt ?? lead.updatedAt) < expiredBefore,
+      );
+      for (const lead of overdue) {
+        store.leads.set(lead.id, {
+          ...lead,
+          status: "not_subscribed",
+          consentAt: null,
+          consentIp: null,
+          confirmTokenHash: null,
+          confirmTokenExpiresAt: null,
+        });
       }
-      return Promise.resolve(existed);
+      return Promise.resolve(overdue.length);
+    },
+
+    deleteInactive(inactiveSince) {
+      const inactive = all().filter(
+        (lead) => lead.status !== "confirmed" && lead.updatedAt < inactiveSince,
+      );
+      for (const lead of inactive) remove(lead.id);
+      return Promise.resolve(inactive.length);
     },
 
     list(filters, { page, pageSize }) {

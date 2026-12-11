@@ -62,8 +62,8 @@ export const legalEn = {
       ),
       h("h2", "How long we keep your data"),
       ul([
-        "Contacts from the form and the newsletter: until you unsubscribe or ask us to delete them. We review contacts every two years and delete those we no longer need.",
-        "Contacts who do not confirm their email address: we delete them 30 days after the confirmation link expires.",
+        "Contacts: two years after your last activity with us, or sooner if you ask us to delete them. If you get the newsletter, for as long as you are subscribed.",
+        "Newsletter requests that are not confirmed: 30 days after the link expires we delete the request and the consent data. The contact follows the period above.",
         "Usage statistics: 25 months.",
       ]),
       h("h2", "Your rights"),

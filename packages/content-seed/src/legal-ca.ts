@@ -62,8 +62,8 @@ export const legalCa = {
       ),
       h("h2", "Quant de temps conservem les teves dades"),
       ul([
-        "Contactes del formulari i del butlletí: fins que et donis de baixa o ens demanis que els esborrem. Revisem els contactes cada dos anys i esborrem els que ja no calen.",
-        "Contactes que no confirmen el correu: els esborrem 30 dies després que caduqui l'enllaç de confirmació.",
+        "Contactes: dos anys des de la teva última activitat amb nosaltres, o abans si ens demanes que els esborrem. Si reps el butlletí, mentre hi estiguis subscrit.",
+        "Peticions de butlletí sense confirmar: 30 dies després que caduqui l'enllaç esborrem la petició i les dades del consentiment. El contacte segueix el termini anterior.",
         "Estadístiques d'ús: 25 mesos.",
       ]),
       h("h2", "Els teus drets"),

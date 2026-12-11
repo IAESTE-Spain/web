@@ -45,6 +45,17 @@ export interface LeadRepository {
   insert(values: NewLead): Promise<Lead | undefined>;
   update(id: string, patch: LeadPatch): Promise<Lead | undefined>;
   delete(id: string): Promise<boolean>;
+  /**
+   * Turns pending leads whose opt-in link expired before `expiredBefore` into
+   * `not_subscribed` ones and forgets their consent. A pending lead without a
+   * link counts from its last change. Returns how many changed.
+   */
+  dropUnconfirmed(expiredBefore: Date): Promise<number>;
+  /**
+   * Erases leads unchanged since `inactiveSince`, except newsletter
+   * subscribers. Returns how many.
+   */
+  deleteInactive(inactiveSince: Date): Promise<number>;
   /** Newest first. */
   list(
     filters: LeadFilters,

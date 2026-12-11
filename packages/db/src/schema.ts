@@ -53,7 +53,7 @@ export const leads = pgTable(
     status: leadStatus().notNull().default("pending"),
     /**
      * When and from where marketing consent was last given. Null when the
-     * person has never asked for the newsletter.
+     * person has no newsletter request.
      */
     consentAt: t.timestamp("consent_at", { withTimezone: true }),
     consentIp: t.text("consent_ip"),
