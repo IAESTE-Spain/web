@@ -251,7 +251,12 @@ export interface WireCoCon extends WireGlobalBase {
   information?: Maybe<WireCardSection & { places?: Maybe<WirePlace[]> }>;
   arrival?: Maybe<WireCardSection & { journeys?: Maybe<WireJourney[]> }>;
   programme?: Maybe<WireScheduleSection>;
-  workshops?: Maybe<WireCardSection & { sessions?: Maybe<WireSession[]> }>;
+  workshops?: Maybe<
+    WireCardSection & {
+      pageImage?: Maybe<Relation<WireMedia>>;
+      sessions?: Maybe<WireSession[]>;
+    }
+  >;
   team?: Maybe<WirePeopleSection>;
   fees?: Maybe<
     WireCardSection & {
@@ -260,7 +265,12 @@ export interface WireCoCon extends WireGlobalBase {
       excluded?: Maybe<string>;
     }
   >;
-  policies?: Maybe<WireCardSection & { contact?: Maybe<WireContactCard> }>;
+  policies?: Maybe<
+    WireCardSection & {
+      pageImage?: Maybe<Relation<WireMedia>>;
+      contact?: Maybe<WireContactCard>;
+    }
+  >;
 }
 
 export interface WireContact extends WireGlobalBase {

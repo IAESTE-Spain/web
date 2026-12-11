@@ -120,6 +120,28 @@ export const IMAGES = {
     height: 1600,
     focal: { x: 100, y: 78 },
   },
+  coconWorkshops: {
+    filename: "cocon-norway-delegations.jpg",
+    alt: {
+      es: "Las delegaciones de CoCon Noruega 2026 posan con sus banderas junto a un lago",
+      en: "The CoCon Norway 2026 delegations pose with their flags beside a lake",
+      ca: "Les delegacions de CoCon Noruega 2026 posen amb les seves banderes vora un llac",
+    },
+    width: 2400,
+    height: 1600,
+    focal: { x: 50, y: 78 },
+  },
+  coconWellbeing: {
+    filename: "cocon-norway-spain.jpg",
+    alt: {
+      es: "La delegación española sostiene su bandera junto a un lago en CoCon Noruega 2026",
+      en: "The Spanish delegation holds its flag beside a lake at CoCon Norway 2026",
+      ca: "La delegació espanyola sosté la seva bandera vora un llac a CoCon Noruega 2026",
+    },
+    width: 2400,
+    height: 1600,
+    focal: { x: 50, y: 42 },
+  },
   coconLucia: {
     filename: "cocon-lucia-wenhua-torres.jpg",
     alt: "Lucía Wenhua Torres",

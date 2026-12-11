@@ -230,6 +230,10 @@ export function mapCoCon(
       const fee = id === "fees" ? feeOf(wire.fees) : undefined;
       const sessions =
         id === "workshops" ? sessionsOf(wire.workshops?.sessions, ctx) : [];
+      const image =
+        id === "workshops" || id === "policies"
+          ? mapMedia(wire[id]?.pageImage, ctx.mediaOrigin)
+          : undefined;
       const empty =
         items.length === 0 &&
         !contact &&
@@ -251,6 +255,7 @@ export function mapCoCon(
           journeys: journeys.length > 0 ? journeys : undefined,
           fee,
           sessions: sessions.length > 0 ? sessions : undefined,
+          image,
         }),
       ];
     }),

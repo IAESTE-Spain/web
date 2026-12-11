@@ -1,4 +1,16 @@
-import type { ArrayField, Field } from "payload";
+import type { ArrayField, Field, UploadField } from "payload";
+
+/** The header photo of a section that has a page of its own. */
+export const pageImageField = (): UploadField => ({
+  name: "pageImage",
+  type: "upload",
+  relationTo: "media",
+  label: "Foto de su página",
+  admin: {
+    description:
+      "Cabecera de la página de esta sección, en horizontal. Sin foto, sale la de la cabecera de CoCon.",
+  },
+});
 
 /** CoCon's hostels and venues, grouped by type on the page. */
 export const placesField = (): ArrayField => ({

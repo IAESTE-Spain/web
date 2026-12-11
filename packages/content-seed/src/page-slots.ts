@@ -23,12 +23,16 @@ export function pageSlots<T>(image: (key: ImageKey) => T) {
     join: hero("heroJoin"),
     cocon: {
       ...hero("heroCoCon"),
+      workshops: { pageImage: image("coconWorkshops") },
       team: {
         members: coconOrganisers.map(({ photo }) =>
           photo ? { photo: image(photo) } : {},
         ),
       },
-      policies: { contact: { photo: image("coconLaura") } },
+      policies: {
+        pageImage: image("coconWellbeing"),
+        contact: { photo: image("coconLaura") },
+      },
     },
     companies: hero("heroCompanies"),
     universities: hero("heroUniversities"),

@@ -23,6 +23,7 @@ import * as migration_20261209_195352_cocon_trust_card from './20261209_195352_c
 import * as migration_20261209_234929_cocon_structured_sections from './20261209_234929_cocon_structured_sections';
 import * as migration_20261211_030315_legal_cookies from './20261211_030315_legal_cookies';
 import * as migration_20261211_161959_experience_kind from './20261211_161959_experience_kind';
+import * as migration_20261211_170932_cocon_page_images from './20261211_170932_cocon_page_images';
 
 export const migrations = [
   {
@@ -148,6 +149,11 @@ export const migrations = [
   {
     up: migration_20261211_161959_experience_kind.up,
     down: migration_20261211_161959_experience_kind.down,
-    name: '20261211_161959_experience_kind'
+    name: '20261211_161959_experience_kind',
+  },
+  {
+    up: migration_20261211_170932_cocon_page_images.up,
+    down: migration_20261211_170932_cocon_page_images.down,
+    name: '20261211_170932_cocon_page_images'
   },
 ];
