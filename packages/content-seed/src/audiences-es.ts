@@ -81,7 +81,7 @@ export const audiencesEs = {
         ul([
           "Estar matriculado en un grado, máster o doctorado de un centro miembro de IAESTE España, o haber terminado hace menos de un año. La mayoría de las ofertas son de ingeniería, ciencias, arquitectura, informática y otras carreras técnicas.",
           "Cumplir lo que pide cada oferta. Muchas exigen dos cursos aprobados, un nivel de inglés y a veces otro idioma o una herramienta concreta.",
-          "La cuota de estudiante es de 220 € (320 € si tu centro no es miembro) y se paga al presentar la candidatura. Se devuelve entera si la empresa cancela por motivos ajenos a tu perfil, y la mitad si renuncias con al menos 45 días de antelación.",
+          "La cuota de estudiante es de 220 € y se paga al presentar la candidatura. Se devuelve entera si la empresa cancela por motivos ajenos a tu perfil, y la mitad si renuncias con al menos 45 días de antelación.",
           "Necesitas un seguro de viaje, salud y accidentes para toda la estancia. Recomendamos Swisscare. El viaje, el visado y el seguro los pagas tú.",
           "No contactes con la empresa hasta que te acepte. La candidatura va siempre a través de tu comité y de la plataforma de intercambio de IAESTE.",
         ]),

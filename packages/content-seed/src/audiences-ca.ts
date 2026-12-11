@@ -82,7 +82,7 @@ export const audiencesCa = {
         ul([
           "Estar matriculat en un grau, màster o doctorat d'un centre membre d'IAESTE Espanya, o haver acabat fa menys d'un any. La majoria d'ofertes són d'enginyeria, ciències, arquitectura, informàtica i altres estudis tècnics.",
           "Complir el que demana cada oferta. Moltes exigeixen dos cursos aprovats, un nivell d'anglès i de vegades una altra llengua o una eina concreta.",
-          "La quota d'estudiant és de 220 € (320 € si el teu centre no és membre) i es paga en presentar la candidatura. Es retorna sencera si l'empresa cancel·la per motius aliens al teu perfil, i la meitat si hi renuncies amb almenys 45 dies d'antelació.",
+          "La quota d'estudiant és de 220 € i es paga en presentar la candidatura. Es retorna sencera si l'empresa cancel·la per motius aliens al teu perfil, i la meitat si hi renuncies amb almenys 45 dies d'antelació.",
           "Necessites una assegurança de viatge, salut i accidents per a tota l'estada. Recomanem Swisscare. El viatge, el visat i l'assegurança els pagues tu.",
           "No contactis amb l'empresa fins que t'accepti. La candidatura passa sempre pel teu comitè i per la plataforma d'intercanvi d'IAESTE.",
         ]),

@@ -82,7 +82,7 @@ export const audiencesEn = {
         ul([
           "Be enrolled on a bachelor's, master's or PhD at a member centre of IAESTE Spain, or have graduated less than a year ago. Most offers are in engineering, science, architecture, computing and other technical degrees.",
           "Meet what each offer asks for. Many require two completed years, a level of English and sometimes another language or a specific tool.",
-          "The student fee is 220 € (320 € if your centre is not a member) and is paid when you apply. It is refunded in full if the employer cancels for reasons unrelated to your profile, and by half if you withdraw at least 45 days before the start.",
+          "The student fee is 220 € and is paid when you apply. It is refunded in full if the employer cancels for reasons unrelated to your profile, and by half if you withdraw at least 45 days before the start.",
           "You need travel, health and accident insurance for the whole stay. We recommend Swisscare. Travel, visa and insurance are at your cost.",
           "Do not contact the employer until they accept you. Applications always go through your committee and the IAESTE exchange platform.",
         ]),
