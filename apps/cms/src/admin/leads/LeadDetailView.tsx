@@ -107,7 +107,7 @@ async function LeadDetail({
       <header className="iaeste-view__header">
         <h1 className="iaeste-view__title">{lead.name}</h1>
         <Pill pillStyle={leadStatusPill[lead.status]}>
-          {leadStatusLabels[lead.status]}
+          Newsletter: {leadStatusLabels[lead.status].toLowerCase()}
         </Pill>
       </header>
 

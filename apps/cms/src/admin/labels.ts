@@ -12,7 +12,7 @@ export const leadStatusLabels: Record<LeadStatus, string> = {
   pending: "Pendiente de confirmar",
   confirmed: "Confirmado",
   unsubscribed: "Dado de baja",
-  not_subscribed: "Sin newsletter",
+  not_subscribed: "No suscrito",
 };
 
 export const interestLabels: Record<LeadInterest, string> = {
