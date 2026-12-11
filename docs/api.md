@@ -22,7 +22,7 @@ Timestamps are ISO 8601 strings in UTC.
 | `POST /v1/unsubscribe?token=`    | Unsubscribes. RFC 8058 one-click: this is the URL in `List-Unsubscribe`. The site's unsubscribe page calls it too. | `200 { status: "unsubscribed" }`, `404 { error: "invalid_token" }`                         |
 | `GET /v1/unsubscribe?token=`     | Changes nothing.                                                                       | `303` to the site's unsubscribe page, see below                                           |
 
-`POST /v1/leads` takes `leadFormSchema`. Every lead has a `name`, an `email`, a `locale` and an `interest`, which decides the rest:
+`POST /v1/leads` takes `leadFormSchema`. Every lead has a `name`, an `email`, a `locale`, `privacy: true` (the privacy policy accepted) and an `interest`, which decides the rest:
 
 | `interest`                    | Also required             | Optional          |
 | ----------------------------- | ------------------------- | ----------------- |

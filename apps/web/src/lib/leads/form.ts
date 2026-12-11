@@ -26,6 +26,7 @@ export const leadFields = [
   "organisation",
   "message",
   "newsletter",
+  "privacy",
 ] as const;
 export type LeadField = (typeof leadFields)[number];
 
@@ -93,6 +94,7 @@ export function leadInputFromFormData(
     utmMedium: utm.utmMedium,
     utmCampaign: utm.utmCampaign,
     newsletter: formData.get("newsletter") === "on",
+    privacy: formData.get("privacy") === "on",
     website: optional("website"),
   };
 }

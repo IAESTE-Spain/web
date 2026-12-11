@@ -129,7 +129,7 @@ export const SiteSettings: GlobalConfig = {
               label: "Aviso de cookies",
               admin: {
                 description:
-                  "El aviso que pide permiso para las cookies. Los botones y el enlace a la política de privacidad no cambian. Si dejas un campo vacío, se usa el texto por defecto.",
+                  "El aviso que pide permiso para las cookies. Los botones y el enlace a la política de cookies no cambian. Si dejas un campo vacío, se usa el texto por defecto.",
               },
               fields: [
                 {
@@ -147,7 +147,7 @@ export const SiteSettings: GlobalConfig = {
                   maxLength: 300,
                   admin: {
                     description:
-                      "Di para qué se usan las cookies. Si añades cookies nuevas, actualiza también la política de privacidad.",
+                      "Di para qué se usan las cookies. Si añades cookies nuevas, actualiza también la política de cookies.",
                   },
                 },
               ],

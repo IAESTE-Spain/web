@@ -95,17 +95,17 @@ Vuelve al panel y pulsa **Publicar cambios**. La web cambia en unos segundos.
 
 ## Qué documento es cada página
 
-| En el panel    | En la web                |
-| -------------- | ------------------------ |
-| Inicio         | iaeste.es                |
-| Quiénes somos  | iaeste.es/sobre-nosotros |
-| Estudiantes    | iaeste.es/estudiantes    |
-| Empresas       | iaeste.es/empresas       |
-| Universidades  | iaeste.es/universidades  |
-| Participa      | iaeste.es/estudiantes    |
-| CoCon          | cocon.iaeste.es          |
-| Contacto       | iaeste.es/contacto       |
-| Textos legales | iaeste.es/privacidad     |
+| En el panel    | En la web                                                      |
+| -------------- | -------------------------------------------------------------- |
+| Inicio         | iaeste.es                                                      |
+| Quiénes somos  | iaeste.es/sobre-nosotros                                       |
+| Estudiantes    | iaeste.es/estudiantes                                          |
+| Empresas       | iaeste.es/empresas                                             |
+| Universidades  | iaeste.es/universidades                                        |
+| Participa      | iaeste.es/estudiantes                                          |
+| CoCon          | cocon.iaeste.es                                                |
+| Contacto       | iaeste.es/contacto                                             |
+| Textos legales | iaeste.es/privacidad, iaeste.es/cookies, iaeste.es/aviso-legal |
 
 ---
 

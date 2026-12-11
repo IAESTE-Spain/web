@@ -35,7 +35,7 @@ import {
   OTHER_UNIVERSITY,
 } from "@/lib/leads/form";
 import { utmFromSearchParams } from "@/lib/leads/utm";
-import { describedBy, Field } from "./fields";
+import { describedBy, Field, FieldError } from "./fields";
 import { LeadSuccess } from "./lead-success";
 import { LEAD_PREFILL_EVENT } from "./prefill";
 
@@ -330,6 +330,34 @@ export function LeadFormFrame({
         </label>
       </div>
 
+      <div className="-mt-3 flex items-start gap-3 sm:col-span-2">
+        <input
+          type="checkbox"
+          {...control("privacy")}
+          defaultChecked={values.privacy === "on"}
+          className="accent-navy mt-0.5 size-5 shrink-0 cursor-pointer"
+        />
+        <div className="flex flex-col gap-2">
+          <label
+            htmlFor={fieldId("privacy")}
+            className="text-ink text-sm leading-relaxed"
+          >
+            {t.rich("privacy", {
+              link: (chunks) => (
+                <Link
+                  href="/privacy"
+                  target="_blank"
+                  className="text-blue-strong font-semibold underline underline-offset-3"
+                >
+                  {chunks}
+                </Link>
+              ),
+            })}
+          </label>
+          <FieldError id={fieldId("privacy")} error={errors.privacy} />
+        </div>
+      </div>
+
       {/* Hidden from people; bots that fill every field give themselves away. */}
       <div
         aria-hidden
@@ -346,19 +374,7 @@ export function LeadFormFrame({
       </div>
 
       <div className="flex flex-col items-start gap-4 sm:col-span-2">
-        <p className="text-ink-soft text-sm leading-relaxed">
-          {t.rich("privacy", {
-            link: (chunks) => (
-              <Link
-                href="/privacy"
-                target="_blank"
-                className="text-blue-strong font-semibold underline underline-offset-3"
-              >
-                {chunks}
-              </Link>
-            ),
-          })}
-        </p>
+        <p className="text-ink-soft text-sm leading-relaxed">{t("dataUse")}</p>
         <Button
           type="submit"
           size="lg"

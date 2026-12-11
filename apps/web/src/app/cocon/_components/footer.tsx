@@ -8,6 +8,7 @@ import type { SiteSettings } from "@/lib/content";
 import { Lockup } from "@/components/brand/logo";
 import { SOCIAL_NETWORKS, SocialIcon } from "@/components/brand/social-icon";
 import { CookieSettingsButton } from "@/components/layout/cookie-banner";
+import { legalNav } from "@/components/layout/nav";
 import { SiteCredit } from "@/components/layout/site-credit";
 import { Container } from "@/components/sections/container";
 import { localizedPath } from "@/lib/routes";
@@ -83,12 +84,15 @@ export async function CoconFooter({
               ? `© ${year} ${settings.footer.legalName}`
               : t("Footer.rights", { year })}
           </span>
-          <a
-            href={absoluteUrl(localizedPath(locale, "/privacy"))}
-            className={linkClass}
-          >
-            {t("Nav.privacy")}
-          </a>
+          {legalNav.map(({ key, href }) => (
+            <a
+              key={key}
+              href={absoluteUrl(localizedPath(locale, href))}
+              className={linkClass}
+            >
+              {t(`Nav.${key}`)}
+            </a>
+          ))}
           <CookieSettingsButton label={t("Footer.cookies")} />
           <SiteCredit label={t("Footer.credit")} />
         </p>

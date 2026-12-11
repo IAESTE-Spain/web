@@ -33,6 +33,8 @@
     "faq": "FAQ",
     "contact": "Contact",
     "privacy": "Privacy",
+    "cookies": "Cookies",
+    "legalNotice": "Legal notice",
     "brand": "Brand"
   },
   "CoCon": {
@@ -395,7 +397,8 @@
     "phone": "WhatsApp",
     "addMessage": "Want to add a message?",
     "newsletter": "I'd like to receive the IAESTE newsletter",
-    "privacy": "IAESTE España uses your details to reply to you, as the <link>privacy policy</link> explains.",
+    "privacy": "I have read and accept the <link>privacy policy</link>",
+    "dataUse": "IAESTE España uses your details to reply to you.",
     "honeypot": "Leave this field empty",
     "optional": "optional",
     "submit": "Get information",
@@ -411,6 +414,7 @@
       "phoneInvalid": "Enter a valid number, like +34 600 000 000.",
       "organisationRequired": "Enter the name of your company or university.",
       "messageRequired": "Write a message.",
+      "privacyRequired": "Tick the box to accept the privacy policy.",
       "interestInvalid": "Choose what you are interested in.",
       "tooLong": "This is too long. Please shorten it.",
       "rateLimited": "We have received a lot of submissions from your connection. Try again in {minutes} minutes.",

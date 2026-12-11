@@ -21,6 +21,7 @@ import { Container } from "../sections/container";
 import { CookieSettingsButton } from "./cookie-banner";
 import {
   committeeNav,
+  legalNav,
   pageHref,
   programmeNav,
   withCommitteePages,
@@ -181,12 +182,15 @@ export async function CommitteeFooter({
               ? `© ${year} ${settings.footer.legalName}`
               : t("Footer.rights", { year })}
           </span>
-          <a
-            href={national("/privacy")}
-            className="underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-white"
-          >
-            {t("Nav.privacy")}
-          </a>
+          {legalNav.map(({ key, href }) => (
+            <a
+              key={key}
+              href={national(href)}
+              className="underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-white"
+            >
+              {t(`Nav.${key}`)}
+            </a>
+          ))}
           <CookieSettingsButton label={t("Footer.cookies")} />
           <SiteCredit label={t("Footer.credit")} />
         </p>

@@ -14,6 +14,8 @@ type NavKey =
   | "faq"
   | "contact"
   | "privacy"
+  | "cookies"
+  | "legalNotice"
   | "brand";
 
 export interface NavItem {
@@ -39,6 +41,13 @@ export const secondaryNav: NavItem[] = [
   { key: "contact", href: "/contact" },
   { key: "privacy", href: "/privacy" },
 ];
+
+/** The legal pages, which every site's footer links to. */
+export const legalNav = [
+  { key: "privacy", href: "/privacy" },
+  { key: "cookies", href: "/cookies" },
+  { key: "legalNotice", href: "/legal-notice" },
+] as const satisfies NavItem[];
 
 /** Footer columns. */
 export const footerNav: {
@@ -69,7 +78,7 @@ export const footerNav: {
       { key: "blog", href: "/blog" },
       { key: "contact", href: "/contact" },
       { key: "brand", href: "/brand" },
-      { key: "privacy", href: "/privacy" },
+      ...legalNav,
     ],
   },
 ];

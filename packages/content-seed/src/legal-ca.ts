@@ -12,7 +12,7 @@ export const legalCa = {
         "El responsable del tractament de les teves dades és IAESTE España, amb CIF V78838323.",
       ),
       ul([
-        "Adreça: Universitat Politècnica de València, Edificio 8K, planta baja, ala oeste, despachos 11-13, 46022 València",
+        "Adreça: Universitat Politècnica de València, Edificio 8H, Camino de Vera s/n, 46022 València",
         "Correu electrònic: office@iaeste.es",
         "Telèfon: 963 699 480",
       ]),
@@ -107,20 +107,11 @@ export const legalCa = {
         "No registra el que escrius al formulari ni el que cerques al cercador de comitès. IAESTE España no cedeix aquestes dades a tercers, no les fa servir per a publicitat i no les combina amb les dades del formulari.",
       ),
       h("h2", "Galetes i tecnologies similars"),
-      p(
-        "Aquest web no fa servir galetes de publicitat, i Umami, l'eina d'estadístiques, no fa servir galetes. El web fa servir aquestes:",
-      ),
-      ul([
-        "iaeste_consent desa si has acceptat o rebutjat les galetes, per no tornar-te a preguntar. Dura un any. És necessària per recordar la teva decisió i no requereix consentiment.",
-        "iaeste_utm desa les etiquetes de campanya (utm_source, utm_medium i utm_campaign) de la primera pàgina que visites, per saber des de quina campanya va arribar la teva sol·licitud si ens envies el formulari. S'esborra quan tanques el navegador. Només la desem si l'acceptes.",
+      p([
+        "Les galetes que fa servir aquest web s'expliquen a la ",
+        { text: "política de galetes", href: "/cookies" },
+        ".",
       ]),
-      p(
-        "Pots canviar la teva decisió quan vulguis des de l'enllaç «Configurar galetes» del peu de pàgina. Si rebutges les galetes, el web funciona igual.",
-      ),
-      p(
-        "Les persones que editen el web al gestor de continguts reben una galeta quan inicien la sessió. És estrictament necessària perquè puguin entrar.",
-      ),
-      p("Si afegim altres galetes, abans actualitzarem aquesta política."),
       h("h2", "Política de protecció de dades"),
       p(
         "La Direcció / Òrgan de Govern d'IAESTE España (d'ara endavant, el responsable del tractament) assumeix la màxima responsabilitat i el màxim compromís amb l'establiment, la implementació i el manteniment d'aquesta Política de Protecció de Dades, garantint la millora contínua del responsable del tractament amb l'objectiu d'assolir l'excel·lència en relació amb el compliment del Reglament (UE) 2016/679 del Parlament Europeu i del Consell, de 27 d'abril de 2016, relatiu a la protecció de les persones físiques pel que fa al tractament de dades personals i a la lliure circulació d'aquestes dades i pel qual es deroga la Directiva 95/46/CE (Reglament general de protecció de dades) (DOUE L 119/1, 04-05-2016), i de la normativa espanyola de protecció de dades de caràcter personal (llei orgànica, legislació sectorial específica i les seves normes de desplegament).",
@@ -154,6 +145,25 @@ export const legalCa = {
       ),
     ),
   },
+  cookies: {
+    title: "Política de galetes",
+    body: richText(
+      p(
+        "Aquest web no fa servir galetes de publicitat, i Umami, l'eina d'estadístiques, no fa servir galetes. El web fa servir aquestes:",
+      ),
+      ul([
+        "iaeste_consent desa si has acceptat o rebutjat les galetes, per no tornar-te a preguntar. Dura un any. És necessària per recordar la teva decisió i no requereix consentiment.",
+        "iaeste_utm desa les etiquetes de campanya (utm_source, utm_medium i utm_campaign) de la primera pàgina que visites, per saber des de quina campanya va arribar la teva sol·licitud si ens envies el formulari. S'esborra quan tanques el navegador. Només la desem si l'acceptes.",
+      ]),
+      p(
+        "Pots canviar la teva decisió quan vulguis des de l'enllaç «Configurar galetes» del peu de pàgina. Si rebutges les galetes, el web funciona igual.",
+      ),
+      p(
+        "Les persones que editen el web al gestor de continguts reben una galeta quan inicien la sessió. És estrictament necessària perquè puguin entrar.",
+      ),
+      p("Si afegim altres galetes, abans actualitzarem aquesta política."),
+    ),
+  },
   legalNotice: {
     title: "Avís legal",
     body: richText(
@@ -164,7 +174,7 @@ export const legalCa = {
         "Denominació social: IAESTE España",
         "CIF/NIF: V78838323",
         "Activitat: associació sense ànim de lucre de pràctiques a l'estranger per a estudiants",
-        "Adreça: Universitat Politècnica de València, Edificio 8K, planta baja, ala oeste, despachos 11-13, 46022 València",
+        "Adreça: Universitat Politècnica de València, Edificio 8H, Camino de Vera s/n, 46022 València",
         "Telèfon: 963 699 480",
         "Correu electrònic: office@iaeste.es",
         "Web: www.iaeste.es",

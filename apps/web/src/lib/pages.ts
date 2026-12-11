@@ -63,6 +63,16 @@ const FALLBACK_DESCRIPTION: Partial<
     en: "How IAESTE Spain handles the personal data this site collects, what for, and how to exercise your rights.",
     ca: "Com tracta IAESTE Espanya les dades personals que recull aquest web, amb quina finalitat i com exercir els teus drets.",
   },
+  cookies: {
+    es: "Qué cookies usa la web de IAESTE España, para qué sirven y cómo aceptarlas o rechazarlas.",
+    en: "Which cookies the IAESTE Spain website uses, what they are for and how to accept or reject them.",
+    ca: "Quines galetes fa servir el web d'IAESTE Espanya, per a què serveixen i com acceptar-les o rebutjar-les.",
+  },
+  "legal-notice": {
+    es: "Quién es el titular de la web de IAESTE España, cómo contactar y cómo se pueden usar sus contenidos.",
+    en: "Who owns the IAESTE Spain website, how to contact them and how its contents can be used.",
+    ca: "Qui és el titular del web d'IAESTE Espanya, com contactar-hi i com se'n poden fer servir els continguts.",
+  },
 };
 
 /** Internal route → key of the fixed page that owns its copy. */
@@ -79,6 +89,8 @@ const STATIC_KEYS: Partial<Record<AppPathname, StaticPageKey>> = {
   "/contact": "contact",
   "/faq": "faq",
   "/privacy": "privacy",
+  "/cookies": "cookies",
+  "/legal-notice": "legal-notice",
 };
 
 function everyLocale(route: AppPathname, params: RouteParams = {}) {

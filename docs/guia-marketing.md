@@ -83,7 +83,7 @@ Cada página fija de la web corresponde a un documento en **Páginas**. La tabla
 | Participa             | `iaeste.es/estudiantes` (la vida en un comité y qué hacer si no hay uno)          |
 | CoCon                 | `cocon.iaeste.es`                                                                 |
 | Contacto              | `iaeste.es/contacto`                                                              |
-| Textos legales        | `iaeste.es/privacidad` (política de privacidad y aviso legal, en la misma página) |
+| Textos legales        | `iaeste.es/privacidad`, `iaeste.es/cookies` y `iaeste.es/aviso-legal`             |
 | Ajustes del sitio     | No es una página; alimenta datos que aparecen en varias páginas (ver más abajo).  |
 
 Cada página fija está organizada en pestañas: una por sección de la página, en el mismo orden en que aparecen al desplazarte hacia abajo, más una pestaña final de **SEO** (ver la sección 12). Dentro de cada pestaña encontrarás bloques repetidos en varias páginas:
@@ -119,7 +119,7 @@ Cabecera sin imagen ni botón principal, los canales de contacto (un correo por 
 
 ### Textos legales
 
-Dos pestañas: política de privacidad y aviso legal, cada una con título, fecha de última actualización y el texto. El formulario de contacto de leads enlaza a la política de privacidad, así que debe estar publicada antes de que ese formulario funcione en producción.
+Tres pestañas: política de privacidad, política de cookies y aviso legal, cada una con título, fecha de última actualización y el texto. Cada una es una página. Los formularios piden aceptar la política de privacidad, así que debe estar publicada antes de que ese formulario funcione en producción.
 
 ### Ajustes del sitio
 

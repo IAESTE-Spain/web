@@ -30,7 +30,7 @@ Where the facts in this knowledge base were read, all checked on 2026-09-25. Thi
 
 ## Conflicts and how they were settled
 
-- Office building. Old site, CER and the Reglamento say Edificio 8K; iaeste.org says 8H. We use 8K.
+- Office building. Old site, CER and the Reglamento say Edificio 8K; iaeste.org and IAESTE Spain itself (December 2026) say 8H. We use 8H.
 - Students a year. Old site (2024) says around 60; CER (2021) 170–200; dossier (2000s) 300+. Joel chose 60.
 - Company internship length. Old site FAQ said 3 to 18 months; IAESTE caps at 52 weeks. We say 6 weeks to 12 months.
 - Student fee. Old site 220 €/320 €; Málaga 210 €; a 2021 article 200 € plus 20–60 € regional. The site states 220 €, the association's own latest figure, and asks students of centres that are not members to write to us.

@@ -288,6 +288,7 @@ export interface WireLegalText {
 
 export interface WireLegal extends WireGlobalBase {
   privacy?: Maybe<WireLegalText>;
+  cookies?: Maybe<WireLegalText>;
   legalNotice?: Maybe<WireLegalText>;
 }
 

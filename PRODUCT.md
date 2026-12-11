@@ -26,7 +26,7 @@ IAESTE Spain is the Spanish member of IAESTE, a student-run exchange network tha
 ## Operating Context
 
 - Students reach the site from Instagram, LinkedIn and other social posts, mostly on mobile.
-- Local committees are the student's first point of contact; the national office sits at Universitat Politècnica de València (Edificio 8K, Camino de Vera s/n, 46022 Valencia).
+- Local committees are the student's first point of contact; the national office sits at Universitat Politècnica de València (Edificio 8H, Camino de Vera s/n, 46022 Valencia).
 - Content is edited by the marketing team in Payload CMS (`apps/cms`) without code. Leads are stored by `apps/api`.
 - The site is published in Spanish (default) and English, with translated URLs.
 - Applications themselves happen in IAESTE's international system; this site does not process applications.

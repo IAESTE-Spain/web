@@ -36,7 +36,7 @@ export function pageSlots<T>(image: (key: ImageKey) => T) {
       office: {
         name: "Secretaría General de IAESTE España",
         address:
-          "Universitat Politècnica de València, Edificio 8K\nCamino de Vera s/n\n46022 Valencia\n+34 963 699 480",
+          "Universitat Politècnica de València, Edificio 8H\nCamino de Vera s/n\n46022 Valencia\n+34 963 699 480",
         latitude: 39.4809,
         longitude: -0.342,
       },

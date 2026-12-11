@@ -12,7 +12,7 @@ export const legalEn = {
         "The controller of your data is IAESTE España, Spanish tax number CIF V78838323.",
       ),
       ul([
-        "Address: Universitat Politècnica de València, Edificio 8K, planta baja, ala oeste, despachos 11-13, 46022 Valencia, Spain",
+        "Address: Universitat Politècnica de València, Edificio 8H, Camino de Vera s/n, 46022 Valencia, Spain",
         "Email: office@iaeste.es",
         "Phone: +34 963 699 480",
       ]),
@@ -107,20 +107,11 @@ export const legalEn = {
         "It does not record what you type in the form or what you search for in the committee finder. IAESTE España does not share this data with third parties, does not use it for advertising and does not combine it with the form data.",
       ),
       h("h2", "Cookies and similar technologies"),
-      p(
-        "This website uses no advertising cookies, and Umami, the statistics tool, uses no cookies. The website uses these:",
-      ),
-      ul([
-        "iaeste_consent stores whether you accepted or rejected cookies, so we do not ask you again. It lasts a year. It is needed to remember your choice and does not require consent.",
-        "iaeste_utm stores the campaign tags (utm_source, utm_medium and utm_campaign) of the first page you visit, so we know which campaign your request came from if you send us the form. It is deleted when you close the browser. We only store it if you accept it.",
+      p([
+        "The cookies this website uses are explained in the ",
+        { text: "cookie policy", href: "/cookies" },
+        ".",
       ]),
-      p(
-        'You can change your choice at any time with the "Cookie settings" link in the footer. If you reject cookies, the website works the same.',
-      ),
-      p(
-        "People who edit the website in the content management system get a cookie when they log in. It is strictly necessary for them to log in.",
-      ),
-      p("If we add other cookies, we will update this policy first."),
       h("h2", "Data protection policy"),
       p(
         "The Management / Governing Body of IAESTE España (hereinafter, the data controller) assumes maximum responsibility and commitment to the establishment, implementation and maintenance of this Data Protection Policy, guaranteeing the continuous improvement of the data controller with the aim of achieving excellence in compliance with Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation) (OJ L 119/1, 04-05-2016), and Spanish personal data protection regulations (Organic Law, specific sectoral legislation and its implementing rules).",
@@ -154,6 +145,25 @@ export const legalEn = {
       ),
     ),
   },
+  cookies: {
+    title: "Cookie policy",
+    body: richText(
+      p(
+        "This website uses no advertising cookies, and Umami, the statistics tool, uses no cookies. The website uses these:",
+      ),
+      ul([
+        "iaeste_consent stores whether you accepted or rejected cookies, so we do not ask you again. It lasts a year. It is needed to remember your choice and does not require consent.",
+        "iaeste_utm stores the campaign tags (utm_source, utm_medium and utm_campaign) of the first page you visit, so we know which campaign your request came from if you send us the form. It is deleted when you close the browser. We only store it if you accept it.",
+      ]),
+      p(
+        'You can change your choice at any time with the "Cookie settings" link in the footer. If you reject cookies, the website works the same.',
+      ),
+      p(
+        "People who edit the website in the content management system get a cookie when they log in. It is strictly necessary for them to log in.",
+      ),
+      p("If we add other cookies, we will update this policy first."),
+    ),
+  },
   legalNotice: {
     title: "Legal notice",
     body: richText(
@@ -164,7 +174,7 @@ export const legalEn = {
         "Name: IAESTE España",
         "Spanish tax number, CIF/NIF: V78838323",
         "Activity: non-profit association that arranges internships abroad for students",
-        "Address: Universitat Politècnica de València, Edificio 8K, planta baja, ala oeste, despachos 11-13, 46022 Valencia, Spain",
+        "Address: Universitat Politècnica de València, Edificio 8H, Camino de Vera s/n, 46022 Valencia, Spain",
         "Phone: +34 963 699 480",
         "Email: office@iaeste.es",
         "Website: www.iaeste.es",

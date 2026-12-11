@@ -109,6 +109,7 @@ export const validLead = {
   interest: "join_committee",
   locale: "es",
   newsletter: true,
+  privacy: true,
 } satisfies LeadFormInput;
 
 export function postJson(path: string, body: unknown, headers = {}) {

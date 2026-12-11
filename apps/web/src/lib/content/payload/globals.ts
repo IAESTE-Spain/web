@@ -48,6 +48,8 @@ export const PAGE_GLOBALS: Record<GlobalPageKey, string> = {
   cocon: "cocon",
   contact: "contact",
   privacy: "legal",
+  cookies: "legal",
+  "legal-notice": "legal",
 };
 
 export function mapHero(wire: Maybe<WireHero>, ctx: MapContext) {
@@ -333,6 +335,8 @@ function mapContact(wire: WireContact, ctx: MapContext): StaticPage {
   });
 }
 
+type LegalPageKey = "privacy" | "cookies" | "legal-notice";
+
 function updatedLine(text: Maybe<WireLegalText>, locale: Locale) {
   const date = str(text?.updatedOn);
   if (!date) return undefined;
@@ -343,27 +347,24 @@ function updatedLine(text: Maybe<WireLegalText>, locale: Locale) {
   return `${LABELS[locale].updated} ${formatted}`;
 }
 
-function mapLegal(wire: WireLegal, ctx: MapContext): StaticPage {
-  const labels = LABELS[ctx.locale];
-  const notice = wire.legalNotice;
+function mapLegal(
+  key: LegalPageKey,
+  wire: WireLegal,
+  ctx: MapContext,
+): StaticPage {
+  const text = key === "legal-notice" ? wire.legalNotice : wire[key];
   return compact({
-    key: "privacy" as const,
-    eyebrow: updatedLine(wire.privacy, ctx.locale),
-    title: str(wire.privacy?.title) ?? labels.privacy,
+    key,
+    eyebrow: updatedLine(text, ctx.locale),
+    title: str(text?.title) ?? LABELS[ctx.locale][key],
     lead: "",
-    sections: [
-      ...textSection(
-        "privacy",
-        undefined,
-        lexicalToBlocks(wire.privacy?.body, ctx.mediaOrigin),
-      ),
-      ...textSection(
-        "legal-notice",
-        notice?.title ?? undefined,
-        lexicalToBlocks(notice?.body, ctx.mediaOrigin),
-      ),
-    ],
-    seo: mapSeo(wire.seo, ctx),
+    sections: textSection(
+      key,
+      undefined,
+      lexicalToBlocks(text?.body, ctx.mediaOrigin),
+    ),
+    // The global's SEO fields describe the privacy policy.
+    seo: key === "privacy" ? mapSeo(wire.seo, ctx) : undefined,
     updatedAt: updatedAt(wire),
   });
 }
@@ -393,7 +394,9 @@ export function mapStaticPage(
     case "contact":
       return mapContact(wire, ctx);
     case "privacy":
-      return mapLegal(wire, ctx);
+    case "cookies":
+    case "legal-notice":
+      return mapLegal(key, wire, ctx);
   }
 }
 

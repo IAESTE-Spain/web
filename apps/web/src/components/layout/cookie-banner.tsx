@@ -91,11 +91,11 @@ export function CookieSettingsButton({ label }: { label: string }) {
 export function CookieBanner({
   title,
   text,
-  privacyHref,
+  policyHref,
 }: {
   title?: string;
   text?: string;
-  privacyHref: string;
+  policyHref: string;
 }) {
   const t = useTranslations("CookieBanner");
   const titleId = useId();
@@ -120,7 +120,7 @@ export function CookieBanner({
       <p className="text-ink-soft mt-2 text-sm leading-relaxed">
         {text ?? t("body")}{" "}
         <a
-          href={privacyHref}
+          href={policyHref}
           className="decoration-ink/40 hover:decoration-ink font-semibold underline underline-offset-4"
         >
           {t("more")}

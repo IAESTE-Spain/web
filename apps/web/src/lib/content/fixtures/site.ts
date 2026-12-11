@@ -46,7 +46,7 @@ export function homeFor(locale: Locale): HomePage {
 /** The legal texts are a draft in the seed; this is what its preview shows. */
 export function staticPageFor(key: GlobalPageKey, locale: Locale): StaticPage {
   const ctx = fixtureContext(locale);
-  if (key === "privacy") {
+  if (key === "privacy" || key === "cookies" || key === "legal-notice") {
     return mapStaticPage(
       key,
       { ...legalCopy[locale], updatedAt: UPDATED_AT },
