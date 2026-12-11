@@ -41,7 +41,7 @@ A content migration is a file in `apps/cms/src/migrations` named `<date>_<time>_
 
 A migration never overwrites an editor. It changes a field only while the field still holds the value the migration was written against, and deletes a document only while it is exactly as the migrations left it. Anything else was edited in the CMS: the change is skipped and the CMS logs a warning naming the field. Changes to a page an editor has unpublished changes in are saved into that draft, so they go live when the editor publishes.
 
-The first content migration, `content_starting_content`, holds the whole starting content and runs only on a database with no content at all. A database that already had content when it arrived keeps what it has; the content migrations after it apply to it as usual.
+The first content migration, `content_starting_content`, holds the whole starting content and applies like any other: on a database that already has content it creates only the documents whose key is free and fills only empty fields, so what editors wrote stays. When `content:create` writes a migration against a database with no content at all (no content documents and no global anyone has saved), it marks it to apply only into such a database; that happens only when the content migrations are squashed into a new starting migration.
 
 CI checks all of it, and so do these tests:
 

@@ -29,7 +29,7 @@ import {
   CONTENT_MIGRATION_SOURCE,
   contentMigrationName,
 } from "../src/content/migration-file";
-import { readSnapshot } from "../src/content/snapshot";
+import { isEmptyDatabase, readSnapshot } from "../src/content/snapshot";
 import { startLocalPayload, stopLocalPayload } from "../src/lib/local-payload";
 import { isLocalDatabase } from "../src/seed/local-database";
 import { seedStartingContent } from "../src/seed/starting-content";
@@ -71,6 +71,7 @@ async function compare(
   configureContentMigrations({ enabled: true, revalidate: false });
   await payload.db.migrateFresh({ forceAcceptWarning: true });
   const migrated = await readSnapshot(payload, req);
+  const migratedIsEmpty = await isEmptyDatabase(payload, req);
 
   configureContentMigrations({ enabled: false });
   await emptyDir(mediaDir);
@@ -82,6 +83,7 @@ async function compare(
     migrated,
     seeded,
     contentCollections.map(({ slug }) => slug),
+    migratedIsEmpty,
   );
 }
 
