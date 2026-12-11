@@ -86,7 +86,7 @@ export function leadInputFromFormData(
     degree: optional("degree"),
     phone: optional("phone"),
     organisation: optional("organisation"),
-    message: text(formData, "message"),
+    message: optional("message"),
     interest: text(formData, "interest") ?? "",
     locale,
     utmSource: utm.utmSource,

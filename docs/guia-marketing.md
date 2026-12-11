@@ -203,7 +203,7 @@ En cuanto publicas un cambio (o lo guardas, si el documento no tiene borrador), 
 
 ## 10. Contactos
 
-**Contactos** es la lista de todas las personas que han rellenado un formulario de la web (estudiantes, empresas, universidades o cualquier otra consulta). Cada fila muestra su nombre, correo, newsletter (no suscrito, pendiente de confirmar, confirmado o dado de baja), interés, universidad u organización, comité, titulación, WhatsApp y fecha de alta. El mensaje de una empresa o universidad está en su ficha.
+**Contactos** es la lista de todas las personas que han rellenado un formulario de la web (estudiantes, empresas, universidades o cualquier otra consulta). Cada fila muestra su nombre, correo, newsletter (no suscrito, pendiente de confirmar, confirmado o dado de baja), interés, universidad u organización, comité, titulación, WhatsApp y fecha de alta. Si alguien escribió un mensaje, está en su ficha.
 
 **A quién llega cada contacto.** El formulario de estudiantes pregunta la universidad: se elige de la lista de universidades de los comités activos o, con «Otra universidad», se escribe. Si la universidad es de un comité, el aviso del nuevo contacto llega al correo de ese comité y no a la oficina nacional. Si no es de ningún comité, o el comité no tiene correo, llega a la oficina nacional. Los mensajes de empresas y universidades llegan siempre a la oficina nacional. El comité de cada contacto se decide cuando rellena el formulario: si después se añade una universidad a un comité, los contactos anteriores no cambian.
 

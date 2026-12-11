@@ -140,7 +140,6 @@ export function createLeadService({
 
       const at = now();
       const student = "university" in form ? form : null;
-      const writer = "message" in form ? form : null;
       const committee = student
         ? await committees.forUniversity(student.university)
         : null;
@@ -151,8 +150,9 @@ export function createLeadService({
         committee: committee?.slug ?? null,
         degree: student?.degree ?? null,
         phone: student?.phone ?? null,
-        organisation: writer?.organisation ?? null,
-        message: writer?.message ?? null,
+        organisation:
+          "organisation" in form ? (form.organisation ?? null) : null,
+        message: form.message ?? null,
         interest: form.interest,
         locale: form.locale,
         utmSource: form.utmSource ?? null,

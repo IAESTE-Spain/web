@@ -25,9 +25,9 @@ export const legalCa = {
       h("h3", "Formularis"),
       p("Quan envies un formulari del web, desem aquestes dades:"),
       ul([
-        "El teu nom i el teu correu electrònic.",
+        "El teu nom, el teu correu electrònic i el teu missatge, si n'escrius un.",
         "Si ets estudiant, la teva universitat i, si els indiques, què estudies i el teu número de WhatsApp.",
-        "Si ens escrius per un altre motiu, el nom de la teva empresa o universitat i el teu missatge.",
+        "Si ens escrius per un altre motiu, el nom de la teva empresa o universitat.",
         "L'idioma de la pàgina des de la qual envies el formulari.",
         "Les etiquetes de campanya utm_source, utm_medium i utm_campaign, quan hi arribes des d'un enllaç de campanya. Són les de la primera pàgina que visites si acceptes les galetes, i les de la pàgina del formulari si no.",
         "Si demanes el butlletí, la data, l'hora i l'adreça IP des de la qual dones el teu consentiment.",

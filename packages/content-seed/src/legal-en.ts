@@ -25,9 +25,9 @@ export const legalEn = {
       h("h3", "Forms"),
       p("When you send a form on this website, we store this data:"),
       ul([
-        "Your name and your email address.",
+        "Your name, your email address and your message, if you write one.",
         "If you are a student, your university and, if you give them, what you study and your WhatsApp number.",
-        "If you write to us for another reason, the name of your company or university and your message.",
+        "If you write to us for another reason, the name of your company or university.",
         "The language of the page you send the form from.",
         "The campaign tags utm_source, utm_medium and utm_campaign, when you arrive from a campaign link. They are those of the first page you visit if you accept cookies, and those of the form's page if you do not.",
         "If you ask for the newsletter, the date, the time and the IP address from which you give your consent.",
