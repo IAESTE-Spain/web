@@ -9,6 +9,7 @@ import { committeeSiteCases } from "./committee-sites";
 import { editorialCases } from "./editorial";
 import { invitationCases } from "./invitations";
 import { mediaCases } from "./media";
+import { pendingMigrationCases } from "./migrations";
 import { settingsCases } from "./settings";
 
 /**
@@ -45,6 +46,9 @@ describe(
     settingsCases(cms);
     describe("account invitations", () => {
       invitationCases(cms);
+    });
+    describe("pending migrations", () => {
+      pendingMigrationCases(cms);
     });
   },
 );

@@ -22,7 +22,10 @@ function wait(milliseconds) {
 async function readJson(response, action) {
   const body = await response.text();
   if (!response.ok) {
-    throw new Error(`${action} failed with HTTP ${response.status}`);
+    // Coolify explains a refusal (a 422 on rollback, say) only in the body.
+    throw new Error(
+      `${action} failed with HTTP ${response.status}: ${body.slice(0, 2_000)}`,
+    );
   }
   try {
     return JSON.parse(body);

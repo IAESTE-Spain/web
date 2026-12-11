@@ -165,10 +165,15 @@ incomplete — configure daily backups of both `iaeste_cms` and
 being noticed late, and run one restore drill (an imported article, its
 cover image and an older draft version must all survive).
 
-The entrypoint runs `payload migrate` before Next starts; a migration
-failure stops the container before it can become healthy. This is
-independent of the API's Drizzle migrator — neither touches the other's
-schema.
+The entrypoint runs `payload migrate` before Next starts and only starts
+Next once the command has logged `Done.`. The command can exit 0 without
+output and without migrating (payloadcms/payload#17757), so a run without
+that line is retried, twice at most, and then the container exits before it
+can become healthy; so does a migration that fails. `/api/health` also
+returns 503 while any file in `apps/cms/src/migrations` has no row in
+`payload_migrations`, so a container whose code is newer than the schema
+never turns healthy, however it started. This is independent of the API's
+Drizzle migrator — neither touches the other's schema.
 
 ### apps/api
 
