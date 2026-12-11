@@ -69,7 +69,10 @@ describe("fixture content scoping", () => {
     assert.ok(posts.some((doc) => !doc.committee));
     assert.deepEqual(
       posts.flatMap((doc) => (doc.committee ? [doc.slug] : [])),
-      ["lleida-acogio-la-asamblea-general"],
+      [
+        "fin-de-semana-en-madrid-subasta-nacional",
+        "lleida-acogio-la-asamblea-general",
+      ],
     );
   });
 

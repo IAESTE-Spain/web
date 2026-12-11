@@ -58,7 +58,7 @@ export const committeePosts: CommitteePostSeed[] = [
   },
   {
     committeeSlug: "lleida",
-    alsoOnNational: false,
+    alsoOnNational: true,
     slug: {
       es: "fin-de-semana-en-madrid-subasta-nacional",
       en: "weekend-in-madrid-national-auction",
