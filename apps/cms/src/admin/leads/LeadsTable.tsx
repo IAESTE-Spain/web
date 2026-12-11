@@ -30,7 +30,7 @@ export function LeadsTable({
           <tr>
             <th>Nombre</th>
             <th>Email</th>
-            <th>Estado</th>
+            <th>Newsletter</th>
             <th>Interés</th>
             <th>Universidad u organización</th>
             {committees ? <th>Comité</th> : null}

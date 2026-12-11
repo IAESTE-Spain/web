@@ -81,10 +81,28 @@ export const leadRecordSchema = z.object({
   consentIp: z.string().nullable(),
   confirmedAt: z.iso.datetime().nullable(),
   unsubscribedAt: z.iso.datetime().nullable(),
+  /** When the team marked the person as a committee member. */
+  joinedAt: z.iso.datetime().nullable(),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
 });
 export type LeadRecord = z.output<typeof leadRecordSchema>;
+
+/** `PATCH /v1/admin/leads/:id` body. */
+export const leadUpdateSchema = z.object({ joined: z.boolean() });
+
+/** The leads of one calendar month, in Spanish time. */
+export interface MonthlyLeads {
+  /** `YYYY-MM`. */
+  month: string;
+  /** Students whose university has a committee. */
+  withCommittee: number;
+  /** Students whose university has none. */
+  withoutCommittee: number;
+  companies: number;
+  /** The month's leads since marked as members. */
+  joined: number;
+}
 
 /** `GET /v1/admin/leads/uncovered-universities` query. */
 export const uncoveredUniversitiesQuerySchema = z.object({

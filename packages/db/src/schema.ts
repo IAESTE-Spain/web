@@ -72,6 +72,8 @@ export const leads = pgTable(
     unsubscribeToken: t.text("unsubscribe_token").notNull().unique(),
     confirmedAt: t.timestamp("confirmed_at", { withTimezone: true }),
     unsubscribedAt: t.timestamp("unsubscribed_at", { withTimezone: true }),
+    /** When the team marked the person as a committee member. */
+    joinedAt: t.timestamp("joined_at", { withTimezone: true }),
     createdAt: t
       .timestamp("created_at", { withTimezone: true })
       .notNull()
