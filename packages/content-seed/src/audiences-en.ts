@@ -10,6 +10,11 @@ import { p, richText, ul } from "./rich-text";
 /** Students, companies and universities pages, in English. See `pages-en.ts`. */
 export const audiencesEn = {
   students: {
+    seo: {
+      title: "Internships abroad for students",
+      description:
+        "Paid internships of 4 to 52 weeks at companies and universities in other countries. Here is what you need, what it costs and how to get a place.",
+    },
     hero: {
       heading: "Do your internship in another country",
       subheading:
@@ -77,7 +82,7 @@ export const audiencesEn = {
         ul([
           "Be enrolled on a bachelor's, master's or PhD at a member centre of IAESTE Spain, or have graduated less than a year ago. Most offers are in engineering, science, architecture, computing and other technical degrees.",
           "Meet what each offer asks for. Many require two completed years, a level of English and sometimes another language or a specific tool.",
-          "The student fee is 220 € (320 € if your centre is not a member) and is paid when you apply. It is refunded in full if the employer cancels for reasons unrelated to your profile, and by half if you withdraw at least 45 days before the start.",
+          "The student fee is 220 € and is paid when you apply. It is refunded in full if the employer cancels for reasons unrelated to your profile, and by half if you withdraw at least 45 days before the start.",
           "You need travel, health and accident insurance for the whole stay. We recommend Swisscare. Travel, visa and insurance are at your cost.",
           "Do not contact the employer until they accept you. Applications always go through your committee and the IAESTE exchange platform.",
         ]),
@@ -95,6 +100,11 @@ export const audiencesEn = {
     },
   },
   companies: {
+    seo: {
+      title: "Host an international student intern",
+      description:
+        "Offer an internship and host a technical student from another country. You set the profile and the dates, and we do the paperwork at no charge.",
+    },
     hero: {
       heading: "Bring in international talent",
       subheading:
@@ -180,11 +190,16 @@ export const audiencesEn = {
     faq: { heading: "Questions from companies" },
     cta: {
       heading: "Have an internship to offer?",
-      body: "Write to us and we will send you the offer form.",
+      body: "Tell us what kind of internship you have in mind and we will send you the offer form.",
       button: contactLink("Contact us"),
     },
   },
   universities: {
+    seo: {
+      title: "International internships for your students",
+      description:
+        "Make your school or faculty a member centre and your students can apply for paid technical internships in more than 100 countries. Here is how to join.",
+    },
     hero: {
       heading: "Open the world to your students",
       subheading:
@@ -252,7 +267,7 @@ export const audiencesEn = {
     faq: { heading: "Questions from universities" },
     cta: {
       heading: "Shall we talk?",
-      body: "Write to us and we will explain the deadlines of the current campaign.",
+      body: "Write to us and we will explain the deadlines of the current campaign. If you have no committee yet, we will help you start one.",
       button: contactLink("Contact us"),
     },
   },

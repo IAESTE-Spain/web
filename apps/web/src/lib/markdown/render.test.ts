@@ -26,6 +26,24 @@ async function renderPage(path: string): Promise<string> {
   return markdown;
 }
 
+describe("a post with a link to a page of the site", () => {
+  it("points it at the page in each language", async () => {
+    for (const [path, link] of [
+      [
+        "/blog/como-funciona-el-intercambio",
+        "[Déjanos tus datos](https://iaeste.test/estudiantes#info)",
+      ],
+      [
+        "/en/blog/how-the-exchange-works",
+        "[Leave your details](https://iaeste.test/en/students#info)",
+      ],
+    ] as const) {
+      const markdown = await renderPage(path);
+      assert.ok(markdown.includes(link), path);
+    }
+  });
+});
+
 describe("richTextToMarkdown", () => {
   it("renders every block type", () => {
     const markdown = richTextToMarkdown([

@@ -339,6 +339,18 @@
     "retry": "Try again",
     "home": "Go to the home page"
   },
+  "ClosingCta": {
+    "students": {
+      "title": "Want to do an internship abroad?",
+      "lead": "Leave your details and we will put you in touch with the committee at your university. If there is none yet, we will help you find one nearby or start a new one.",
+      "button": "Leave your details"
+    },
+    "companies": {
+      "title": "Would you like to host a student?",
+      "lead": "The companies page has the terms, the dates and how to write to us.",
+      "button": "Host a student"
+    }
+  },
   "Finder": {
     "title": "Find your committee",
     "search": "City or university",
@@ -406,6 +418,19 @@
       "unavailable": "We could not send your details. Try again in a few minutes or write to office@iaeste.es.",
       "invalid": "Something in the form does not add up. Check your details and send it again."
     }
+  },
+  "OrganisationForm": {
+    "title": "Write to us",
+    "orEmail": "You can also email",
+    "jump": "Send us a message",
+    "lead": "Tell us what you need and we will reply by email.",
+    "organisation": {
+      "company": "Company",
+      "university": "University",
+      "contact": "Company or university"
+    },
+    "message": "Message",
+    "submit": "Send"
   },
   "Brand": {
     "metaTitle": "Brand",

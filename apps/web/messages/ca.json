@@ -339,6 +339,18 @@
     "retry": "Torna-ho a provar",
     "home": "Vés a l'inici"
   },
+  "ClosingCta": {
+    "students": {
+      "title": "Vols marxar de pràctiques?",
+      "lead": "Deixa'ns les teves dades i et posem en contacte amb el comitè de la teva universitat. Si encara no n'hi ha, t'ajudem a trobar-ne un a prop o a crear-ne un de nou.",
+      "button": "Deixa'ns les teves dades"
+    },
+    "companies": {
+      "title": "Vols acollir un estudiant?",
+      "lead": "A la pàgina per a empreses tens les condicions, els terminis i com escriure'ns.",
+      "button": "Acollir un estudiant"
+    }
+  },
   "Finder": {
     "title": "Cerca el teu comitè",
     "search": "Ciutat o universitat",
@@ -406,6 +418,19 @@
       "unavailable": "No hem pogut enviar les teves dades. Torna-ho a provar d'aquí a uns minuts o escriu-nos a office@iaeste.es.",
       "invalid": "Alguna cosa no quadra al formulari. Revisa les dades i torna a enviar-lo."
     }
+  },
+  "OrganisationForm": {
+    "title": "Escriu-nos",
+    "orEmail": "També pots escriure a",
+    "jump": "Envia'ns un missatge",
+    "lead": "Explica'ns què necessites i et responem per correu.",
+    "organisation": {
+      "company": "Empresa",
+      "university": "Universitat",
+      "contact": "Empresa o universitat"
+    },
+    "message": "Missatge",
+    "submit": "Envia"
   },
   "Brand": {
     "metaTitle": "Marca",

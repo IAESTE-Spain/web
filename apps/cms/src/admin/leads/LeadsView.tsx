@@ -20,9 +20,11 @@ import { paths } from "../paths";
 import { committeeOptions, committeeSlugs, leadsCommittee } from "./committees";
 import { LeadFilters } from "./LeadFilters";
 import { LeadsTable } from "./LeadsTable";
+import { MonthlyLeads } from "./MonthlyLeads";
 import {
   LEADS_PAGE_SIZE,
   listLeads,
+  listMonthlyLeads,
   listUncoveredUniversities,
 } from "./service";
 import { UncoveredUniversities } from "./UncoveredUniversities";
@@ -30,7 +32,7 @@ import { UncoveredUniversities } from "./UncoveredUniversities";
 /**
  * `/admin/leads`: everyone who filled in the interest form. A committee
  * editor sees their committee's leads only, without the committee column,
- * the committee filter or the expansion report.
+ * the committee filter, the monthly counts or the expansion report.
  */
 export function LeadsView(props: AdminViewServerProps) {
   const params = props.searchParams ?? {};
@@ -63,8 +65,9 @@ async function LeadsContent({ user, view, filters, page }: LeadsContentProps) {
   const { payload } = view.initPageResult.req;
   const committee = await leadsCommittee(user, committeeSlugs(payload));
   const national = committee === null;
-  const [leads, uncovered, committees] = await Promise.all([
+  const [leads, monthly, uncovered, committees] = await Promise.all([
     listLeads(api, filters, page, committee),
+    national ? listMonthlyLeads(api) : null,
     national ? listUncoveredUniversities(api) : null,
     national ? committeeOptions(payload) : undefined,
   ]);
@@ -97,8 +100,8 @@ async function LeadsContent({ user, view, filters, page }: LeadsContentProps) {
       />
       <p className="iaeste-view__intro">
         {national
-          ? "Personas que han dejado sus datos en el formulario de interés."
-          : "Personas de las universidades de tu comité que han dejado sus datos en el formulario de interés."}{" "}
+          ? "Personas que han rellenado un formulario de la web."
+          : "Personas de las universidades de tu comité que han rellenado un formulario de la web."}{" "}
         Solo las confirmadas reciben envíos. El CSV incluye los filtros
         aplicados.
       </p>
@@ -135,6 +138,7 @@ async function LeadsContent({ user, view, filters, page }: LeadsContentProps) {
         </>
       )}
 
+      {monthly ? <MonthlyLeads result={monthly} /> : null}
       {uncovered ? <UncoveredUniversities result={uncovered} /> : null}
     </>
   );

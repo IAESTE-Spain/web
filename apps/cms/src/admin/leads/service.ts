@@ -1,5 +1,6 @@
 import type {
   LeadRecord,
+  MonthlyLeads,
   UncoveredUniversity,
 } from "@iaeste/validators/lead-admin";
 import type { Page } from "@iaeste/validators/query";
@@ -79,6 +80,44 @@ export async function listUncoveredUniversities(
   if (!sent.ok) return sent;
   const response = sent.data;
   if (response.status === 200) return ok((await response.json()).items);
+  return failureFrom(response);
+}
+
+/** How many leads wrote each month, by who they are. */
+export async function listMonthlyLeads(
+  api: ApiClient,
+): Promise<Result<MonthlyLeads[]>> {
+  const sent = await reach(() => api.v1.admin.leads.monthly.$get());
+  if (!sent.ok) return sent;
+  const response = sent.data;
+  // The type covers only what the route itself answers, not a refused token.
+  if ((response.status as number) === 200)
+    return ok((await response.json()).items);
+  return failureFrom(response);
+}
+
+/**
+ * Marks whether a lead became a committee member. A committee editor can
+ * only mark their own committee's leads.
+ */
+export async function setJoined(
+  api: ApiClient,
+  user: AdminUser | null,
+  id: string,
+  joined: boolean,
+  slugOf: CommitteeSlugOf,
+): Promise<Result<null>> {
+  const allowed = authorize(user, "leads");
+  if (!allowed.ok) return allowed;
+  const committee = await leadsCommittee(allowed.data, slugOf);
+  const lead = await getLead(api, id, committee);
+  if (!lead.ok) return lead;
+  const sent = await reach(() =>
+    api.v1.admin.leads[":id"].$patch({ param: { id }, json: { joined } }),
+  );
+  if (!sent.ok) return sent;
+  const response = sent.data;
+  if (response.status === 200) return ok(null);
   return failureFrom(response);
 }
 

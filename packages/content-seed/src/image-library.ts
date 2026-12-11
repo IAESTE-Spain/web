@@ -17,8 +17,8 @@ export const stock = (
   }) satisfies ImageSpec;
 
 /**
- * Photos the starting content does not use. The CMS seed uploads them with the
- * rest, so editors have photos to pick for new pages and posts.
+ * Photos for new pages and posts. The CMS seed uploads them all, so editors
+ * have some to pick from.
  */
 export const IMAGE_LIBRARY = {
   libraryLibraryTrio: stock(

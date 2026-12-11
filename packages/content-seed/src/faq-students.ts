@@ -112,15 +112,15 @@ export const studentFaqs: FaqSeed[] = [
     },
     answer: {
       es: [
-        "La cuota de estudiante es de 220 €, o 320 € si tu centro no es miembro de IAESTE España. Se paga al presentar la candidatura, a finales de febrero o principios de marzo.",
+        "La cuota de estudiante es de 220 € y se paga al presentar la candidatura, a finales de febrero o principios de marzo. Si tu centro no es miembro de IAESTE España, escríbenos y vemos juntos qué opciones hay.",
         "Aparte, pagas el viaje, el seguro y el visado si hace falta.",
       ],
       en: [
-        "The student fee is 220 €, or 320 € if your centre is not a member of IAESTE Spain. You pay it when you apply, in late February or early March.",
+        "The student fee is 220 € and you pay it when you apply, in late February or early March. If your centre is not a member of IAESTE Spain, write to us and we will look at the options together.",
         "On top of that you pay your travel, insurance and visa if you need one.",
       ],
       ca: [
-        "La quota d'estudiant és de 220 €, o 320 € si el teu centre no és membre d'IAESTE Espanya. Es paga en presentar la candidatura, a finals de febrer o principis de març.",
+        "La quota d'estudiant és de 220 € i es paga en presentar la candidatura, a finals de febrer o principis de març. Si el teu centre no és membre d'IAESTE Espanya, escriu-nos i mirem junts quines opcions hi ha.",
         "A part, pagues el viatge, l'assegurança i el visat si cal.",
       ],
     },
@@ -348,13 +348,13 @@ export const studentFaqs: FaqSeed[] = [
     },
     answer: {
       es: [
-        "En la página de comités locales tienes el mapa con el correo y las redes de cada uno. Si tu universidad no tiene comité, déjanos tus datos y te ayudamos a fundarlo.",
+        "En la página de comités locales tienes el mapa con el correo y las redes de cada uno. Si tu universidad no tiene comité, déjanos tus datos y te ayudamos a encontrar uno cerca o a crear uno nuevo.",
       ],
       en: [
-        "The local committees page has a map with each committee's email and social profiles. If your university has no committee, leave your details and we will help you start one.",
+        "The local committees page has a map with each committee's email and social profiles. If your university has no committee, leave your details and we will help you find one nearby or start a new one.",
       ],
       ca: [
-        "A la pàgina de comitès locals tens el mapa amb el correu i les xarxes de cadascun. Si la teva universitat no té comitè, deixa'ns les teves dades i t'ajudem a fundar-lo.",
+        "A la pàgina de comitès locals tens el mapa amb el correu i les xarxes de cadascun. Si la teva universitat no té comitè, deixa'ns les teves dades i t'ajudem a trobar-ne un a prop o a crear-ne un de nou.",
       ],
     },
   },

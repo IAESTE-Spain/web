@@ -24,6 +24,7 @@ import { markdownPath } from "../src/lib/markdown/negotiate";
 import { matchPath } from "../src/lib/routes";
 import { legacyRedirects } from "../src/lib/seo/legacy-redirects";
 import { jsonLdTypes, validateJsonLd } from "../src/lib/seo/validate-json-ld";
+import { SITE_NAMES } from "../src/lib/site-name";
 import {
   hreflangs,
   jpegSize,
@@ -44,8 +45,6 @@ const base = (
 const REQUIRED_JSON_LD = committee
   ? ["NGO", "WebSite"]
   : ["NGO", "WebSite", "Article", "Event", "FAQPage"];
-/** Every committee's name starts with IAESTE («IAESTE LC Lleida»). */
-const SITE_NAME = committee ? "IAESTE" : "IAESTE Spain";
 const errors: string[] = [];
 const warnings: string[] = [];
 
@@ -155,12 +154,14 @@ function checkHead(url: string, head: Head): PageResult {
   const where = new URL(url).pathname;
   const result: PageResult = { url, head, jsonLd: [] };
   const locale = matchPath(where)?.locale;
+  // Every committee's name starts with IAESTE («IAESTE LC Lleida»).
+  const siteName = committee ? "IAESTE" : SITE_NAMES[locale ?? defaultLocale];
 
   if (head.lang !== locale)
     fail(where, `<html lang="${head.lang}">, expected ${locale}`);
   if (!head.title) fail(where, "no <title>");
-  else if (!head.title.includes(SITE_NAME)) {
-    fail(where, `title "${head.title}" does not carry the site name`);
+  else if (!head.title.includes(siteName)) {
+    fail(where, `title "${head.title}" does not carry "${siteName}"`);
   } else if (head.title.length > 70) {
     warn(where, `title is ${head.title.length} characters`);
   }
@@ -202,6 +203,8 @@ function checkHead(url: string, head: Head): PageResult {
     if (actual !== value)
       fail(where, `${key} is ${actual ?? "missing"}, expected ${value}`);
   }
+  if (!metaContent(head, "og:site_name")?.includes(siteName))
+    fail(where, `og:site_name does not carry "${siteName}"`);
   for (const key of ["og:image:alt", "og:title", "og:description", "og:url"]) {
     if (!metaContent(head, key)) fail(where, `${key} is missing`);
   }

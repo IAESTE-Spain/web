@@ -11,6 +11,7 @@ export const OG_COLORS = {
 } as const;
 
 export interface OgCardProps {
+  siteName: string;
   title: string;
   eyebrow: string;
   emblem: string;
@@ -35,7 +36,14 @@ function titleSize(title: string): number {
   return 46;
 }
 
-export function OgCard({ title, eyebrow, emblem, photo, host }: OgCardProps) {
+export function OgCard({
+  siteName,
+  title,
+  eyebrow,
+  emblem,
+  photo,
+  host,
+}: OgCardProps) {
   return (
     <div
       style={{
@@ -118,20 +126,22 @@ export function OgCard({ title, eyebrow, emblem, photo, host }: OgCardProps) {
               letterSpacing: -0.5,
             }}
           >
-            IAESTE Spain
+            {siteName}
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div
-            style={{
-              display: "flex",
-              fontSize: 28,
-              fontWeight: 600,
-              color: OG_COLORS.sky,
-            }}
-          >
-            {eyebrow}
-          </div>
+          {eyebrow === siteName ? null : (
+            <div
+              style={{
+                display: "flex",
+                fontSize: 28,
+                fontWeight: 600,
+                color: OG_COLORS.sky,
+              }}
+            >
+              {eyebrow}
+            </div>
+          )}
           <div
             style={{
               display: "flex",

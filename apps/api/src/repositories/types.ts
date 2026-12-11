@@ -10,7 +10,11 @@ import type {
   BroadcastRecipientStatus,
   BroadcastStatus,
 } from "@iaeste/validators/broadcast";
-import type { LeadFilters, LeadStatus } from "@iaeste/validators/lead-admin";
+import type {
+  LeadFilters,
+  LeadStatus,
+  MonthlyLeads,
+} from "@iaeste/validators/lead-admin";
 import type { Locale } from "@iaeste/validators/locale";
 import type { Pagination } from "@iaeste/validators/query";
 
@@ -67,6 +71,8 @@ export interface LeadRepository {
   universityRollup(
     statuses: readonly LeadStatus[],
   ): Promise<UniversityRollupRow[]>;
+  /** The last twelve months that have leads, newest first. */
+  monthly(): Promise<MonthlyLeads[]>;
 }
 
 /** A queued send-log row with what is needed to render its message. */

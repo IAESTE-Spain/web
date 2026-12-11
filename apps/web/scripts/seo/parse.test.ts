@@ -14,7 +14,7 @@ import {
 describe("parseHtml", () => {
   it("reads the head tags a page is checked for", () => {
     const head = parseHtml(
-      `<!DOCTYPE html><html lang="es"><head><title>Blog · IAESTE Spain</title>` +
+      `<!DOCTYPE html><html lang="es"><head><title>Blog · IAESTE España</title>` +
         `<meta name="description" content="Novedades &amp; guías"/>` +
         `<meta property="og:image" content="https://iaeste.test/og/es/blog?v=1"/>` +
         `<link rel="alternate" hrefLang="en" href="https://iaeste.test/en/blog"/>` +
@@ -22,7 +22,7 @@ describe("parseHtml", () => {
         `<body><h1>Blog</h1><script type="application/ld+json">{"@type":"NGO"}</script></body></html>`,
     );
     assert.equal(head.lang, "es");
-    assert.equal(head.title, "Blog · IAESTE Spain");
+    assert.equal(head.title, "Blog · IAESTE España");
     assert.equal(metaContent(head, "description"), "Novedades & guías");
     assert.equal(
       metaContent(head, "og:image"),

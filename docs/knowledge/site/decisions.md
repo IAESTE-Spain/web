@@ -22,7 +22,7 @@ The site states facts as its own. No "Fuentes" lists, no "checked on" dates, no 
 | 8           | Local committees in Spain                                                      |
 | 300         | Volunteers in Spain                                                            |
 | 60          | Students leave Spain each year (Joel's choice over the 2021 figure of 170–200) |
-| 220 €/320 € | Student fee                                                                    |
+| 220 €       | Student fee. Students of other centres are asked to write to us                |
 | 800 €       | Minimum net monthly pay for an intern in Spain                                 |
 
 ## Corrections to the old copy
@@ -35,7 +35,7 @@ The site states facts as its own. No "Fuentes" lists, no "checked on" dates, no 
 
 ## Depth
 
-Pages carry a student-facing summary. Blog posts carry the full mechanics, including the points table, the allocation formula, the auction order and the refund rules. Eight posts: how the exchange works, the campaign calendar, the auction, costs, local committees, hosting an intern, from acceptance to return, history.
+Pages carry a student-facing summary. Blog posts carry the full mechanics, including the points table, the allocation formula, the auction order and the refund rules. Nine posts: how the exchange works, the campaign calendar, the auction, costs, local committees, hosting an intern, from acceptance to return, history, and IAESTE compared with Erasmus traineeships.
 
 ## Experiences
 

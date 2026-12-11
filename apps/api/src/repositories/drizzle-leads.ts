@@ -18,6 +18,7 @@ import {
 import type { Database } from "@iaeste/db/client";
 import type { LeadFilters, LeadStatus } from "@iaeste/validators/lead-admin";
 import { leads } from "@iaeste/db/schema";
+import { studentInterests } from "@iaeste/validators/lead";
 import { NO_COMMITTEE } from "@iaeste/validators/lead-admin";
 
 import type { LeadRepository, UniversityRollupRow } from "./types";
@@ -215,6 +216,28 @@ export function createDrizzleLeadRepository(db: Database): LeadRepository {
         .groupBy(leads.universityKey)
         .orderBy(desc(total), leads.universityKey);
       return rows;
+    },
+
+    monthly() {
+      const month = sql<string>`to_char(${leads.createdAt} at time zone 'Europe/Madrid', 'YYYY-MM')`;
+      const countIf = (condition: SQL | undefined) =>
+        sql<number>`(count(*) filter (where ${condition}))::int`;
+      const student = inArray(leads.interest, [...studentInterests]);
+      return (
+        db
+          .select({
+            month,
+            withCommittee: countIf(and(student, isNotNull(leads.committee))),
+            withoutCommittee: countIf(and(student, isNull(leads.committee))),
+            companies: countIf(eq(leads.interest, "company")),
+            joined: countIf(isNotNull(leads.joinedAt)),
+          })
+          .from(leads)
+          // By position: Postgres cannot tell two parametrised expressions apart.
+          .groupBy(sql`1`)
+          .orderBy(sql`1 desc`)
+          .limit(12)
+      );
     },
   };
 }

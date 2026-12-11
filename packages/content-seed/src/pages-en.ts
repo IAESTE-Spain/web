@@ -8,6 +8,11 @@ import { h, p, richText } from "./rich-text";
 
 export const pagesEn = {
   home: {
+    seo: {
+      title: "Paid internships abroad",
+      description:
+        "Students who find paid internships in more than 100 countries for other students. Join the committee at your university, or help us start one.",
+    },
     hero: {
       eyebrow: "Work · Experience · Discover",
       heading: "Paid internships abroad",
@@ -63,6 +68,11 @@ export const pagesEn = {
     },
   },
   about: {
+    seo: {
+      title: "Who we are and what we do",
+      description:
+        "We are an association of student volunteers that finds paid internships in other countries, and Spain has been part of the network since 1951.",
+    },
     hero: {
       heading: "About IAESTE Spain",
       subheading:
@@ -245,6 +255,11 @@ export const pagesEn = {
   },
   cocon: coconEn,
   contact: {
+    seo: {
+      title: "Get in touch with us",
+      description:
+        "Write to us if you want an internship abroad, a student at your company or a committee at your university. Our office is in Valencia.",
+    },
     hero: {
       heading: "Contact",
       subheading:

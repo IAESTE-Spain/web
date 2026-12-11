@@ -18,6 +18,7 @@ import {
   getLead,
   listLeads,
   listUncoveredUniversities,
+  setJoined,
 } from "./service";
 
 const page = { items: [], total: 0, page: 2, pageSize: 50 };
@@ -153,6 +154,33 @@ describe("listUncoveredUniversities", () => {
       calls[0]?.url.pathname,
       "/v1/admin/leads/uncovered-universities",
     );
+  });
+});
+
+describe("setJoined", () => {
+  const id = "5f0c7c1e-8a44-4a3e-9d0a-1c1b1f0e6a11";
+  const answering = (committee: string) =>
+    fakeApi(() => json({ id, name: "Ana", committee }));
+
+  it("marks a lead of the committee editor's own committee", async () => {
+    const { api, calls } = answering("valencia");
+
+    const result = await setJoined(api, committeeEditor, id, true, slugOf);
+
+    assert.deepEqual(result, { ok: true, data: null });
+    assert.equal(calls[1]?.method, "PATCH");
+    assert.deepEqual(calls[1].body, { joined: true });
+  });
+
+  it("refuses another committee's lead, and anyone signed out", async () => {
+    const { api, calls } = answering("sevilla");
+
+    const other = await setJoined(api, committeeEditor, id, true, slugOf);
+    const anonymous = await setJoined(api, null, id, true, slugOf);
+
+    assert.equal(!other.ok && other.error.code, "not_found");
+    assert.equal(!anonymous.ok && anonymous.error.code, "unauthenticated");
+    assert.ok(calls.every((call) => call.method === "GET"));
   });
 });
 

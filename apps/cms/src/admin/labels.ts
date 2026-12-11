@@ -12,7 +12,7 @@ export const leadStatusLabels: Record<LeadStatus, string> = {
   pending: "Pendiente de confirmar",
   confirmed: "Confirmado",
   unsubscribed: "Dado de baja",
-  not_subscribed: "Sin newsletter",
+  not_subscribed: "No suscrito",
 };
 
 export const interestLabels: Record<LeadInterest, string> = {
@@ -98,6 +98,16 @@ export function formatDateTime(iso: string | null | undefined): string {
 export function formatDate(iso: string | null | undefined): string {
   return iso ? dateOnly.format(new Date(iso)) : "—";
 }
+
+const month = new Intl.DateTimeFormat("es-ES", {
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+/** "diciembre de 2026" from "2026-12". */
+export const formatMonth = (value: string): string =>
+  month.format(new Date(`${value}-01T00:00:00Z`));
 
 const number = new Intl.NumberFormat("es-ES");
 
