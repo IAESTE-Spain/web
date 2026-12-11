@@ -12,7 +12,7 @@
     "closeMenu": "Close menu",
     "menu": "Menu",
     "moreLinks": "More",
-    "headerCta": "Go abroad",
+    "headerCta": "Join us",
     "languageLabel": "Language",
     "switchTo": "View in {language}",
     "siteHomeLabel": "{name}, home",
@@ -242,13 +242,12 @@
     "experiencesRail": "Experiences, scroll sideways",
     "pauseExperiences": "Pause the experiences",
     "playExperiences": "Resume the experiences",
-    "networkCta": "Join or start a committee",
+    "committeeLifeCta": "What committees do",
+    "organisations": "For companies and universities",
     "legendCanaries": "Canary Islands",
     "mapCredit": "Geometry: Natural Earth (public domain) and regional boundaries © Instituto Geográfico Nacional (CC BY 4.0)."
   },
   "Committees": {
-    "noCommittee": "Is your university missing?",
-    "noCommitteeBody": "You can start a committee on your campus. We will help you get going.",
     "contact": "Contact"
   },
   "Contact": {
@@ -376,14 +375,12 @@
     "peninsula": "Peninsula and Balearics",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
-    "emptyTitle": "No committee in your city?",
-    "emptyBody": "Leave your details anyway. It shows us where there is interest, we will tell you about anything nearby and, if you like, help you start a committee on your campus.",
-    "emptyBodyQuery": "There is no committee in “{query}” yet. Leave your details: it tells us there is interest there, and we will help you get started.",
-    "emptyCta": "Leave your details",
-    "missingTitle": "Is your city missing?",
-    "missingBody": "Tell us where you study and we will tell you how to take part from there.",
-    "formTitle": "We will help you from your city",
-    "formLead": "Tell us where you study. If there is a committee, we put you in touch; if not, we would love your help starting one."
+    "emptyBodyQuery": "There is no committee in “{query}” yet, but write to us and we will help you find one nearby or start a new one.",
+    "emptyCta": "Write to us",
+    "missingTitle": "Is your university missing?",
+    "missingBody": "If your university has no committee yet, write to us and we will help you find one nearby or start a new one.",
+    "formTitle": "Tell us where you study",
+    "formLead": "We will put you in touch with the committee at your university. If there is none yet, we will help you find one nearby or start a new one."
   },
   "LeadForm": {
     "name": "Full name",

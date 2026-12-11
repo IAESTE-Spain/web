@@ -59,7 +59,7 @@ export const pagesEn = {
     network: {
       heading: "Eight committees across Spain",
       intro:
-        "Each local committee is a group of students at your university. They find companies, welcome new arrivals and decide who goes. If your campus has none, we will help you start one.",
+        "Each local committee is a group of student volunteers at one university. Choose yours to see how to get in touch.",
     },
     cta: {
       heading: "Start with your committee",
@@ -195,51 +195,51 @@ export const pagesEn = {
       secondaryCta: interestForm("My university has no committee"),
     },
     volunteer: {
-      heading: "Volunteer",
+      heading: "Life in a committee",
       intro:
-        "A local committee is a group of students who make the exchange work in their city. There is a job for every profile, and each year the association meets at the General Assembly in November and the international conference in January.",
+        "To get a place you need to take part in your committee during the year. We talk to local companies, welcome students from other countries and run activities, so you also meet new people and gain experience.",
       items: [
         {
           title: "Companies",
           description:
-            "You find companies in your city and persuade them to host a foreign student. Every offer you secure is a place abroad for your committee.",
+            "We look for local companies that would like to host a student from another country. Every internship we find is a place abroad for the committee.",
         },
         {
-          title: "Reception",
+          title: "Students from other countries",
           description:
-            "You meet whoever arrives, help them with housing and go with them on their first day at work.",
+            "We meet them when they arrive, help them with housing and go with them on their first day at work.",
         },
         {
-          title: "Events and social programme",
+          title: "Activities",
           description:
-            "You organise the activities for the students interning in your city and the information sessions at your university.",
+            "We make plans with the students interning in the city. We also give talks at the university and run the social media and the website.",
         },
         {
-          title: "Marketing, finance and IT",
+          title: "Trips and meetings",
           description:
-            "Social media, accounts, the website and the committee's tools. What you learn here goes on your CV.",
+            "We go to the general assembly, the national auction and CoCon, where we meet committees from all over Spain.",
         },
       ],
     },
     startCommittee: {
-      heading: "Start a committee",
+      heading: "No committee at your university?",
       intro:
-        "If your school or faculty is not a member centre, we will help you set one up.",
+        "If your university has no committee yet, write to us and we will help you find one nearby or start a new one.",
       steps: [
         {
           title: "Write to us",
           description:
-            "Leave your details or email office@iaeste.es. We will tell you the deadlines of the current campaign and the centre fee.",
+            "Leave your details and we will tell you which committee is closest to you.",
         },
         {
           title: "Talk to your university",
           description:
-            "The centre applies to the General Secretariat with a letter backed by its academic office. It needs a responsible lecturer and a centre delegate, the student who coordinates the day to day.",
+            "To start a committee, your school or faculty has to apply to the General Secretariat with a letter. It also needs a lecturer in charge and a student to coordinate the day to day.",
         },
         {
-          title: "Find the first companies",
+          title: "Look for the first companies",
           description:
-            "Offers are handed in by mid-December. Every internship you secure in your city is a place abroad for your committee.",
+            "Companies are found between October and December, so it helps to start early in the academic year.",
         },
       ],
     },

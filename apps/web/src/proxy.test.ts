@@ -69,6 +69,24 @@ describe("proxy on the national site", () => {
     assert.equal(rewrite.search, "?x=1");
   });
 
+  it("sends the join page to the students page for good, in every language", () => {
+    for (const [path, expected] of [
+      ["/unete?utm_source=insta", "/estudiantes?utm_source=insta"],
+      ["/es/unete", "/estudiantes"],
+      ["/en/get-involved", "/en/students"],
+      ["/ca/uneix-te", "/ca/estudiants"],
+      ["/unete.md", "/estudiantes.md"],
+    ] as const) {
+      const response = proxy(request(national, path));
+      assert.equal(response.status, 308);
+      const location = new URL(response.headers.get("location") ?? "");
+      assert.equal(location.host, national.host);
+      assert.equal(location.pathname + location.search, expected);
+    }
+    const onCommittee = proxy(request(committee, "/unete"));
+    assert.equal(rewriteOf(onCommittee)?.pathname, "/lleida/es/get-involved");
+  });
+
   it("renders translated paths under the national site and the internal route", () => {
     const rewrite = rewriteOf(proxy(request(national, "/comites")));
     assert.equal(rewrite?.pathname, "/national/es/committees");

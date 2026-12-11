@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { pathnames } from "@/i18n/routing";
-import { isNationalOnly, routeAvailability } from "./routes";
+import { isCommitteeOnly, isNationalOnly, routeAvailability } from "./routes";
 
 describe("route availability", () => {
   it("lists every route in the routing table", () => {
@@ -31,5 +31,10 @@ describe("route availability", () => {
         "/[slug]",
       ].sort(),
     );
+  });
+
+  it("keeps only the join page off the national site", () => {
+    const routes = Object.keys(routeAvailability) as (keyof typeof pathnames)[];
+    assert.deepEqual(routes.filter(isCommitteeOnly), ["/get-involved"]);
   });
 });

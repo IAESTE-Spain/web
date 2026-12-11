@@ -94,7 +94,7 @@ export async function Header() {
         label: t("Layout.committeeCta"),
         href: "/get-involved#info",
       }
-    : { label: t("Layout.headerCta"), href: "/students" };
+    : { label: t("Layout.headerCta"), href: "/students#info" };
   const country = committee
     ? signatureName(committee.name)
     : t("Layout.country");

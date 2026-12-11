@@ -18,7 +18,7 @@ export const audiencesCa = {
     hero: {
       heading: "Fes les pràctiques en un altre país",
       subheading:
-        "Pràctiques remunerades en el teu camp, de 4 a 52 setmanes, en empreses, laboratoris i universitats de més de 100 països. La plaça te la guanyes treballant al teu comitè.",
+        "Pràctiques remunerades en el teu camp, de 4 a 52 setmanes, en empreses, laboratoris i universitats de més de 100 països.",
       primaryCta: interestForm("Vull marxar de pràctiques"),
       secondaryCta: committeesLink("Troba el teu comitè"),
     },

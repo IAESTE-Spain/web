@@ -1,66 +1,39 @@
 import { ArrowUpRightIcon } from "lucide-react";
 
-import { Card, CardDescription, CardTitle } from "@iaeste/ui/components/card";
-
 import type { HomePage } from "@/lib/content";
 import { SmartLink } from "../content/smart-link";
-import { Section, SectionHeading } from "../sections/section";
+import { Container } from "../sections/container";
 
-/**
- * The ways into IAESTE, one card each. The whole card is the link. Students
- * are the default path, so their card is the navy one. Without a visible
- * heading from the content, `heading` labels the section for screen readers.
- */
+/** One line with the ways in for those who are not students. */
 export function Audiences({
-  audiences,
-  headingId,
-  heading,
+  items,
+  label,
 }: {
-  audiences: HomePage["audiences"];
-  headingId: string;
-  heading: string;
+  items: HomePage["audiences"]["items"];
+  label: string;
 }) {
-  if (audiences.items.length === 0) return null;
+  const others = items.filter((audience) => audience.key !== "students");
+  if (others.length === 0) return null;
   return (
-    <Section aria-labelledby={headingId}>
-      {audiences.title ? (
-        <SectionHeading
-          id={headingId}
-          title={audiences.title}
-          lead={audiences.lead}
-          className="mb-10"
-        />
-      ) : (
-        <h2 id={headingId} className="sr-only">
-          {heading}
-        </h2>
-      )}
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(15rem,1fr))]">
-        {audiences.items.map((audience) => (
-          <li key={audience.key}>
-            <Card
-              tone={audience.key === "students" ? "night" : "paper"}
-              interactive
-              className="group h-full"
-            >
-              <CardTitle>{audience.title}</CardTitle>
-              <CardDescription>{audience.summary}</CardDescription>
+    <section aria-label={label}>
+      <Container className="flex flex-col gap-x-8 gap-y-1 py-6 sm:flex-row sm:flex-wrap sm:items-center lg:py-7">
+        <p className="text-ink-soft">{label}</p>
+        <ul className="flex flex-col gap-x-8 sm:flex-row sm:flex-wrap">
+          {others.map((audience) => (
+            <li key={audience.key}>
               <SmartLink
                 href={audience.href}
                 data-track="cta-click"
                 data-track-place="audiences"
-                className="text-blue-strong on-night:text-sky mt-auto inline-flex items-center gap-2 pt-4 font-bold after:absolute after:inset-0 after:rounded-xl"
+                className="text-blue-strong inline-flex items-center gap-2 py-2 font-bold hover:underline hover:underline-offset-4"
               >
                 {audience.cta ?? audience.title}
-                <ArrowUpRightIcon
-                  aria-hidden
-                  className="size-4 transition-transform duration-300 ease-(--ease-out-expo) group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
+                <ArrowUpRightIcon aria-hidden className="size-4" />
               </SmartLink>
-            </Card>
-          </li>
-        ))}
-      </ul>
-    </Section>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
   );
 }

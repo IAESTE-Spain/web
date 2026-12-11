@@ -101,7 +101,7 @@ describe("previewPath", () => {
     );
     assert.equal(
       previewPath({ ...base, global: "join", locale: "en" }),
-      "/en/get-involved",
+      "/en/students",
     );
     assert.equal(
       previewPath({ ...base, collection: "posts", locale: "es" }),

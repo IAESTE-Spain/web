@@ -12,7 +12,7 @@
     "closeMenu": "Tanca el menú",
     "menu": "Menú",
     "moreLinks": "Més",
-    "headerCta": "Vull marxar",
+    "headerCta": "Uneix-te",
     "languageLabel": "Idioma",
     "switchTo": "Veure en {language}",
     "siteHomeLabel": "{name}, inici",
@@ -242,13 +242,12 @@
     "experiencesRail": "Experiències, desplaça't en horitzontal",
     "pauseExperiences": "Atura les experiències",
     "playExperiences": "Reprèn les experiències",
-    "networkCta": "Uneix-te a un comitè o funda'n un",
+    "committeeLifeCta": "Què es fa en un comitè",
+    "organisations": "Per a empreses i universitats",
     "legendCanaries": "Illes Canàries",
     "mapCredit": "Geometria: Natural Earth (domini públic) i límits autonòmics © Instituto Geográfico Nacional (CC BY 4.0)."
   },
   "Committees": {
-    "noCommittee": "No hi trobes la teva universitat?",
-    "noCommitteeBody": "Pots fundar un comitè al teu campus. T'ajudem a començar.",
     "contact": "Contacta-hi"
   },
   "Contact": {
@@ -376,14 +375,12 @@
     "peninsula": "Península i Balears",
     "zoomIn": "Amplia",
     "zoomOut": "Redueix",
-    "emptyTitle": "No hi ha cap comitè a la teva ciutat?",
-    "emptyBody": "Deixa'ns les teves dades igualment. Així sabem on hi ha interès, t'avisem del que s'organitzi a prop i, si vols, t'ajudem a fundar un comitè al teu campus.",
-    "emptyBodyQuery": "Encara no hi ha cap comitè a «{query}». Deixa'ns les teves dades: així sabem que allà hi ha interès i t'ajudem a començar.",
-    "emptyCta": "Deixa'ns les teves dades",
-    "missingTitle": "No hi trobes la teva ciutat?",
-    "missingBody": "Explica'ns on estudies i et direm com pots participar-hi des d'allà.",
-    "formTitle": "T'ajudem des de la teva ciutat",
-    "formLead": "Digues-nos on estudies. Si hi ha comitè, et posem en contacte; si no, comptem amb tu per obrir-ne un."
+    "emptyBodyQuery": "Encara no hi ha cap comitè a «{query}», però escriu-nos i t'ajudem a trobar-ne un a prop o a crear-ne un de nou.",
+    "emptyCta": "Escriu-nos",
+    "missingTitle": "No hi trobes la teva universitat?",
+    "missingBody": "Si a la teva universitat encara no hi ha comitè, escriu-nos i t'ajudem a trobar-ne un a prop o a crear-ne un de nou.",
+    "formTitle": "Explica'ns on estudies",
+    "formLead": "Et posem en contacte amb el comitè de la teva universitat. Si encara no n'hi ha, t'ajudem a trobar-ne un a prop o a crear-ne un de nou."
   },
   "LeadForm": {
     "name": "Nom i cognoms",

@@ -51,7 +51,7 @@ const pages: Record<Locale, Record<ListingPageKey, ListingCopy>> = {
     committees: {
       title: "Comités locales",
       lead: "Cada comité es un grupo de estudiantes de una universidad. Es tu primer contacto con IAESTE.",
-      cta: { label: "Fundar un comité", href: "/get-involved" },
+      cta: { label: "Mi universidad no está", href: "/committees#info" },
       seo: {
         title: "Comités locales en universidades de España",
         description:
@@ -99,7 +99,7 @@ const pages: Record<Locale, Record<ListingPageKey, ListingCopy>> = {
     committees: {
       title: "Local committees",
       lead: "Each committee is a group of students at one university. It is your first contact with IAESTE.",
-      cta: { label: "Start a committee", href: "/get-involved" },
+      cta: { label: "My university is not listed", href: "/committees#info" },
       seo: {
         title: "Local committees at Spanish universities",
         description:
@@ -147,7 +147,7 @@ const pages: Record<Locale, Record<ListingPageKey, ListingCopy>> = {
     committees: {
       title: "Comitès locals",
       lead: "Cada comitè és un grup d'estudiants d'una universitat. És el teu primer contacte amb IAESTE.",
-      cta: { label: "Fundar un comitè", href: "/get-involved" },
+      cta: { label: "La meva universitat no hi és", href: "/committees#info" },
       seo: {
         title: "Comitès locals a universitats d'Espanya",
         description:
