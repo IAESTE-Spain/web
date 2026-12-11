@@ -102,7 +102,11 @@ export interface BaseDocument {
   seo?: SeoFields;
 }
 
+/** An internship abroad, or volunteering with the association in Spain. */
+export type ExperienceKind = "internship" | "volunteer";
+
 export interface Experience extends BaseDocument {
+  kind: ExperienceKind;
   title: string;
   person: string;
   /** What the person did, e.g. "Internship in chemical engineering". */
@@ -525,6 +529,11 @@ export interface ListOptions {
   featured?: boolean;
 }
 
+export interface ExperienceListOptions extends ListOptions {
+  /** Both kinds without it. */
+  kind?: ExperienceKind;
+}
+
 /**
  * Everything a site can ask the content backend for. A source is bound to
  * one `SiteScope`: lists, detail lookups, pages and settings answer for that
@@ -552,7 +561,7 @@ export interface ContentSource {
 
   listExperiences: (
     locale: Locale,
-    options?: ListOptions,
+    options?: ExperienceListOptions,
   ) => Promise<Experience[]>;
   getExperience: (locale: Locale, slug: string) => Promise<Experience | null>;
 

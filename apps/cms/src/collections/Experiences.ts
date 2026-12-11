@@ -50,7 +50,14 @@ export const Experiences: CollectionConfig = {
   admin: {
     group: "Contenido",
     useAsTitle: "title",
-    defaultColumns: ["title", "studentName", "country", "_status", "featured"],
+    defaultColumns: [
+      "title",
+      "studentName",
+      "kind",
+      "country",
+      "_status",
+      "featured",
+    ],
     description:
       "Prácticas y voluntariado contados en primera persona por quien los ha vivido. Solo historias reales y con permiso.",
     ...collectionPreview("experiences"),
@@ -68,11 +75,30 @@ export const Experiences: CollectionConfig = {
     localizedSlugField(),
     publishedAtField(),
     {
+      name: "kind",
+      type: "select",
+      label: "Tipo",
+      required: true,
+      defaultValue: "internship",
+      options: [
+        { label: "Prácticas", value: "internship" },
+        { label: "Voluntariado", value: "volunteer" },
+      ],
+      admin: {
+        position: "sidebar",
+        description:
+          "Las prácticas salen en Experiencias; el voluntariado, en la página de Estudiantes y en la de unirse del comité.",
+      },
+    },
+    {
       name: "featured",
       type: "checkbox",
       label: "Destacar en la página de inicio",
       defaultValue: false,
-      admin: { position: "sidebar" },
+      admin: {
+        position: "sidebar",
+        condition: (data) => data.kind !== "volunteer",
+      },
     },
     {
       name: "consent",

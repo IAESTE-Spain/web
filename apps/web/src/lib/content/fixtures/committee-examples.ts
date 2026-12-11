@@ -131,6 +131,7 @@ export function committeePostsFor(locale: Locale): FixturePost[] {
 
 export function committeeExperiencesFor(locale: Locale): FixtureExperience[] {
   return committeeExperiences.map((story, index) => ({
+    kind: "internship",
     id: `exp-lleida-${String(index + 1)}`,
     slug: story.slug[locale],
     slugs: story.slug,

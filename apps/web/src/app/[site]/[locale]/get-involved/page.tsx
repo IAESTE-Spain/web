@@ -8,6 +8,7 @@ import { Button } from "@iaeste/ui/components/button";
 
 import type { CommitteeSite, ContentSource } from "@/lib/content";
 import { CommitteePageView } from "@/components/committee/page";
+import { Volunteers } from "@/components/content/volunteers";
 import { siteContent } from "@/lib/content";
 import { generatePageMetadata } from "@/lib/seo/metadata";
 
@@ -40,26 +41,29 @@ async function CommitteeJoin({
     (section) => section.kind === "joinForm",
   );
   return (
-    <CommitteePageView
-      page={site.join}
-      site={site}
-      content={content}
-      locale={locale}
-      heroExtra={
-        form ? (
-          <Button asChild size="lg">
-            <a
-              href="#info"
-              data-track="cta-click"
-              data-track-place="get-involved"
-            >
-              {form.heading ?? t("Committee.formTitle")}
-              <ArrowDownIcon />
-            </a>
-          </Button>
-        ) : undefined
-      }
-    />
+    <>
+      <CommitteePageView
+        page={site.join}
+        site={site}
+        content={content}
+        locale={locale}
+        heroExtra={
+          form ? (
+            <Button asChild size="lg">
+              <a
+                href="#info"
+                data-track="cta-click"
+                data-track-place="get-involved"
+              >
+                {form.heading ?? t("Committee.formTitle")}
+                <ArrowDownIcon />
+              </a>
+            </Button>
+          ) : undefined
+        }
+      />
+      <Volunteers content={content} locale={locale} />
+    </>
   );
 }
 

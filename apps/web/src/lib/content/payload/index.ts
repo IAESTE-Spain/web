@@ -9,6 +9,7 @@ import type {
   ContentSource,
   EventItem,
   Experience,
+  ExperienceListOptions,
   FaqCategory,
   ListOptions,
   Locale,
@@ -396,7 +397,10 @@ export function payloadSource(scope: SiteScope): ContentSource {
       return mapStaticPage(key, wire, context(locale));
     },
 
-    listExperiences(locale, options?: ListOptions): Promise<Experience[]> {
+    listExperiences(
+      locale,
+      options?: ExperienceListOptions,
+    ): Promise<Experience[]> {
       return listWithSlugs(
         "experiences",
         locale,
@@ -404,6 +408,7 @@ export function payloadSource(scope: SiteScope): ContentSource {
           sort: "-publishedAt",
           limit: options?.limit ?? ALL,
           ...(options?.featured ? { "where[featured][equals]": true } : {}),
+          ...(options?.kind ? { "where[kind][equals]": options.kind } : {}),
           ...where("experiences"),
         },
         mapExperience,

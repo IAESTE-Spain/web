@@ -137,6 +137,7 @@ export async function prepararContactos(): Promise<void> {
           interest,
           locale: "es",
           newsletter: true,
+          privacy: true,
         }),
       });
       if (respuesta.status !== 202) {

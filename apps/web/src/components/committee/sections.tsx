@@ -58,13 +58,17 @@ async function load(
     case "experiences": {
       // Featured experiences lead; without any, the latest ones.
       const featured = await content.listExperiences(locale, {
+        kind: "internship",
         featured: true,
         limit: 3,
       });
       const experiences =
         featured.length > 0
           ? featured
-          : await content.listExperiences(locale, { limit: 3 });
+          : await content.listExperiences(locale, {
+              kind: "internship",
+              limit: 3,
+            });
       return experiences.length > 0 ? { section, experiences } : null;
     }
     case "team": {

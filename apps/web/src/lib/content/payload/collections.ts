@@ -126,6 +126,7 @@ export function mapExperience(
   const seo = mapSeo(wire.seo, ctx);
   return compact({
     id: id(wire.id),
+    kind: wire.kind === "volunteer" ? "volunteer" : "internship",
     slug,
     slugs: mapSlugs(slugs, slug),
     title: str(wire.title) ?? "",

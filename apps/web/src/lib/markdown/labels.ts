@@ -15,6 +15,7 @@ export const LABELS = {
     excluded: "No incluye",
     address: "Dirección",
     follow: "Redes sociales",
+    volunteers: "Nuestros voluntarios",
     otherLanguages: "Otros idiomas",
     faqCategories: {
       students: "Estudiantes",
@@ -38,6 +39,7 @@ export const LABELS = {
     excluded: "Not included",
     address: "Address",
     follow: "Social media",
+    volunteers: "Our volunteers",
     otherLanguages: "Other languages",
     faqCategories: {
       students: "Students",
@@ -61,6 +63,7 @@ export const LABELS = {
     excluded: "No inclou",
     address: "Adreça",
     follow: "Xarxes socials",
+    volunteers: "Els nostres voluntaris",
     otherLanguages: "Altres idiomes",
     faqCategories: {
       students: "Estudiants",

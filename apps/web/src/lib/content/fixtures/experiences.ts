@@ -2,13 +2,14 @@ import type { ExperienceSeed } from "@iaeste/content-seed/experiences";
 import { experiences } from "@iaeste/content-seed/experiences";
 import { internStories } from "@iaeste/content-seed/intern-stories";
 
-import type { Experience, Locale } from "../types";
+import type { Experience, ExperienceKind, Locale } from "../types";
 import { countryName } from "../payload/collections";
 import { committeeRef } from "./committees";
 import { p, rich } from "./helpers";
 import { image } from "./media";
 
 type NationalStory = ExperienceSeed & {
+  kind: ExperienceKind;
   country: string;
   hostCompany?: string;
   publishedAt: string;
@@ -18,10 +19,14 @@ const nationalStories: NationalStory[] = [
   // Volunteering in Spain, as the CMS seed records them.
   ...experiences.map((experience) => ({
     ...experience,
+    kind: "volunteer" as const,
     country: "ES",
     publishedAt: "2024-12-01",
   })),
-  ...internStories,
+  ...internStories.map((story) => ({
+    ...story,
+    kind: "internship" as const,
+  })),
 ];
 
 /**
@@ -36,6 +41,7 @@ export function experiencesFor(
 ): (Experience & { alsoOnNational: boolean })[] {
   return nationalStories.map((experience, index) => ({
     alsoOnNational: true,
+    kind: experience.kind,
     id: `exp-${String(index + 1)}`,
     slug: experience.slug[locale],
     slugs: experience.slug,

@@ -361,6 +361,7 @@ export interface WireCommittee {
 }
 
 export interface WireExperience extends WireDocument {
+  kind?: Maybe<string>;
   title?: Maybe<string>;
   featured?: Maybe<boolean>;
   studentName?: Maybe<string>;

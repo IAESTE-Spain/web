@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { ArrowLeftIcon, HomeIcon, PlaneIcon } from "lucide-react";
+import { ArrowLeftIcon, HomeIcon, MapPinIcon, PlaneIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
+import { isCommitteeSite } from "@iaeste/validators/site";
 
 import { ExperienceCard } from "@/components/content/experience-card";
 import { RichText } from "@/components/content/rich-text";
@@ -59,12 +60,14 @@ export default async function ExperiencePage({ params }: PageProps) {
     slug,
     content.getExperience,
   );
-  const [section, others, committees, t] = await Promise.all([
+  const [site, section, others, committees, t] = await Promise.all([
+    currentSiteKey(),
     content.getStaticPage("experiences", locale),
-    content.listExperiences(locale),
+    content.listExperiences(locale, { kind: doc.kind }),
     content.listCommittees(locale),
     getTranslations({ locale, namespace: "Common" }),
   ]);
+  const volunteer = doc.kind === "volunteer";
   const more = others.filter((other) => other.id !== doc.id).slice(0, 3);
   const facts = [
     { label: t("role"), value: doc.role },
@@ -73,7 +76,7 @@ export default async function ExperiencePage({ params }: PageProps) {
     {
       label: t("place"),
       value: [doc.city, doc.country].filter(Boolean).join(", ") || undefined,
-      icon: PlaneIcon,
+      icon: volunteer ? MapPinIcon : PlaneIcon,
     },
     { label: t("hostOrganisation"), value: doc.hostOrganisation },
     {
@@ -93,11 +96,22 @@ export default async function ExperiencePage({ params }: PageProps) {
         <Container className="grid items-end gap-10 pt-[calc(var(--header-height)+2rem)] pb-12 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-14 lg:pt-[calc(var(--header-height)+3rem)] lg:pb-16">
           <div>
             <Link
-              href="/experiences"
+              href={
+                volunteer
+                  ? {
+                      pathname: isCommitteeSite(site)
+                        ? "/get-involved"
+                        : "/students",
+                      hash: "volunteers",
+                    }
+                  : "/experiences"
+              }
               className="rise inline-flex items-center gap-2 text-sm font-bold text-white/90 hover:text-white"
             >
               <ArrowLeftIcon aria-hidden className="size-4" />
-              {t("backTo", { section: section.title })}
+              {t("backTo", {
+                section: volunteer ? t("volunteers") : section.title,
+              })}
             </Link>
             <h1 className="rise type-statement text-display-md lg:text-display-lg mt-5 text-white lg:mt-6">
               {doc.title}
@@ -156,7 +170,7 @@ export default async function ExperiencePage({ params }: PageProps) {
         <Section tone="paper-deep" aria-labelledby="more-title">
           <SectionHeading
             id="more-title"
-            title={t("moreExperiences")}
+            title={t(volunteer ? "moreVolunteers" : "moreExperiences")}
             size="sm"
           />
           <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -181,7 +195,7 @@ export default async function ExperiencePage({ params }: PageProps) {
           doc,
           localizedPath(locale, "/experiences/[slug]", { slug: doc.slug }),
           locale,
-          await currentSiteKey(),
+          site,
         )}
       />
     </article>

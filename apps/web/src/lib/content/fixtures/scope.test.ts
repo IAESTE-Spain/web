@@ -14,6 +14,19 @@ describe("fixture content scoping", () => {
     assert.ok(all.some((doc) => doc.committee === undefined));
   });
 
+  it("tells internships and volunteers apart", async () => {
+    const internships = await national.listExperiences("es", {
+      kind: "internship",
+    });
+    const volunteers = await national.listExperiences("es", {
+      kind: "volunteer",
+    });
+    const all = await national.listExperiences("es");
+    assert.equal(volunteers.length, 6);
+    assert.ok(internships.length > 0);
+    assert.equal(internships.length + volunteers.length, all.length);
+  });
+
   it("keeps an unticked committee event on its own site", async () => {
     const [event] = await lleida.listEvents("es");
     assert.ok(event);

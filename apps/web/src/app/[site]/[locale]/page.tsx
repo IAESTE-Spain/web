@@ -73,8 +73,12 @@ export default async function HomePage({ params }: HomeProps) {
       getTranslations({ locale }),
       content.getHomePage(locale),
       committeeLife(content, locale),
-      content.listExperiences(locale, { featured: true, limit: 3 }),
-      content.listExperiences(locale, { limit: 12 }),
+      content.listExperiences(locale, {
+        kind: "internship",
+        featured: true,
+        limit: 3,
+      }),
+      content.listExperiences(locale, { kind: "internship", limit: 12 }),
       content.listCommittees(locale),
       content.listEvents(locale, { limit: 1 }),
     ]);

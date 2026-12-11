@@ -54,6 +54,8 @@ Pulsa **Crear**, junto al título **Experiencias**.
 
 Escribe el **Título**. En la pestaña **Persona y prácticas**, escribe el **Nombre**, los **Estudios** y la **Universidad de origen**.
 
+> Si cuenta su voluntariado y no unas prácticas, elige **Voluntariado** en **Tipo**, en la barra lateral.
+
 > Si la persona es de un comité, elígelo en **Comité local**. La experiencia sale en la web de ese comité. En iaeste.es sale solo si la oficina nacional marca **Mostrar también en iaeste.es** (guía 12).
 
 ![](../capturas/04-publicar-experiencia/03-persona.png)
@@ -123,5 +125,7 @@ Pulsa **Publicar cambios**. **Estado** pasa a **Publicado**.
 ## Listo
 
 Sin comité, la experiencia sale en la página Experiencias de iaeste.es y en su mapa. Con comité, sale en la web del comité.
+
+Una de **Voluntariado** sale en la página Estudiantes de iaeste.es o, con comité, en la página para unirse de su web.
 
 Siguiente guía: **05 · Editar una página de iaeste.es**.
