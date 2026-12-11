@@ -151,7 +151,9 @@ async function LeadDetail({
             ) : null}
           </dl>
           {lead.university ? (
-            <JoinedButton id={lead.id} joined={lead.joinedAt !== null} />
+            <div style={{ marginTop: "var(--base)" }}>
+              <JoinedButton id={lead.id} joined={lead.joinedAt !== null} />
+            </div>
           ) : null}
         </section>
 
