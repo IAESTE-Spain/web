@@ -6,6 +6,8 @@
   "scripts": {
     "build": "pnpm with-env next build",
     "clean": "git clean -xdf .cache .next .turbo node_modules",
+    "content:check": "pnpm with-env tsx scripts/content.ts check",
+    "content:create": "pnpm with-env tsx scripts/content.ts create",
     "dev": "pnpm with-env next dev --port 3001",
     "format": "prettier --check . --ignore-path ../../.gitignore --ignore-path ../../.prettierignore",
     "experiences:import-photos": "pnpm with-env tsx scripts/import-experience-photos.ts",

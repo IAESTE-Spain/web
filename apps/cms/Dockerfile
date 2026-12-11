@@ -136,6 +136,10 @@ COPY --from=builder --chown=nextjs:nodejs /app/apps/cms/public ./apps/cms/public
 # entrypoint's `payload migrate` can load the config and apply them.
 COPY --from=builder --chown=nextjs:nodejs /app/apps/cms/src ./apps/cms/src
 COPY --from=builder --chown=nextjs:nodejs /app/apps/cms/docker-entrypoint.sh ./apps/cms/docker-entrypoint.sh
+# Content migrations upload new images and brand files from the web app's
+# public folder (src/content/collections.ts), which `turbo prune` leaves out.
+COPY --from=pruner --chown=nextjs:nodejs /app/apps/web/public/images ./apps/web/public/images
+COPY --from=pruner --chown=nextjs:nodejs /app/apps/web/public/brand/files ./apps/web/public/brand/files
 
 # The entrypoint runs as root only to chown the mounted media volume, then
 # hands every long-lived process to `nextjs` via gosu.

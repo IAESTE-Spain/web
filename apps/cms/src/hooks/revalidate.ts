@@ -181,3 +181,11 @@ export const revalidateGlobalChange: GlobalAfterChangeHook = async (args) => {
 
   return doc;
 };
+
+/** Drops every cached CMS read on the public site, after a content migration. */
+export async function revalidateEverything(req: PayloadRequest): Promise<void> {
+  await notifySite(req, {
+    tags: [FULL_PURGE_TAG],
+    source: { operation: "change" },
+  });
+}

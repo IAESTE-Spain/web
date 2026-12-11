@@ -178,7 +178,7 @@ function BadgesDemo() {
         <time dateTime={date} className="tabular">
           {format.dateTime(new Date(date), { dateStyle: "long" })}
         </time>
-        <Badge>IAESTE Valencia</Badge>
+        <Badge>{t("committee")}</Badge>
         <Badge variant="outline">{t("tagA")}</Badge>
         <Badge variant="outline">{t("tagB")}</Badge>
       </div>

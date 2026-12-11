@@ -4,21 +4,21 @@ Operational rules for coding agents working in this repository. `README.md` expl
 
 ## Layout
 
-| Path                    | What it is                                                                                            |
-| ----------------------- | ----------------------------------------------------------------------------------------------------- |
-| `apps/web`              | Public site. Next.js 16, next-intl (`es` default, `en`, `ca`), Tailwind v4. See `apps/web/AGENTS.md`. |
-| `apps/cms`              | Payload 3 on Next.js 16. Own database `iaeste_cms`. See `apps/cms/AGENTS.md`.                         |
-| `apps/api`              | Hono on Node. Own database `iaeste_app`. The only code that touches it.                               |
-| `packages/api-client`   | `createApiClient(baseUrl)`: typed Hono RPC client for `apps/api`.                                     |
-| `packages/content-seed` | The site's starting content in every language: the CMS seed writes it, the web fixtures serve it.     |
-| `packages/db`           | Drizzle schema, client and migrations for the API database.                                           |
-| `packages/email`        | React Email templates and the Resend sender. `apps/api` sends with it; `apps/cms` only renders.       |
-| `packages/env`          | t3-env schemas, one per app. The only place that reads `process.env`.                                 |
-| `packages/ui`           | shadcn/ui components and `theme.css` (design tokens).                                                 |
-| `packages/validators`   | Zod v4 schemas shared by web and API, plus the locale list.                                           |
-| `tooling/eslint`        | Flat ESLint config: `base`, `react`, `nextjs`.                                                        |
-| `tooling/prettier`      | Prettier config with import sorting and Tailwind class sorting.                                       |
-| `tooling/typescript`    | `base.json`, `internal-package.json`, `nextjs.json`, `react-library.json`.                            |
+| Path                    | What it is                                                                                              |
+| ----------------------- | ------------------------------------------------------------------------------------------------------- |
+| `apps/web`              | Public site. Next.js 16, next-intl (`es` default, `en`, `ca`), Tailwind v4. See `apps/web/AGENTS.md`.   |
+| `apps/cms`              | Payload 3 on Next.js 16. Own database `iaeste_cms`. See `apps/cms/AGENTS.md`.                           |
+| `apps/api`              | Hono on Node. Own database `iaeste_app`. The only code that touches it.                                 |
+| `packages/api-client`   | `createApiClient(baseUrl)`: typed Hono RPC client for `apps/api`.                                       |
+| `packages/content-seed` | The site's content in every language: content migrations take it to the CMS, the web fixtures serve it. |
+| `packages/db`           | Drizzle schema, client and migrations for the API database.                                             |
+| `packages/email`        | React Email templates and the Resend sender. `apps/api` sends with it; `apps/cms` only renders.         |
+| `packages/env`          | t3-env schemas, one per app. The only place that reads `process.env`.                                   |
+| `packages/ui`           | shadcn/ui components and `theme.css` (design tokens).                                                   |
+| `packages/validators`   | Zod v4 schemas shared by web and API, plus the locale list.                                             |
+| `tooling/eslint`        | Flat ESLint config: `base`, `react`, `nextjs`.                                                          |
+| `tooling/prettier`      | Prettier config with import sorting and Tailwind class sorting.                                         |
+| `tooling/typescript`    | `base.json`, `internal-package.json`, `nextjs.json`, `react-library.json`.                              |
 
 Workspace packages are consumed as TypeScript source. They have no build step; the apps compile them.
 
@@ -68,8 +68,11 @@ Scope to one workspace while iterating: `pnpm --filter @iaeste/validators test`,
 - `apps/cms/src/app/(payload)/admin/importMap.js`: `pnpm --filter @iaeste/cms generate:importmap`
 - `apps/cms/src/migrations/*`: `pnpm --filter @iaeste/cms migrate:create`
 - `packages/db/drizzle/*`: `pnpm --filter @iaeste/db db:generate`
+- `apps/cms/src/migrations/*_content_*.ts` and `apps/cms/src/migrations/content/*`: `pnpm --filter @iaeste/cms content:create <name>`
 
 CI fails when the committed Payload types or import map are stale.
+
+**Copy ships as content migrations.** Text a visitor reads lives in the CMS, starting from `@iaeste/content-seed`, or in `apps/web/messages/*.json` when it belongs to the interface. JSX string literals are a lint error in `apps/web`. After changing content-seed, run `pnpm --filter @iaeste/cms content:create <name>` and commit what it writes: the migration takes the change to every CMS on deploy without overwriting editors. CI fails while content-seed and the content migrations disagree, and when a merged migration is edited. See `docs/knowledge/site/where-copy-lives.md`.
 
 **Declare what you import.** Every workspace lists its own dependencies. Shared versions go in the `catalog:` in `pnpm-workspace.yaml`. All `payload` and `@payloadcms/*` packages stay on one exact version.
 
@@ -83,4 +86,4 @@ CI fails when the committed Payload types or import map are stale.
 
 ## Before you finish
 
-Run `pnpm format && pnpm lint && pnpm typecheck && pnpm test`. All four are CI gates and are green on `main`.
+Run `pnpm format && pnpm lint && pnpm typecheck && pnpm test`. All four are CI gates and are green on `main`. If the change touches `apps/cms` or `@iaeste/content-seed`, also run `pnpm --filter @iaeste/cms content:check` with `CMS_TEST_DATABASE_URL` set (`apps/cms/AGENTS.md`).

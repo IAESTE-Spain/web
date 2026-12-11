@@ -121,6 +121,45 @@ jobs:
           pnpm --filter @iaeste/cms generate:importmap
           git diff --exit-code -- apps/cms/src/payload-types.ts "apps/cms/src/app/(payload)/admin/importMap.js"
 
+      # Production ran every merged migration when it was deployed, so an
+      # edit to one would reach fresh databases and never production. Only
+      # the index that lists them changes, as migrations are added.
+      - name: Merged migrations are unchanged
+        if: github.event_name == 'pull_request'
+        run: |
+          changed=$(git diff --name-only --diff-filter=DMR "${{ github.event.pull_request.base.sha }}...HEAD" -- apps/cms/src/migrations ':!apps/cms/src/migrations/index.ts')
+          if [ -n "$changed" ]; then
+            echo "These migrations are already merged and must not change. Add a new migration instead:"
+            echo "$changed"
+            exit 1
+          fi
+
+      # The schema the migrations build matches the Payload config: a field
+      # that no migration creates makes this write a new migration file.
+      - name: Schema migrations match the config
+        run: |
+          pnpm --filter @iaeste/cms migrate:create schema_check --skip-empty
+          if [ -n "$(git status --porcelain -- apps/cms/src/migrations)" ]; then
+            echo "The Payload config changed without a migration. Run pnpm --filter @iaeste/cms migrate:create <name> and commit it."
+            exit 1
+          fi
+        env:
+          CMS_DATABASE_URL: postgres://iaeste:iaeste@localhost:5432/iaeste_cms_test
+
+      # A database built by the migrations alone holds what
+      # @iaeste/content-seed describes, so production gets the copy the
+      # site is developed against. Builds two databases, so it runs only
+      # when the CMS or a package changed.
+      - name: Content migrations match the content seed
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ] && git diff --quiet "${{ github.event.pull_request.base.sha }}...HEAD" -- apps/cms packages pnpm-lock.yaml; then
+            echo "Neither the CMS nor a package changed."
+            exit 0
+          fi
+          pnpm --filter @iaeste/cms content:check
+        env:
+          CMS_TEST_DATABASE_URL: postgres://iaeste:iaeste@localhost:5432/iaeste_cms_test
+
   # Which of the three production images this pull request touches, using
   # the same dependency-graph script deploy.yml gates production deploys
   # on (see .github/scripts/detect-affected.mjs), diffed against the PR's

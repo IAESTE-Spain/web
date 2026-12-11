@@ -6,6 +6,7 @@ import { TestCms } from "./cms";
 import { committeePageLinkCases } from "./committee-page-links";
 import { committeePageCases } from "./committee-pages";
 import { committeeSiteCases } from "./committee-sites";
+import { contentMigrationCases } from "./content";
 import { editorialCases } from "./editorial";
 import { invitationCases } from "./invitations";
 import { mediaCases } from "./media";
@@ -49,6 +50,9 @@ describe(
     });
     describe("pending migrations", () => {
       pendingMigrationCases(cms);
+    });
+    describe("content migrations", () => {
+      contentMigrationCases(cms);
     });
   },
 );

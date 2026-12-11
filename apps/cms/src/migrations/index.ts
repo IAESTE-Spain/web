@@ -25,6 +25,7 @@ import * as migration_20261211_030315_legal_cookies from './20261211_030315_lega
 import * as migration_20261211_161959_experience_kind from './20261211_161959_experience_kind';
 import * as migration_20261211_170932_cocon_page_images from './20261211_170932_cocon_page_images';
 import * as migration_20261211_195816_payload_3_95_schema from './20261211_195816_payload_3_95_schema';
+import * as migration_20261211_203101_content_starting_content from './20261211_203101_content_starting_content';
 
 export const migrations = [
   {
@@ -160,6 +161,11 @@ export const migrations = [
   {
     up: migration_20261211_195816_payload_3_95_schema.up,
     down: migration_20261211_195816_payload_3_95_schema.down,
-    name: '20261211_195816_payload_3_95_schema'
+    name: '20261211_195816_payload_3_95_schema',
+  },
+  {
+    up: migration_20261211_203101_content_starting_content.up,
+    down: migration_20261211_203101_content_starting_content.down,
+    name: '20261211_203101_content_starting_content'
   },
 ];
