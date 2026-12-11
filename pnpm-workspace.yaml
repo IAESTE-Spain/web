@@ -24,24 +24,24 @@ packageExtensions:
 # version; they are released in lockstep and mixing them breaks the admin.
 catalog:
   # Framework
-  next: 16.3.6
-  react: 19.2.8
-  react-dom: 19.2.8
+  next: 16.4.6
+  react: 19.2.9
+  react-dom: 19.2.9
   server-only: 0.0.1
   "@types/react": 19.2.18
   "@types/react-dom": 19.2.7
   next-intl: 4.14.6
 
   # Payload (keep identical)
-  payload: 3.90.2
-  "@payloadcms/db-postgres": 3.90.2
-  "@payloadcms/email-resend": 3.90.2
-  "@payloadcms/next": 3.90.2
-  "@payloadcms/richtext-lexical": 3.90.2
-  "@payloadcms/translations": 3.90.2
-  "@payloadcms/ui": 3.90.2
-  "@payloadcms/live-preview-react": 3.90.2
-  "@payloadcms/plugin-mcp": 3.90.2
+  payload: 3.95.0
+  "@payloadcms/db-postgres": 3.95.0
+  "@payloadcms/email-resend": 3.95.0
+  "@payloadcms/next": 3.95.0
+  "@payloadcms/richtext-lexical": 3.95.0
+  "@payloadcms/translations": 3.95.0
+  "@payloadcms/ui": 3.95.0
+  "@payloadcms/live-preview-react": 3.95.0
+  "@payloadcms/plugin-mcp": 3.95.0
   graphql: 16.14.2
   # The version Payload signs its session tokens with.
   jose: 5.10.0
