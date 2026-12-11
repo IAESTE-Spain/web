@@ -1,13 +1,9 @@
 import { h, p, richText, ul } from "./rich-text";
 
-const REVIEW_NOTE =
-  "Pendent de revisió legal. Una persona qualificada ha de revisar aquest text, completar els punts marcats amb [CONFIRMAR: …] i aprovar-lo abans de publicar-lo. Quan l'aprovi, ha d'esborrar aquest paràgraf.";
-
 export const legalCa = {
   privacy: {
     title: "Política de privadesa",
     body: richText(
-      p(REVIEW_NOTE),
       p(
         "Aquesta política explica quines dades personals tracta IAESTE España en aquest web, per a què les fa servir i quins drets tens. S'hi apliquen el Reglament (UE) 2016/679 del Parlament Europeu i del Consell, de 27 d'abril de 2016, conegut com a Reglament general de protecció de dades o RGPD, i la Llei orgànica 3/2018, de 5 de desembre, de protecció de dades personals i garantia dels drets digitals, coneguda com a LOPDGDD.",
       ),
@@ -19,7 +15,6 @@ export const legalCa = {
         "Adreça: Universitat Politècnica de València, Edificio 8K, planta baja, ala oeste, despachos 11-13, 46022 València",
         "Correu electrònic: office@iaeste.es",
         "Telèfon: 963 699 480",
-        "Delegat de protecció de dades: [CONFIRMAR: delegado de protección de datos, si existe]",
       ]),
       h("h2", "Quines dades tractem i per a què"),
       h("h3", "Formularis"),
@@ -126,12 +121,42 @@ export const legalCa = {
         "Les persones que editen el web al gestor de continguts reben una galeta quan inicien la sessió. És estrictament necessària perquè puguin entrar.",
       ),
       p("Si afegim altres galetes, abans actualitzarem aquesta política."),
+      h("h2", "Política de protecció de dades"),
+      p(
+        "La Direcció / Òrgan de Govern d'IAESTE España (d'ara endavant, el responsable del tractament) assumeix la màxima responsabilitat i el màxim compromís amb l'establiment, la implementació i el manteniment d'aquesta Política de Protecció de Dades, garantint la millora contínua del responsable del tractament amb l'objectiu d'assolir l'excel·lència en relació amb el compliment del Reglament (UE) 2016/679 del Parlament Europeu i del Consell, de 27 d'abril de 2016, relatiu a la protecció de les persones físiques pel que fa al tractament de dades personals i a la lliure circulació d'aquestes dades i pel qual es deroga la Directiva 95/46/CE (Reglament general de protecció de dades) (DOUE L 119/1, 04-05-2016), i de la normativa espanyola de protecció de dades de caràcter personal (llei orgànica, legislació sectorial específica i les seves normes de desplegament).",
+      ),
+      p(
+        "La Política de Protecció de Dades d'IAESTE España descansa en el principi de responsabilitat proactiva, segons el qual el responsable del tractament és responsable del compliment del marc normatiu i jurisprudencial que governa aquesta Política, i és capaç de demostrar-ho davant les autoritats de control competents.",
+      ),
+      p(
+        "En aquest sentit, el responsable del tractament es regirà pels principis següents, que han de servir a tot el seu personal com a guia i marc de referència en el tractament de dades personals:",
+      ),
+      ul([
+        "Protecció de dades des del disseny: el responsable del tractament aplicarà, tant en el moment de determinar els mitjans de tractament com en el moment del tractament mateix, mesures tècniques i organitzatives apropiades, com la pseudonimització, concebudes per aplicar de manera efectiva els principis de protecció de dades, com la minimització de dades, i integrar-hi les garanties necessàries.",
+        "Protecció de dades per defecte: el responsable del tractament aplicarà les mesures tècniques i organitzatives apropiades per garantir que, per defecte, només siguin objecte de tractament les dades personals necessàries per a cadascuna de les finalitats específiques del tractament.",
+        "Protecció de dades en el cicle de vida de la informació: les mesures que garanteixin la protecció de les dades personals seran aplicables durant tot el cicle de vida de la informació.",
+        "Licitud, lleialtat i transparència: les dades personals seran tractades de manera lícita, lleial i transparent en relació amb la persona interessada.",
+        "Limitació de la finalitat: les dades personals seran recollides amb finalitats determinades, explícites i legítimes, i no seran tractades posteriorment de manera incompatible amb aquestes finalitats.",
+        "Minimització de dades: les dades personals seran adequades, pertinents i limitades al que és necessari en relació amb les finalitats per a les quals són tractades.",
+        "Exactitud: les dades personals seran exactes i, si fos necessari, actualitzades; s'adoptaran totes les mesures raonables perquè se suprimeixin o es rectifiquin sense dilació les dades personals que siguin inexactes en relació amb les finalitats per a les quals es tracten.",
+        "Limitació del termini de conservació: les dades personals seran mantingudes de manera que es permeti la identificació de les persones interessades durant no més temps del necessari per a les finalitats del tractament de les dades personals.",
+        "Integritat i confidencialitat: les dades personals seran tractades de manera que es garanteixi una seguretat adequada de les dades personals, inclosa la protecció contra el tractament no autoritzat o il·lícit i contra la seva pèrdua, destrucció o dany accidental, mitjançant l'aplicació de mesures tècniques o organitzatives apropiades.",
+        "Informació i formació: una de les claus per garantir la protecció de les dades personals és la formació i la informació que es faciliti al personal implicat en el seu tractament. Durant el cicle de vida de la informació, tot el personal amb accés a les dades serà convenientment format i informat sobre les seves obligacions en relació amb el compliment de la normativa de protecció de dades.",
+      ]),
+      p(
+        "La Política de Protecció de Dades d'IAESTE España és comunicada a tot el personal del responsable del tractament i posada a disposició de totes les parts interessades.",
+      ),
+      p(
+        "En conseqüència, aquesta Política de Protecció de Dades implica tot el personal del responsable del tractament, que l'ha de conèixer i assumir, considerant-la com a pròpia, i cada membre és responsable d'aplicar-la i de verificar les normes de protecció de dades aplicables a la seva activitat, així com d'identificar i aportar les oportunitats de millora que consideri oportunes amb l'objectiu d'assolir l'excel·lència en relació amb el seu compliment.",
+      ),
+      p(
+        "Aquesta Política serà revisada per la Direcció / Òrgan de Govern d'IAESTE España, tantes vegades com es consideri necessari, per adequar-se, en tot moment, a les disposicions vigents en matèria de protecció de dades de caràcter personal.",
+      ),
     ),
   },
   legalNotice: {
     title: "Avís legal",
     body: richText(
-      p(REVIEW_NOTE),
       p(
         "En compliment de la Llei 34/2002, d'11 de juliol, de serveis de la societat de la informació i de comerç electrònic, coneguda com a LSSI, s'informa del següent:",
       ),
