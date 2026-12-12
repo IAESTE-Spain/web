@@ -82,6 +82,11 @@ export const enviarCorreo: Guia = {
 
     const vista = tarjeta(page, "Vista previa");
     await vista.getByRole("button", { name: "Catalán" }).click();
+    await vista
+      .locator("iframe")
+      .contentFrame()
+      .getByText("Donar-me de baixa")
+      .waitFor();
     await captura(page, id, "06-vista-previa", {
       marcas: [
         vista.getByRole("button", { name: "Catalán" }).locator("xpath=.."),

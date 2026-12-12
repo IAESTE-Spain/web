@@ -62,6 +62,19 @@ describe("renderLeadConfirmation", () => {
     assert.doesNotMatch(email.text, /CONFIRMA/);
   });
 
+  it("keeps screen readers to the words", async () => {
+    const email = await renderLeadConfirmation({
+      locale: "es",
+      name: "Ana",
+      confirmUrl,
+      expiresInDays: 7,
+      siteUrl,
+    });
+
+    assert.match(email.html, /<span aria-hidden="true">→<\/span>/);
+    assert.match(email.html, /<span lang="en"[^>]*>Work · Experience/);
+  });
+
   it("escapes what people typed", async () => {
     const email = await renderLeadConfirmation({
       locale: "es",

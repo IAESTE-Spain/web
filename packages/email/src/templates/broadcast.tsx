@@ -1,11 +1,11 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource react */
-import { Link, Markdown, Text } from "@react-email/components";
+import { Link, Markdown } from "@react-email/components";
 
 import type { Locale } from "@iaeste/validators/locale";
 
-import { EmailLayout } from "../components/layout";
-import { colors, link, smallText } from "../theme";
+import { EmailLayout, footerLink } from "../components/layout";
+import { colors, heading, link, radius, text } from "../theme";
 
 export interface BroadcastEmailProps {
   locale: Locale;
@@ -41,43 +41,37 @@ const copy = {
  */
 const markdownStyles = {
   h1: {
-    color: colors.navy,
-    fontSize: "24px",
-    lineHeight: "32px",
+    ...heading,
+    fontSize: "30px",
+    lineHeight: "34px",
     margin: "0 0 20px",
   },
-  h2: {
-    color: colors.navy,
-    fontSize: "20px",
-    lineHeight: "28px",
-    margin: "28px 0 12px",
-  },
+  h2: heading,
   h3: {
-    color: colors.ink,
-    fontSize: "17px",
+    ...heading,
+    fontSize: "18px",
     lineHeight: "24px",
     margin: "24px 0 8px",
   },
-  p: {
-    color: colors.ink,
-    fontSize: "16px",
-    lineHeight: "26px",
-    margin: "0 0 16px",
-  },
-  li: {
-    color: colors.ink,
-    fontSize: "16px",
-    lineHeight: "26px",
-    margin: "4px 0",
-  },
+  p: text,
+  li: { ...text, margin: "4px 0" },
   link,
   blockQuote: {
-    borderLeft: `3px solid ${colors.line}`,
-    color: colors.muted,
-    margin: "16px 0",
-    padding: "4px 0 4px 16px",
+    ...text,
+    backgroundColor: colors.paper,
+    borderLeft: `3px solid ${colors.sky}`,
+    borderRadius: `0 ${radius} ${radius} 0`,
+    color: colors.navy,
+    margin: "20px 0",
+    // The quoted paragraph keeps its own 16px bottom margin; any bottom
+    // padding stops it collapsing out of the box.
+    padding: "16px 18px 2px",
   },
-  hr: { borderColor: colors.line, margin: "24px 0" },
+  hr: {
+    border: "none",
+    borderTop: `1px solid ${colors.line}`,
+    margin: "28px 0",
+  },
 };
 
 /** Fixed frame around a message written in the CMS. */
@@ -93,16 +87,17 @@ export function BroadcastEmail({
   return (
     <EmailLayout
       locale={locale}
+      subject={subject}
       preview={subject}
       siteUrl={siteUrl}
-      footer={
-        <Text style={smallText}>
+      footnote={
+        <>
           {t.reason}{" "}
-          <Link href={unsubscribeUrl} style={{ ...link, color: colors.muted }}>
+          <Link href={unsubscribeUrl} style={footerLink}>
             {t.unsubscribe}
           </Link>
           .
-        </Text>
+        </>
       }
     >
       <Markdown markdownCustomStyles={markdownStyles}>{body}</Markdown>

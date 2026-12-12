@@ -25,9 +25,12 @@
     "@iaeste/eslint-config": "workspace:*",
     "@iaeste/prettier-config": "workspace:*",
     "@iaeste/tsconfig": "workspace:*",
+    "@types/jsdom": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
+    "axe-core": "catalog:",
     "eslint": "catalog:",
+    "jsdom": "catalog:",
     "prettier": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:"
