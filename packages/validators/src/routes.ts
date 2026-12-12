@@ -61,4 +61,6 @@ export const reservedPageSlugs: ReadonlySet<string> = new Set([
   "unete-a-iaeste",
   "union-entre-universidades-y-extranjero",
   "politica-de-proteccion-de-datos",
+  "sus-datos-seguros",
+  "politica-de-cookies",
 ]);

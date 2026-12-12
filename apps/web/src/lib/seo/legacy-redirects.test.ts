@@ -23,6 +23,10 @@ describe("legacyRedirects", () => {
       "/en/estudiantes",
       "/en/estudiantes/index.html",
       "/politica-de-proteccion-de-datos",
+      "/politica-de-cookies",
+      "/en/sus-datos-seguros",
+      "/index.php",
+      "/contacto/:delegation",
     ]) {
       assert.ok(sources.has(source), `missing ${source}`);
     }

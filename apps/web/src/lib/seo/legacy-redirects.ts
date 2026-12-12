@@ -33,6 +33,8 @@ export const legacyPages: { old: string; es: string; en: string }[] = [
     es: "/privacidad",
     en: "/en/privacy",
   },
+  { old: "sus-datos-seguros", es: "/privacidad", en: "/en/privacy" },
+  { old: "politica-de-cookies", es: "/cookies", en: "/en/cookies" },
 ];
 
 /**
@@ -63,6 +65,18 @@ export function legacyRedirects(): LegacyRedirect[] {
   const redirects: LegacyRedirect[] = [
     { source: "/index.html", destination: "/", statusCode: 301 },
     { source: "/en/index.html", destination: "/en", statusCode: 301 },
+    { source: "/index.php", destination: "/", statusCode: 301 },
+    // The old contact page had one subpage per regional delegation.
+    {
+      source: "/contacto/:delegation",
+      destination: "/comites",
+      statusCode: 301,
+    },
+    {
+      source: "/sobre-iaeste/:section",
+      destination: "/sobre-nosotros",
+      statusCode: 301,
+    },
   ];
 
   for (const page of legacyPages) {
