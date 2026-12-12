@@ -3,12 +3,14 @@
 import { ChevronDownIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import type { PhoneCountry } from "@iaeste/validators/phone-countries";
 import { Input, Textarea } from "@iaeste/ui/components/input";
 
 import type { UniversityGroup } from "@/lib/leads/form";
 import { OTHER_UNIVERSITY, universityPrefill } from "@/lib/leads/form";
 import { Field, FieldError, NativeSelect, OptionalLabel } from "./fields";
 import { LeadFormFrame } from "./lead-form-frame";
+import { PhoneField } from "./phone-field";
 
 /**
  * The student lead form. Someone whose university has no committee picks
@@ -17,11 +19,14 @@ import { LeadFormFrame } from "./lead-form-frame";
 export function LeadForm({
   universityGroups,
   initialUniversity,
+  phoneCountries,
 }: {
   /** Universities with a committee, grouped by the committee's city. */
   universityGroups: UniversityGroup[];
   /** University to preselect, e.g. on a committee's own page. */
   initialUniversity?: string;
+  /** What the phone's country picker offers, in the page's language. */
+  phoneCountries: PhoneCountry[];
 }) {
   const t = useTranslations("LeadForm");
   const prefill = universityPrefill(
@@ -96,19 +101,11 @@ export function LeadForm({
             />
           </Field>
 
-          <Field
-            id={fieldId("phone")}
+          <PhoneField
             label={<OptionalLabel>{t("phone")}</OptionalLabel>}
-            error={errors.phone}
-          >
-            <Input
-              {...control("phone")}
-              type="tel"
-              autoComplete="tel"
-              defaultValue={values.phone}
-              maxLength={30}
-            />
-          </Field>
+            countries={phoneCountries}
+            fields={{ values, errors, fieldId, control }}
+          />
 
           <details
             open={values.message || errors.message ? true : undefined}

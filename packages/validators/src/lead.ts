@@ -1,8 +1,10 @@
 import { z } from "zod";
 
 import type { LeadFormMessageKey, LeadFormTranslator } from "./lead-options";
+import type { CountryCode } from "./phone";
 import { organisationInterests, studentInterests } from "./lead-options";
 import { localeSchema } from "./locale-schema";
+import { internationalPhone, isPhoneCountry } from "./phone";
 
 export * from "./lead-options";
 
@@ -10,13 +12,18 @@ const englishMessages: Record<LeadFormMessageKey, string> = {
   nameRequired: "Enter your name.",
   emailInvalid: "Enter a valid email address.",
   universityRequired: "Choose or enter your university.",
-  phoneInvalid: "Enter a valid phone number.",
+  phoneInvalid: "Enter a phone number that exists in the chosen country.",
   organisationRequired: "Enter your company or university.",
   messageRequired: "Write a message.",
   privacyRequired: "Accept the privacy policy.",
   interestInvalid: "Choose what you are interested in.",
   tooLong: "This answer is too long.",
 };
+
+interface PhoneFields {
+  phone?: string;
+  phoneCountry?: CountryCode;
+}
 
 const defaultTranslator: LeadFormTranslator = (key) => englishMessages[key];
 
@@ -75,22 +82,60 @@ export function createLeadFormSchema(
   };
   const message = text(4000, "messageRequired");
 
+  /**
+   * A form that also asks for a phone, optional, and the country it is
+   * dialled from. The number has to exist in that country, or carry its own
+   * `+` prefix, and comes out in international form without the country.
+   * Wrap any form in it to ask for a phone there too.
+   */
+  const withPhone = <Shape extends z.ZodRawShape>(shape: Shape) =>
+    z
+      .object({
+        ...shape,
+        phone: optionalText(40),
+        /** ISO code; an unknown one is ignored rather than failing the form. */
+        phoneCountry: z
+          .custom<CountryCode>(isPhoneCountry)
+          .optional()
+          .catch(undefined),
+      })
+      .refine(
+        (form) => {
+          const { phone, phoneCountry } = form as PhoneFields;
+          return (
+            typeof phone !== "string" ||
+            internationalPhone(phone, phoneCountry) !== undefined
+          );
+        },
+        {
+          error: t("phoneInvalid"),
+          path: ["phone"],
+          // Checked even while other fields are wrong, so every error shows
+          // at once.
+          when: ({ value }) =>
+            typeof value === "object" &&
+            value !== null &&
+            "phone" in value &&
+            typeof value.phone === "string",
+        },
+      )
+      .transform((form) => {
+        // The shape above has both fields; TypeScript cannot see them
+        // through the generic `Shape`.
+        const { phoneCountry, ...rest } = form as typeof form & PhoneFields;
+        return typeof rest.phone === "string"
+          ? { ...rest, phone: internationalPhone(rest.phone, phoneCountry) }
+          : rest;
+      });
+
   return z.discriminatedUnion(
     "interest",
     [
-      z.object({
+      withPhone({
         ...common,
         interest: z.enum(studentInterests),
         university: text(200, "universityRequired"),
         degree: optionalText(200),
-        /** A number to call or message. Loose: people write them many ways. */
-        phone: z
-          .string()
-          .trim()
-          .regex(/^(?=(?:\D*\d){6})[+\d\s().-]{6,30}$/, {
-            error: t("phoneInvalid"),
-          })
-          .optional(),
         message: optionalText(4000),
       }),
       z.object({

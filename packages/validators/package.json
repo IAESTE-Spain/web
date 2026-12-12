@@ -9,6 +9,8 @@
     "./lead": "./src/lead.ts",
     "./lead-admin": "./src/lead-admin.ts",
     "./lead-options": "./src/lead-options.ts",
+    "./phone": "./src/phone.ts",
+    "./phone-countries": "./src/phone-countries.ts",
     "./locale": "./src/locale.ts",
     "./query": "./src/query.ts",
     "./routes": "./src/routes.ts",
@@ -22,6 +24,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "libphonenumber-js": "1.13.18",
     "zod": "catalog:"
   },
   "devDependencies": {

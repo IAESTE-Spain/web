@@ -37,14 +37,67 @@ describe("leadFormSchema", () => {
     }
   });
 
-  it("takes phone numbers however people write them, and nothing else", () => {
-    for (const phone of ["600000000", "+34 600 00 00 00", "(973) 70-33-64"]) {
-      assert.ok(leadFormSchema.safeParse({ ...validLead, phone }).success);
+  it("checks the phone against the country it is dialled from", () => {
+    const phone = (number: string, phoneCountry?: string) => {
+      const lead = leadFormSchema.parse({
+        ...validLead,
+        phone: number,
+        phoneCountry,
+      });
+      return "phone" in lead ? lead.phone : undefined;
+    };
+
+    assert.equal(phone("612345678", "ES"), "+34 612 34 56 78");
+    assert.equal(phone("(973) 70-33-64", "ES"), "+34 973 70 33 64");
+    assert.equal(phone("07400 123456", "GB"), "+44 7400 123456");
+    assert.equal(phone("+33 6 12 34 56 78", "ES"), "+33 6 12 34 56 78");
+    assert.equal(phone("0033 612345678", "ES"), "+33 6 12 34 56 78");
+    assert.equal(phone("612345678"), "+34 612 34 56 78", "Spain by default");
+    assert.equal(phone("612345678", "XX"), "+34 612 34 56 78");
+
+    for (const [number, country] of [
+      ["612345678", "GB"],
+      ["12", "ES"],
+      ["123456789", "ES"],
+      ["no tengo 612345678", "ES"],
+      ["+ . ( ) - -", "ES"],
+    ]) {
+      const issue = firstIssue({
+        ...validLead,
+        phone: number,
+        phoneCountry: country,
+      });
+      assert.deepEqual(issue?.path, ["phone"], `${number} in ${country}`);
     }
-    for (const phone of ["12", "no tengo", "+ . ( ) - -"]) {
-      const issue = firstIssue({ ...validLead, phone });
-      assert.deepEqual(issue?.path, ["phone"]);
-    }
+  });
+
+  it("drops the country, and has nothing to check without a phone", () => {
+    const lead = leadFormSchema.parse({ ...validLead, phoneCountry: "ES" });
+    assert.ok(!("phoneCountry" in lead));
+    assert.equal((lead as { phone?: string }).phone, undefined);
+  });
+
+  it("reports a wrong phone along with the other mistakes", () => {
+    const result = leadFormSchema.safeParse({
+      ...validLead,
+      email: "nope",
+      phone: "123",
+      phoneCountry: "ES",
+    });
+    assert.ok(!result.success);
+    assert.deepEqual(result.error.issues.map((issue) => issue.path[0]).sort(), [
+      "email",
+      "phone",
+    ]);
+  });
+
+  it("accepts its own output, as the API gets it from the web", () => {
+    const sent = leadFormSchema.parse({
+      ...validLead,
+      phone: "7400 123456",
+      phoneCountry: "GB",
+    });
+    assert.deepEqual(leadFormSchema.parse(sent), sent);
   });
 
   it("asks an organisation for its name and a message", () => {

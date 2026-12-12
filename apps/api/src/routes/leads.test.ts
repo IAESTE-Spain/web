@@ -85,7 +85,7 @@ describe("POST /v1/leads", () => {
 
     const lead = onlyLead();
     assert.equal(lead.status, "not_subscribed");
-    assert.equal(lead.phone, "+34 600 000 000");
+    assert.equal(lead.phone, "+34 600 00 00 00");
     assert.equal(lead.message, "¿Puedo empezar en febrero?");
     assert.equal(lead.consentAt, null);
     assert.equal(lead.confirmTokenHash, null);

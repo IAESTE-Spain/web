@@ -26,9 +26,11 @@ Timestamps are ISO 8601 strings in UTC.
 
 | `interest`                    | Also required             | Optional          |
 | ----------------------------- | ------------------------- | ----------------- |
-| `join_committee`, `go_abroad` | `university`              | `degree`, `phone`, `message` |
+| `join_committee`, `go_abroad` | `university`              | `degree`, `phone`, `phoneCountry`, `message` |
 | `company`, `university`       | `organisation`, `message` |                   |
 | `contact`                     | `message`                 | `organisation`    |
+
+`phone` is read as dialled from `phoneCountry`, an ISO code (`ES` when absent or unknown), unless it starts with `+` or `00`. It must be a number that exists in that country's numbering plan, checked offline with libphonenumber, and is stored in international form, e.g. `+34 612 34 56 78`; `phoneCountry` is not stored.
 
 It answers 202 for a new address, a pending one and a confirmed one alike, so the form cannot reveal who is on the list. A filled `website` honeypot also gets 202 and nothing is stored. The per-IP limit is 60 submissions per 15 minutes, sized for a lecture hall behind one university address.
 

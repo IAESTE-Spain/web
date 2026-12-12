@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Card } from "@iaeste/ui/components/card";
+import { phoneCountries } from "@iaeste/validators/phone-countries";
 
 import type { Committee, Media } from "@/lib/content";
 import { groupUniversities } from "@/lib/leads/form";
@@ -70,6 +71,7 @@ export function LeadSection({
       <LeadForm
         universityGroups={groupUniversities(committees, locale)}
         initialUniversity={initialUniversity}
+        phoneCountries={phoneCountries(locale)}
       />
     </FormSection>
   );

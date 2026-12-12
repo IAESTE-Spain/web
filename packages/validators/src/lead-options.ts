@@ -54,3 +54,9 @@ export type LeadFormMessageKey =
 
 /** Returns the localised message for a key. Bind it to a locale first. */
 export type LeadFormTranslator = (key: LeadFormMessageKey) => string;
+
+/**
+ * Country a phone number is read from when none was picked: most people
+ * who write to IAESTE Spain have a Spanish number.
+ */
+export const defaultPhoneCountry = "ES";

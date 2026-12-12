@@ -59,6 +59,25 @@ describe("leadInputFromFormData and validateLead", () => {
     assert.equal(result.data.website, undefined);
   });
 
+  it("reads the phone in the country picked next to it", () => {
+    const lead = (phoneCountry: string) =>
+      validateLead(
+        leadInputFromFormData(
+          form({ ...filled, phone: "612 345 678", phoneCountry }),
+          { locale: "es" },
+        ),
+        t,
+      );
+
+    const spain = lead("ES");
+    assert.ok(spain.ok && "phone" in spain.data);
+    assert.equal(spain.data.phone, "+34 612 34 56 78");
+    assert.deepEqual(lead("GB"), {
+      ok: false,
+      fieldErrors: { phone: "phoneInvalid" },
+    });
+  });
+
   it("reports each invalid field once, with the localised message", () => {
     const input = leadInputFromFormData(
       form({
@@ -190,7 +209,11 @@ describe("leadStateFromApi", () => {
           issues: [
             { path: ["email"], message: "Enter a valid email address." },
             { path: ["email"], message: "again" },
-            { path: ["phone"], message: "Enter a valid phone number." },
+            {
+              path: ["phone"],
+              message:
+                "Enter a phone number that exists in the chosen country.",
+            },
             { path: ["unknown"], message: "?" },
           ],
         },
