@@ -1,10 +1,10 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource react */
-import { Heading, Link, Text } from "@react-email/components";
+import { Link, Text } from "@react-email/components";
 
 import { CallToAction } from "../components/cta";
 import { EmailLayout } from "../components/layout";
-import { heading, link, smallText, text } from "../theme";
+import { link, smallText, text } from "../theme";
 
 export interface SignInLinkProps {
   signInUrl: string;
@@ -25,12 +25,12 @@ export function SignInLinkEmail({
   return (
     <EmailLayout
       locale="es"
+      subject={signInLinkSubject}
       preview={`Funciona una vez, durante ${expiresInMinutes} minutos.`}
       siteUrl={siteUrl}
+      eyebrow="Panel de contenidos"
+      title="Entra en el panel"
     >
-      <Heading as="h1" style={heading}>
-        Entra en el panel
-      </Heading>
       <Text style={text}>
         Pulsa el botón para entrar en el panel de contenidos de IAESTE Spain.
       </Text>
@@ -40,7 +40,7 @@ export function SignInLinkEmail({
         botón no funciona, copia esta dirección en el navegador:
       </Text>
       <Text style={{ ...smallText, wordBreak: "break-all" }}>
-        <Link href={signInUrl} style={link}>
+        <Link href={signInUrl} style={{ ...link, fontWeight: 400 }}>
           {signInUrl}
         </Link>
       </Text>

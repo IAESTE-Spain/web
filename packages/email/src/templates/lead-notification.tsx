@@ -1,13 +1,13 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource react */
-import { Column, Heading, Row, Section, Text } from "@react-email/components";
+import { Column, Row, Section, Text } from "@react-email/components";
 
 import type { LeadInterest, StudyYear } from "@iaeste/validators/lead";
 import type { LeadStatus } from "@iaeste/validators/lead-admin";
 import type { Locale } from "@iaeste/validators/locale";
 
 import { EmailLayout } from "../components/layout";
-import { colors, heading, smallText, text } from "../theme";
+import { colors, radius, smallText, text } from "../theme";
 
 export interface LeadNotificationProps {
   lead: {
@@ -78,13 +78,31 @@ export function leadNotificationSubject({
   return `${returning ? "Contacto actualizado" : "Nuevo contacto"}: ${lead.name}${from ? ` (${from})` : ""}`;
 }
 
-function Field({ label, value }: { label: string; value: string }) {
+function Field({
+  label,
+  value,
+  first,
+}: {
+  label: string;
+  value: string;
+  first: boolean;
+}) {
   return (
-    <Row style={{ borderBottom: `1px solid ${colors.line}` }}>
-      <Column style={{ width: "38%", padding: "8px 12px 8px 0" }}>
+    <Row style={first ? {} : { borderTop: `1px solid ${colors.line}` }}>
+      <Column
+        className="stack stack-head"
+        style={{
+          width: "36%",
+          padding: "10px 12px 10px 0",
+          verticalAlign: "top",
+        }}
+      >
         <Text style={{ ...smallText, margin: 0 }}>{label}</Text>
       </Column>
-      <Column style={{ padding: "8px 0" }}>
+      <Column
+        className="stack stack-tail"
+        style={{ padding: "10px 0", verticalAlign: "top" }}
+      >
         <Text
           style={{
             ...text,
@@ -114,16 +132,36 @@ export function LeadNotificationEmail({
   const utm = [lead.utmSource, lead.utmMedium, lead.utmCampaign]
     .filter(Boolean)
     .join(" / ");
+  const fields: (readonly [label: string, value: string | null | undefined])[] =
+    [
+      ["Nombre", lead.name],
+      ["Correo", lead.email],
+      ["WhatsApp", lead.phone],
+      ["Organización", lead.organisation],
+      ...(isStudent
+        ? ([
+            ["Universidad", lead.university],
+            ["Comité", lead.committee ?? "Sin comité"],
+          ] as const)
+        : []),
+      ["Estudios", lead.degree],
+      ["Curso", lead.studyYear && studyYearLabels[lead.studyYear]],
+      ["Mensaje", lead.message],
+      ["Interés", interestLabels[lead.interest]],
+      ["Idioma", localeLabels[lead.locale]],
+      ["Newsletter", newsletterLabels[lead.status]],
+      ["Campaña", utm],
+    ];
 
   return (
     <EmailLayout
       locale="es"
+      subject={leadNotificationSubject({ lead, returning })}
       preview={from ? `${lead.name}, ${from}` : lead.name}
       siteUrl={siteUrl}
+      eyebrow={interestLabels[lead.interest]}
+      title={returning ? "Contacto actualizado" : "Nuevo contacto"}
     >
-      <Heading as="h1" style={heading}>
-        {returning ? "Contacto actualizado" : "Nuevo contacto"}
-      </Heading>
       <Text style={text}>
         {returning && lead.status === "confirmed"
           ? "Alguien que ya está suscrito ha vuelto a rellenar el formulario con estos datos. El contacto guardado no ha cambiado."
@@ -134,28 +172,27 @@ export function LeadNotificationEmail({
               : "Alguien ha rellenado el formulario de la web."}{" "}
         Para escribirle, responde a este correo.
       </Text>
-      <Section>
-        <Field label="Nombre" value={lead.name} />
-        <Field label="Correo" value={lead.email} />
-        {lead.phone ? <Field label="WhatsApp" value={lead.phone} /> : null}
-        {lead.organisation ? (
-          <Field label="Organización" value={lead.organisation} />
-        ) : null}
-        {isStudent ? (
-          <>
-            <Field label="Universidad" value={lead.university ?? ""} />
-            <Field label="Comité" value={lead.committee ?? "Sin comité"} />
-          </>
-        ) : null}
-        {lead.degree ? <Field label="Estudios" value={lead.degree} /> : null}
-        {lead.studyYear ? (
-          <Field label="Curso" value={studyYearLabels[lead.studyYear]} />
-        ) : null}
-        {lead.message ? <Field label="Mensaje" value={lead.message} /> : null}
-        <Field label="Interés" value={interestLabels[lead.interest]} />
-        <Field label="Idioma" value={localeLabels[lead.locale]} />
-        <Field label="Newsletter" value={newsletterLabels[lead.status]} />
-        {utm ? <Field label="Campaña" value={utm} /> : null}
+      <Section
+        style={{
+          backgroundColor: colors.paper,
+          border: `1px solid ${colors.line}`,
+          borderRadius: radius,
+          margin: "8px 0 20px",
+          padding: "6px 20px",
+        }}
+      >
+        {fields
+          .filter((field): field is readonly [string, string] =>
+            Boolean(field[1]),
+          )
+          .map(([label, value], index) => (
+            <Field
+              key={label}
+              label={label}
+              value={value}
+              first={index === 0}
+            />
+          ))}
       </Section>
     </EmailLayout>
   );

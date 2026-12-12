@@ -1,10 +1,10 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource react */
-import { Heading, Text } from "@react-email/components";
+import { Text } from "@react-email/components";
 
 import { CallToAction } from "../components/cta";
 import { EmailLayout } from "../components/layout";
-import { heading, text } from "../theme";
+import { text } from "../theme";
 
 export interface AccountInvitationProps {
   panelUrl: string;
@@ -27,12 +27,12 @@ export function AccountInvitationEmail({
   return (
     <EmailLayout
       locale="es"
+      subject={accountInvitationSubject}
       preview="Entras sin contraseña, con un enlace que te llega al correo."
       siteUrl={siteUrl}
+      eyebrow="Panel de contenidos"
+      title="Ya tienes cuenta en el panel"
     >
-      <Heading as="h1" style={heading}>
-        Ya tienes cuenta en el panel
-      </Heading>
       <Text style={text}>
         Te han creado una cuenta en el panel de contenidos de IAESTE Spain con
         este correo.

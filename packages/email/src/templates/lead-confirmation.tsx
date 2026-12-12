@@ -1,12 +1,12 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource react */
-import { Heading, Link, Text } from "@react-email/components";
+import { Link, Text } from "@react-email/components";
 
 import type { Locale } from "@iaeste/validators/locale";
 
 import { CallToAction } from "../components/cta";
 import { EmailLayout } from "../components/layout";
-import { heading, link, smallText, text } from "../theme";
+import { link, smallText, text } from "../theme";
 
 export interface LeadConfirmationProps {
   locale: Locale;
@@ -74,16 +74,21 @@ export function LeadConfirmationEmail({
   const t = copy[locale];
 
   return (
-    <EmailLayout locale={locale} preview={t.preview} siteUrl={siteUrl}>
-      <Heading as="h1" style={heading}>
-        {t.heading}
-      </Heading>
+    <EmailLayout
+      locale={locale}
+      subject={t.subject}
+      preview={t.preview}
+      siteUrl={siteUrl}
+      eyebrow="Work · Experience · Discover"
+      eyebrowLang="en"
+      title={t.heading}
+    >
       <Text style={text}>{t.greeting(name)}</Text>
       <Text style={text}>{t.intro}</Text>
       <CallToAction href={confirmUrl}>{t.action}</CallToAction>
       <Text style={smallText}>{t.expiry(expiresInDays)}</Text>
       <Text style={{ ...smallText, wordBreak: "break-all" }}>
-        <Link href={confirmUrl} style={link}>
+        <Link href={confirmUrl} style={{ ...link, fontWeight: 400 }}>
           {confirmUrl}
         </Link>
       </Text>

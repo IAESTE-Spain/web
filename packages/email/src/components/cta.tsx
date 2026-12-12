@@ -13,9 +13,9 @@ export function CallToAction({
   children: string;
 }) {
   return (
-    <Section style={{ margin: "8px 0 24px" }}>
+    <Section style={{ margin: "12px 0 28px" }}>
       <Button href={href} style={button}>
-        {children}
+        {children}&nbsp;<span aria-hidden="true">→</span>
       </Button>
     </Section>
   );
