@@ -20,15 +20,19 @@ const rise = (index: number) =>
  * the lead and the primary action all fit in the first screen; the emblem is
  * already in the header, and a few experiences follow in a row that scrolls
  * by hand. From `lg` it grows to most of the viewport and the right half
- * shows the experiences in motion, or the lockup when there are none.
+ * shows the experiences in motion, or the lockup when there are none and
+ * `lockup` is on. A committee's site turns it off: its logo is already in the
+ * header.
  */
 export function HomeHero({
   hero,
   notice,
   experiences = [],
+  lockup = true,
 }: {
   hero: HomePage["hero"];
   experiences?: Experience[];
+  lockup?: boolean;
   /**
    * Something short and dated, such as the next event. It renders its own
    * spacing, so nothing is left behind when there is nothing to say.
@@ -100,7 +104,7 @@ export function HomeHero({
             ) : null}
             {notice}
           </div>
-          {experiences.length > 0 ? null : (
+          {experiences.length > 0 || !lockup ? null : (
             <Lockup
               priority
               className="rise hidden w-[clamp(12rem,18vw,17rem)] opacity-95 lg:block"

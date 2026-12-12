@@ -50,6 +50,7 @@ export default async function HomePage({ params }: HomeProps) {
       <>
         <HomeHero
           hero={committeeSite.home.hero}
+          lockup={false}
           notice={
             <NextEvent
               event={next}
