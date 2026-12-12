@@ -8,7 +8,7 @@ export function FaqSection({
   id = "faq",
 }: {
   title: string;
-  items: FaqItem[];
+  items: Pick<FaqItem, "id" | "question" | "answer">[];
   id?: string;
 }) {
   if (items.length === 0) return null;

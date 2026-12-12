@@ -10,6 +10,7 @@ import type {
   CallToAction,
   CommitteeSite,
   Fact,
+  FaqItem,
   HeroContent,
   HomePage,
   ListItem,
@@ -28,6 +29,9 @@ interface OwnHeading {
   heading?: string;
 }
 
+/** A question written in a committee's FAQ section. */
+export type SectionQuestion = Pick<FaqItem, "id" | "question" | "answer">;
+
 /** A logo, linked to the organisation's site when it has one. */
 export type LinkedLogo = Media & { href?: string };
 
@@ -40,6 +44,9 @@ export type CommitteeSection =
   | Row<"team", OwnHeading & { intro?: string }>
   | Row<"contact", OwnHeading>
   | Row<"joinForm", OwnHeading & { intro?: string }>
+  /** The company contact form; its leads go to the committee. */
+  | Row<"companyForm", OwnHeading & { intro?: string }>
+  | Row<"faq", OwnHeading & { questions: SectionQuestion[] }>
   | Row<"exchange", { heading: string; intro?: string; link?: CallToAction }>
   /** Without a heading, the closing ask to join the committee. */
   | Row<

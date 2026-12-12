@@ -143,6 +143,12 @@ export function createLeadFormSchema(
         interest: z.enum(organisationInterests),
         organisation: text(200, "organisationRequired"),
         message,
+        /**
+         * Slug of the local committee whose site the form is on. The API
+         * sends the lead to that committee when it exists, otherwise to the
+         * national inbox.
+         */
+        committee: optionalText(60),
       }),
       z.object({
         ...common,

@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { ArrowRightIcon } from "lucide-react";
+import { ArrowDownIcon, ArrowRightIcon } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
 import { Button } from "@iaeste/ui/components/button";
@@ -12,27 +12,65 @@ import type {
 import { SmartLink } from "../content/smart-link";
 import { Actions } from "../sections/actions";
 import { PageHero } from "../sections/page-hero";
-import { SectionList } from "./sections";
+import { formAnchor, SectionList } from "./sections";
+
+/**
+ * The hero button that jumps to the page's form, which on a phone is a few
+ * screens down. Named after the form's heading.
+ */
+async function FormJump({
+  page,
+  locale,
+}: {
+  page: CommitteeSitePage;
+  locale: Locale;
+}) {
+  const form = page.sections.find(
+    (section) => section.kind === "joinForm" || section.kind === "companyForm",
+  );
+  if (!form) return null;
+  const t = await getTranslations({ locale });
+  const label =
+    form.heading ??
+    (form.kind === "joinForm"
+      ? t("Committee.formTitle")
+      : t("OrganisationForm.title"));
+  return (
+    <Button
+      asChild
+      size="lg"
+      variant={page.hero.primary ? "outline" : "default"}
+    >
+      <a
+        href={`#${formAnchor[form.kind]}`}
+        data-track="cta-click"
+        data-track-place="committee-form"
+      >
+        {label}
+        <ArrowDownIcon />
+      </a>
+    </Button>
+  );
+}
 
 /**
  * A committee's inner page, its about and join pages included: the hero,
- * then the sections the committee picked.
+ * then the sections the committee picked. When the page has a form, the hero
+ * gets a button that jumps to it.
  */
-export function CommitteePageView({
+export async function CommitteePageView({
   page,
   site,
   content,
   locale,
-  heroExtra,
 }: {
   page: CommitteeSitePage;
   site: CommitteeSite;
   content: ContentSource;
   locale: Locale;
-  /** An action after the hero's own button. */
-  heroExtra?: ReactNode;
 }) {
   const { hero } = page;
+  const jump = await FormJump({ page, locale });
   return (
     <>
       <PageHero
@@ -45,7 +83,7 @@ export function CommitteePageView({
           ) : undefined
         }
       >
-        {hero.primary || heroExtra ? (
+        {hero.primary || jump ? (
           <Actions>
             {hero.primary ? (
               <Button asChild size="lg">
@@ -59,7 +97,7 @@ export function CommitteePageView({
                 </SmartLink>
               </Button>
             ) : null}
-            {heroExtra}
+            {jump}
           </Actions>
         ) : null}
       </PageHero>

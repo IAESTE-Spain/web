@@ -98,6 +98,21 @@ async function sectionMarkdown(
         section.intro ??
           copy.Committee.formLead.replace("{name}", committee.name),
       );
+    case "companyForm":
+      return block(
+        `## ${section.heading ?? copy.OrganisationForm.title}`,
+        section.intro ?? copy.OrganisationForm.lead,
+        committee.email
+          ? `${copy.OrganisationForm.orEmail} ${committee.email}`
+          : "",
+      );
+    case "faq":
+      return block(
+        `## ${section.heading ?? copy.Committee.faq}`,
+        section.questions
+          .map((item) => `### ${item.question}\n\n${w.rich(item.answer)}`)
+          .join("\n\n"),
+      );
     case "exchange":
       return block(
         `## ${section.heading}`,

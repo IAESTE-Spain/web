@@ -4,7 +4,11 @@ import type { FaqItem } from "@/lib/content";
 import { RichText } from "./rich-text";
 
 /** Questions as native disclosure widgets: keyboard and search friendly. */
-export function FaqList({ items }: { items: FaqItem[] }) {
+export function FaqList({
+  items,
+}: {
+  items: Pick<FaqItem, "id" | "question" | "answer">[];
+}) {
   return (
     <div className="border-ink/15 border-t">
       {items.map((item) => (

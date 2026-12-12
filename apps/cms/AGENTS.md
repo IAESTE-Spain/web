@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -26,7 +26,7 @@ Payload 3 running inside Next.js 16. Read the root `AGENTS.md` first. This file 
 - Committee sites and committee pages are built from the section blocks in `src/fields/sections.ts`: the committee picks the sections and their order, and the only styling choices are the image side and a light or navy background. A new block, or a new field on one, needs its renderer in `apps/web` in the same change.
 - Figures (`stats` arrays) are a value and a label, at most four per page; on committee pages, at most one figures section. The site states them as its own.
 - Everything under `src/app/(payload)` comes from the Payload installer, apart from `custom.css` and its import in `layout.tsx`. `importMap.js` and `payload-types.ts` are generated.
-- After changing a collection, global or field, run `pnpm generate:types` and `pnpm generate:importmap` and commit the output. If the database schema changed, also run `pnpm migrate:create <name>` against a database that has every existing migration applied, and commit the migration.
+- After changing a collection, global or field, run `pnpm generate:types` and `pnpm generate:importmap` and commit the output. If the database schema changed, also run `pnpm migrate:create <name>` against a database that has every existing migration applied, and commit the migration. The script renames the new migration so it sorts before the first content migration: Payload runs migrations in name order, and a content migration writes with the current schema, so on a fresh database every schema migration has to run first.
 - Every environment, development included, changes the schema only through migrations: run `pnpm migrate` after pulling and before `pnpm dev`. Dev-mode schema push is disabled. Uploads go to `CMS_MEDIA_DIR`, a persistent volume in production.
 - Content reaches every CMS the same way. Change the copy in `@iaeste/content-seed`, then run `pnpm content:create <name>` with `CMS_TEST_DATABASE_URL` set to a throwaway database on this machine, and commit the content migration it writes. Never write content into a migration by hand or call the Local API from one, and never edit a migration once it is merged: CI refuses all three. How it works: `docs/knowledge/site/where-copy-lives.md`.
 - `tsconfig.json` turns off `verbatimModuleSyntax` because generated migrations import types as values and the Payload CLI loader honours that option.

@@ -441,6 +441,13 @@ export interface WireSectionRow {
     }[]
   >;
   quote?: Maybe<string>;
+  questions?: Maybe<
+    {
+      id?: Maybe<string>;
+      question?: Maybe<string>;
+      answer?: Maybe<WireRichText>;
+    }[]
+  >;
   name?: Maybe<string>;
   role?: Maybe<string>;
   photo?: Maybe<Relation<WireMedia>>;

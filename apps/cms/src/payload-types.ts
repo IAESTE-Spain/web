@@ -974,6 +974,7 @@ export interface CommitteeSite {
           | TeamSection
           | ContactSection
           | JoinFormSection
+          | CompanyFormSection
           | ExchangeSection
           | CtaBandSection
           | CardsSection
@@ -981,6 +982,7 @@ export interface CommitteeSite {
           | CarouselSection
           | LogosSection
           | QuoteSection
+          | FaqSection
         )[]
       | null;
   };
@@ -1009,6 +1011,7 @@ export interface CommitteeSite {
           | TeamSection
           | ContactSection
           | JoinFormSection
+          | CompanyFormSection
           | ExchangeSection
           | CtaBandSection
           | CardsSection
@@ -1016,6 +1019,7 @@ export interface CommitteeSite {
           | CarouselSection
           | LogosSection
           | QuoteSection
+          | FaqSection
         )[]
       | null;
   };
@@ -1044,6 +1048,7 @@ export interface CommitteeSite {
           | TeamSection
           | ContactSection
           | JoinFormSection
+          | CompanyFormSection
           | ExchangeSection
           | CtaBandSection
           | CardsSection
@@ -1051,6 +1056,7 @@ export interface CommitteeSite {
           | CarouselSection
           | LogosSection
           | QuoteSection
+          | FaqSection
         )[]
       | null;
   };
@@ -1147,6 +1153,7 @@ export interface CommitteePage {
         | TeamSection
         | ContactSection
         | JoinFormSection
+        | CompanyFormSection
         | ExchangeSection
         | CtaBandSection
         | CardsSection
@@ -1154,6 +1161,7 @@ export interface CommitteePage {
         | CarouselSection
         | LogosSection
         | QuoteSection
+        | FaqSection
       )[]
     | null;
   /**
@@ -1274,13 +1282,27 @@ export interface ContactSection {
  */
 export interface JoinFormSection {
   /**
-   * El formulario para apuntarse al comité, uno por página como máximo. Sin título, la web pone el suyo.
+   * El formulario para que un estudiante se apunte al comité, uno por página como máximo. Sin título, la web pone el suyo.
    */
   heading?: string | null;
   intro?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'joinForm';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CompanyFormSection".
+ */
+export interface CompanyFormSection {
+  /**
+   * El formulario para que una empresa os escriba; el mensaje llega al correo del comité. Uno por página como máximo. Sin título, la web pone el suyo.
+   */
+  heading?: string | null;
+  intro?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'companyForm';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1457,6 +1479,40 @@ export interface QuoteSection {
   id?: string | null;
   blockName?: string | null;
   blockType: 'quote';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FaqSection".
+ */
+export interface FaqSection {
+  /**
+   * Sin título, la web pone el suyo.
+   */
+  heading?: string | null;
+  questions?:
+    | {
+        question: string;
+        answer: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'faq';
 }
 /**
  * Cuentas con acceso a este panel.
@@ -2042,6 +2098,7 @@ export interface CommitteeSitesSelect<T extends boolean = true> {
               team?: T | TeamSectionSelect<T>;
               contact?: T | ContactSectionSelect<T>;
               joinForm?: T | JoinFormSectionSelect<T>;
+              companyForm?: T | CompanyFormSectionSelect<T>;
               exchange?: T | ExchangeSectionSelect<T>;
               ctaBand?: T | CtaBandSectionSelect<T>;
               cards?: T | CardsSectionSelect<T>;
@@ -2049,6 +2106,7 @@ export interface CommitteeSitesSelect<T extends boolean = true> {
               carousel?: T | CarouselSectionSelect<T>;
               logos?: T | LogosSectionSelect<T>;
               quote?: T | QuoteSectionSelect<T>;
+              faq?: T | FaqSectionSelect<T>;
             };
       };
   about?:
@@ -2072,6 +2130,7 @@ export interface CommitteeSitesSelect<T extends boolean = true> {
               team?: T | TeamSectionSelect<T>;
               contact?: T | ContactSectionSelect<T>;
               joinForm?: T | JoinFormSectionSelect<T>;
+              companyForm?: T | CompanyFormSectionSelect<T>;
               exchange?: T | ExchangeSectionSelect<T>;
               ctaBand?: T | CtaBandSectionSelect<T>;
               cards?: T | CardsSectionSelect<T>;
@@ -2079,6 +2138,7 @@ export interface CommitteeSitesSelect<T extends boolean = true> {
               carousel?: T | CarouselSectionSelect<T>;
               logos?: T | LogosSectionSelect<T>;
               quote?: T | QuoteSectionSelect<T>;
+              faq?: T | FaqSectionSelect<T>;
             };
       };
   join?:
@@ -2102,6 +2162,7 @@ export interface CommitteeSitesSelect<T extends boolean = true> {
               team?: T | TeamSectionSelect<T>;
               contact?: T | ContactSectionSelect<T>;
               joinForm?: T | JoinFormSectionSelect<T>;
+              companyForm?: T | CompanyFormSectionSelect<T>;
               exchange?: T | ExchangeSectionSelect<T>;
               ctaBand?: T | CtaBandSectionSelect<T>;
               cards?: T | CardsSectionSelect<T>;
@@ -2109,6 +2170,7 @@ export interface CommitteeSitesSelect<T extends boolean = true> {
               carousel?: T | CarouselSectionSelect<T>;
               logos?: T | LogosSectionSelect<T>;
               quote?: T | QuoteSectionSelect<T>;
+              faq?: T | FaqSectionSelect<T>;
             };
       };
   seo?:
@@ -2191,6 +2253,16 @@ export interface ContactSectionSelect<T extends boolean = true> {
  * via the `definition` "JoinFormSection_select".
  */
 export interface JoinFormSectionSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CompanyFormSection_select".
+ */
+export interface CompanyFormSectionSelect<T extends boolean = true> {
   heading?: T;
   intro?: T;
   id?: T;
@@ -2317,6 +2389,22 @@ export interface QuoteSectionSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FaqSection_select".
+ */
+export interface FaqSectionSelect<T extends boolean = true> {
+  heading?: T;
+  questions?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "committee-pages_select".
  */
 export interface CommitteePagesSelect<T extends boolean = true> {
@@ -2350,6 +2438,7 @@ export interface CommitteePagesSelect<T extends boolean = true> {
         team?: T | TeamSectionSelect<T>;
         contact?: T | ContactSectionSelect<T>;
         joinForm?: T | JoinFormSectionSelect<T>;
+        companyForm?: T | CompanyFormSectionSelect<T>;
         exchange?: T | ExchangeSectionSelect<T>;
         ctaBand?: T | CtaBandSectionSelect<T>;
         cards?: T | CardsSectionSelect<T>;
@@ -2357,6 +2446,7 @@ export interface CommitteePagesSelect<T extends boolean = true> {
         carousel?: T | CarouselSectionSelect<T>;
         logos?: T | LogosSectionSelect<T>;
         quote?: T | QuoteSectionSelect<T>;
+        faq?: T | FaqSectionSelect<T>;
       };
   seo?:
     | T

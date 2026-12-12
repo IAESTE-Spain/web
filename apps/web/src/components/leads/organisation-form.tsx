@@ -16,8 +16,11 @@ export type OrganisationInterest = "company" | "university" | "contact";
  */
 export function OrganisationForm({
   interest,
+  committee,
 }: {
   interest: OrganisationInterest;
+  /** Slug of the committee whose site the form is on; its leads go there. */
+  committee?: string;
 }) {
   const t = useTranslations("OrganisationForm");
 
@@ -28,6 +31,9 @@ export function OrganisationForm({
       {({ values, errors, fieldId, control }) => (
         <>
           <input type="hidden" name="interest" value={interest} />
+          {committee ? (
+            <input type="hidden" name="committee" value={committee} />
+          ) : null}
 
           <Field
             id={fieldId("organisation")}

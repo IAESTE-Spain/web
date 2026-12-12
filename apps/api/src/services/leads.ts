@@ -142,7 +142,9 @@ export function createLeadService({
       const student = "university" in form ? form : null;
       const committee = student
         ? await committees.forUniversity(student.university)
-        : null;
+        : "committee" in form && form.committee
+          ? await committees.forSlug(form.committee)
+          : null;
       const details = {
         name: form.name,
         university: student?.university ?? null,

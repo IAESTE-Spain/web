@@ -120,6 +120,33 @@ describe("POST /v1/leads", () => {
     );
   });
 
+  it("sends a company's message from a committee's site to that committee", async () => {
+    const company = {
+      name: "Marta",
+      email: "marta@example.com",
+      interest: "company",
+      organisation: "Factory Data",
+      message: "Queremos acoger a alguien.",
+      locale: "es",
+      privacy: true,
+    };
+    await submit({ ...company, committee: "lleida" });
+
+    assert.equal(onlyLead().committee, "lleida");
+    assert.deepEqual(
+      t.email.outbox.map((message) => message.to),
+      [LLEIDA_EMAIL],
+    );
+
+    t = createTestApp();
+    await submit({ ...company, committee: "soria" });
+    assert.equal(onlyLead().committee, null, "unknown committee");
+    assert.deepEqual(
+      t.email.outbox.map((message) => message.to),
+      [NOTIFY_TO],
+    );
+  });
+
   it("does not tell the team twice when a concurrent submission stored the address first", async () => {
     const insert = t.leads.insert.bind(t.leads);
     t.leads.insert = async (values) => {

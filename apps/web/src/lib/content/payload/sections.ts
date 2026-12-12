@@ -93,6 +93,31 @@ function mapRow(
       return compact({ kind: "contact" as const, id: rowId, heading });
     case "joinForm":
       return compact({ kind: "joinForm" as const, id: rowId, heading, intro });
+    case "companyForm":
+      return compact({
+        kind: "companyForm" as const,
+        id: rowId,
+        heading,
+        intro,
+      });
+    case "faq": {
+      const questions = (row.questions ?? []).flatMap((entry, position) => {
+        const question = str(entry.question);
+        const answer = entry.answer
+          ? lexicalToBlocks(entry.answer, ctx.mediaOrigin)
+          : [];
+        if (!question || answer.length === 0) return [];
+        return [
+          {
+            id: str(entry.id) ?? `${rowId}-${String(position)}`,
+            question,
+            answer,
+          },
+        ];
+      });
+      if (questions.length === 0) return null;
+      return compact({ kind: "faq" as const, id: rowId, heading, questions });
+    }
     case "exchange": {
       if (!heading) return null;
       const label = str(row.linkLabel);

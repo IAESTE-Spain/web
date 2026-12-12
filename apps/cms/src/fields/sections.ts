@@ -82,13 +82,15 @@ export type SectionSlug =
   | "team"
   | "contact"
   | "joinForm"
+  | "companyForm"
   | "exchange"
   | "ctaBand"
   | "cards"
   | "imageText"
   | "carousel"
   | "logos"
-  | "quote";
+  | "quote"
+  | "faq";
 
 /** `imageText` is `ImageTextSection` in `payload-types.ts`. */
 function block(slug: SectionSlug, label: string, fields: Field[]): Block {
@@ -133,9 +135,15 @@ function sectionBlocks(): Block[] {
         "El correo, la web y las redes del comité, de Red de comités › Comités locales. Sin título, la web pone el suyo.",
       ),
     ]),
-    block("joinForm", "Formulario de interés", [
+    block("joinForm", "Formulario para estudiantes", [
       heading(
-        "El formulario para apuntarse al comité, uno por página como máximo. Sin título, la web pone el suyo.",
+        "El formulario para que un estudiante se apunte al comité, uno por página como máximo. Sin título, la web pone el suyo.",
+      ),
+      intro(),
+    ]),
+    block("companyForm", "Formulario para empresas", [
+      heading(
+        "El formulario para que una empresa os escriba; el mensaje llega al correo del comité. Uno por página como máximo. Sin título, la web pone el suyo.",
       ),
       intro(),
     ]),
@@ -251,13 +259,42 @@ function sectionBlocks(): Block[] {
       image("photo", "Foto"),
       toneField(),
     ]),
+    block("faq", "Preguntas frecuentes", [
+      heading("Sin título, la web pone el suyo."),
+      {
+        name: "questions",
+        type: "array",
+        label: "Preguntas",
+        labels: { singular: "Pregunta", plural: "Preguntas" },
+        minRows: 1,
+        maxRows: 15,
+        fields: [
+          {
+            name: "question",
+            type: "text",
+            label: "Pregunta",
+            localized: true,
+            required: true,
+          },
+          {
+            name: "answer",
+            type: "richText",
+            label: "Respuesta",
+            localized: true,
+            required: true,
+            editor: richTextEditor,
+          },
+        ],
+      },
+    ]),
   ];
 }
 
 /** Blocks a page may hold only once, and the message when there are more. */
 const onePerPage: Partial<Record<SectionSlug, string>> = {
   // The join hero's button jumps to the form.
-  joinForm: "Solo puede haber un formulario de interés por página.",
+  joinForm: "Solo puede haber un formulario para estudiantes por página.",
+  companyForm: "Solo puede haber un formulario para empresas por página.",
   figures: "Solo puede haber un bloque de cifras por página.",
 };
 

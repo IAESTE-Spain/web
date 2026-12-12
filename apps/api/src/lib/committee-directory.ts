@@ -14,6 +14,8 @@ export interface CommitteeContact {
 /** Which local committee, if any, covers a university. */
 export interface CommitteeDirectory {
   forUniversity(name: string): Promise<CommitteeContact | null>;
+  /** The active committee with this slug, if any. */
+  forSlug(slug: string): Promise<CommitteeContact | null>;
 }
 
 /** How long the committee list is reused before the CMS is asked again. */
@@ -121,6 +123,12 @@ export function createCommitteeDirectory({
         return null;
       }
       const [match] = matches;
+      return match ? { slug: match.slug, email: match.email ?? null } : null;
+    },
+    async forSlug(slug) {
+      const match = ((await committees()) ?? []).find(
+        (committee) => committee.slug === slug,
+      );
       return match ? { slug: match.slug, email: match.email ?? null } : null;
     },
   };
