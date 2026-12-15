@@ -98,6 +98,11 @@ describe("proxy on the national site", () => {
     assert.equal(response.headers.has("x-middleware-next"), false);
   });
 
+  it("leaves the language links to the page, which knows its translated slugs", () => {
+    const response = proxy(request(national, "/experiencias/ana"));
+    assert.equal(response.headers.has("link"), false);
+  });
+
   it("varies on Accept", () => {
     const response = proxy(request(national, "/blog"));
     assert.match(response.headers.get("vary") ?? "", /Accept/);

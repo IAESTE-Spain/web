@@ -33,6 +33,7 @@ export const legacyPages: { old: string; es: string; en: string }[] = [
     es: "/privacidad",
     en: "/en/privacy",
   },
+  { old: "politica-de-cookies", es: "/cookies", en: "/en/cookies" },
 ];
 
 /**

@@ -101,9 +101,9 @@ function route(request: NextRequest): NextResponse {
 /**
  * Moves next-intl's answer under the `[site]` segment. Redirects pass
  * through. A rewrite or a pass-through keeps every header next-intl set (the
- * locale it resolved, its cookie, the `Link` alternates) and gets a new
- * rewrite target; the pass-through marker is dropped, because one response
- * cannot both continue and rewrite.
+ * locale it resolved, its cookie) and gets a new rewrite target; the
+ * pass-through marker is dropped, because one response cannot both continue
+ * and rewrite.
  */
 function underSite(
   response: NextResponse,
