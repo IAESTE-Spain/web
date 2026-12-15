@@ -95,6 +95,9 @@ export const routing = defineRouting({
   // any browser, so there is no choice for a cookie to remember.
   localeDetection: false,
   localeCookie: false,
+  // next-intl's `Link` header reuses the current slug in every language, but
+  // slugs are translated. The page metadata and the sitemap list the real URLs.
+  alternateLinks: false,
   pathnames,
 });
 
