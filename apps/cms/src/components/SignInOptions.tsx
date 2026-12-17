@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@payloadcms/ui";
 
 import { env } from "@iaeste/env/cms";
@@ -5,7 +6,6 @@ import { env } from "@iaeste/env/cms";
 import { LINK_MINUTES } from "../lib/sign-in";
 
 const notices: Record<string, string> = {
-  sent: `Si ese correo tiene cuenta en este panel, te llega un enlace para entrar. Caduca en ${LINK_MINUTES} minutos.`,
   expired: "El enlace ha caducado o ya se ha usado. Pide otro.",
 };
 
@@ -36,7 +36,8 @@ interface Props {
 
 /**
  * The login page's two ways in, where Payload's password form would be.
- * Opened from an emailed link, it shows only the button that spends the
+ * After asking for a link, it shows only what to do next. Opened from an
+ * emailed link in another browser, it shows only the button that spends the
  * link's token.
  */
 export function SignInOptions({ searchParams = {} }: Props) {
@@ -54,6 +55,23 @@ export function SignInOptions({ searchParams = {} }: Props) {
           Entrar
         </Button>
       </form>
+    );
+  }
+
+  if (link === "sent") {
+    return (
+      <div className="sign-in-options sign-in-options--sent">
+        <h2>Revisa tu correo</h2>
+        <p>
+          Si ese correo tiene cuenta en este panel, te hemos enviado un enlace
+          para entrar. Ábrelo en este navegador. Caduca en {LINK_MINUTES}{" "}
+          minutos.
+        </p>
+        <p className="sign-in-options__hint">
+          ¿No te llega? Mira en la carpeta de spam o{" "}
+          <Link href="/admin/login">prueba con otro correo</Link>.
+        </p>
+      </div>
     );
   }
 

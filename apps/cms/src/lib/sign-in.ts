@@ -25,6 +25,7 @@ export interface GoogleClient {
 }
 
 const STATE_COOKIE = "google-state";
+const BROWSER_COOKIE = "sign-in-browser";
 
 /** How long an emailed link works, and how soon another can be sent. */
 export const LINK_MINUTES = 15;
@@ -255,15 +256,23 @@ function googleEndpoints({ clientId, clientSecret }: GoogleClient): Endpoint[] {
 }
 
 /**
- * A posted email gets a link to `/admin/login?token=…` when it belongs to a
- * user, and the same answer either way, so the form does not tell anyone
- * which emails have one. Another link can be asked for five minutes after the
- * last. The login page turns the token into a button that posts it to
- * `/api/users/magic-link/verify`, so a mail scanner that opens the link signs
- * nobody in. A token works once, for fifteen minutes, and only its hash is
- * stored, in the columns Payload keeps for password resets.
+ * A posted email gets a link to `/api/users/magic-link/verify?token=…` when it
+ * belongs to a user, and the same answer either way, so the form does not tell
+ * anyone which emails have one. Another link can be asked for five minutes
+ * after the last. A token works once, for fifteen minutes, and only its hash
+ * is stored, in the columns Payload keeps for password resets.
+ *
+ * Asking also leaves a random value in a cookie on the asking browser, and
+ * the link carries its hash. Opened in that browser, the link signs in
+ * straight away. Anywhere else, such as another device or a mail scanner that
+ * opens every link, it leads to the login page's «Entrar» button, which posts
+ * the token, so following the link never spends it.
  */
-async function sendLink(req: PayloadRequest, user: User): Promise<void> {
+async function sendLink(
+  req: PayloadRequest,
+  user: User,
+  browser: string,
+): Promise<void> {
   const token = randomBytes(32).toString("base64url");
   await req.payload.update({
     collection: "users",
@@ -276,7 +285,7 @@ async function sendLink(req: PayloadRequest, user: User): Promise<void> {
     },
     req,
   });
-  const link = `${req.payload.config.serverURL}/admin/login?token=${token}`;
+  const link = `${req.payload.config.serverURL}/api/users/magic-link/verify?token=${token}&browser=${sha256(browser)}`;
   // Payload's console adapter logs only the recipient and subject.
   if (req.payload.email.name === "console") {
     req.payload.logger.info(`Enlace de acceso para ${user.email}: ${link}`);
@@ -287,6 +296,30 @@ async function sendLink(req: PayloadRequest, user: User): Promise<void> {
     siteUrl: env.WEB_PUBLIC_URL,
   });
   await req.payload.sendEmail({ to: user.email, ...email });
+}
+
+/** Signs in the user whose unexpired link `token` is, and spends it. */
+async function spend(req: PayloadRequest, token: string): Promise<Response> {
+  const user = token
+    ? await req.payload.db.findOne<User>({
+        collection: "users",
+        where: {
+          resetPasswordToken: { equals: sha256(token) },
+          resetPasswordExpiration: {
+            greater_than: new Date().toISOString(),
+          },
+        },
+        req,
+      })
+    : null;
+  if (!user) return toLogin("expired");
+  return startSession(
+    req,
+    { ...user, resetPasswordToken: null, resetPasswordExpiration: null },
+    new Headers({
+      "Set-Cookie": `${BROWSER_COOKIE}=; Path=/api/users/magic-link; Max-Age=0`,
+    }),
+  );
 }
 
 const magicLinkEndpoints: Endpoint[] = [
@@ -306,17 +339,45 @@ const magicLinkEndpoints: Endpoint[] = [
         ? Date.parse(user.resetPasswordExpiration) - LINK_MINUTES * 60_000 >
           Date.now() - LINK_RESEND_SECONDS * 1000
         : false;
+      // Set for every email, so the answer does not say which have a user.
+      const browser = randomBytes(32).toString("base64url");
       // Not awaited, and a failure only logged: the time the answer takes, or
       // a failed request, would tell the sender this email has a user.
       if (user && !sentRecently) {
-        sendLink(req, user).catch((error: unknown) => {
+        sendLink(req, user, browser).catch((error: unknown) => {
           req.payload.logger.error({
             err: error,
             msg: "No se pudo enviar un enlace de acceso",
           });
         });
       }
-      return toLogin("sent");
+      const response = toLogin("sent");
+      const secure = req.payload.config.serverURL.startsWith("https:")
+        ? "; Secure"
+        : "";
+      response.headers.append(
+        "Set-Cookie",
+        `${BROWSER_COOKIE}=${browser}; Path=/api/users/magic-link; Max-Age=${LINK_MINUTES * 60}; HttpOnly; SameSite=Lax${secure}`,
+      );
+      return response;
+    },
+  },
+  {
+    path: "/magic-link/verify",
+    method: "get",
+    handler: (req) => {
+      const params = new URL(req.url ?? "", "http://localhost").searchParams;
+      const token = params.get("token") ?? "";
+      const browser = parseCookies(req.headers).get(BROWSER_COOKIE);
+      if (browser && params.get("browser") === sha256(browser)) {
+        return spend(req, token);
+      }
+      return new Response(null, {
+        status: 303,
+        headers: {
+          Location: `/admin/login?token=${encodeURIComponent(token)}`,
+        },
+      });
     },
   },
   {
@@ -329,25 +390,7 @@ const magicLinkEndpoints: Endpoint[] = [
       if (origin && origin !== req.payload.config.serverURL) {
         return refuse("El enlace se abre desde el panel.");
       }
-      const token = await formField(req, "token");
-      const user = token
-        ? await req.payload.db.findOne<User>({
-            collection: "users",
-            where: {
-              resetPasswordToken: { equals: sha256(token) },
-              resetPasswordExpiration: {
-                greater_than: new Date().toISOString(),
-              },
-            },
-            req,
-          })
-        : null;
-      if (!user) return toLogin("expired");
-      return startSession(req, {
-        ...user,
-        resetPasswordToken: null,
-        resetPasswordExpiration: null,
-      });
+      return spend(req, await formField(req, "token"));
     },
   },
 ];

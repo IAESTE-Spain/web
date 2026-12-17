@@ -21,7 +21,7 @@ export const Users: CollectionConfig = {
     disableLocalStrategy: { enableFields: true, optionalPassword: true },
     strategies: [session],
     useAPIKey: true,
-    tokenExpiration: 8 * 60 * 60,
+    tokenExpiration: 30 * 24 * 60 * 60,
     cookies: { secure: env.CMS_PUBLIC_URL.startsWith("https:") },
   },
   endpoints: signInEndpoints({
