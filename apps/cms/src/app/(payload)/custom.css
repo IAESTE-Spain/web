@@ -112,6 +112,18 @@
   margin: 0;
 }
 
+.sign-in-options--sent {
+  text-align: center;
+}
+
+.sign-in-options--sent h2 {
+  margin: 0;
+}
+
+.sign-in-options__hint {
+  color: var(--theme-elevation-500);
+}
+
 .sign-in-options__or {
   text-align: center;
   color: var(--theme-elevation-500);

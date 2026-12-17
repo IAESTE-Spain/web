@@ -23,9 +23,9 @@ Cómo entrar, dónde está cada cosa y cómo se publica un cambio.
 
 ## Entra en el panel
 
-Abre **cms.iaeste.es/admin**. Si tu correo es una cuenta de Google, pulsa **Entrar con Google**. Si no, escribe tu **Correo electrónico** y pulsa **Enviarme un enlace**. Abre el enlace que te llega y pulsa **Entrar**.
+Abre **cms.iaeste.es/admin**. Si tu correo es una cuenta de Google, pulsa **Entrar con Google**. Si no, escribe tu **Correo electrónico** y pulsa **Enviarme un enlace**. Abre el enlace que te llega en el mismo navegador y entras directamente. Si lo abres en otro dispositivo, pulsa **Entrar**.
 
-> El enlace caduca en 15 minutos y sirve una vez. No hay contraseña que recordar.
+> El enlace caduca en 15 minutos y sirve una vez. No hay contraseña que recordar, y la sesión dura 30 días.
 
 ![](../capturas/01-primeros-pasos/01-entrar.png)
 
