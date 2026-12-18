@@ -123,11 +123,13 @@ jobs:
 
       # Production ran every merged migration when it was deployed, so an
       # edit to one would reach fresh databases and never production. Only
-      # the index that lists them changes, as migrations are added.
+      # the index that lists them changes, as migrations are added, and the
+      # schema snapshot, which only `migrate:create` reads and each schema
+      # migration replaces. The data files in content/ stay protected.
       - name: Merged migrations are unchanged
         if: github.event_name == 'pull_request'
         run: |
-          changed=$(git diff --name-only --diff-filter=DMR "${{ github.event.pull_request.base.sha }}...HEAD" -- apps/cms/src/migrations ':!apps/cms/src/migrations/index.ts')
+          changed=$(git diff --name-only --diff-filter=DMR "${{ github.event.pull_request.base.sha }}...HEAD" -- apps/cms/src/migrations ':!apps/cms/src/migrations/index.ts' ':(exclude,glob)apps/cms/src/migrations/*.json')
           if [ -n "$changed" ]; then
             echo "These migrations are already merged and must not change. Add a new migration instead:"
             echo "$changed"

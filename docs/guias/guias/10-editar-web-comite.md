@@ -74,11 +74,11 @@ Debajo están las **Secciones**, en el orden en que salen en la web. Pulsa una p
 
 ## Los tipos de sección
 
-**Se rellenan solas** con el contenido de tu comité: Próximos eventos, Últimas noticias, Experiencias, Equipo, Contacto del comité y Formulario de interés.
+**Se rellenan solas** con el contenido de tu comité: Próximos eventos, Últimas noticias, Experiencias, Equipo, Contacto del comité, Formulario para estudiantes y Formulario para empresas.
 
-**Las escribes tú:** Cifras, Cómo funciona el intercambio, Tarjetas, Texto e imagen, Carrusel de fotos, Logos, Cita y Llamada a la acción.
+**Las escribes tú:** Cifras, Cómo funciona el intercambio, Tarjetas, Texto e imagen, Carrusel de fotos, Logos, Cita, Preguntas frecuentes y Llamada a la acción.
 
-Cada página admite un solo **Formulario de interés** y un solo bloque de **Cifras**.
+Cada página admite un solo formulario de cada tipo y un solo bloque de **Cifras**. Lo que llega por el **Formulario para empresas** va al correo de tu comité.
 
 ---
 

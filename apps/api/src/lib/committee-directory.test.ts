@@ -48,6 +48,8 @@ describe("createCommitteeDirectory", () => {
       { slug: "valencia", email: null },
     );
     assert.equal(await directory.forUniversity("Universidad de Soria"), null);
+    assert.deepEqual(await directory.forSlug("lleida"), lleida);
+    assert.equal(await directory.forSlug("soria"), null);
 
     const [request] = cms.requests;
     assert.ok(request);

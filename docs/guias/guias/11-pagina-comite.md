@@ -61,6 +61,20 @@ Pulsa **Crear**, junto al título **Páginas de comités**.
 
 ---
 
+<!-- _class: aparte -->
+
+## Qué páginas hacer
+
+La web de Lleida es el modelo. Tiene dos páginas en el menú:
+
+**Estudiantes:** cómo funciona, requisitos, el calendario de tu comité, **Preguntas frecuentes** y el **Formulario para estudiantes**.
+
+**Empresas:** por qué acoger, condiciones, cómo participar, una **Cita** de una empresa, **Preguntas frecuentes** y el **Formulario para empresas**.
+
+> Con un formulario en la página, la cabecera muestra un botón que baja hasta él.
+
+---
+
 <!-- _class: ancho -->
 <!-- _header: Paso 5 -->
 

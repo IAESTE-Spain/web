@@ -17,16 +17,24 @@ import type {
 } from "@/lib/content";
 import { isUpcoming } from "@/lib/content/sort";
 import { FactList } from "../content/fact-list";
+import { FaqList } from "../content/faq-list";
 import { Exchange } from "../home/exchange";
 import { ExperiencesRail } from "../home/experiences-rail";
 import { LatestPosts, UpcomingEvents } from "../home/latest";
-import { LeadSection } from "../leads/lead-section";
+import { FormSection, LeadSection } from "../leads/lead-section";
+import { OrganisationForm } from "../leads/organisation-form";
 import { CtaBand } from "../sections/cta-band";
 import { ListBody, LogosBody } from "../sections/page-sections";
 import { Section, SectionHeading } from "../sections/section";
 import { TeamSection } from "../sections/team-section";
 import { Carousel, ImageText, Quote } from "./blocks";
 import { CommitteeContact } from "./contact";
+
+/**
+ * Where each form section sits on the page, for buttons that jump to it.
+ * A page holds at most one of each, so the ids never repeat.
+ */
+export const formAnchor = { joinForm: "info", companyForm: "company-info" };
 
 /** A section with the documents it lists, fetched only when it is on the page. */
 interface Loaded {
@@ -87,6 +95,7 @@ function isNight(section: CommitteeSection): boolean {
   switch (section.kind) {
     case "experiences":
     case "joinForm":
+    case "companyForm":
     case "ctaBand":
       return true;
     case "imageText":
@@ -261,6 +270,39 @@ export async function SectionList({
             }
             locale={locale}
           />
+        );
+      case "companyForm":
+        return (
+          <FormSection
+            id={formAnchor.companyForm}
+            title={section.heading ?? t("OrganisationForm.title")}
+            lead={section.intro ?? t("OrganisationForm.lead")}
+            aside={
+              committee.email ? (
+                <p className="mt-6 text-white/85">
+                  {t("OrganisationForm.orEmail")}{" "}
+                  <a
+                    href={`mailto:${committee.email}`}
+                    className="font-semibold text-white underline underline-offset-4"
+                  >
+                    {committee.email}
+                  </a>
+                </p>
+              ) : undefined
+            }
+          >
+            <OrganisationForm interest="company" committee={committee.slug} />
+          </FormSection>
+        );
+      case "faq":
+        return (
+          <Split
+            tone={light}
+            heading={section.heading ?? t("Committee.faq")}
+            headingId={headingId}
+          >
+            <FaqList items={section.questions} />
+          </Split>
         );
       case "exchange":
         return (

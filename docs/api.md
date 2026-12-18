@@ -27,8 +27,10 @@ Timestamps are ISO 8601 strings in UTC.
 | `interest`                    | Also required             | Optional          |
 | ----------------------------- | ------------------------- | ----------------- |
 | `join_committee`, `go_abroad` | `university`              | `degree`, `phone`, `phoneCountry`, `message` |
-| `company`, `university`       | `organisation`, `message` |                   |
+| `company`, `university`       | `organisation`, `message` | `committee`       |
 | `contact`                     | `message`                 | `organisation`    |
+
+`committee` is the slug of the local committee whose site the form is on. The lead goes to that committee when it is active, otherwise to the national inbox.
 
 `phone` is read as dialled from `phoneCountry`, an ISO code (`ES` when absent or unknown), unless it starts with `+` or `00`. It must be a number that exists in that country's numbering plan, checked offline with libphonenumber, and is stored in international form, e.g. `+34 612 34 56 78`; `phoneCountry` is not stored.
 

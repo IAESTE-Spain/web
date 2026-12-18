@@ -5,7 +5,11 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import type { ContentChanges } from "./types";
-import { CONTENT_MIGRATION_SOURCE, isContentMigration } from "./migration-file";
+import {
+  CONTENT_MIGRATION_SOURCE,
+  isContentMigration,
+  schemaMigrationRenames,
+} from "./migration-file";
 
 const dir = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -62,6 +66,43 @@ describe("migrations", () => {
       });
     }
   }
+
+  it("schema migrations sort before every content migration", () => {
+    assert.deepEqual(
+      schemaMigrationRenames(migrations),
+      [],
+      "create schema migrations with `pnpm --filter @iaeste/cms migrate:create`, which renames them",
+    );
+  });
+
+  it("names a late schema migration to run before the content migrations", () => {
+    assert.deepEqual(
+      schemaMigrationRenames([
+        "20261211_195816_schema",
+        "20261211_203100_content_seed",
+        "20261212_222605_blocks",
+        "20261213_090000_content_more",
+      ]),
+      [
+        {
+          from: "20261212_222605_blocks",
+          to: "20261211_203059_20261212_222605_blocks",
+        },
+      ],
+    );
+  });
+
+  it("only the newest schema migration has a snapshot", () => {
+    const newest = migrations
+      .filter((name) => !isContentMigration(name))
+      .sort()
+      .at(-1);
+    assert.deepEqual(
+      readdirSync(dir).filter((file) => file.endsWith(".json")),
+      [`${newest}.json`],
+      "create schema migrations with `pnpm --filter @iaeste/cms migrate:create`, which deletes the older snapshot",
+    );
+  });
 
   it("every content data file belongs to a content migration", () => {
     const contentDir = path.join(dir, "content");

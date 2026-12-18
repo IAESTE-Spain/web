@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowDownIcon } from "lucide-react";
-import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@iaeste/validators/locale";
-import { Button } from "@iaeste/ui/components/button";
 
 import type { CommitteeSite, ContentSource } from "@/lib/content";
 import { CommitteePageView } from "@/components/committee/page";
@@ -23,11 +20,8 @@ export async function generateMetadata({
   return generatePageMetadata(locale, "/get-involved");
 }
 
-/**
- * A committee's join page. When it has the sign-up form, the hero button
- * jumps to it, which on a phone is a few screens down.
- */
-async function CommitteeJoin({
+/** A committee's join page, with the volunteers' testimonials after it. */
+function CommitteeJoin({
   site,
   content,
   locale,
@@ -36,10 +30,6 @@ async function CommitteeJoin({
   content: ContentSource;
   locale: Locale;
 }) {
-  const t = await getTranslations({ locale });
-  const form = site.join.sections.find(
-    (section) => section.kind === "joinForm",
-  );
   return (
     <>
       <CommitteePageView
@@ -47,20 +37,6 @@ async function CommitteeJoin({
         site={site}
         content={content}
         locale={locale}
-        heroExtra={
-          form ? (
-            <Button asChild size="lg">
-              <a
-                href="#info"
-                data-track="cta-click"
-                data-track-place="get-involved"
-              >
-                {form.heading ?? t("Committee.formTitle")}
-                <ArrowDownIcon />
-              </a>
-            </Button>
-          ) : undefined
-        }
       />
       <Volunteers content={content} locale={locale} />
     </>

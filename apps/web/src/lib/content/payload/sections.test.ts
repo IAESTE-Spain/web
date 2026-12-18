@@ -70,12 +70,48 @@ describe("mapSections", () => {
         id: "row",
       });
     }
-    for (const kind of ["experiences", "team", "joinForm"] as const) {
+    for (const kind of [
+      "experiences",
+      "team",
+      "joinForm",
+      "companyForm",
+    ] as const) {
       assert.deepEqual(
         one({ blockType: kind, heading: "Títol", intro: "Entrada" }),
         { kind, id: "row", heading: "Títol", intro: "Entrada" },
       );
     }
+  });
+
+  it("keeps the questions that have an answer, and needs one", () => {
+    const answer = {
+      root: {
+        type: "root",
+        children: [
+          {
+            type: "paragraph",
+            children: [{ type: "text", text: "Sí, cada curs.", format: 0 }],
+          },
+        ],
+      },
+    };
+    const faq = one({
+      blockType: "faq",
+      questions: [
+        { id: "q1", question: "Hi ha sessions?", answer },
+        { id: "q2", question: "Sense resposta" },
+        { id: "q3", question: " ", answer },
+      ],
+    });
+    assert.ok(faq?.kind === "faq");
+    assert.deepEqual(
+      faq.questions.map((item) => item.id),
+      ["q1"],
+    );
+    assert.equal(
+      one({ blockType: "faq", questions: [{ question: "Sense resposta" }] }),
+      undefined,
+    );
   });
 
   it("links the exchange to the about page, and needs a heading", () => {

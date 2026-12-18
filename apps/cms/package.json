@@ -17,7 +17,7 @@
     "lint": "eslint --flag unstable_native_nodejs_ts_config",
     "media:upload": "pnpm with-env tsx scripts/upload-media.ts",
     "migrate": "pnpm with-env payload migrate",
-    "migrate:create": "pnpm with-env payload migrate:create",
+    "migrate:create": "pnpm with-env tsx scripts/migrate-create.ts",
     "migrate:status": "pnpm with-env payload migrate:status",
     "payload": "pnpm with-env payload",
     "seed": "pnpm with-env payload run src/seed/index.ts",
