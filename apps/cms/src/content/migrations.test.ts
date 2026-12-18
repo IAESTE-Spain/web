@@ -92,6 +92,18 @@ describe("migrations", () => {
     );
   });
 
+  it("only the newest schema migration has a snapshot", () => {
+    const newest = migrations
+      .filter((name) => !isContentMigration(name))
+      .sort()
+      .at(-1);
+    assert.deepEqual(
+      readdirSync(dir).filter((file) => file.endsWith(".json")),
+      [`${newest}.json`],
+      "create schema migrations with `pnpm --filter @iaeste/cms migrate:create`, which deletes the older snapshot",
+    );
+  });
+
   it("every content data file belongs to a content migration", () => {
     const contentDir = path.join(dir, "content");
     const data = existsSync(contentDir) ? readdirSync(contentDir) : [];
