@@ -85,8 +85,10 @@ const endpoints = signInEndpoints({
   clientId: CLIENT_ID,
   clientSecret: "client-secret",
 });
-const endpoint = (path: string, list = endpoints) => {
-  const found = list.find((e) => e.path === path);
+const endpoint = (path: string, list = endpoints, method = "") => {
+  const found = list.find(
+    (e) => e.path === path && (!method || e.method === method),
+  );
   assert.ok(found, `no endpoint ${path}`);
   return found;
 };
@@ -253,10 +255,25 @@ describe("signing in with an emailed link", () => {
   };
   const spend = (token: string) =>
     call(
-      endpoint("/magic-link/verify"),
+      endpoint("/magic-link/verify", endpoints, "post"),
       request("/api/users/magic-link/verify", { form: { token } }),
     );
+  const linkIn = (html = "") =>
+    /\/api\/users\/magic-link\/verify\?[^"]+/
+      .exec(html)?.[0]
+      .replaceAll("&amp;", "&") ?? "";
   const tokenIn = (html = "") => /token=([\w-]+)/.exec(html)?.[1] ?? "";
+  const browserCookie = (response: Response) =>
+    response.headers
+      .getSetCookie()
+      .find((c) => c.startsWith("sign-in-browser="))
+      ?.split(";")[0] ?? "";
+  /** Opens the emailed link, in a browser holding `cookie`. */
+  const open = (link: string, cookie = "") =>
+    call(
+      endpoint("/magic-link/verify", endpoints, "get"),
+      request(link, { cookie }),
+    );
   const location = (response: Response) => response.headers.get("location");
 
   it("works once, for the user whose email asked, and stores only a hash", async () => {
@@ -264,7 +281,9 @@ describe("signing in with an emailed link", () => {
     const token = tokenIn(sent[0]);
     assert.equal(location(asked), "/admin/login?link=sent");
     assert.notEqual(token, "");
-    assert.ok(sent[0]?.includes(`${SERVER_URL}/admin/login?token=`));
+    assert.ok(
+      sent[0]?.includes(`${SERVER_URL}/api/users/magic-link/verify?token=`),
+    );
     assert.equal(typeof user.resetPasswordToken, "string");
     assert.notEqual(user.resetPasswordToken, token);
 
@@ -282,17 +301,47 @@ describe("signing in with an emailed link", () => {
     const token = tokenIn(sent.at(-1));
     const req = request("/api/users/magic-link/verify", { form: { token } });
     req.headers.set("Origin", "https://evil.example");
-    assert.equal((await call(endpoint("/magic-link/verify"), req)).status, 403);
+    assert.equal(
+      (await call(endpoint("/magic-link/verify", endpoints, "post"), req))
+        .status,
+      403,
+    );
     assert.notEqual(
       await signedInAs(sessionCookie(await spend(token))),
       undefined,
     );
   });
 
+  it("signs in straight away, once, in the browser that asked", async () => {
+    user.resetPasswordExpiration = null;
+    const cookie = browserCookie(await ask(String(user.email)));
+    const link = linkIn(sent.at(-1));
+    const opened = await open(link, cookie);
+    assert.equal(await signedInAs(sessionCookie(opened)), user.id);
+    assert.equal(
+      location(await open(link, cookie)),
+      "/admin/login?link=expired",
+    );
+  });
+
+  it("leads anywhere else to the button, without spending the link", async () => {
+    user.resetPasswordExpiration = null;
+    const cookie = browserCookie(await ask(String(user.email)));
+    const link = linkIn(sent.at(-1));
+    const token = tokenIn(sent.at(-1));
+    const button = `/admin/login?token=${token}`;
+    assert.equal(location(await open(link)), button);
+    assert.equal(location(await open(link, "sign-in-browser=other")), button);
+    const withoutHash = link.replace(/&browser=[\w-]+/, "");
+    assert.equal(location(await open(withoutHash, cookie)), button);
+    assert.equal(await signedInAs(sessionCookie(await spend(token))), user.id);
+  });
+
   it("answers an email with no user the same, and sends nothing", async () => {
     const before = sent.length;
     const response = await ask("otra@example.com", { sends: false });
     assert.equal(location(response), "/admin/login?link=sent");
+    assert.notEqual(browserCookie(response), "");
     assert.equal(sent.length, before);
   });
 
